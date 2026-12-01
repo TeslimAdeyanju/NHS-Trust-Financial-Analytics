@@ -1,6 +1,5 @@
 # SQL analysis notebooks (analysis/notebooks/). Install on top of requirements.txt:
 #   pip install -r requirements.txt -r requirements-analysis.txt
-seaborn>=0.13,<0.14
-matplotlib>=3.8,<4.0
 jupyter>=1.0
 nbconvert>=7.0
+nbformat>=5.0

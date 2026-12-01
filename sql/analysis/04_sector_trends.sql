@@ -9,7 +9,7 @@
 -- trusts is shown, the column says so.
 -- All money is £000s in the data; columns ending _m or _bn are converted.
 --
--- Each query starts with a "-- name:" line (used by analysis/nhs_analysis.py);
+-- Each query starts with a "-- name:" line (used by analysis/build_notebooks.py);
 -- the file also runs top to bottom:  mysql nhs_gold < sql/analysis/04_sector_trends.sql
 -- =============================================================================
 

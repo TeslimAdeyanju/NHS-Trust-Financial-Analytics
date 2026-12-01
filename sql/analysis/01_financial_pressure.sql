@@ -6,8 +6,8 @@
 -- the years it needs from the data, so nothing here is pinned to one year.
 -- All money is £000s in the data; columns ending _m are converted for reading.
 --
--- Each query starts with a "-- name:" line. analysis/nhs_analysis.py uses that
--- marker to run one query at a time from the notebooks; the file also runs top
+-- Each query starts with a "-- name:" line. analysis/build_notebooks.py turns
+-- each one into a question in the matching notebook; the file also runs top
 -- to bottom in any MySQL client:  mysql nhs_gold < sql/analysis/01_financial_pressure.sql
 -- =============================================================================
 

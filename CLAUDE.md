@@ -52,10 +52,10 @@ data/raw/*.xlsx  →  python/ingestion/load_tac_data.py       →  nhs_bronze.* 
 ```
 
 The analysis layer is **SQL-first**: `sql/analysis/01_financial_pressure.sql` through `05_benchmarking.sql`
-hold the analysis, split into queries by `-- name:` marker lines. The notebooks
-call `nhs.sql(file, name)` from `analysis/nhs_analysis.py`, which runs one named query on a single open
-connection (so `SET @org_code` persists) and displays it above its result — keep the logic in the `.sql`
-files, not in pandas. Queries read `v_kpis` once each (not `v_trust_annual_scorecard`, which is several
+hold the analysis, split into queries by `-- name:` marker lines. `analysis/build_notebooks.py` generates
+the notebooks from them (one "Question" per named query: comments become the objective and technique, the
+SQL goes into a code cell run by a one-cell `execute_query()` helper), so never hand-edit a notebook —
+change the `.sql` file and rebuild. Keep the logic in the `.sql` files, not in pandas. Queries read `v_kpis` once each (not `v_trust_annual_scorecard`, which is several
 times slower) and never hardcode a year or ODS code. The notebooks are committed **with outputs** so the
 queries and results show on GitHub — re-execute them after any data change. Don't reintroduce cost per
 WTE: TAC09 staff numbers are incomplete (`wte_data_quality` in `02_cost_drivers.sql` shows why).
@@ -171,7 +171,8 @@ python python/reporting/export_for_powerbi.py
 
 # 6. SQL analysis (optional) — see analysis/README.md
 pip install -r requirements-analysis.txt
-jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb   # runs sql/analysis/0[1-5]_*.sql
+python analysis/build_notebooks.py                                              # notebooks from sql/analysis/0[1-5]_*.sql
+jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb   # run them, saving outputs
 ```
 
 All database scripts read `DB_PASSWORD` from the environment (no default — they raise `RuntimeError` if

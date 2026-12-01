@@ -52,9 +52,10 @@ mysql -u root -p nhs_gold < sql/analysis/01_financial_pressure.sql
 mysql --commands -u root -p nhs_gold -e "SET @org_code = 'RGR'; SOURCE sql/analysis/03_peer_benchmarking.sql;"
 ```
 
-In the notebooks, `nhs.sql(file, name)` (in [`nhs_analysis.py`](nhs_analysis.py)) reads the query with
-that name from the file, runs it on one open connection (so `@org_code` persists between cells), displays
-the SQL and returns the result.
+The notebooks are generated from these files by [`build_notebooks.py`](build_notebooks.py): each named
+query becomes one question, with its comments as the objective and technique and its SQL in a code cell.
+The only Python is one setup cell that connects to MySQL and defines `execute_query()`, so the SQL is what
+you read. Never edit a notebook by hand; change the `.sql` file and rebuild.
 
 Each query reads `v_kpis` at most once, and takes the year range from the indexed `nhs_silver.fct_tac`.
 `v_trust_annual_scorecard` gives the same rows but rebuilds a join over the whole fact table every time it
@@ -67,11 +68,12 @@ From the repository root, after the pipeline has loaded the warehouse:
 ```bash
 pip install -r requirements.txt -r requirements-analysis.txt
 export DB_PASSWORD='...'
+python analysis/build_notebooks.py
 jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb
 ```
 
-Notebook 03 benchmarks the trust in the `TRUST_ORG_CODE` environment variable (an ODS code). Without it,
-the SQL defaults to the trust with the lowest operating margin in the latest year.
+Notebook 03 benchmarks the trust with the lowest operating margin in the latest year. To benchmark
+another, run `execute_query("SET @org_code = 'XXX'")` with its ODS code before the first query.
 
 The notebooks are committed with their outputs so the queries and results show on GitHub. Re-run them
 after every data load so the results never go stale.

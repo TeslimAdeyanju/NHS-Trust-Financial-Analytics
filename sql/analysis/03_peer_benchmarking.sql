@@ -13,6 +13,7 @@ USE nhs_gold;
 
 
 -- name: choose_trust
+-- Pick the trust to benchmark, and show who it is.
 -- Technique: a session variable as the query parameter, defaulted with COALESCE
 -- and a subquery when the caller has not set it. A variable set in the client
 -- takes the connection's collation, which can differ from the tables'
