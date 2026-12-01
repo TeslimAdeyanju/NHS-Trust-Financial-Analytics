@@ -126,6 +126,8 @@ def build(sql_file: Path) -> None:
         text = f"### Question {i}: {heading}\n\n**Objective:** {objective}\n\n**SQL technique:** {technique}"
         if name == "choose_trust":
             text += f"\n\n{PARAMETER_NOTE}"
+        solution = "\n\n".join(statements)
+        text += f"\n\n#### Solution\n\n```sql\n{solution}\n```"
         cells += [md("___"), md(text)]
         for statement in statements:
             cells.append(code(f'sqlquery = """\n{statement}\n"""\n\nexecute_query(sqlquery)'))
