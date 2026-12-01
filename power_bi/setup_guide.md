@@ -81,7 +81,7 @@ that connect to anything, created purely to hold measures.
 ## 3. DAX Measures
 
 Create a dedicated **`_Measures`** table (Enter Data → blank table named `_Measures`) and add every
-measure to it — never to a fact table. The full set is 51 measures across seven families (base £m
+measure to it — never to a fact table. The full set is 53 measures across seven families (base £m
 conversions, KPI ratios, workforce, year-on-year comparisons, RAG status and colour, slicer-aware dynamic
 text, sector benchmarking).
 
@@ -129,8 +129,9 @@ Two findings change the page design below:
   [`02_cost_drivers.sql`](../sql/analysis/02_cost_drivers.sql) lists the rest), so cost-per-WTE visuals are
   replaced with pay as a percentage of income, which doesn't depend on headcount.
 
-The result before impairments needs two measures that are **not yet** in
-[`_Measures.tmdl`](dax/_Measures.tmdl). Impairments are SubCode `EXP0260` in `fact_expenditure_detail`:
+The result before impairments uses two measures in [`_Measures.tmdl`](dax/_Measures.tmdl) (Core I&E
+family in [`dax_measures.md`](dax_measures.md)). Impairments are SubCode `EXP0260` in
+`fact_expenditure_detail`:
 
 ```dax
 Impairments (£m) =

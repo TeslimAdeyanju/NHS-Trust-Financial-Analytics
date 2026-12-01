@@ -26,6 +26,16 @@ table _Measures
 		formatString: £#,0.0m;£-#,0.0m;£0.0m
 		lineageTag: 2f786f59-158d-4e90-8087-c47ceaa6340a
 
+	/// Impairments net of reversals (TAC SubCode EXP0260). Non-cash; already deducted in the operating surplus.
+	measure 'Impairments (£m)' = DIVIDE(CALCULATE(SUM(fact_expenditure_detail[amount_000s]), fact_expenditure_detail[sub_code] = "EXP0260"), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: 7c692b18-7405-4848-8a3c-74cdb2c8ee7d
+
+	/// Operating surplus with impairments added back: the result from running the trust, before non-cash write-downs.
+	measure 'Operating Surplus Before Impairments (£m)' = [Operating Surplus (£m)] + [Impairments (£m)]
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: f5bc51f9-7790-4141-87d7-15b7fcd8cacc
+
 	measure 'Total Pay (£m)' = DIVIDE(SUMX(fact_expenditure_breakdown, fact_expenditure_breakdown[pay_000s]), 1000, 0)
 		formatString: £#,0.0m;£-#,0.0m;£0.0m
 		lineageTag: db5175be-6fbe-47bb-a903-4132d409b237

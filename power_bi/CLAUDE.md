@@ -77,7 +77,7 @@ on every relationship.
 
 ### Where measures live
 
-Every measure — all 51 of them — is defined in a single dedicated `_Measures` table, not split across
+Every measure — all 53 of them — is defined in a single dedicated `_Measures` table, not split across
 multiple `.dax` files and not written inside a fact table. The two places that hold the actual
 definitions:
 

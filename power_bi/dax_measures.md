@@ -1,6 +1,6 @@
 # DAX Measures — NHS Finance Analytics Dashboard
 
-All 51 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
+All 53 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
 never inside a fact table. Follow the naming conventions in `power_bi/CLAUDE.md`: Title Case, `%` suffix
 for percentages, `(£m)` suffix for millions, `(£000s)` suffix where values remain in thousands.
 
@@ -71,6 +71,19 @@ DIVIDE(
     0
 )
 
+Impairments (£m) =
+DIVIDE(
+    CALCULATE(
+        SUM( fact_expenditure_detail[amount_000s] ),
+        fact_expenditure_detail[sub_code] = "EXP0260"
+    ),
+    1000,
+    0
+)
+
+Operating Surplus Before Impairments (£m) =
+[Operating Surplus (£m)] + [Impairments (£m)]
+
 Total Pay (£m) =
 DIVIDE(
     SUMX( fact_expenditure_breakdown, fact_expenditure_breakdown[pay_000s] ),
@@ -103,6 +116,12 @@ DIVIDE(
 *No `Clinical Negligence £m` measure — `fact_expenditure_breakdown` (from `v_expenditure_breakdown`) has no
 `clinical_negligence_000s` column. The SQL view was never extended to break that line out separately, so
 clinical negligence stays folded into `non_pay_000s`.*
+
+*`Impairments (£m)` reads SubCode `EXP0260` (impairments net of reversals) from `fact_expenditure_detail`,
+because no summary table carries it on its own. The operating surplus (`SCI0140A`) already has impairments
+deducted, so `Operating Surplus Before Impairments (£m)` adds them back. Impairments are non-cash, and the
+SQL analysis found several of the largest deficits are mostly impairments, so the Benchmarking page shows
+both results side by side (see `power_bi/setup_guide.md`, section 4).*
 
 ---
 

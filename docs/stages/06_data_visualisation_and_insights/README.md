@@ -77,9 +77,9 @@ diagram, re-exported from Power BI's own model view, is in `project_documentatio
 
 ---
 
-## 6.3 DAX Measures — 51 in One Table
+## 6.3 DAX Measures — 53 in One Table
 
-Every measure — all 51 — lives in `_Measures`, never inside a fact table, and never as an implicit
+Every measure — all 53 — lives in `_Measures`, never inside a fact table, and never as an implicit
 measure dragged straight off a column. Three real patterns cover almost all of them:
 
 ```dax
@@ -117,7 +117,7 @@ EBITDA RAG Colour =
 SWITCH([EBITDA RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 ```
 
-The 51 measures split into seven families: Core I&E, KPIs, Workforce, Year-on-Year, RAG Status, Sector
+The 53 measures split into seven families: Core I&E, KPIs, Workforce, Year-on-Year, RAG Status, Sector
 Benchmark, and Dynamic Titles/Labels (slicer-aware page titles like `Page Title - I&E`, built with
 `SELECTEDVALUE(..., "All Years")` so a page title updates live as filters change).
 
@@ -209,7 +209,7 @@ summarised in the [analysis README](../../../analysis/README.md#key-findings).
 | File | What to Read |
 |------|-------------|
 | [power_bi/setup_guide.md](../../../power_bi/setup_guide.md) | Full import steps, relationship list, page-by-page visual specs |
-| [power_bi/dax_measures.md](../../../power_bi/dax_measures.md) | All 51 measures, grouped by family, human-readable |
+| [power_bi/dax_measures.md](../../../power_bi/dax_measures.md) | All 53 measures, grouped by family, human-readable |
 | [power_bi/dax/_Measures.tmdl](../../../power_bi/dax/_Measures.tmdl) | The authoritative, machine-exported measure definitions |
 | [power_bi/CLAUDE.md](../../../power_bi/CLAUDE.md) | Naming conventions, standard measure patterns, visual standards |
 | [analysis/notebooks/](../../../analysis/notebooks/) | The SQL analysis behind the key findings, with each query's result |
