@@ -6,13 +6,15 @@ markmap:
 
 # Stage 4: Data Modelling & Analytics
 
-**Implementation:** MySQL Silver star schema and Gold SQL reporting views / KPI calculations.
+**Implementation:** MySQL Silver star schema, Gold SQL reporting views / KPI calculations, and the SQL
+analysis queries that answer board questions from them.
 
 > `nhs_silver` — populated by the same script's `promote_to_fact()` and `populate_dim_trust()`. `nhs_gold`
 > — nine SQL views pivoted on top of it. This is where raw, EAV-shaped staging data becomes a conformed
 > star schema, and where KPI-ready output actually gets computed. Silver and Gold are separate databases
 > (see [stage ③](../03_data_cleaning_and_transformation/README.md)), so every Gold view fully-qualifies its Silver source tables:
-> `FROM nhs_silver.fct_tac`, `JOIN nhs_silver.dim_trust`, etc.
+> `FROM nhs_silver.fct_tac`, `JOIN nhs_silver.dim_trust`, etc. On top of Gold, five analysis files in
+> `sql/analysis/` turn the KPIs into answers to board questions.
 
 ---
 
@@ -367,13 +369,74 @@ statement is absent. It exposes `has_soci`, `has_sofp`, `has_socf` and four null
 inputs never become false zero passes.
 
 **`v_trust_annual_scorecard`** — a wide, one-row-per-trust-per-year view combining `v_income_expenditure`,
-`v_expenditure_breakdown`, `v_workforce`, and `v_kpis`, built for DirectQuery and ad-hoc SQL (see
-`sql/analysis/`), not the CSV export — the export in [stage ⑤](../05_data_preparation_for_reporting/README.md) queries the
+`v_expenditure_breakdown`, `v_workforce`, and `v_kpis`, built for DirectQuery and ad-hoc SQL, not the
+CSV export — the export in [stage ⑤](../05_data_preparation_for_reporting/README.md) queries the
 narrower views (including `v_profit_and_loss`/`v_balance_sheet`) separately instead.
 
 ---
 
-## 4.8 Stage ④ Summary
+## 4.8 Analysis Layer — Board Questions in SQL
+
+The views produce the numbers. The analysis layer uses them to answer the questions a trust board or finance
+director asks: it is plain SQL over Gold, so it builds and stores nothing. Each file in
+[`sql/analysis/`](../../../sql/analysis/) takes one question and holds several named queries:
+
+| File | Board question | Main sources |
+|------|----------------|--------------|
+| [`01_financial_pressure.sql`](../../../sql/analysis/01_financial_pressure.sql) | Where does the financial pressure sit, and is it getting worse? | `v_kpis`, plus impairments (`EXP0260`) from `fct_tac` |
+| [`02_cost_drivers.sql`](../../../sql/analysis/02_cost_drivers.sql) | Which cost lines drive the deficits? | `v_kpis`, `fct_tac` (`TAC02`, `TAC08`) + `dim_subcode` labels |
+| [`03_peer_benchmarking.sql`](../../../sql/analysis/03_peer_benchmarking.sql) | How does one trust compare with its peers? | `v_kpis`, `dim_trust`, `fct_tac` |
+| [`04_sector_trends.sql`](../../../sql/analysis/04_sector_trends.sql) | How have finances moved nationally, by sector and by region? | `v_kpis`, finance costs (`SCI0150`–`SCI0170`) from `fct_tac` |
+| [`05_benchmarking.sql`](../../../sql/analysis/05_benchmarking.sql) | Which kinds of trust do better, and which stand out? | `v_kpis`, income lines (`INC0330`, `INC1230A`, `INC1240A`) from `fct_tac` |
+
+### 4.8.1 Why some queries go back to the fact table
+
+`v_kpis` carries only the summary lines its KPIs need. When a question needs a line it doesn't carry, the
+query pivots it straight out of `fct_tac` with the same `CASE WHEN sub_code = ...` idiom the views use
+(section 4.7). This is the EAV design paying off: any of the ~1,000 SubCodes is one `WHERE` clause away,
+with no new view or load. For example, the trust's result before impairments in
+`03_peer_benchmarking.sql`:
+
+```sql
+SELECT
+    f.financial_year,
+    ROUND(SUM(CASE WHEN f.sub_code IN ('SCI0100A', 'SCI0110A') THEN f.total_000s END) / 1000, 1) AS income_m,
+    ROUND(SUM(CASE WHEN f.sub_code = 'SCI0140A' THEN f.total_000s END) / 1000, 1)               AS operating_result_m,
+    ROUND(SUM(CASE WHEN f.sub_code = 'EXP0260'  THEN f.total_000s END) / 1000, 1)               AS impairments_m,
+    ...
+FROM nhs_silver.fct_tac f
+WHERE f.org_code = @org_code
+  AND f.sub_code IN ('SCI0100A', 'SCI0110A', 'SCI0140A', 'EXP0260')
+GROUP BY f.financial_year
+ORDER BY f.financial_year;
+```
+
+`SCI0140A` already has impairments deducted, so adding `EXP0260` back gives the result before them. Several
+of the largest 2023/24 deficits turn out to be mostly these non-cash charges.
+
+### 4.8.2 Design rules
+
+- **No year or trust is typed in.** The latest year is `(SELECT MAX(financial_year) FROM nhs_silver.fct_tac)`
+  and the trust is the `@org_code` session variable, so the files keep working when a new year is loaded.
+- **`v_kpis`, not `v_trust_annual_scorecard`.** Both return the same trust-year rows, but the scorecard
+  rebuilds a join over the whole fact table each time it is referenced, so it is several times slower.
+- **Margins are income-weighted** (`SUM(surplus) / SUM(income)`), so a £2bn trust counts for more than a
+  £50m one; a simple average across trusts is labelled as such.
+- **No cost per WTE.** The TAC09 staff numbers (section 4.7, `v_workforce`) are incomplete for some trusts:
+  `wte_data_quality` in `02_cost_drivers.sql` lists them.
+
+### 4.8.3 Where to read the results
+
+Each file is published as a notebook in [`analysis/notebooks/`](../../../analysis/notebooks/), generated
+from the `.sql` file by [`analysis/build_notebooks.py`](../../../analysis/build_notebooks.py). Each query
+appears as a question with its objective, technique, SQL and result, and each notebook ends with key
+findings. How the files are organised and run is in the
+[SQL Guide, section 7.0](../sql_database_guide/README.md#70-analysis-querying-gold); the techniques per
+question are in the [analysis README](../../../analysis/README.md).
+
+---
+
+## 4.9 Stage ④ Summary
 
 | Concept | Design Decision | Why |
 |---------|------------------|-----|
@@ -385,10 +448,12 @@ narrower views (including `v_profit_and_loss`/`v_balance_sheet`) separately inst
 | `analytics_category` on `dim_subcode` | Tag once, every view benefits | Avoids hardcoded SubCode lists inside view SQL |
 | Gold views fully-qualify Silver tables | `FROM nhs_silver.fct_tac`, not bare `fct_tac` | `nhs_gold` and `nhs_silver` are separate databases |
 | Reconciliation tolerance | Flag absolute residuals above £1k | Allows sub-£1k source rounding while retaining material exceptions |
+| Analysis queries read `v_kpis`, pivot extra lines from `fct_tac` | No new view per question | Any SubCode is available to analysis without changing the model |
+| Latest year and trust taken from the data / a parameter | No year or ODS code in any query | The analysis keeps working when a new year is loaded |
 
 ---
 
-## 4.9 Relevant Files
+## 4.10 Relevant Files
 
 | File | What to Read |
 |------|-------------|
@@ -396,6 +461,8 @@ narrower views (including `v_profit_and_loss`/`v_balance_sheet`) separately inst
 | [SQL Guide](../sql_database_guide/README.md) | How the schema script builds Silver and Gold, the view deploy order, how a view runs |
 | [sql/schema/create_tables_mysql.sql](../../../sql/schema/create_tables_mysql.sql) | Full dimension + fact DDL |
 | [sql/views/](../../../sql/views/) | Standalone, canonical version of every `v_*` view |
+| [sql/analysis/](../../../sql/analysis/) | The five board-question files and their named queries |
+| [analysis/notebooks/](../../../analysis/notebooks/) | Each analysis query with its result and key findings |
 | [sql/CLAUDE.md](../../../sql/CLAUDE.md) | Naming conventions, view standards, query style |
 | [project_documentation.md](../../../project_documentation.md), stage ④ | The narrative version, the FK-fix story, the KPI write-ups, and the key findings |
 
