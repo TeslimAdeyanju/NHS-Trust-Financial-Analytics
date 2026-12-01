@@ -104,7 +104,7 @@ Explore the six stages and their implementation notes:
 - **[Data Preparation for Reporting](docs/stages/05_data_preparation_for_reporting/README.md):** Create curated datasets and reporting exports.
 - **[Data Visualisation &amp; Insights](docs/stages/06_data_visualisation_and_insights/README.md):** Develop Power BI reporting and financial insights; dashboard publication is pending.
 
-Alongside the stages, the **[SQL Guide](docs/stages/sql_database_guide/README.md)** explains how the MySQL schema script builds the Bronze, Silver and Gold databases, and how the Gold views work.
+Alongside the stages, the **[SQL Guide](docs/stages/sql_database_guide/README.md)** explains how the MySQL schema script builds the Bronze, Silver and Gold databases, how the Gold views work, and how the analysis queries use them.
 
 The implementation uses MySQL Bronze, Silver and Gold layers. Detailed schemas, data checks, source mappings and design decisions are documented in [Project Documentation](project_documentation.md).
 
@@ -114,7 +114,7 @@ The implementation uses MySQL Bronze, Silver and Gold layers. Detailed schemas, 
 | ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [Project Documentation](project_documentation.md)                       | Business case, source data, methodology, architecture and implementation    |
 | [2023/24 Financial Review](reports/nhs_sector_financial_review_2324.md) | Detailed findings and financial interpretation                              |
-| [SQL Guide](docs/stages/sql_database_guide/README.md)                      | How the MySQL schema builds Bronze, Silver and Gold, and how the views work |
+| [SQL Guide](docs/stages/sql_database_guide/README.md)                      | How the MySQL schema builds Bronze, Silver and Gold, the views, and the analysis queries |
 | [SQL Analysis](analysis/README.md)                                      | Board questions answered in SQL, with notebooks showing each query's result |
 | [Power BI Setup Guide](power_bi/setup_guide.md)                         | Relationships and proposed report pages                                     |
 | [DAX Measures](power_bi/dax_measures.md)                                | Financial reporting calculations                                            |

@@ -1,11 +1,12 @@
 # SQL Guide: How the Database Is Built
 
-**Implementation:** The MySQL schema script, the Bronze, Silver and Gold structures it creates, and the
-Gold views.
+**Implementation:** The MySQL schema script, the Bronze, Silver and Gold structures it creates, the Gold
+views, and the analysis queries that answer board questions from them.
 
 > The stage pages explain what Python does with the data. This page explains the SQL: what
-> `create_tables_mysql.sql` builds, in what order and why, what each table is for, and how the Gold views
-> work. It's a reference for the database itself, so it isn't tied to a single stage.
+> `create_tables_mysql.sql` builds, in what order and why, what each table is for, how the Gold views
+> work, and how the analysis queries in `sql/analysis/` use them. It's a reference for the database itself,
+> so it isn't tied to a single stage.
 
 ---
 
@@ -32,7 +33,7 @@ papers into those drawers. How Python connects and what it writes is covered in
 | [`sql/schema/deploy_gold_views.sql`](../../../sql/schema/deploy_gold_views.sql) | Runs the nine view files in the right order | Called at the end of the schema script, or run alone to rebuild the views |
 | [`sql/views/v_*.sql`](../../../sql/views/) | One file per Gold view: the canonical definitions | Run by `deploy_gold_views.sql` |
 | [`sql/views/v_validation_checks.sql`](../../../sql/views/v_validation_checks.sql) | Ad-hoc data checks, despite its `v_` name. It creates no view | Run by hand after a load |
-| [`sql/analysis/*.sql`](../../../sql/analysis/) | Ready-to-run benchmarking and trend queries against `nhs_gold` | Run by hand for analysis |
+| [`sql/analysis/0[1-5]_*.sql`](../../../sql/analysis/) | Five analysis files, one board question each, split into named queries | Run in any MySQL client, or through the notebooks ([section 7.0](#70-analysis-querying-gold)) |
 
 ## 3.0 Building the Schema
 
@@ -321,7 +322,108 @@ Nothing is stored along the way, so the KPIs always match the facts currently in
 
 ---
 
-## 7.0 Who Writes and Reads Each Table
+## 7.0 Analysis: Querying Gold
+
+The views answer "what are the numbers?". The analysis layer answers the questions a trust board or finance
+director asks of them. It is plain SQL that reads Gold (and, where a view doesn't carry a line, the Silver
+fact table), so nothing new is built or stored. Each of the five files in
+[`sql/analysis/`](../../../sql/analysis/) takes one board question:
+
+| File | Board question | Queries |
+|------|----------------|--------:|
+| [`01_financial_pressure.sql`](../../../sql/analysis/01_financial_pressure.sql) | Where does the financial pressure sit, and is it getting worse? | 5 |
+| [`02_cost_drivers.sql`](../../../sql/analysis/02_cost_drivers.sql) | Which cost lines drive the deficits? | 5 |
+| [`03_peer_benchmarking.sql`](../../../sql/analysis/03_peer_benchmarking.sql) | How does one trust compare with its peers? | 5 |
+| [`04_sector_trends.sql`](../../../sql/analysis/04_sector_trends.sql) | How have finances moved nationally, by sector and by region? | 8 |
+| [`05_benchmarking.sql`](../../../sql/analysis/05_benchmarking.sql) | Which kinds of trust do better, and which stand out from their peers? | 7 |
+
+### 7.1 How a file is organised
+
+Each query starts with a `-- name:` line, then comments saying what it answers and which technique it uses:
+
+```sql
+-- name: surplus_deficit_transitions
+-- How trusts moved between surplus and deficit from one year to the next. A
+-- board cares less about the count in deficit than about how many fell into it.
+-- Technique: LAG() to put each trust's prior-year status on the same row, then
+-- a pivot of the transitions with conditional aggregation.
+WITH status AS (
+    ...
+```
+
+That gives two ways to run the same SQL:
+
+- **Top to bottom in any MySQL client**, as an ordinary script:
+  `mysql -u root -p nhs_gold < sql/analysis/01_financial_pressure.sql`.
+- **One question at a time in a notebook.**
+  [`analysis/build_notebooks.py`](../../../analysis/build_notebooks.py) splits each file on its
+  `-- name:` lines and writes one notebook per file. Each named query becomes a "Question": its comments
+  become the objective and technique, and its SQL becomes a solution block and a code cell. The `.sql`
+  file stays the single source, so a change there reaches the notebook the next time it is rebuilt.
+
+### 7.2 Patterns the queries rely on
+
+**The latest year comes from the data, never from the query text.** Every "latest year" filter is a
+subquery on the indexed fact table, so the files keep working when a new year is loaded:
+
+```sql
+WHERE financial_year = (SELECT MAX(financial_year) FROM nhs_silver.fct_tac)
+```
+
+**One trust is a parameter, not a literal.** `03_peer_benchmarking.sql` reads a session variable and
+defaults it when the caller hasn't set one. The `CONVERT ... COLLATE` matches the variable to the tables'
+collation, which a client-set variable doesn't share:
+
+```sql
+SET @org_code = CONVERT(COALESCE(@org_code, (SELECT org_code FROM v_kpis ... LIMIT 1))
+                USING utf8mb4) COLLATE utf8mb4_unicode_ci;
+```
+
+**Lines the views don't carry are pivoted straight from `fct_tac`**, with the same conditional aggregation
+the views use, for example impairments (`EXP0260`) next to the operating result (`SCI0140A`):
+
+```sql
+SUM(CASE WHEN f.sub_code = 'SCI0140A' THEN f.total_000s END) AS operating_result,
+SUM(CASE WHEN f.sub_code = 'EXP0260'  THEN f.total_000s END) AS impairments
+```
+
+**MySQL has no `MEDIAN()`**, so medians are built from window functions: number the rows in order, count
+them, and average the middle one or two:
+
+```sql
+AVG(CASE WHEN rn IN (FLOOR((n + 1) / 2), CEIL((n + 1) / 2)) THEN value END)
+-- where rn = ROW_NUMBER() OVER (PARTITION BY sector ORDER BY value)
+--   and n  = COUNT(*)     OVER (PARTITION BY sector)
+```
+
+The other techniques (`LAG`, `RANK`/`DENSE_RANK`, `NTILE`, `PERCENT_RANK`, running `SUM() OVER`,
+`GROUP BY ... WITH ROLLUP` with `GROUPING()`, `UNION ALL` unpivots and a self-joined CTE) are named in the
+comment above each query, and listed per file in the [analysis README](../../../analysis/README.md).
+
+### 7.3 Why the queries read `v_kpis`
+
+`v_kpis` and `v_trust_annual_scorecard` return the same trust-year rows, but the scorecard rebuilds a join
+over the whole fact table every time it is referenced. The
+analysis queries therefore read `v_kpis`, at most once per query, and take years and sectors from the
+indexed Silver tables, which made them several times faster.
+
+### 7.4 Running the notebooks
+
+From the repository root, after the warehouse is loaded:
+
+```bash
+export DB_PASSWORD='...'
+python analysis/build_notebooks.py                                              # rebuild from the .sql files
+jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb   # run every query, save results
+```
+
+The notebooks are committed with their results, so the SQL and its output can be read on GitHub without a
+database. Each ends with **Key findings**, written by hand from the results in
+[`analysis/findings/`](../../../analysis/findings/), so those need rewriting after a new year is loaded.
+
+---
+
+## 8.0 Who Writes and Reads Each Table
 
 | Database | Table / view | Created by | Written by | Read by |
 |----------|--------------|------------|------------|---------|
@@ -333,17 +435,20 @@ Nothing is stored along the way, so the KPIs always match the facts currently in
 | `nhs_silver` | `dim_subcode` | Schema script (seeded) | — | `v_expenditure_breakdown`, `export_for_powerbi.py` |
 | `nhs_silver` | `dim_trust` | Schema script (empty) | `populate_dim_trust()` | The Gold views, `export_for_powerbi.py` |
 | `nhs_silver` | `fct_tac` | Schema script (empty) | `promote_to_fact()` | The Gold views, `export_for_powerbi.py`, `validate_tac_data.py` |
-| `nhs_gold` | `v_*` (nine views) | `deploy_gold_views.sql` | — (views hold no data) | `transform_tac_data.py`, `validate_tac_data.py`, `export_for_powerbi.py`, `sql/analysis/` |
+| `nhs_gold` | `v_*` (nine views) | `deploy_gold_views.sql` | — (views hold no data) | `transform_tac_data.py`, `validate_tac_data.py`, `export_for_powerbi.py`, `sql/analysis/` (`v_kpis`) |
 
 ---
 
-## 8.0 Relevant Files
+## 9.0 Relevant Files
 
 | File | What to Read |
 |------|-------------|
 | [sql/schema/create_tables_mysql.sql](../../../sql/schema/create_tables_mysql.sql) | Every `CREATE DATABASE`, `CREATE TABLE` and seed `INSERT` |
 | [sql/schema/deploy_gold_views.sql](../../../sql/schema/deploy_gold_views.sql) | The view deploy order |
 | [sql/views/](../../../sql/views/) | One canonical file per Gold view |
+| [sql/analysis/](../../../sql/analysis/) | The five analysis files and their named queries |
+| [analysis/README.md](../../../analysis/README.md) | The board questions, techniques and how to run the notebooks |
+| [analysis/notebooks/](../../../analysis/notebooks/) | Each query with its result and key findings, readable on GitHub |
 | [sql/CLAUDE.md](../../../sql/CLAUDE.md) | Naming conventions, view standards, query style |
 
 ---
