@@ -3,8 +3,7 @@
 This folder answers the questions a trust board or finance director asks of the accounts, and the
 answers are written in **SQL**. Each question has one query file in [`sql/analysis/`](../sql/analysis/)
 and one notebook here that runs those queries against the MySQL warehouse and shows each query next to
-its result. Python does no analysis: it runs the SQL and, once per notebook, draws a chart from a query
-result.
+its result. Python does no analysis: it only connects to MySQL and runs the SQL.
 
 | Question | SQL file | Notebook |
 | --- | --- | --- |
@@ -14,6 +13,51 @@ result.
 | How have finances moved, nationally, by sector and by region? | [04_sector_trends.sql](../sql/analysis/04_sector_trends.sql) | [04 Sector trends](notebooks/04_sector_trends.ipynb) |
 | Which kinds of trust do better, and which stand out from peers? | [05_benchmarking.sql](../sql/analysis/05_benchmarking.sql) | [05 Benchmarking](notebooks/05_benchmarking.ipynb) |
 
+## Key findings
+
+From the 2021/22 to 2023/24 TAC returns. Each notebook ends with its full findings, kept in
+[`findings/`](findings/); these are the headlines. Deficits here are the TAC operating result (`SCI0140A`),
+not NHS England's before-impairments-and-transfers balance, so the counts differ from the official ones.
+
+**[01 Financial pressure](notebooks/01_financial_pressure.ipynb)**
+
+- Trusts in operating deficit rose from 38 of 215 (17.7%) to 87 (41.0%) and then 124 of 206 (60.2%). Every
+  sector got worse; eight of the ten ambulance trusts were in deficit in 2023/24.
+- The acute sector swung from a £1,274m surplus to a £1,282m deficit in two years.
+- Few trusts recover: between 2022/23 and 2023/24, 58 fell into deficit and only 19 recovered.
+- Some of the largest deficits are mostly non-cash. University Hospitals Sussex reported a £153m deficit
+  after £164m of impairments.
+
+**[02 Cost drivers](notebooks/02_cost_drivers.ipynb)**
+
+- Costs grew faster than income in every sector.
+- Income rose £13.6bn over two years, but staff costs alone rose £10.7bn, 61% of the total cost increase.
+  The bridge from a £1,690m surplus to a £1,634m deficit reconciles exactly.
+- Impairments grew fastest (+203%), but they are non-cash.
+
+**[03 Peer benchmarking](notebooks/03_peer_benchmarking.ipynb)** (default trust: West Suffolk)
+
+- The lowest operating margin of 118 acute trusts (−22.9%, against a median of −0.8%), yet a near-median
+  EBITDA margin: the deficit is almost all an £89.6m impairment.
+- Its pay share has risen every year, to 69.7% (79th percentile in its sector).
+
+**[04 Sector trends](notebooks/04_sector_trends.ipynb)**
+
+- Expenditure overtook income in 2023/24 as income growth slowed from 7.7% to 3.8%. The EBITDA margin
+  fell every year (4.70% → 4.31% → 3.71%).
+- Acute trusts account for 79% of the money lost by trusts in deficit.
+- The 20 largest trusts take 28% of national income, and 11 of them were in deficit.
+- Net finance costs rose from £1,794m to £2,743m as finance expense more than doubled.
+
+**[05 Benchmarking](notebooks/05_benchmarking.ipynb)**
+
+- NHS trusts out-performed foundation trusts every year on EBITDA margin and share in deficit.
+- Larger trusts had stronger margins, partly because of sector mix.
+- North East and Yorkshire had the highest share of trusts in deficit (81.3%). 17 of the 25 biggest
+  pay-share outliers are in the two northern regions.
+- Private patient income is concentrated in London (10 of the top 15). Academic income doesn't predict
+  margins.
+
 ## SQL techniques shown
 
 | Technique | Where |
@@ -21,8 +65,8 @@ result.
 | Conditional aggregation and pivots (`SUM(CASE WHEN ...)`) | every file |
 | `GROUP BY ... WITH ROLLUP` with `GROUPING()` labels, one and two levels | `deficit_share_by_sector`, `sector_kpis_latest_year` |
 | Window functions: `LAG()`, `ROW_NUMBER()`, `RANK()`, `NTILE()`, `PERCENT_RANK()`, `SUM() OVER ()` | every file |
-| Named windows (`WINDOW w AS (...)`) | `sector_result_trend`, `peer_position` |
-| Median without a `MEDIAN()` function (`ROW_NUMBER()` + `COUNT() OVER`) | all three files |
+| Named windows (`WINDOW w AS (...)`) | `sector_result_trend`, `peer_position`, `drugs_and_negligence_trend` |
+| Median without a `MEDIAN()` function (`ROW_NUMBER()` + `COUNT() OVER`) | files 01, 02, 03 and 05 |
 | Top N per group, and best and worst N in one pass | `largest_deficits_with_impairments`, `ebitda_movers` |
 | Running totals with an explicit window frame (`ROWS BETWEEN ...`) | `income_concentration_latest_year` |
 | Window function over an aggregate (`RANK() OVER (ORDER BY AVG(...))`) | `regional_health_latest_year` |
