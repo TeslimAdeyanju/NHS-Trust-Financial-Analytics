@@ -111,7 +111,7 @@ For this project, financial sustainability means the capacity to meet obligation
 
 Using Python and SQL, I structured source records within MySQL Bronze, Silver and Gold layers, retaining accounting codes, signed values and reporting periods for traceability. I created statement-specific Gold SQL views to support analysis of operating results, financial position and cash flows, alongside reconciliation diagnostics for income and expenditure, balance sheet balances, cash movements and agreement of cash balances between statements.   
 
-These are implemented SQL definitions; execution and reconciliation against populated source data are documented separately. Technical implementation is covered in [Stage 3 — cleaning and validation](notebook/03_data_cleaning_and_transformation/README.md) and [Stage 4 — financial modelling and reconciliation](notebook/04_data_modelling_and_analytics/README.md).
+These are implemented SQL definitions; execution and reconciliation against populated source data are documented separately. Technical implementation is covered in [Stage 3 — cleaning and validation](docs/stages/03_data_cleaning_and_transformation/README.md) and [Stage 4 — financial modelling and reconciliation](docs/stages/04_data_modelling_and_analytics/README.md).
 
 The project evaluates complementary measures:
 
@@ -205,7 +205,7 @@ The main decisions at this stage are which reporting years to examine, which acc
 
 **Output:** Six identified source workbooks and a documented source/accounting scope.
 
-**Technical notebook:** [Stage 1 — Data Sourcing](notebook/01_data_sourcing/README.md), including source detail, publication conventions and file provenance.
+**Technical notes:** [Stage 1 — Data Sourcing](docs/stages/01_data_sourcing/README.md), including source detail, publication conventions and file provenance.
 
 ---
 
@@ -218,7 +218,7 @@ I designed the ingestion process to retain the original Excel files as the fixed
 The process also captures the financial year, trust type, source filename and SHA-256. This is essential because the project combines several annual releases that do not have identical column naming or organisational coverage.
 
 
-**Technical notebook:** [Stage 2 — Data Ingestion](notebook/02_data_ingestion/README.md), including workbook structure, raw tables and Python loading procedure.
+**Technical notes:** [Stage 2 — Data Ingestion](docs/stages/02_data_ingestion/README.md), including workbook structure, raw tables and Python loading procedure.
 
 ---
 
@@ -231,7 +231,7 @@ I standardise reporting fields, normalise organisation identifiers and distingui
 Validated information is organised in the Silver layer, where providers and accounting transactions can be analysed across years. Outstanding issues must remain visible in validation results rather than be silently corrected.
 
 
-**Technical notebook:** [Stage 3 — Data Cleaning & Transformation](notebook/03_data_cleaning_and_transformation/README.md), including cleaning routines, Silver promotion and validation checks.
+**Technical notes:** [Stage 3 — Data Cleaning & Transformation](docs/stages/03_data_cleaning_and_transformation/README.md), including cleaning routines, Silver promotion and validation checks.
 
 ---
 
@@ -245,7 +245,7 @@ I treat **operating surplus**, **net surplus** and NHS England's published **sur
 
 The SoFP-to-SoCF closing-cash exceptions above £1k are explained by bank overdrafts, which the SoFP excludes from cash and the SoCF nets off ([workpaper, section 4.1](reports/nhs_financial_reconciliation.md#41-closing-cash-exceptions-explained-by-bank-overdrafts)).
 
-**Technical notebook:** [Stage 4 — Data Modelling & Analytics](notebook/04_data_modelling_and_analytics/README.md), including the star schema, SQL view definitions, KPI logic and diagnostic queries.
+**Technical notes:** [Stage 4 — Data Modelling & Analytics](docs/stages/04_data_modelling_and_analytics/README.md), including the star schema, SQL view definitions, KPI logic and diagnostic queries.
 
 ---
 
@@ -259,7 +259,7 @@ Before loading these files into the reporting model, the exported totals, provid
 
 Thirteen canonical files are written to `data/processed/powerbi_export/`. Nine enriched analytical files are written separately to `data/processed/transformed/` so transformation and reporting scripts cannot overwrite one another.
 
-**Technical notebook:** [Stage 5 — Data Preparation for Reporting](notebook/05_data_preparation_for_reporting/README.md), including export files, grain and Power BI data-model preparation.
+**Technical notes:** [Stage 5 — Data Preparation for Reporting](docs/stages/05_data_preparation_for_reporting/README.md), including export files, grain and Power BI data-model preparation.
 
 ---
 
@@ -273,7 +273,7 @@ The dashboard is **not yet published**. Its final results should be produced onl
 
 **Output:** Power BI modelling and report specifications; interactive publication remains pending.
 
-**Technical notebook:** [Stage 6 — Data Visualisation & Insights](notebook/06_data_visualisation_and_insights/README.md), including Power BI model guidance, proposed report pages and DAX references.
+**Technical notes:** [Stage 6 — Data Visualisation & Insights](docs/stages/06_data_visualisation_and_insights/README.md), including Power BI model guidance, proposed report pages and DAX references.
 
 ---
 

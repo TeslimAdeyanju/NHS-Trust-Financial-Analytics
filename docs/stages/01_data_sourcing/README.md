@@ -69,8 +69,8 @@ something to clean in place.
 
 | File | What to Read |
 |------|-------------|
-| [project_documentation.md](../../project_documentation.md), stage ① | The narrative version of this stage, plus the business case for the whole project |
-| [project_documentation.md](../../project_documentation.md), Sections 1–3 | NHS background, the financial crisis in numbers, project objectives |
+| [project_documentation.md](../../../project_documentation.md), stage ① | The narrative version of this stage, plus the business case for the whole project |
+| [project_documentation.md](../../../project_documentation.md), Sections 1–3 | NHS background, the financial crisis in numbers, project objectives |
 
 ---
 

@@ -37,10 +37,10 @@ through Python (as a pandas DataFrame) on its way between the two databases:
 
 | # | Python file → function | Reads (SQL on Bronze) | Writes (SQL on Silver) | Why |
 |---|----------|-----------------------|------------------------|-----|
-| 1 | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) → `populate_dim_trust()` | `SELECT DISTINCT org_code, organisation_name, sector, region, trust_type FROM stg_provider_list` for this file only | `INSERT INTO dim_trust ... ON DUPLICATE KEY UPDATE` | `fct_tac.org_code` has a foreign key to `dim_trust`, so every trust must exist before its facts |
-| 2 | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) → `promote_to_fact()` | `SELECT DISTINCT worksheet_name FROM stg_tac_raw` for this file | `INSERT IGNORE INTO dim_worksheet` | `fct_tac.worksheet_name` has a foreign key to `dim_worksheet`, so every schedule must exist first |
-| 3 | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) → `promote_to_fact()` | `stg_tac_raw JOIN stg_provider_list` on the name key, current year and non-blank amounts only | — | Attaches the ODS code to every figure |
-| 4 | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) → `promote_to_fact()` | — | One transaction: `DELETE FROM fct_tac` for this file's year and type, then `INSERT ... ON DUPLICATE KEY UPDATE` in chunks of 1,000 | Replaces this file's slice of the fact table, and only that slice |
+| 1 | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) → `populate_dim_trust()` | `SELECT DISTINCT org_code, organisation_name, sector, region, trust_type FROM stg_provider_list` for this file only | `INSERT INTO dim_trust ... ON DUPLICATE KEY UPDATE` | `fct_tac.org_code` has a foreign key to `dim_trust`, so every trust must exist before its facts |
+| 2 | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) → `promote_to_fact()` | `SELECT DISTINCT worksheet_name FROM stg_tac_raw` for this file | `INSERT IGNORE INTO dim_worksheet` | `fct_tac.worksheet_name` has a foreign key to `dim_worksheet`, so every schedule must exist first |
+| 3 | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) → `promote_to_fact()` | `stg_tac_raw JOIN stg_provider_list` on the name key, current year and non-blank amounts only | — | Attaches the ODS code to every figure |
+| 4 | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) → `promote_to_fact()` | — | One transaction: `DELETE FROM fct_tac` for this file's year and type, then `INSERT ... ON DUPLICATE KEY UPDATE` in chunks of 1,000 | Replaces this file's slice of the fact table, and only that slice |
 
 Three SQL patterns do most of the work here:
 
@@ -52,7 +52,7 @@ Three SQL patterns do most of the work here:
 - **Scoped `DELETE` then `INSERT` inside one transaction** replaces exactly one workbook's facts. If the
   insert fails part-way, the delete is rolled back too, and the previous facts stay in place.
 
-![Bronze to Silver, once per workbook: populate_dim_trust() reads this file's rows from stg_provider_list and upserts dim_trust with INSERT ... ON DUPLICATE KEY UPDATE. promote_to_fact() reads distinct worksheet names from stg_tac_raw and runs INSERT IGNORE into dim_worksheet, then joins stg_tac_raw to stg_provider_list for current-year, non-blank rows and, in one transaction, deletes this file's slice of fct_tac and inserts the new rows in chunks. dim_trust and dim_worksheet are written before fct_tac because fct_tac has foreign keys to both.](../../docs/images/stage4_promote_to_silver_flow.png)
+![Bronze to Silver, once per workbook: populate_dim_trust() reads this file's rows from stg_provider_list and upserts dim_trust with INSERT ... ON DUPLICATE KEY UPDATE. promote_to_fact() reads distinct worksheet names from stg_tac_raw and runs INSERT IGNORE into dim_worksheet, then joins stg_tac_raw to stg_provider_list for current-year, non-blank rows and, in one transaction, deletes this file's slice of fct_tac and inserts the new rows in chunks. dim_trust and dim_worksheet are written before fct_tac because fct_tac has foreign keys to both.](../../images/stage4_promote_to_silver_flow.png)
 
 The sections further down show the exact SQL for [`populate_dim_trust()`](#44-populate_dim_trust--slowly-changing-dimension-type-1)
 and [`promote_to_fact()`](#45-promote_to_fact--the-critical-join).
@@ -65,15 +65,15 @@ The analytical model now explicitly distinguishes the three NHS financial statem
 
 | Statement | Source worksheet | Gold view | Key measures |
 | --- | --- | --- | --- |
-| SoCI | `TAC02 SoCI` | [`v_profit_and_loss.sql`](../../sql/views/v_profit_and_loss.sql) | Operating surplus, net surplus, finance and comprehensive income |
-| SoFP | `TAC03 SoFP` | [`v_balance_sheet.sql`](../../sql/views/v_balance_sheet.sql) | Assets, liabilities, cash, reserves and equity |
-| SoCF | `TAC05 SoCF` | [`v_cash_flow.sql`](../../sql/views/v_cash_flow.sql) | Net operating (`SCF0180`), investing (`SCF0240`), financing (`SCF0315`) cash flows and closing cash (`SCF0355`) |
+| SoCI | `TAC02 SoCI` | [`v_profit_and_loss.sql`](../../../sql/views/v_profit_and_loss.sql) | Operating surplus, net surplus, finance and comprehensive income |
+| SoFP | `TAC03 SoFP` | [`v_balance_sheet.sql`](../../../sql/views/v_balance_sheet.sql) | Assets, liabilities, cash, reserves and equity |
+| SoCF | `TAC05 SoCF` | [`v_cash_flow.sql`](../../../sql/views/v_cash_flow.sql) | Net operating (`SCF0180`), investing (`SCF0240`), financing (`SCF0315`) cash flows and closing cash (`SCF0355`) |
 
 The Silver `fct_tac` remains long-form and source-code traceable. In the Gold layer, individual accounting statement views pivot the selected statement lines to one trust/year row. This is a pragmatic extension of the existing schema, not a claim that all proposed future dimension tables are implemented.
 
 ### 4.3.1 Accounting reconciliation
 
-[`v_statement_reconciliation.sql`](../../sql/views/v_statement_reconciliation.sql) exposes diagnostic residuals for:
+[`v_statement_reconciliation.sql`](../../../sql/views/v_statement_reconciliation.sql) exposes diagnostic residuals for:
 
 - **SoCI:** Patient-care income + other operating income + signed operating expenses − operating surplus.
 - **SoFP:** Total assets employed − total equity.
@@ -84,7 +84,7 @@ A zero residual supports internal agreement **only if all required inputs and re
 
 ### 4.3.2 Deployment order and review
 
-Run [`sql/schema/deploy_gold_views.sql`](../../sql/schema/deploy_gold_views.sql) from the repository root
+Run [`sql/schema/deploy_gold_views.sql`](../../../sql/schema/deploy_gold_views.sql) from the repository root
 with `mysql --commands -u root -p < sql/schema/deploy_gold_views.sql`. MySQL 9 disables client commands
 such as `SOURCE` in batch mode unless `--commands` is supplied. The script applies every canonical view
 in dependency order, ending with
@@ -109,7 +109,7 @@ overdraft, and each residual equalled the trust's overdraft (`CCE0140`) to withi
 | Tees, Esk and Wear Valleys NHS Foundation Trust — 2023/24 | 269.99410 | −270 |
 
 Full analysis, including a trap in the cash note's two value columns:
-[financial reconciliation workpaper, section 4.1](../../reports/nhs_financial_reconciliation.md#41-closing-cash-exceptions-explained-by-bank-overdrafts).
+[financial reconciliation workpaper, section 4.1](../../../reports/nhs_financial_reconciliation.md#41-closing-cash-exceptions-explained-by-bank-overdrafts).
 
 ---
 
@@ -243,7 +243,7 @@ counts, while `source_sha256` records the exact workbook content used.
 ## 4.6 The Star Schema
 
 <p align="center">
-<img src="../../docs/images/star_schema.png" width="560" alt="Entity relationship diagram from DbVisualizer: fct_tac has three enforced foreign keys — org_code (to dim_trust), financial_year (to dim_financial_year), and worksheet_name (to dim_worksheet). dim_subcode.worksheet_name also has its own foreign key to dim_worksheet.worksheet_name. sub_code on fct_tac remains unconstrained by design, joining to dim_subcode." />
+<img src="../../images/star_schema.png" width="560" alt="Entity relationship diagram from DbVisualizer: fct_tac has three enforced foreign keys — org_code (to dim_trust), financial_year (to dim_financial_year), and worksheet_name (to dim_worksheet). dim_subcode.worksheet_name also has its own foreign key to dim_worksheet.worksheet_name. sub_code on fct_tac remains unconstrained by design, joining to dim_subcode." />
 </p>
 
 `fct_tac` is the centre — one row per `(org_code, financial_year, main_code, sub_code)`. Three enforced
@@ -392,12 +392,12 @@ narrower views (including `v_profit_and_loss`/`v_balance_sheet`) separately inst
 
 | File | What to Read |
 |------|-------------|
-| [python/ingestion/load_tac_data.py](../../python/ingestion/load_tac_data.py) | `populate_dim_trust()`, `promote_to_fact()` |
+| [python/ingestion/load_tac_data.py](../../../python/ingestion/load_tac_data.py) | `populate_dim_trust()`, `promote_to_fact()` |
 | [SQL Guide](../sql_database_guide/README.md) | How the schema script builds Silver and Gold, the view deploy order, how a view runs |
-| [sql/schema/create_tables_mysql.sql](../../sql/schema/create_tables_mysql.sql) | Full dimension + fact DDL |
-| [sql/views/](../../sql/views/) | Standalone, canonical version of every `v_*` view |
-| [sql/CLAUDE.md](../../sql/CLAUDE.md) | Naming conventions, view standards, query style |
-| [project_documentation.md](../../project_documentation.md), stage ④ | The narrative version, the FK-fix story, the KPI write-ups, and the key findings |
+| [sql/schema/create_tables_mysql.sql](../../../sql/schema/create_tables_mysql.sql) | Full dimension + fact DDL |
+| [sql/views/](../../../sql/views/) | Standalone, canonical version of every `v_*` view |
+| [sql/CLAUDE.md](../../../sql/CLAUDE.md) | Naming conventions, view standards, query style |
+| [project_documentation.md](../../../project_documentation.md), stage ④ | The narrative version, the FK-fix story, the KPI write-ups, and the key findings |
 
 ---
 

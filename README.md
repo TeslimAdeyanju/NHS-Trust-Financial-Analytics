@@ -63,6 +63,28 @@ exactly to the change in the result. No query names a year or a trust.
 A notebook per question shows each query next to its result, so the SQL can be read on GitHub without a
 database.
 
+### What the SQL analysis found
+
+These findings use the TAC operating result (`SCI0140A`), not the official before-impairments-and-transfers
+balance above, so the deficit counts differ from NHS England's.
+
+- **The pressure spread to most trusts.** Trusts in operating deficit rose from 38 of 215 (17.7%) in 2021/22
+  to 124 of 206 (60.2%) in 2023/24. Every sector got worse; acute trusts swung from a £1,274m surplus to a
+  £1,282m deficit. ([01](analysis/notebooks/01_financial_pressure.ipynb))
+- **Pay absorbed most of the extra income.** Income rose £13.6bn over two years, and staff costs alone rose
+  £10.7bn, 61% of the whole cost increase. Costs outgrew income in every sector.
+  ([02](analysis/notebooks/02_cost_drivers.ipynb))
+- **Some of the largest deficits are mostly non-cash.** University Hospitals Sussex reported a £153m deficit,
+  but £164m of that was impairments. West Suffolk, the acute trust with the worst margin (−22.9%), had a
+  near-median EBITDA margin; its deficit was almost all a £89.6m impairment.
+  ([01](analysis/notebooks/01_financial_pressure.ipynb), [03](analysis/notebooks/03_peer_benchmarking.ipynb))
+- **Spending overtook income nationally in 2023/24.** Income growth slowed from 7.7% to 3.8%, the EBITDA
+  margin fell every year (4.70% → 3.71%), and net finance costs rose from £1,794m to £2,743m.
+  ([04](analysis/notebooks/04_sector_trends.ipynb))
+- **Status and size matter less than region.** NHS trusts out-performed foundation trusts every year. North
+  East and Yorkshire had the highest share of trusts in deficit (81%), and 17 of the 25 biggest pay-share
+  outliers are in the two northern regions. ([05](analysis/notebooks/05_benchmarking.ipynb))
+
 [Analysis README](analysis/README.md) | [01 Financial pressure](analysis/notebooks/01_financial_pressure.ipynb) | [02 Cost drivers](analysis/notebooks/02_cost_drivers.ipynb) | [03 Peer benchmarking](analysis/notebooks/03_peer_benchmarking.ipynb) | [04 Sector trends](analysis/notebooks/04_sector_trends.ipynb) | [05 Benchmarking](analysis/notebooks/05_benchmarking.ipynb)
 
 ## Data architecture
@@ -75,14 +97,14 @@ The diagram connects the six methodological stages to NHS England TAC source dat
 
 Explore the six stages and their implementation notes:
 
-- **[Data Sourcing](notebook/01_data_sourcing/README.md):** Obtain NHS England TAC workbooks and establish source controls.
-- **[Data Ingestion](notebook/02_data_ingestion/README.md):** Find the TAC workbooks and read their two sheets: the shape of the data before any cleaning.
-- **[Data Cleaning &amp; Transformation](notebook/03_data_cleaning_and_transformation/README.md):** Standardise and validate the records, then land them in the Bronze layer.
-- **[Data Modelling &amp; Analytics](notebook/04_data_modelling_and_analytics/README.md):** Build SQL dimensions, facts and financial KPIs in Silver and Gold.
-- **[Data Preparation for Reporting](notebook/05_data_preparation_for_reporting/README.md):** Create curated datasets and reporting exports.
-- **[Data Visualisation &amp; Insights](notebook/06_data_visualisation_and_insights/README.md):** Develop Power BI reporting and financial insights; dashboard publication is pending.
+- **[Data Sourcing](docs/stages/01_data_sourcing/README.md):** Obtain NHS England TAC workbooks and establish source controls.
+- **[Data Ingestion](docs/stages/02_data_ingestion/README.md):** Find the TAC workbooks and read their two sheets: the shape of the data before any cleaning.
+- **[Data Cleaning &amp; Transformation](docs/stages/03_data_cleaning_and_transformation/README.md):** Standardise and validate the records, then land them in the Bronze layer.
+- **[Data Modelling &amp; Analytics](docs/stages/04_data_modelling_and_analytics/README.md):** Build SQL dimensions, facts and financial KPIs in Silver and Gold.
+- **[Data Preparation for Reporting](docs/stages/05_data_preparation_for_reporting/README.md):** Create curated datasets and reporting exports.
+- **[Data Visualisation &amp; Insights](docs/stages/06_data_visualisation_and_insights/README.md):** Develop Power BI reporting and financial insights; dashboard publication is pending.
 
-Alongside the stages, the **[SQL Guide](notebook/sql_database_guide/README.md)** explains how the MySQL schema script builds the Bronze, Silver and Gold databases, and how the Gold views work.
+Alongside the stages, the **[SQL Guide](docs/stages/sql_database_guide/README.md)** explains how the MySQL schema script builds the Bronze, Silver and Gold databases, and how the Gold views work.
 
 The implementation uses MySQL Bronze, Silver and Gold layers. Detailed schemas, data checks, source mappings and design decisions are documented in [Project Documentation](project_documentation.md).
 
@@ -92,12 +114,12 @@ The implementation uses MySQL Bronze, Silver and Gold layers. Detailed schemas, 
 | ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [Project Documentation](project_documentation.md)                       | Business case, source data, methodology, architecture and implementation    |
 | [2023/24 Financial Review](reports/nhs_sector_financial_review_2324.md) | Detailed findings and financial interpretation                              |
-| [SQL Guide](notebook/sql_database_guide/README.md)                      | How the MySQL schema builds Bronze, Silver and Gold, and how the views work |
+| [SQL Guide](docs/stages/sql_database_guide/README.md)                      | How the MySQL schema builds Bronze, Silver and Gold, and how the views work |
 | [SQL Analysis](analysis/README.md)                                      | Board questions answered in SQL, with notebooks showing each query's result |
 | [Power BI Setup Guide](power_bi/setup_guide.md)                         | Relationships and proposed report pages                                     |
 | [DAX Measures](power_bi/dax_measures.md)                                | Financial reporting calculations                                            |
 | [KPI Definitions](sql/views/v_kpis.sql)                                 | The four implemented KPIs, their formulas and RAG bands (header comment)    |
-| [Development Notes](notebook/)                                          | Stage-by-stage implementation history                                       |
+| [Development Notes](docs/stages/)                                          | Stage-by-stage implementation history                                       |
 
 **Source:** [NHS England Trust Accounts Consolidation publications](https://www.england.nhs.uk/financial-accounting-reporting-systems/nhs-england-finance-returns-publications-guidance/trust-accounts-consolidation-tac/).
 

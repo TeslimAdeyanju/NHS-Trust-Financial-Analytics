@@ -147,8 +147,8 @@ the canonical Power BI export process.
 
 | File | What to Read |
 |------|-------------|
-| [python/reporting/export_for_powerbi.py](../../python/reporting/export_for_powerbi.py) | Full script — `export_query()` plus all twelve `export_*()` functions |
-| [project_documentation.md](../../project_documentation.md), stage ⑤ | The narrative version, plus the full per-file column schema and the Power BI model diagram |
+| [python/reporting/export_for_powerbi.py](../../../python/reporting/export_for_powerbi.py) | Full script — `export_query()` plus all twelve `export_*()` functions |
+| [project_documentation.md](../../../project_documentation.md), stage ⑤ | The narrative version, plus the full per-file column schema and the Power BI model diagram |
 
 ---
 

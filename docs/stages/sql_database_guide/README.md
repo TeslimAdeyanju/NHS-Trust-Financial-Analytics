@@ -15,8 +15,8 @@ The pipeline has two halves, and they run at different times:
 
 | Half | File | What it does | When it runs |
 |------|------|--------------|--------------|
-| **SQL builds the structure** | [`sql/schema/create_tables_mysql.sql`](../../sql/schema/create_tables_mysql.sql) | Creates the three databases, every table (empty, or seeded with reference rows) and every view | Once, before the first load, or whenever the schema changes |
-| **Python fills it** | [`python/ingestion/load_tac_data.py`](../../python/ingestion/load_tac_data.py) | Reads each workbook, cleans and checks it, then writes rows into the tables SQL created | Every time the data is loaded or reloaded |
+| **SQL builds the structure** | [`sql/schema/create_tables_mysql.sql`](../../../sql/schema/create_tables_mysql.sql) | Creates the three databases, every table (empty, or seeded with reference rows) and every view | Once, before the first load, or whenever the schema changes |
+| **Python fills it** | [`python/ingestion/load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Reads each workbook, cleans and checks it, then writes rows into the tables SQL created | Every time the data is loaded or reloaded |
 
 Python never creates a table. If the schema hasn't been built, the loader fails on its first write. A simple
 way to explain it is that SQL builds the empty filing cabinet and labels the drawers, and Python files the
@@ -28,11 +28,11 @@ papers into those drawers. How Python connects and what it writes is covered in
 
 | File | What it is | How it's used |
 |------|------------|---------------|
-| [`sql/schema/create_tables_mysql.sql`](../../sql/schema/create_tables_mysql.sql) | The full schema: databases, every table, the seeded reference rows | Run once to build everything |
-| [`sql/schema/deploy_gold_views.sql`](../../sql/schema/deploy_gold_views.sql) | Runs the nine view files in the right order | Called at the end of the schema script, or run alone to rebuild the views |
-| [`sql/views/v_*.sql`](../../sql/views/) | One file per Gold view: the canonical definitions | Run by `deploy_gold_views.sql` |
-| [`sql/views/v_validation_checks.sql`](../../sql/views/v_validation_checks.sql) | Ad-hoc data checks, despite its `v_` name. It creates no view | Run by hand after a load |
-| [`sql/analysis/*.sql`](../../sql/analysis/) | Ready-to-run benchmarking and trend queries against `nhs_gold` | Run by hand for analysis |
+| [`sql/schema/create_tables_mysql.sql`](../../../sql/schema/create_tables_mysql.sql) | The full schema: databases, every table, the seeded reference rows | Run once to build everything |
+| [`sql/schema/deploy_gold_views.sql`](../../../sql/schema/deploy_gold_views.sql) | Runs the nine view files in the right order | Called at the end of the schema script, or run alone to rebuild the views |
+| [`sql/views/v_*.sql`](../../../sql/views/) | One file per Gold view: the canonical definitions | Run by `deploy_gold_views.sql` |
+| [`sql/views/v_validation_checks.sql`](../../../sql/views/v_validation_checks.sql) | Ad-hoc data checks, despite its `v_` name. It creates no view | Run by hand after a load |
+| [`sql/analysis/*.sql`](../../../sql/analysis/) | Ready-to-run benchmarking and trend queries against `nhs_gold` | Run by hand for analysis |
 
 ## 3.0 Building the Schema
 
@@ -68,9 +68,9 @@ Each Bronze table has one job:
 
 | SQL table | One row per | Written by (Python file → function) | Purpose |
 |-------|-------------|-------------------------------------|---------|
-| `import_batch` | Source file (by name and fingerprint) | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) → `record_import_batch()` | The audit log: which file was loaded, when, its row counts and gate results, and whether it succeeded |
-| `stg_provider_list` | Trust in a workbook's "List of Providers" sheet | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) → `load_staging()` | The lookup that turns a trust name into its ODS code |
-| `stg_tac_raw` | Line in a workbook's "All data" sheet | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) → `load_staging()` | The near-verbatim copy of every published figure, current and prior year |
+| `import_batch` | Source file (by name and fingerprint) | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) → `record_import_batch()` | The audit log: which file was loaded, when, its row counts and gate results, and whether it succeeded |
+| `stg_provider_list` | Trust in a workbook's "List of Providers" sheet | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) → `load_staging()` | The lookup that turns a trust name into its ODS code |
+| `stg_tac_raw` | Line in a workbook's "All data" sheet | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) → `load_staging()` | The near-verbatim copy of every published figure, current and prior year |
 
 **`import_batch`**, the audit log:
 
@@ -248,7 +248,7 @@ SOURCE sql/schema/deploy_gold_views.sql;
 ```
 
 `SOURCE` tells the `mysql` client to run another file. `deploy_gold_views.sql` runs the nine standalone
-files in [`sql/views/`](../../sql/views/), which are the canonical definitions, so they replace the older
+files in [`sql/views/`](../../../sql/views/), which are the canonical definitions, so they replace the older
 copies embedded earlier in the schema file. Each view file follows the same pattern:
 
 ```sql
@@ -299,7 +299,7 @@ can read it:
 | 8 | `v_trust_annual_scorecard` | `v_kpis` + views 1, 5 and 6 + `fct_tac` |
 | 9 | `v_statement_reconciliation` | Views 2, 3 and 4 + `fct_tac` (`TAC19 CCE`) |
 
-![nhs_silver tables to nhs_gold views: fct_tac and dim_trust feed six views that read Silver directly (v_income_expenditure and v_profit_and_loss from TAC02 SoCI, v_balance_sheet from TAC03 SoFP, v_cash_flow from TAC05 SoCF, v_expenditure_breakdown from TAC08 Op Exp, v_workforce from TAC09 Staff); dim_subcode also feeds v_expenditure_breakdown. v_kpis reads v_income_expenditure, v_expenditure_breakdown and v_workforce. v_trust_annual_scorecard reads v_kpis and those three views. v_statement_reconciliation reads v_profit_and_loss, v_balance_sheet, v_cash_flow and fct_tac (TAC19 CCE). Views store no data; each is calculated from Silver when it is queried.](../../docs/images/gold_view_lineage.png)
+![nhs_silver tables to nhs_gold views: fct_tac and dim_trust feed six views that read Silver directly (v_income_expenditure and v_profit_and_loss from TAC02 SoCI, v_balance_sheet from TAC03 SoFP, v_cash_flow from TAC05 SoCF, v_expenditure_breakdown from TAC08 Op Exp, v_workforce from TAC09 Staff); dim_subcode also feeds v_expenditure_breakdown. v_kpis reads v_income_expenditure, v_expenditure_breakdown and v_workforce. v_trust_annual_scorecard reads v_kpis and those three views. v_statement_reconciliation reads v_profit_and_loss, v_balance_sheet, v_cash_flow and fct_tac (TAC19 CCE). Views store no data; each is calculated from Silver when it is queried.](../../images/gold_view_lineage.png)
 
 What each view calculates, and the accounting behind it, is covered in
 [stage ④, Analytics Layer](../04_data_modelling_and_analytics/README.md#47-analytics-layer--the-nine-sql-views).
@@ -341,10 +341,10 @@ Nothing is stored along the way, so the KPIs always match the facts currently in
 
 | File | What to Read |
 |------|-------------|
-| [sql/schema/create_tables_mysql.sql](../../sql/schema/create_tables_mysql.sql) | Every `CREATE DATABASE`, `CREATE TABLE` and seed `INSERT` |
-| [sql/schema/deploy_gold_views.sql](../../sql/schema/deploy_gold_views.sql) | The view deploy order |
-| [sql/views/](../../sql/views/) | One canonical file per Gold view |
-| [sql/CLAUDE.md](../../sql/CLAUDE.md) | Naming conventions, view standards, query style |
+| [sql/schema/create_tables_mysql.sql](../../../sql/schema/create_tables_mysql.sql) | Every `CREATE DATABASE`, `CREATE TABLE` and seed `INSERT` |
+| [sql/schema/deploy_gold_views.sql](../../../sql/schema/deploy_gold_views.sql) | The view deploy order |
+| [sql/views/](../../../sql/views/) | One canonical file per Gold view |
+| [sql/CLAUDE.md](../../../sql/CLAUDE.md) | Naming conventions, view standards, query style |
 
 ---
 

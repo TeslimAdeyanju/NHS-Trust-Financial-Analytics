@@ -67,7 +67,7 @@ rows in the verified files). Not every listed provider necessarily has populated
 | Region | `North East and Yorkshire` |
 | Sector | `Acute` |
 
-![Screenshot of the List of Providers sheet, showing each provider's full name, NHS code, authorisation date, region, and sector.](../../docs/images/list_of_providers.png)
+![Screenshot of the List of Providers sheet, showing each provider's full name, NHS code, authorisation date, region, and sector.](../../images/list_of_providers.png)
 
 **Purpose:** provides the ODS code for each trust by name. The "All data" sheet has names, not codes —
 this sheet resolves that gap. The source also includes authorisation dates, but the current pipeline does
@@ -102,7 +102,7 @@ line item.
 Each row is one reported amount. The schedule and table show where it came from; `MainCode` identifies its
 column; `RowNumber` and `SubCode` identify the line item. The value is in £000s.
 
-![2021/22 All data rows for Airedale NHS Foundation Trust. The visible fields are Organisation Name, WorkSheetName, TableID, MainCode, RowNumber, SubCode, and Value number.](../../docs/images/data_sample.png)
+![2021/22 All data rows for Airedale NHS Foundation Trust. The visible fields are Organisation Name, WorkSheetName, TableID, MainCode, RowNumber, SubCode, and Value number.](../../images/data_sample.png)
 
 In the first row, `Airedale NHS Foundation Trust` is the organisation, `TAC02 SoCI` is the schedule,
 `TableID` is 1, and `A02CY01` identifies the current-year column. `RowNumber` 12 and `SubCode` `SCI0100A`
@@ -202,9 +202,9 @@ else happens. Rename a file and the pipeline mis-tags every row inside it — th
 | File | What to Read |
 |------|-------------|
 | `data/raw/` (git-ignored, local only) | Open any TAC `.xlsx` in Excel — examine both sheets directly |
-| [agent_docs/data_dictionary.md](../../agent_docs/data_dictionary.md) | Full SubCode reference, MainCode format, data-quality notes |
-| [project_documentation.md](../../project_documentation.md), stage ② | The narrative version, plus the "how I sourced the data" story |
-| [python/ingestion/load_tac_data.py](../../python/ingestion/load_tac_data.py) | `filename_to_financial_year()`, `filename_to_trust_type()`, `read_provider_list()`, `read_all_data()` |
+| [agent_docs/data_dictionary.md](../../../agent_docs/data_dictionary.md) | Full SubCode reference, MainCode format, data-quality notes |
+| [project_documentation.md](../../../project_documentation.md), stage ② | The narrative version, plus the "how I sourced the data" story |
+| [python/ingestion/load_tac_data.py](../../../python/ingestion/load_tac_data.py) | `filename_to_financial_year()`, `filename_to_trust_type()`, `read_provider_list()`, `read_all_data()` |
 
 ---
 

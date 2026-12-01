@@ -29,7 +29,7 @@ trust**, rather than loading most of it and hoping for the best.
 
 I split the warehouse into three MySQL databases, each with one job. Data only ever moves forward:
 
-![NHS England financial data pipeline: six workbooks are read, standardised and checked, then flow through the Bronze source layer (this stage), the Silver clean and modelled layer and the Gold reporting layer (stage 4), which feed Power BI and the CSV exports.](../../docs/images/nhs_england_financial_data_pipeline.png)
+![NHS England financial data pipeline: six workbooks are read, standardised and checked, then flow through the Bronze source layer (this stage), the Silver clean and modelled layer and the Gold reporting layer (stage 4), which feed Power BI and the CSV exports.](../../images/nhs_england_financial_data_pipeline.png)
 
 This is the "medallion" pattern used widely in data engineering. I chose it because each layer answers a
 different question:
@@ -103,7 +103,7 @@ fingerprint and row counts, so there is an audit trail for every load, successfu
 The pipeline has two separate halves:
 
 - **SQL builds the structure.** Before anything is loaded,
-  [`create_tables_mysql.sql`](../../sql/schema/create_tables_mysql.sql) creates the three databases and
+  [`create_tables_mysql.sql`](../../../sql/schema/create_tables_mysql.sql) creates the three databases and
   every table in them, empty.
 - **Python fills it.** This stage's code reads each workbook and writes rows into those tables.
 - **Python never creates a table**, so the schema must be built first.
@@ -116,9 +116,9 @@ This stage writes only to `nhs_bronze`, into the three tables the schema script 
 
 | SQL table | One row per | Written by (Python file → function) | Purpose |
 |-------|-------------|-------------------------------------|---------|
-| `import_batch` | Source file (by name and fingerprint) | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) → `record_import_batch()` | The audit log: which file was loaded, when, its row counts and gate results, and whether it succeeded |
-| `stg_provider_list` | Trust in a workbook's "List of Providers" sheet | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) → `load_staging()` | The lookup that turns a trust name into its ODS code |
-| `stg_tac_raw` | Line in a workbook's "All data" sheet | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) → `load_staging()` | The near-verbatim copy of every published figure, current and prior year |
+| `import_batch` | Source file (by name and fingerprint) | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) → `record_import_batch()` | The audit log: which file was loaded, when, its row counts and gate results, and whether it succeeded |
+| `stg_provider_list` | Trust in a workbook's "List of Providers" sheet | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) → `load_staging()` | The lookup that turns a trust name into its ODS code |
+| `stg_tac_raw` | Line in a workbook's "All data" sheet | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) → `load_staging()` | The near-verbatim copy of every published figure, current and prior year |
 
 The full `CREATE TABLE` for each is in the [SQL Guide, Bronze](../sql_database_guide/README.md#40-bronze-the-landing-tables).
 Two things connect the Python code to those definitions:
@@ -171,39 +171,39 @@ by name, and passes each one to `process_file()`. For each file, these functions
 
 | # | Function | Source | What it does | Writes to MySQL |
 |---|----------|--------|--------------|-----------------|
-| 1 | `filename_to_financial_year()` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | `…_2021_22.xlsx` → `2021/22` | — |
-| 2 | `filename_to_trust_type()` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | `foundation` in the name → `FOUNDATION_TRUST`, otherwise `NHS_TRUST` | — |
-| 3 | `sha256_file()` | [`source_integrity.py`](../../python/ingestion/source_integrity.py) | Fingerprints the file's bytes, e.g. `e70b6db7…` | — |
+| 1 | `filename_to_financial_year()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | `…_2021_22.xlsx` → `2021/22` | — |
+| 2 | `filename_to_trust_type()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | `foundation` in the name → `FOUNDATION_TRUST`, otherwise `NHS_TRUST` | — |
+| 3 | `sha256_file()` | [`source_integrity.py`](../../../python/ingestion/source_integrity.py) | Fingerprints the file's bytes, e.g. `e70b6db7…` | — |
 
 **B. Log the file**
 
 | # | Function | Source | What it does | Writes to MySQL |
 |---|----------|--------|--------------|-----------------|
-| 4 | `record_import_batch("STARTED")` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | Logs the file before it is read | `nhs_bronze.import_batch` (upsert) |
+| 4 | `record_import_batch("STARTED")` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Logs the file before it is read | `nhs_bronze.import_batch` (upsert) |
 
 **C. Clean and transform** (in memory, nothing written)
 
 | # | Function | Source | What it does | Writes to MySQL |
 |---|----------|--------|--------------|-----------------|
-| 5 | `read_provider_list()` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | Renames and trims the provider list, adds the name key with `provider_name_key()` (from `source_integrity.py`), keeps only 3-character ODS codes | — |
-| 6 | `read_all_data()` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | Finds the sheet with `find_sheet_name()`, renames headers, drops unidentifiable rows, tags CY/PY with `infer_year_type()`, converts amounts to 5 dp, adds the name key with `provider_name_key()` (from `source_integrity.py`) and the source columns | — |
+| 5 | `read_provider_list()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Renames and trims the provider list, adds the name key with `provider_name_key()` (from `source_integrity.py`), keeps only 3-character ODS codes | — |
+| 6 | `read_all_data()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Finds the sheet with `find_sheet_name()`, renames headers, drops unidentifiable rows, tags CY/PY with `infer_year_type()`, converts amounts to 5 dp, adds the name key with `provider_name_key()` (from `source_integrity.py`) and the source columns | — |
 
 **D. Quality gate** (in memory)
 
 | # | Function | Source | What it does | Writes to MySQL |
 |---|----------|--------|--------------|-----------------|
-| 7 | `source_validation_counts()` | [`source_integrity.py`](../../python/ingestion/source_integrity.py) | Counts duplicates, fact-key collisions, ambiguous and unmatched names | — |
-| 8 | `validate()` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | Pass, or raise an error (see ✕ below) | — |
-| 9 | `record_import_batch("VALIDATED")` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | Saves the status and the gate's counts | `nhs_bronze.import_batch` (upsert) |
+| 7 | `source_validation_counts()` | [`source_integrity.py`](../../../python/ingestion/source_integrity.py) | Counts duplicates, fact-key collisions, ambiguous and unmatched names | — |
+| 8 | `validate()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Pass, or raise an error (see ✕ below) | — |
+| 9 | `record_import_batch("VALIDATED")` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Saves the status and the gate's counts | `nhs_bronze.import_batch` (upsert) |
 
 **E. Write**
 
 | # | Function | Source | What it does | Writes to MySQL |
 |---|----------|--------|--------------|-----------------|
-| 10 | `load_staging()` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | Deletes this file's year/type slice, then inserts in batches | `nhs_bronze.stg_provider_list`, `nhs_bronze.stg_tac_raw` |
-| 11 | `populate_dim_trust()` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | Adds new trusts, updates existing ones ([stage ④](../04_data_modelling_and_analytics/README.md#42-how-python-fills-silver-once-per-workbook)) | `nhs_silver.dim_trust` |
-| 12 | `promote_to_fact()` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | Adds missing schedules, then replaces this file's facts in one transaction ([stage ④](../04_data_modelling_and_analytics/README.md#42-how-python-fills-silver-once-per-workbook)) | `nhs_silver.dim_worksheet`, `nhs_silver.fct_tac` |
-| 13 | `record_import_batch("LOADED")` | [`load_tac_data.py`](../../python/ingestion/load_tac_data.py) | Sets `completed_ts`; the file is done | `nhs_bronze.import_batch` (upsert) |
+| 10 | `load_staging()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Deletes this file's year/type slice, then inserts in batches | `nhs_bronze.stg_provider_list`, `nhs_bronze.stg_tac_raw` |
+| 11 | `populate_dim_trust()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Adds new trusts, updates existing ones ([stage ④](../04_data_modelling_and_analytics/README.md#42-how-python-fills-silver-once-per-workbook)) | `nhs_silver.dim_trust` |
+| 12 | `promote_to_fact()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Adds missing schedules, then replaces this file's facts in one transaction ([stage ④](../04_data_modelling_and_analytics/README.md#42-how-python-fills-silver-once-per-workbook)) | `nhs_silver.dim_worksheet`, `nhs_silver.fct_tac` |
+| 13 | `record_import_batch("LOADED")` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Sets `completed_ts`; the file is done | `nhs_bronze.import_batch` (upsert) |
 
 **✕ On any error in steps 5–12:** `record_import_batch("FAILED", error)` saves the reason to
 `nhs_bronze.import_batch`, the error is re-raised, and `main()` stops the whole run.
@@ -531,11 +531,11 @@ The full `stg_tac_raw` table definition, and why it has no unique key, is in the
 
 | File | What to Read |
 |------|-------------|
-| [python/ingestion/load_tac_data.py](../../python/ingestion/load_tac_data.py) | `process_file()`, `record_import_batch()`, `read_provider_list()`, `read_all_data()`, `validate()`, `load_staging()` |
-| [python/ingestion/source_integrity.py](../../python/ingestion/source_integrity.py) | `provider_name_key()`, the alias list, the gate's counts |
+| [python/ingestion/load_tac_data.py](../../../python/ingestion/load_tac_data.py) | `process_file()`, `record_import_batch()`, `read_provider_list()`, `read_all_data()`, `validate()`, `load_staging()` |
+| [python/ingestion/source_integrity.py](../../../python/ingestion/source_integrity.py) | `provider_name_key()`, the alias list, the gate's counts |
 | [SQL Guide](../sql_database_guide/README.md) | How the schema is built; the `stg_tac_raw`, `stg_provider_list` and `import_batch` definitions |
-| [python/CLAUDE.md](../../python/CLAUDE.md) | Pandas patterns, environment-based connection configuration, validation pattern |
-| [project_documentation.md](../../project_documentation.md), stage ③ | The narrative version, plus the client/server MySQL diagram |
+| [python/CLAUDE.md](../../../python/CLAUDE.md) | Pandas patterns, environment-based connection configuration, validation pattern |
+| [project_documentation.md](../../../project_documentation.md), stage ③ | The narrative version, plus the client/server MySQL diagram |
 
 ---
 

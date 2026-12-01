@@ -131,7 +131,7 @@ Two versions of every measure exist, and only one is authoritative if they ever 
 
 ## 6.4 Report Pages (specified, publication pending)
 
-Full visual-by-visual specifications are in [power_bi/setup_guide.md](../../power_bi/setup_guide.md).
+Full visual-by-visual specifications are in [power_bi/setup_guide.md](../../../power_bi/setup_guide.md).
 
 | Page | Purpose |
 |------|---------|
@@ -172,11 +172,11 @@ Red (unsustainable):  #DA291C     Grey (no data):  #E8EDEE
 
 | File | What to Read |
 |------|-------------|
-| [power_bi/setup_guide.md](../../power_bi/setup_guide.md) | Full import steps, relationship list, page-by-page visual specs |
-| [power_bi/dax_measures.md](../../power_bi/dax_measures.md) | All 51 measures, grouped by family, human-readable |
-| [power_bi/dax/_Measures.tmdl](../../power_bi/dax/_Measures.tmdl) | The authoritative, machine-exported measure definitions |
-| [power_bi/CLAUDE.md](../../power_bi/CLAUDE.md) | Naming conventions, standard measure patterns, visual standards |
-| [project_documentation.md](../../project_documentation.md), stage ⑥ | The narrative version |
+| [power_bi/setup_guide.md](../../../power_bi/setup_guide.md) | Full import steps, relationship list, page-by-page visual specs |
+| [power_bi/dax_measures.md](../../../power_bi/dax_measures.md) | All 51 measures, grouped by family, human-readable |
+| [power_bi/dax/_Measures.tmdl](../../../power_bi/dax/_Measures.tmdl) | The authoritative, machine-exported measure definitions |
+| [power_bi/CLAUDE.md](../../../power_bi/CLAUDE.md) | Naming conventions, standard measure patterns, visual standards |
+| [project_documentation.md](../../../project_documentation.md), stage ⑥ | The narrative version |
 
 ---
 
