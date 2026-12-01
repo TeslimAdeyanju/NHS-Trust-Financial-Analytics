@@ -139,7 +139,7 @@ Full visual-by-visual specifications are in [power_bi/setup_guide.md](../../../p
 | Income & Expenditure | Waterfall bridge, trust-level matrix, scatter plots |
 | Expenditure Detail | Pay vs non-pay breakdown, drugs costs, clinical negligence trend |
 | Benchmarking | EBITDA distribution, top/bottom performers, peer comparison table |
-| Workforce | WTE trends, cost per WTE, staff cost as % of income |
+| Workforce | WTE trends, cost per WTE (unreliable, see 6.6), staff cost as % of income |
 
 `dim_trust[sector]`, `dim_trust[trust_type]`, `dim_trust[region]`, and `dim_financial_year[financial_year]` are placed as slicers
 on every page, filtering all of that page's visuals simultaneously.
@@ -156,7 +156,43 @@ Red (unsustainable):  #DA291C     Grey (no data):  #E8EDEE
 
 ---
 
-## 6.6 Stage ⑥ Summary
+## 6.6 Key Findings
+
+The dashboard isn't published yet, so the insights so far come from the SQL analysis layer
+([stage ④, section 4.8](../04_data_modelling_and_analytics/README.md#48-analysis-layer--board-questions-in-sql)),
+which runs against the same Gold views the CSVs are exported from. The table lists the headline findings
+and the report page specified to show each one, so the finished report can be checked against them.
+
+Deficits here are the TAC operating result (`SCI0140A`), not NHS England's before-impairments-and-transfers
+balance, so the counts differ from the official ones until the
+[reconciliation](../../../reports/nhs_financial_reconciliation.md) is complete.
+
+| Finding | Report page | Source |
+|---------|-------------|--------|
+| Trusts in operating deficit rose from 38 of 215 (17.7%) in 2021/22 to 124 of 206 (60.2%) in 2023/24, and every sector got worse | Executive Summary | [01](../../../analysis/notebooks/01_financial_pressure.ipynb) |
+| Expenditure overtook income in 2023/24 as income growth slowed from 7.7% to 3.8%; the EBITDA margin fell every year (4.70% → 3.71%) | Executive Summary | [04](../../../analysis/notebooks/04_sector_trends.ipynb) |
+| The acute sector swung from a £1,274m surplus to a £1,282m deficit, and accounts for 79% of the money lost by trusts in deficit | Executive Summary | [01](../../../analysis/notebooks/01_financial_pressure.ipynb), [04](../../../analysis/notebooks/04_sector_trends.ipynb) |
+| Income rose £13.6bn over two years, but staff costs alone rose £10.7bn; the bridge from a £1,690m surplus to a £1,634m deficit reconciles exactly | Income & Expenditure (waterfall) | [02](../../../analysis/notebooks/02_cost_drivers.ipynb) |
+| Pay is 61% of the cost increase; drugs and impairments add £1.4bn each, and net finance costs rose from £1,794m to £2,743m | Expenditure Detail | [02](../../../analysis/notebooks/02_cost_drivers.ipynb), [04](../../../analysis/notebooks/04_sector_trends.ipynb) |
+| Some of the largest deficits are mostly non-cash impairments (University Hospitals Sussex: £153m deficit after £164m of impairments) | Benchmarking | [01](../../../analysis/notebooks/01_financial_pressure.ipynb) |
+| NHS trusts out-performed foundation trusts every year; North East and Yorkshire had the highest share in deficit (81.3%) | Benchmarking | [05](../../../analysis/notebooks/05_benchmarking.ipynb) |
+| 17 of the 25 biggest pay-share outliers against their sector median are in the two northern regions | Workforce | [05](../../../analysis/notebooks/05_benchmarking.ipynb) |
+
+Two findings affect the report design itself:
+
+- **Show the result before impairments next to the reported result.** Without it, the Benchmarking page
+  would rank trusts like University Hospitals Sussex among the worst performers on a mostly non-cash charge.
+- **Drop or caveat cost per WTE on the Workforce page.** The TAC09 staff numbers are incomplete for some
+  trusts (`wte_data_quality` in
+  [`02_cost_drivers.sql`](../../../sql/analysis/02_cost_drivers.sql) lists them), so a cost-per-WTE visual
+  would show figures many times the sector median. Pay as a percentage of income is the reliable measure.
+
+The full findings for each question are at the end of each [notebook](../../../analysis/notebooks/), and
+summarised in the [analysis README](../../../analysis/README.md#key-findings).
+
+---
+
+## 6.7 Stage ⑥ Summary
 
 | Concept | Design Decision | Why |
 |---------|------------------|-----|
@@ -168,7 +204,7 @@ Red (unsustainable):  #DA291C     Grey (no data):  #E8EDEE
 
 ---
 
-## 6.7 Relevant Files
+## 6.8 Relevant Files
 
 | File | What to Read |
 |------|-------------|
@@ -176,6 +212,7 @@ Red (unsustainable):  #DA291C     Grey (no data):  #E8EDEE
 | [power_bi/dax_measures.md](../../../power_bi/dax_measures.md) | All 51 measures, grouped by family, human-readable |
 | [power_bi/dax/_Measures.tmdl](../../../power_bi/dax/_Measures.tmdl) | The authoritative, machine-exported measure definitions |
 | [power_bi/CLAUDE.md](../../../power_bi/CLAUDE.md) | Naming conventions, standard measure patterns, visual standards |
+| [analysis/notebooks/](../../../analysis/notebooks/) | The SQL analysis behind the key findings, with each query's result |
 | [project_documentation.md](../../../project_documentation.md), stage ⑥ | The narrative version |
 
 ---
