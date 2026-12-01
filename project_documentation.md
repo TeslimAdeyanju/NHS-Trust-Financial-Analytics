@@ -39,7 +39,7 @@ This document explains the business question, NHS accounting context, implemente
 - [3.5 Project Deliverables and Next Steps](#35-project-deliverables-and-next-steps)
 - [3.6 Glossary and Reference Material](#36-glossary-and-reference-material)
 
-Detailed implementations remain in the stage-specific technical notebooks linked from each section.
+Detailed implementations remain in the stage-specific technical notes linked from each section; the SQL analysis is in [`analysis/`](analysis/README.md).
 
 ---
 
@@ -245,7 +245,11 @@ I treat **operating surplus**, **net surplus** and NHS England's published **sur
 
 The SoFP-to-SoCF closing-cash exceptions above £1k are explained by bank overdrafts, which the SoFP excludes from cash and the SoCF nets off ([workpaper, section 4.1](reports/nhs_financial_reconciliation.md#41-closing-cash-exceptions-explained-by-bank-overdrafts)).
 
-**Technical notes:** [Stage 4 — Data Modelling & Analytics](docs/stages/04_data_modelling_and_analytics/README.md), including the star schema, SQL view definitions, KPI logic and diagnostic queries.
+On top of the Gold views, I built a SQL analysis layer that answers the questions a trust board or finance director would ask of the accounts. Five query files in [`sql/analysis/`](sql/analysis/) each take one question: where the financial pressure sits, which cost lines drive the deficits, how one trust compares with its peers, how finances have moved nationally and by region, and which kinds of trust do better. The queries read `v_kpis` and, where a view does not carry a line (impairments, private patient income, research and education income), pivot it directly from the Silver fact table. They rely on window functions (`LAG`, `RANK`, `NTILE`, `PERCENT_RANK`, running totals), `WITH ROLLUP` subtotals and medians built from `ROW_NUMBER()`. No query names a year or a trust: the latest year comes from the data and the trust is a session parameter, so the analysis keeps working when a new year is loaded.
+
+Each file is published as a notebook in [`analysis/notebooks/`](analysis/notebooks/), generated from the `.sql` file so that the SQL remains the single source. Each query appears with its objective, technique, solution and result, followed by key findings. This makes the analysis readable on GitHub without a database.
+
+**Technical notes:** [Stage 4 — Data Modelling & Analytics](docs/stages/04_data_modelling_and_analytics/README.md), including the star schema, SQL view definitions, KPI logic and diagnostic queries; [SQL Guide, section 7.0](docs/stages/sql_database_guide/README.md#70-analysis-querying-gold) for how the analysis queries are organised and run; and the [analysis README](analysis/README.md) for the board questions and techniques.
 
 ---
 
@@ -295,6 +299,14 @@ python python/transformation/transform_tac_data.py
 python python/reporting/export_for_powerbi.py
 ```
 
+The SQL analysis runs after the load. The notebooks are rebuilt from the `.sql` files and then executed, which saves each query's result into the notebook:
+
+```bash
+pip install -r requirements-analysis.txt
+python analysis/build_notebooks.py
+jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb
+```
+
 Load counts, audit results and validation outcomes are recorded by each run in `nhs_bronze.import_batch` and
 `data/processed/validation_report.csv`; they are not repeated here because they change with every rebuild.
 
@@ -338,6 +350,21 @@ The [financial reconciliation workpaper](reports/nhs_financial_reconciliation.md
 - Regenerate reporting exports and Power BI results from validated rather than merely plausible totals.
 
 No number should be changed solely to match an external benchmark. Unresolved differences should remain visible until their accounting or data cause is known.
+
+#### 3.2.4 Findings from the SQL analysis
+
+The SQL analysis layer measures each trust's **operating result** (`SCI0140A`) from the TAC returns. That is not NHS England's before-impairments-and-transfers balance in section 3.2.1, so its deficit counts are not comparable with the official ones until the bridge in section 3.2.3 is complete. Within that limitation, the queries show:
+
+| Area | Finding | Notebook |
+| --- | --- | --- |
+| Spread of deficits | Trusts in operating deficit rose from 38 of 215 (17.7%) in 2021/22 to 87 (41.0%) in 2022/23 and 124 of 206 (60.2%) in 2023/24. Every sector deteriorated; the acute sector moved from a £1,274m surplus to a £1,282m deficit. | [01](analysis/notebooks/01_financial_pressure.ipynb) |
+| Persistence | Between 2022/23 and 2023/24, 58 trusts fell into deficit, 19 recovered and 66 stayed in deficit. | [01](analysis/notebooks/01_financial_pressure.ipynb) |
+| Cost drivers | Income rose £13.6bn over two years; staff costs rose £10.7bn, 61% of the total cost increase. Costs grew faster than income in every sector. | [02](analysis/notebooks/02_cost_drivers.ipynb) |
+| Non-cash items | Several of the largest deficits are mainly impairments. University Hospitals Sussex reported a £153m deficit, of which £164m was impairments; West Suffolk's −22.9% margin, the lowest acute margin, was almost entirely an £89.6m impairment. | [01](analysis/notebooks/01_financial_pressure.ipynb), [03](analysis/notebooks/03_peer_benchmarking.ipynb) |
+| National trend | Income growth slowed from 7.7% to 3.8%, expenditure exceeded income in 2023/24, the EBITDA margin fell each year (4.70% to 3.71%), and net finance costs rose from £1,794m to £2,743m. | [04](analysis/notebooks/04_sector_trends.ipynb) |
+| Comparisons | NHS trusts achieved higher EBITDA margins than foundation trusts in every year. North East and Yorkshire had the highest share of trusts in deficit (81.3%), and 17 of the 25 largest pay-share outliers are in the two northern regions. | [05](analysis/notebooks/05_benchmarking.ipynb) |
+
+The 2023/24 counts from this layer (124 trusts in deficit) match the earlier project figure in section 3.2.2, and the 2021/22 and 2022/23 counts (38 and 87) are within two of it, which suggests the earlier headline used the same operating measure. The findings are descriptive: they show where pressure sits, not why, and the impairment and IFRS 16 effects in section 3.2.3 still apply. The full findings for each question are at the end of each notebook, written from the results in [`analysis/findings/`](analysis/findings/).
 
 ---
 
@@ -395,7 +422,8 @@ A *passed automated check* means its specified rule passed during that run. It d
 4. Create Gold views and validate KPI/grain definitions (Stage 4).
 5. Export reviewed model tables into reporting CSVs (Stage 5).
 6. Import and validate in Power BI; develop final reports (Stage 6).
-7. Reconcile all published-account comparators before releasing final financial findings.
+7. Rebuild and run the SQL analysis notebooks, and review their key findings.
+8. Reconcile all published-account comparators before releasing final financial findings.
 ```
 
 Illustrative entry points:
@@ -426,7 +454,8 @@ A reproducible run should archive checksums of six TAC inputs, schema/script rev
 | Source discovery and file conventions | Stage 1–2 notes, ingestion script | Documented; source snapshot not bundled |
 | Python data ingestion and transformation | `python/ingestion/`, `python/transformation/` | Fresh run completed: six files loaded and nine enriched outputs generated |
 | Bronze/Silver/Gold MySQL architecture | `sql/schema/`, `sql/views/` | End-to-end database validation completed; all 19 checks pass |
-| Financial analytical SQL and KPIs | `sql/analysis/`, `v_kpis.sql` | Implemented definitions; accounting sign-off pending |
+| Financial analytical SQL and KPIs | `sql/analysis/`, `v_kpis.sql` | Five board-question files run against the loaded warehouse; accounting sign-off pending |
+| SQL analysis notebooks | [`analysis/notebooks/`](analysis/notebooks/), [`analysis/build_notebooks.py`](analysis/build_notebooks.py) | Generated from the SQL and committed with results and key findings |
 | Financial reconciliation workpaper | [Reconciliation report](reports/nhs_financial_reconciliation.md) | Preliminary; final numerical bridge pending |
 | Curated export process | [Power BI export script](python/reporting/export_for_powerbi.py) | Thirteen canonical exports, including cash flow and statement reconciliation |
 | Power BI modelling and DAX design | `power_bi/` | Design assets provided; published dashboard pending |
@@ -442,7 +471,7 @@ A reproducible run should archive checksums of six TAC inputs, schema/script rev
 
 #### 3.5.2 What the project demonstrates
 
-Even in its current state, the repository demonstrates a coherent approach to handling public-sector financial datasets: source identification, repeatable ingestion, dimensional modelling, accounting-coded SQL, data validation, KPI specification and reporting design. The unfinished reconciliation and reporting work is explicitly disclosed rather than presented as completed impact.
+Even in its current state, the repository demonstrates a coherent approach to handling public-sector financial datasets: source identification, repeatable ingestion, dimensional modelling, accounting-coded SQL, analytical SQL that answers board questions, data validation, KPI specification and reporting design. The unfinished reconciliation and reporting work is explicitly disclosed rather than presented as completed impact.
 
 ---
 
@@ -478,6 +507,7 @@ Even in its current state, the repository demonstrates a coherent approach to ha
 - [TAC SubCode data dictionary](agent_docs/data_dictionary.md)
 - [KPI definitions and project thresholds](agent_docs/kpi_definitions.md)
 - [SQL views](sql/views/) and [analysis SQL](sql/analysis/)
+- [SQL analysis README](analysis/README.md) and [notebooks](analysis/notebooks/)
 - [Python ingestion, transformation and export](python/)
 - [Power BI model guide](power_bi/setup_guide.md) and [DAX](power_bi/dax_measures.md)
 - [Original full project documentation archive](docs/project_documentation_history_20261028.md)
