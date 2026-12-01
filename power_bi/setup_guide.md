@@ -98,6 +98,57 @@ measures live in exactly one of two places, both kept in sync with each other:
 
 ## 4. Report Pages
 
+### What the report should show
+
+The SQL analysis layer ([`analysis/`](../analysis/README.md)) reads the same Gold views these CSVs are
+exported from, so its results are the figures the finished report should reproduce. Use them as checks
+while building each page: if a visual disagrees, the model or a measure is wrong, not the analysis.
+
+These figures are the TAC operating result (`SCI0140A`), not NHS England's before-impairments-and-transfers
+balance, so they won't match the official deficit counts until the
+[reconciliation](../reports/nhs_financial_reconciliation.md) is complete.
+
+| Page | Check | Expected (from the SQL analysis) | Source |
+|------|-------|----------------------------------|--------|
+| Executive Summary | Trusts in operating deficit | 38 of 215 (2021/22), 87 of 212 (2022/23), 124 of 206 (2023/24) | [01](../analysis/notebooks/01_financial_pressure.ipynb) |
+| Executive Summary | Total income | £115.6bn, £124.4bn, £129.2bn | [04](../analysis/notebooks/04_sector_trends.ipynb) |
+| Executive Summary | Operating surplus | £1,690m, £211m, −£1,634m | [04](../analysis/notebooks/04_sector_trends.ipynb) |
+| Executive Summary | EBITDA margin (income-weighted) | 4.70%, 4.31%, 3.71% | [04](../analysis/notebooks/04_sector_trends.ipynb) |
+| Income & Expenditure | Waterfall, 2021/22 to 2023/24 | Income +£13.6bn, staff costs −£10.7bn, drugs −£1.4bn, impairments −£1.4bn, depreciation and amortisation −£1.3bn, other −£2.2bn; reconciles from £1,690m to −£1,634m | [02](../analysis/notebooks/02_cost_drivers.ipynb) |
+| Expenditure Detail | Median pay % of income, 2023/24 | Acute 64.8%, Ambulance 71.3%, Community 71.2%, Mental Health 72.8%, Specialist 57.0% | [02](../analysis/notebooks/02_cost_drivers.ipynb) |
+| Benchmarking | Trusts in deficit by type, 2023/24 | Foundation trusts 62.9%, NHS trusts 54.5% | [05](../analysis/notebooks/05_benchmarking.ipynb) |
+| Benchmarking | Worst net surplus margin, 2023/24 | Southport and Ormskirk (−177.1%, a part-year return), then West Suffolk (−24.2%) | [04](../analysis/notebooks/04_sector_trends.ipynb) |
+
+Two findings change the page design below:
+
+- **Impairments distort the rankings.** Several of the largest deficits are mostly non-cash impairments:
+  University Hospitals Sussex reported a £153m deficit after £164m of impairments. The Benchmarking page
+  therefore shows the result before impairments next to the reported result.
+- **Cost per WTE is unreliable.** The TAC09 staff numbers are incomplete for some trusts (the Tavistock and
+  Portman reports 14 WTE against £57m of pay; `wte_data_quality` in
+  [`02_cost_drivers.sql`](../sql/analysis/02_cost_drivers.sql) lists the rest), so cost-per-WTE visuals are
+  replaced with pay as a percentage of income, which doesn't depend on headcount.
+
+The result before impairments needs two measures that are **not yet** in
+[`_Measures.tmdl`](dax/_Measures.tmdl). Impairments are SubCode `EXP0260` in `fact_expenditure_detail`:
+
+```dax
+Impairments (£m) =
+DIVIDE(
+    CALCULATE(
+        SUM( fact_expenditure_detail[amount_000s] ),
+        fact_expenditure_detail[sub_code] = "EXP0260"
+    ),
+    1000,
+    0
+)
+
+Operating Surplus Before Impairments (£m) =
+[Operating Surplus (£m)] + [Impairments (£m)]
+```
+
+`SCI0140A` already has impairments deducted, so adding them back gives the result before them.
+
 ### Page 1 — Executive Summary
 
 | Visual | Fields | Filters |
@@ -125,7 +176,7 @@ measures live in exactly one of two places, both kept in sync with each other:
 | Stacked bar | Pay / Non-pay / D&A by year |
 | Bar | Pay % of income by sector |
 | Column | Drugs cost by sector |
-| Table | Cost per WTE by trust |
+| Table | Pay % of income by trust, against its sector median (replaces cost per WTE) |
 
 ### Page 4 — Benchmarking
 
@@ -135,15 +186,16 @@ measures live in exactly one of two places, both kept in sync with each other:
 | Scatter | Pay % vs EBITDA Margin |
 | Table | Worst 20 trusts by net surplus margin |
 | Table | Best 20 trusts by EBITDA margin |
+| Clustered bar | Operating Surplus (£m) against Operating Surplus Before Impairments (£m), worst 20 trusts |
 
 ### Page 5 — Workforce
 
 | Visual | Fields |
 |--------|---------|
-| KPI Card | Total WTE |
 | KPI Card | Total Staff Cost (£bn) |
-| KPI Card | Avg Cost per WTE (£k) |
-| Bar | WTE by sector |
+| KPI Card | Pay % of Income (replaces Avg Cost per WTE) |
+| Bar | Pay % of income by sector |
+| Bar | WTE by sector, captioned as incomplete for some trusts |
 | Line | Staff cost trend (3 years) |
 
 ---
