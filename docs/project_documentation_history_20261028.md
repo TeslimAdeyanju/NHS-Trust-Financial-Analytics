@@ -74,7 +74,7 @@ The project aims to:
 
 Any Red/Amber/Green bands used in this project are **project-defined analytical classifications**, not NHS England regulatory ratings, unless an applicable official threshold is explicitly sourced.
 
-See [the financial reconciliation workpaper](reports/nhs_financial_reconciliation.md) for the remaining validation work.
+See [the financial reconciliation workpaper](../reports/nhs_financial_reconciliation.md) for the remaining validation work.
 
 ### Methodology
 
@@ -229,10 +229,10 @@ In just two years, the NHS Trust sector moved from a **£1.6bn surplus** to a **
 I designed the system as a **six-stage analytics lifecycle**, from NHS England source data through to financial reporting. The stages describe the purpose of the work rather than a particular tool. The Bronze, Silver and Gold layers remain part of the technical implementation:
 
 <p align="center">
-<img src="docs/images/pipeline_architecture_stages.svg" width="100%" alt="Six-stage NHS financial analytics lifecycle: data sourcing, ingestion, cleaning and transformation, modelling and analytics, reporting preparation, and visualisation and insights." />
+<img src="images/pipeline_architecture_stages.svg" width="100%" alt="Six-stage NHS financial analytics lifecycle: data sourcing, ingestion, cleaning and transformation, modelling and analytics, reporting preparation, and visualisation and insights." />
 </p>
 
-The diagram uses lifecycle labels; the original technical diagram is retained at [docs/images/pipeline_architecture.png](docs/images/pipeline_architecture.png). Each stage below is documented in the order data actually flows through it: what the stage is, why it
+The diagram uses lifecycle labels; the original technical diagram is retained at [docs/images/pipeline_architecture.png](images/pipeline_architecture.png). Each stage below is documented in the order data actually flows through it: what the stage is, why it
 exists as its own step rather than being folded into the one before or after it, and the concrete
 code/SQL that implements it.
 
@@ -301,7 +301,7 @@ and sector.
 | Sector | Acute | Like-for-like comparison |
 | Authorisation date | 6/1/10 | Present in the source; not used by the current pipeline |
 
-![List of Providers sheet showing trust names, NHS codes, authorisation dates, regions, and sectors.](docs/images/list_of_providers.png)
+![List of Providers sheet showing trust names, NHS codes, authorisation dates, regions, and sectors.](images/list_of_providers.png)
 
 **Sheet 2 — "All Data"** contains the reported financial figures in **long/narrow format**. Each row is
 one reported amount from the original TAC tables, identified by trust, schedule, table, reporting column,
@@ -318,7 +318,7 @@ rows because its accounts contain many financial lines across multiple schedules
 | SubCode | Text | Financial line item | SCI0100A |
 | Total | Number | Amount in **£000s** | 218758.00 |
 
-![2021/22 All Data rows for Airedale NHS Foundation Trust, including the original Organisation Name and Value number column headers.](docs/images/data_sample.png)
+![2021/22 All Data rows for Airedale NHS Foundation Trust, including the original Organisation Name and Value number column headers.](images/data_sample.png)
 
 The first row shown is patient care income: `Airedale NHS Foundation Trust`, TAC02 table 1, current-year
 column `A02CY01`, row 12, SubCode `SCI0100A`, and amount £218,758.00 thousand. The screenshot is from the
@@ -354,7 +354,7 @@ onward (the Python scripts, the SQL views, Power BI) talks to that server the sa
 client connecting to `127.0.0.1:3306`.
 
 <p align="center">
-<img src="docs/images/mysql_client_server.png" width="560" alt="A client — mysql CLI, DbVisualizer, or the Python pipeline itself — connects to mysqld, the MySQL server, over TCP port 3306, sending statements like CREATE DATABASE, CREATE TABLE, and SELECT/INSERT. mysqld is a background process that owns its own on-disk storage, outside the project folder." />
+<img src="images/mysql_client_server.png" width="560" alt="A client — mysql CLI, DbVisualizer, or the Python pipeline itself — connects to mysqld, the MySQL server, over TCP port 3306, sending statements like CREATE DATABASE, CREATE TABLE, and SELECT/INSERT. mysqld is a background process that owns its own on-disk storage, outside the project folder." />
 </p>
 
 None of `stg_tac_raw`, `dim_trust`, `fct_tac`, or any `v_*` view exists as a file or folder anywhere in
@@ -703,7 +703,7 @@ arrows (`org_code`, `financial_year`, `worksheet_name`), and `dim_subcode.worksh
 into `dim_worksheet` is unchanged:
 
 <p align="center">
-<img src="docs/images/star_schema.png" width="560" alt="Entity relationship diagram from DbVisualizer, showing the corrected schema: fct_tac has three enforced foreign keys — org_code (to dim_trust), financial_year (to dim_financial_year), and worksheet_name (to dim_worksheet). dim_subcode.worksheet_name also has its own foreign key to dim_worksheet.worksheet_name. sub_code on fct_tac remains unconstrained by design, joining to dim_subcode." />
+<img src="images/star_schema.png" width="560" alt="Entity relationship diagram from DbVisualizer, showing the corrected schema: fct_tac has three enforced foreign keys — org_code (to dim_trust), financial_year (to dim_financial_year), and worksheet_name (to dim_worksheet). dim_subcode.worksheet_name also has its own foreign key to dim_worksheet.worksheet_name. sub_code on fct_tac remains unconstrained by design, joining to dim_subcode." />
 </p>
 
 `fct_tac` is the central table: **2,179,740 rows**, one row per SubCode value, per Trust, per year.
@@ -999,7 +999,7 @@ identical relationship pattern already shown here) and shows the seven fact tabl
 was taken:
 
 <p align="center">
-<img src="docs/images/powerbi_model.png" alt="Power BI model view: dim_trust and dim_financial_year sit at the centre, with one-to-many relationships fanning out to seven imported fact tables — fact_ie_summary, fact_kpis, fact_workforce, fact_income_detail, fact_expenditure_detail, fact_expenditure_breakdown, and fact_sector_benchmarks — each joined on org_code and/or financial_year. A separate _Measures table holds the DAX measures, unconnected to any relationship." />
+<img src="images/powerbi_model.png" alt="Power BI model view: dim_trust and dim_financial_year sit at the centre, with one-to-many relationships fanning out to seven imported fact tables — fact_ie_summary, fact_kpis, fact_workforce, fact_income_detail, fact_expenditure_detail, fact_expenditure_breakdown, and fact_sector_benchmarks — each joined on org_code and/or financial_year. A separate _Measures table holds the DAX measures, unconnected to any relationship." />
 </p>
 
 The `_Measures` table on the right isn't a data table at all — it's an empty table I created purely to
@@ -1012,7 +1012,7 @@ measure lives in the `_Measures` table shown in the model-view screenshot above 
 table that exists purely to hold calculations. There are **51 measures** in total, listed below by name;
 the full `createOrReplace` definition — every formula, format string, and lineage tag, exported straight
 from Power BI Desktop's TMDL view — lives at
-[`power_bi/dax/_Measures.tmdl`](power_bi/dax/_Measures.tmdl).
+[`power_bi/dax/_Measures.tmdl`](../power_bi/dax/_Measures.tmdl).
 
 | Measure | Measure | Measure | Measure | Measure |
 |---------|---------|---------|---------|---------|
