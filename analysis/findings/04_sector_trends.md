@@ -1,0 +1,9 @@
+- **Spending overtook income in 2023/24.** Income grew from £115.6bn to £129.2bn, but growth slowed from 7.7% to 3.8%. Expenditure reached £130.8bn. The operating result fell from a £1,690m surplus to a £1,634m deficit, and the net result to a £4,295m deficit. *(Question 1)*
+- **Margins fell every year, for trusts of every size.** The income-weighted EBITDA margin fell from 4.70% to 4.31% and then 3.71%. The simple average across trusts tracks it closely, so large and small trusts weakened alike. *(Question 1)*
+- **Acute trusts carry most of the deficit.** They hold £98.0bn of the £129.2bn income, and £1,931m of the £2,430m lost by the trusts in deficit (79%). *(Question 2)*
+- **London grew slowest.** Its income rose 5.9% over two years, against 17.0% in the South West, and it had the biggest fall in operating result (£760m). *(Question 3)*
+- **A quarter of acute trusts are rated Red on EBITDA.** 29 of 118 acute trusts (24.6%) had an EBITDA margin below 2%. No community trust did. *(Question 4)*
+- **Income is concentrated, and so is the risk.** The 20 largest trusts, all acute, take 28.0% of national income, and 11 of them were in operating deficit. *(Question 5)*
+- **One extreme outlier.** Southport and Ormskirk's −177% net margin reflects a part-year return (the trust was dissolved in a 2023 merger), not a like-for-like result. *(Question 6)*
+- **Drugs cost more, while negligence premiums held steady.** Acute drugs costs rose from 9.55% to 9.89% of income. The clinical negligence premium stayed around 2.4–2.6%. *(Question 7)*
+- **Finance costs jumped.** Net finance costs rose from £1,794m to £2,743m, driven by finance expense more than doubling (£1,008m to £2,386m). Interest earned rose to £654m but offset only part of it. *(Question 8)*

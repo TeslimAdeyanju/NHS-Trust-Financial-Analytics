@@ -56,6 +56,8 @@ The notebooks are generated from these files by [`build_notebooks.py`](build_not
 query becomes one question, with its comments as the objective and technique and its SQL in a code cell.
 The only Python is one setup cell that connects to MySQL and defines `execute_query()`, so the SQL is what
 you read. Never edit a notebook by hand; change the `.sql` file and rebuild.
+Each notebook ends with **Key findings**, written from the results in [`findings/`](findings/). The
+findings quote figures from the loaded years, so rewrite them after loading a new year.
 
 Each query reads `v_kpis` at most once, and takes the year range from the indexed `nhs_silver.fct_tac`.
 `v_trust_annual_scorecard` gives the same rows but rebuilds a join over the whole fact table every time it

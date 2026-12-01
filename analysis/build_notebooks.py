@@ -5,7 +5,8 @@ Build the SQL analysis notebooks (analysis/notebooks/*.ipynb) from sql/analysis/
 
 The .sql files are the single source: every "-- name:" block becomes one question in its
 notebook. The comment lines under the marker become the question's objective and technique,
-and the SQL itself goes into a code cell. Edit the .sql file, then rebuild and re-run:
+and the SQL itself goes into a code cell. analysis/findings/<file>.md, written from the results,
+becomes the notebook's "Key findings" section. Edit the .sql file, then rebuild and re-run:
 
     python analysis/build_notebooks.py
     jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb
@@ -19,6 +20,7 @@ import nbformat as nbf
 ROOT = Path(__file__).resolve().parent.parent
 SQL_DIR = ROOT / "sql" / "analysis"
 OUT_DIR = ROOT / "analysis" / "notebooks"
+FINDINGS_DIR = ROOT / "analysis" / "findings"
 
 TITLES = {
     "01_financial_pressure": "Financial pressure across NHS trusts",
@@ -131,6 +133,12 @@ def build(sql_file: Path) -> None:
         cells += [md("___"), md(text)]
         for statement in statements:
             cells.append(code(f'sqlquery = """\n{statement}\n"""\n\nexecute_query(sqlquery)'))
+
+    findings = FINDINGS_DIR / f"{stem}.md"
+    if findings.exists():
+        cells += [md("___"), md("### Key findings\n\n_From the 2021/22 to 2023/24 TAC returns. Rewrite "
+                                f"[`analysis/findings/{stem}.md`](../findings/{stem}.md) after loading a new year._\n\n"
+                                + findings.read_text(encoding="utf-8"))]
 
     cells += [md("___"), md(f"### Summary\n\nThis notebook answered one board question with "
                             f"{len(queries)} queries, using:\n\n{techniques}\n\n"

@@ -55,7 +55,8 @@ The analysis layer is **SQL-first**: `sql/analysis/01_financial_pressure.sql` th
 hold the analysis, split into queries by `-- name:` marker lines. `analysis/build_notebooks.py` generates
 the notebooks from them (one "Question" per named query: comments become the objective and technique, the
 SQL goes into a code cell run by a one-cell `execute_query()` helper), so never hand-edit a notebook —
-change the `.sql` file and rebuild. Keep the logic in the `.sql` files, not in pandas. Queries read `v_kpis` once each (not `v_trust_annual_scorecard`, which is several
+change the `.sql` file and rebuild. Each notebook's "Key findings" section comes from
+`analysis/findings/<file>.md`, hand-written from the results — rewrite it whenever the results change. Keep the logic in the `.sql` files, not in pandas. Queries read `v_kpis` once each (not `v_trust_annual_scorecard`, which is several
 times slower) and never hardcode a year or ODS code. The notebooks are committed **with outputs** so the
 queries and results show on GitHub — re-execute them after any data change. Don't reintroduce cost per
 WTE: TAC09 staff numbers are incomplete (`wte_data_quality` in `02_cost_drivers.sql` shows why).
