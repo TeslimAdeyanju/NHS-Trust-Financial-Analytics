@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "60d4a4ac68b1317d976f",
+  "position": { "x": 1070, "y": 445, "z": 1000, "width": 520, "height": 440, "tabOrder": 1004 },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_trust" } }, "Property": "organisation_name" } },
+            "queryRef": "dim_trust.organisation_name",
+            "nativeQueryRef": "organisation_name",
+            "active": true
+          }]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Operating Surplus (£m)" } },
+              "queryRef": "_Measures.Operating Surplus (£m)",
+              "nativeQueryRef": "Operating Surplus (£m)"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Operating Surplus Before Impairments (£m)" } },
+              "queryRef": "_Measures.Operating Surplus Before Impairments (£m)",
+              "nativeQueryRef": "Operating Surplus Before Impairments (£m)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#DA291C'" } } } } } },
+          "selector": { "metadata": "_Measures.Operating Surplus (£m)" }
+        },
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#0072CE'" } } } } } },
+          "selector": { "metadata": "_Measures.Operating Surplus Before Impairments (£m)" }
+        }
+      ],
+      "categoryAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "valueAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "title": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'Surplus vs Before Impairments, Worst 20 (apply sort + Top 20 filter)'" } } },
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
+      }}]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }]
+    }
+  }
+}
