@@ -1,60 +1,179 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7fc32edbf4106697090e",
-  "position": { "x": 10, "y": 310, "z": 1000, "width": 770, "height": 320, "tabOrder": 1008 },
+  "position": {
+    "x": 10,
+    "y": 310,
+    "z": 1000,
+    "height": 320,
+    "width": 770,
+    "tabOrder": 1008
+  },
   "visual": {
     "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
-          "projections": [{
-            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_trust" } }, "Property": "sector" } },
-            "queryRef": "dim_trust.sector",
-            "nativeQueryRef": "sector",
-            "active": true
-          }]
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_trust"
+                    }
+                  },
+                  "Property": "sector"
+                }
+              },
+              "queryRef": "dim_trust.sector",
+              "nativeQueryRef": "sector",
+              "active": true
+            }
+          ]
         },
         "Y": {
-          "projections": [{
-            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Total Income (£m)" } },
-            "queryRef": "_Measures.Total Income (£m)",
-            "nativeQueryRef": "Total Income (£m)"
-          }]
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Income (£m)"
+                }
+              },
+              "queryRef": "_Measures.Total Income (£m)",
+              "nativeQueryRef": "Total Income (£m)"
+            }
+          ]
         }
       }
     },
     "objects": {
-      "dataPoint": [{ "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } } } }],
-      "categoryAxis": [{ "properties": {
-        "show": { "expr": { "Literal": { "Value": "true" } } },
-        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
-      }}],
-      "valueAxis": [{ "properties": {
-        "show": { "expr": { "Literal": { "Value": "true" } } },
-        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
-      }}],
-      "title": [{ "properties": {
-        "show": { "expr": { "Literal": { "Value": "true" } } },
-        "text": { "expr": { "Literal": { "Value": "'Total Income by Sector'" } } },
-        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
-        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
-      }}]
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#003087'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'none'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'none'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
-      "background": [{
-        "properties": {
-          "show": { "expr": { "Literal": { "Value": "true" } } },
-          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
-          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
         }
-      }],
-      "border": [{
-        "properties": {
-          "show": { "expr": { "Literal": { "Value": "true" } } },
-          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
-          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8EDEE'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
         }
-      }]
+      ]
     }
   }
 }

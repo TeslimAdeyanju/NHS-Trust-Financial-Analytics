@@ -81,7 +81,7 @@ that connect to anything, created purely to hold measures.
 ## 3. DAX Measures
 
 Create a dedicated **`_Measures`** table (Enter Data → blank table named `_Measures`) and add every
-measure to it — never to a fact table. The full set is 53 measures across seven families (base £m
+measure to it — never to a fact table. The full set is 56 measures across seven families (base £m
 conversions, KPI ratios, workforce, year-on-year comparisons, RAG status and colour, slicer-aware dynamic
 text, sector benchmarking).
 

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "0e7794bacfac250d61be",
+  "position": { "x": 800, "y": 235, "z": 1000, "width": 790, "height": 320, "tabOrder": 1003 },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_trust" } }, "Property": "sector" } },
+            "queryRef": "dim_trust.sector",
+            "nativeQueryRef": "sector",
+            "active": true
+          }]
+        },
+        "Y": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Total WTE" } },
+            "queryRef": "_Measures.Total WTE",
+            "nativeQueryRef": "Total WTE"
+          }]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [{ "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#0072CE'" } } } } } } }],
+      "categoryAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "valueAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "title": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'WTE by Sector (incomplete TAC09 staff data for some trusts)'" } } },
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
+      }}]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }]
+    }
+  }
+}

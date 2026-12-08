@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "43e47d9c40ae16d59311",
+  "position": { "x": 540, "y": 445, "z": 1000, "width": 520, "height": 440, "tabOrder": 1003 },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_trust" } }, "Property": "organisation_name" } },
+            "queryRef": "dim_trust.organisation_name",
+            "nativeQueryRef": "organisation_name",
+            "active": true
+          }]
+        },
+        "Values": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "EBITDA Margin %" } },
+            "queryRef": "_Measures.EBITDA Margin %",
+            "nativeQueryRef": "EBITDA Margin %"
+          }]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [{ "properties": {
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+        "backColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#009639'" } } } } }
+      }}],
+      "grid": [{ "properties": { "gridVertical": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "title": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'Best 20 Trusts by EBITDA Margin (apply sort + Top 20 filter)'" } } },
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
+      }}]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }]
+    }
+  }
+}

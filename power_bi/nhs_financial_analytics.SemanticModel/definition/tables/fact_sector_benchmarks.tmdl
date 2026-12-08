@@ -114,7 +114,7 @@ table fact_sector_benchmarks
 		queryGroup: stagging_data
 		source =
 				let
-				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\fact_sector_benchmarks.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics_repo\power_bi\data\fact_sector_benchmarks.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"financial_year", type text}, {"sector", type text}, {"trust_type", type text}, {"provider_count", Int64.Type}, {"total_income_m", Int64.Type}, {"total_expenditure_m", Int64.Type}, {"total_op_surplus_m", Int64.Type}, {"avg_ebitda_margin_pct", type number}, {"avg_pay_pct_income", type number}, {"avg_net_surplus_margin_pct", type number}, {"deficit_count", Int64.Type}, {"surplus_count", Int64.Type}})
 				in

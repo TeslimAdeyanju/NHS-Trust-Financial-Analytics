@@ -53,7 +53,7 @@ table dim_financial_year
 		queryGroup: stagging_data
 		source =
 				let
-				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\dim_financial_year.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics_repo\power_bi\data\dim_financial_year.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"financial_year", type text}, {"start_date", type date}, {"end_date", type date}, {"year_label_short", type text}, {"is_complete", Int64.Type}})
 				in

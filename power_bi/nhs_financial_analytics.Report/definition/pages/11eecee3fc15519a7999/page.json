@@ -6,11 +6,29 @@
   "height": 900,
   "width": 1600,
   "objects": {
-    "background": [{
-      "properties": {
-        "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#F3F2F1'" } } } } },
-        "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F2F1'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
       }
-    }]
+    ]
   }
 }

@@ -1,57 +1,163 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "aba944b0d3fcdc251307",
-  "position": { "x": 790, "y": 165, "z": 1000, "width": 380, "height": 130, "tabOrder": 1006 },
+  "position": {
+    "x": 790,
+    "y": 165,
+    "z": 1000,
+    "width": 380,
+    "height": 130,
+    "tabOrder": 1006
+  },
   "visual": {
     "visualType": "cardVisual",
     "query": {
       "queryState": {
         "Data": {
-          "projections": [{
-            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "EBITDA Label" } },
-            "queryRef": "_Measures.EBITDA Label",
-            "nativeQueryRef": "EBITDA Label"
-          }]
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "EBITDA Label"
+                }
+              },
+              "queryRef": "_Measures.EBITDA Label",
+              "nativeQueryRef": "EBITDA Label"
+            }
+          ]
         }
       }
     },
     "objects": {
-      "value": [{ "properties": { "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#252423'" } } } } } } }]
-    },
-    "visualContainerObjects": {
-      "background": [{
-        "properties": {
-          "show": { "expr": { "Literal": { "Value": "true" } } },
-          "color": {
-            "solid": {
-              "color": {
-                "expr": {
-                  "Measure": {
-                    "Expression": { "SourceRef": { "Entity": "_Measures" } },
-                    "Property": "EBITDA RAG Colour"
+      "value": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
                   }
                 }
               }
             }
-          },
-          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+          }
         }
-      }],
-      "border": [{
-        "properties": {
-          "show": { "expr": { "Literal": { "Value": "true" } } },
-          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
-          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "EBITDA RAG Colour"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
         }
-      }],
-      "dropShadow": [{
-        "properties": {
-          "show": { "expr": { "Literal": { "Value": "true" } } },
-          "shadowBlur": { "expr": { "Literal": { "Value": "8D" } } },
-          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#000000'" } } } } },
-          "transparency": { "expr": { "Literal": { "Value": "88D" } } }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8EDEE'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
         }
-      }]
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#000000'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
