@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "e5f6a7b8c9d0e1f2a3b4",
+  "position": { "x": 10, "y": 235, "z": 1000, "width": 780, "height": 380, "tabOrder": 1004 },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_financial_year" } }, "Property": "financial_year" } },
+            "queryRef": "dim_financial_year.financial_year",
+            "nativeQueryRef": "financial_year",
+            "active": true
+          }]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Patient Care Income (£m)" } },
+              "queryRef": "_Measures.Patient Care Income (£m)",
+              "nativeQueryRef": "Patient Care Income (£m)"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Other Operating Income (£m)" } },
+              "queryRef": "_Measures.Other Operating Income (£m)",
+              "nativeQueryRef": "Other Operating Income (£m)"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Operating Surplus (£m)" } },
+              "queryRef": "_Measures.Operating Surplus (£m)",
+              "nativeQueryRef": "Operating Surplus (£m)"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Net Finance Costs (£m)" } },
+              "queryRef": "_Measures.Net Finance Costs (£m)",
+              "nativeQueryRef": "Net Finance Costs (£m)"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Surplus for Year (£m)" } },
+              "queryRef": "_Measures.Surplus for Year (£m)",
+              "nativeQueryRef": "Surplus for Year (£m)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } } },
+          "selector": { "metadata": "_Measures.Patient Care Income (£m)" }
+        },
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#41B6E6'" } } } } } },
+          "selector": { "metadata": "_Measures.Other Operating Income (£m)" }
+        },
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#009639'" } } } } } },
+          "selector": { "metadata": "_Measures.Operating Surplus (£m)" }
+        },
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#DA291C'" } } } } } },
+          "selector": { "metadata": "_Measures.Net Finance Costs (£m)" }
+        },
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#ED8B00'" } } } } } },
+          "selector": { "metadata": "_Measures.Surplus for Year (£m)" }
+        }
+      ],
+      "categoryAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "valueAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } },
+        "labelDisplayUnits": { "expr": { "Literal": { "Value": "1D" } } }
+      }}],
+      "title": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'SoCI Bridge: Income to Bottom Line, by Year'" } } },
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
+      }}],
+      "legend": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "position": { "expr": { "Literal": { "Value": "'Bottom'" } } }
+      }}]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }]
+    }
+  }
+}

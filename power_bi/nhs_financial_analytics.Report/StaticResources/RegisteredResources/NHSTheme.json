@@ -1,0 +1,26 @@
+{
+  "name": "NHS Trust Financial Analytics",
+  "dataColors": [
+    "#003087",
+    "#0072CE",
+    "#ED8B00",
+    "#009639",
+    "#DA291C",
+    "#FFB81C",
+    "#002060",
+    "#41B6E6",
+    "#78BE20",
+    "#AE2573"
+  ],
+  "background": "#FFFFFF",
+  "backgroundLight": "#F3F2F1",
+  "foreground": "#231F20",
+  "tableAccent": "#003087",
+  "good": "#009639",
+  "neutral": "#FFB81C",
+  "bad": "#DA291C",
+  "maximum": "#003087",
+  "center": "#FFB81C",
+  "minimum": "#DA291C",
+  "null": "#E8EDEE"
+}

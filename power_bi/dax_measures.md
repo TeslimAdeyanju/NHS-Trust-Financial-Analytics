@@ -1,6 +1,6 @@
 # DAX Measures — NHS Finance Analytics Dashboard
 
-All 56 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
+All 76 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
 never inside a fact table. Follow the naming conventions in `power_bi/CLAUDE.md`: Title Case, `%` suffix
 for percentages, `(£m)` suffix for millions, `(£000s)` suffix where values remain in thousands.
 
@@ -23,6 +23,7 @@ including format strings and lineage tags — lives at
 5. [RAG Status Measures](#5-rag-status-measures)
 6. [Sector Benchmark Measures](#6-sector-benchmark-measures)
 7. [Dynamic Titles and Labels](#7-dynamic-titles-and-labels)
+8. [Statutory Financial Statement Measures](#8-statutory-financial-statement-measures)
 
 ---
 
@@ -166,14 +167,14 @@ DIVIDE(
 -- ── Deficit counts ────────────────────────────────────────────────────────
 
 Deficit Trusts =
-COUNTROWS(
+CALCULATE(
+    DISTINCTCOUNT( fact_kpis[org_code] ),
     FILTER( fact_kpis, fact_kpis[operating_surplus_000s] < 0 )
 )
+-- Distinct trusts count, not org-year rows, so multi-year selections don't double-count a trust that was in deficit in more than one year.
 
 Surplus Trusts =
-COUNTROWS(
-    FILTER( fact_kpis, fact_kpis[operating_surplus_000s] >= 0 )
-)
+[Total Trusts] - [Deficit Trusts]
 
 Total Trusts =
 DISTINCTCOUNT( fact_kpis[org_code] )
@@ -338,6 +339,26 @@ RETURN
         "Red"
     )
 
+Operating Surplus Margin % =
+DIVIDE(
+    SUMX( fact_ie_summary, fact_ie_summary[operating_surplus_000s] ),
+    SUMX( fact_ie_summary, fact_ie_summary[total_income_000s] ),
+    BLANK()
+) * 100
+
+Operating Surplus RAG =
+-- Same thresholds as Surplus RAG, but based on Operating Surplus (before impairments/financing),
+-- so the Executive Summary surplus KPI card's colour matches the figure it actually displays
+VAR _margin = [Operating Surplus Margin %]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK( _margin ),    "Grey",
+        _margin >= 0,           "Green",
+        _margin >= -2,          "Amber",
+        "Red"
+    )
+
 Pay RAG =
 -- RAG based on acute sector benchmark (65% amber threshold)
 -- Adjust threshold via What-If parameter or sector slicer context for multi-sector use
@@ -365,6 +386,15 @@ SWITCH(
 Surplus RAG Colour =
 SWITCH(
     [Surplus RAG],
+    "Green", "#009639",
+    "Amber", "#FFB81C",
+    "Red",   "#DA291C",
+    "#E8EDEE"
+)
+
+Operating Surplus RAG Colour =
+SWITCH(
+    [Operating Surplus RAG],
     "Green", "#009639",
     "Amber", "#FFB81C",
     "Red",   "#DA291C",
@@ -447,6 +477,116 @@ FORMAT( [EBITDA Margin %], "0.0" ) & "% EBITDA margin"
 
 Deficit Count Label =
 FORMAT( [Deficit Trusts], "0" ) & " of " & FORMAT( [Total Trusts], "0" ) & " trusts in deficit"
+```
+
+---
+
+## 8. Statutory Financial Statement Measures
+
+Sourced from `fact_profit_and_loss` (statutory SoCI / TAC02) and `fact_balance_sheet` (statutory SoFP / TAC03) —
+the full line-item statements, as opposed to the summarised `fact_ie_summary` used elsewhere. Used on the
+"Statutory Financial Statements" page for SoCI waterfall analysis and balance sheet liquidity/gearing ratios.
+
+```dax
+-- ── SoCI (Statement of Comprehensive Income) ───────────────────────────────
+
+Other Operating Income (£m) =
+DIVIDE( SUMX( fact_profit_and_loss, fact_profit_and_loss[other_operating_income_000s] ), 1000, 0 )
+
+Net Finance Costs (£m) =
+DIVIDE( SUMX( fact_profit_and_loss, fact_profit_and_loss[net_finance_costs_000s] ), 1000, 0 )
+
+Surplus for Year (£m) =
+DIVIDE( SUMX( fact_profit_and_loss, fact_profit_and_loss[surplus_for_year_000s] ), 1000, 0 )
+
+Total Comprehensive Income (£m) =
+DIVIDE( SUMX( fact_profit_and_loss, fact_profit_and_loss[total_comprehensive_income_000s] ), 1000, 0 )
+
+-- ── SoFP (Statement of Financial Position / Balance Sheet) ─────────────────
+
+Total Current Assets (£m) =
+DIVIDE( SUMX( fact_balance_sheet, fact_balance_sheet[total_current_assets_000s] ), 1000, 0 )
+
+Total Current Liabilities (£m) =
+DIVIDE( SUMX( fact_balance_sheet, fact_balance_sheet[total_current_liabilities_000s] ), 1000, 0 )
+
+Total Non-Current Assets (£m) =
+DIVIDE( SUMX( fact_balance_sheet, fact_balance_sheet[total_non_current_assets_000s] ), 1000, 0 )
+
+Total Non-Current Liabilities (£m) =
+DIVIDE( SUMX( fact_balance_sheet, fact_balance_sheet[total_non_current_liabilities_000s] ), 1000, 0 )
+
+Total Borrowings (£m) =
+DIVIDE(
+    SUMX( fact_balance_sheet, fact_balance_sheet[borrowings_cl_000s] )
+        + SUMX( fact_balance_sheet, fact_balance_sheet[borrowings_ncl_000s] ),
+    1000, 0
+)
+
+Total Equity (£m) =
+DIVIDE( SUMX( fact_balance_sheet, fact_balance_sheet[total_equity_000s] ), 1000, 0 )
+
+Total Assets Employed (£m) =
+DIVIDE( SUMX( fact_balance_sheet, fact_balance_sheet[total_assets_employed_000s] ), 1000, 0 )
+
+-- ── Liquidity and gearing ratios ────────────────────────────────────────────
+-- Current Ratio: textbook >=1.0 is healthy short-term liquidity; NHS trusts commonly run lower due to
+-- working capital facilities, so the RAG bands below are looser than a generic corporate benchmark.
+
+Current Ratio =
+DIVIDE(
+    SUMX( fact_balance_sheet, fact_balance_sheet[total_current_assets_000s] ),
+    SUMX( fact_balance_sheet, fact_balance_sheet[total_current_liabilities_000s] ),
+    BLANK()
+)
+
+Gearing Ratio % =
+DIVIDE(
+    SUMX( fact_balance_sheet, fact_balance_sheet[borrowings_cl_000s] )
+        + SUMX( fact_balance_sheet, fact_balance_sheet[borrowings_ncl_000s] ),
+    SUMX( fact_balance_sheet, fact_balance_sheet[total_equity_000s] ),
+    BLANK()
+) * 100
+
+Current Ratio RAG =
+VAR _ratio = [Current Ratio]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK( _ratio ),  "Grey",
+        _ratio >= 1,         "Green",
+        _ratio >= 0.75,      "Amber",
+        "Red"
+    )
+
+Current Ratio RAG Colour =
+SWITCH(
+    [Current Ratio RAG],
+    "Green", "#009639",
+    "Amber", "#FFB81C",
+    "Red",   "#DA291C",
+    "#E8EDEE"
+)
+
+Gearing Ratio RAG =
+VAR _gearing = [Gearing Ratio %]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK( _gearing ), "Grey",
+        _gearing <= 20,       "Green",
+        _gearing <= 40,       "Amber",
+        "Red"
+    )
+
+Gearing Ratio RAG Colour =
+SWITCH(
+    [Gearing Ratio RAG],
+    "Green", "#009639",
+    "Amber", "#FFB81C",
+    "Red",   "#DA291C",
+    "#E8EDEE"
+)
 ```
 
 ---

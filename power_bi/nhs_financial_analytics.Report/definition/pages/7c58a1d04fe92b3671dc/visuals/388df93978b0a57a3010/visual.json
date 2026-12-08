@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "388df93978b0a57a3010",
-  "position": { "x": 20, "y": 0, "z": 1, "width": 900, "height": 70, "tabOrder": 1 },
+  "position": { "x": 0, "y": 0, "z": 1, "width": 1600, "height": 70, "tabOrder": 1 },
   "visual": {
     "visualType": "textbox",
     "objects": {
@@ -10,7 +10,7 @@
           "paragraphs": [{
             "textRuns": [
               {
-                "value": "NHS Trust Financial Analytics",
+                "value": "   NHS Trust Financial Analytics",
                 "textStyle": { "fontSize": "20px", "fontWeight": "bold", "fontFamily": "Segoe UI Semibold, wf_segoe-ui_semibold, helvetica, arial, sans-serif", "color": "#FFFFFF" }
               },
               {
@@ -22,6 +22,17 @@
           }]
         }
       }]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+            "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+          }
+        }
+      ]
     }
   }
 }
