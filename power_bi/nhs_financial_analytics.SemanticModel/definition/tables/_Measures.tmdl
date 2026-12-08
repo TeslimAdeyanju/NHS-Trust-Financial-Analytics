@@ -68,11 +68,11 @@ table _Measures
 		formatString: 0.0\%;-0.0\%;0.0\%
 		lineageTag: 672f7052-2a96-4143-8dbd-fcbf92299be4
 
-	measure 'Deficit Trusts' = COUNTROWS(FILTER(fact_kpis, fact_kpis[operating_surplus_000s] < 0))
+	measure 'Deficit Trusts' = CALCULATE(DISTINCTCOUNT(fact_kpis[org_code]), FILTER(fact_kpis, fact_kpis[operating_surplus_000s] < 0))
 		formatString: 0
 		lineageTag: 819c7ae6-6d3f-47ee-8695-97c0fb87c6dd
 
-	measure 'Surplus Trusts' = COUNTROWS(FILTER(fact_kpis, fact_kpis[operating_surplus_000s] >= 0))
+	measure 'Surplus Trusts' = [Total Trusts] - [Deficit Trusts]
 		formatString: 0
 		lineageTag: f14267bb-576c-4bd9-ac9a-f69950fceab0
 
@@ -164,11 +164,21 @@ table _Measures
 	measure 'Pay RAG' = VAR _pay_pct = [Pay % of Income] RETURN SWITCH(TRUE(), ISBLANK(_pay_pct), "Grey", _pay_pct < 65, "Green", _pay_pct < 70, "Amber", "Red")
 		lineageTag: db9293fc-9a0c-4f91-ba92-332113e53758
 
+	measure 'Operating Surplus Margin %' = DIVIDE(SUMX(fact_ie_summary, fact_ie_summary[operating_surplus_000s]), SUMX(fact_ie_summary, fact_ie_summary[total_income_000s]), BLANK()) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		lineageTag: a4b6e9c1-5f3d-4e82-9a71-6c8d5e2f1b4a
+
+	measure 'Operating Surplus RAG' = VAR _margin = [Operating Surplus Margin %] RETURN SWITCH(TRUE(), ISBLANK(_margin), "Grey", _margin >= 0, "Green", _margin >= -2, "Amber", "Red")
+		lineageTag: b5c7f0d2-6a4e-4f93-8b82-7d9e6f3a2c5b
+
 	measure 'EBITDA RAG Colour' = SWITCH([EBITDA RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 		lineageTag: 180e87e3-0253-4a59-b053-773842ef6be2
 
 	measure 'Surplus RAG Colour' = SWITCH([Surplus RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 		lineageTag: 513b0735-e646-4072-ad21-7980dd341893
+
+	measure 'Operating Surplus RAG Colour' = SWITCH([Operating Surplus RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
+		lineageTag: c6d8e1a3-7b5f-4a04-9c93-8e0f7a4b3d6c
 
 	measure 'Pay RAG Colour' = SWITCH([Pay RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 		lineageTag: 976e8998-9ad7-4d3f-8588-61e8cfc4fc66

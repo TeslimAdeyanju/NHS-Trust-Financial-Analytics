@@ -31,7 +31,8 @@
       }}],
       "valueAxis": [{ "properties": {
         "show": { "expr": { "Literal": { "Value": "true" } } },
-        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } },
+        "labelDisplayUnits": { "expr": { "Literal": { "Value": "1D" } } }
       }}],
       "title": [{ "properties": {
         "show": { "expr": { "Literal": { "Value": "true" } } },

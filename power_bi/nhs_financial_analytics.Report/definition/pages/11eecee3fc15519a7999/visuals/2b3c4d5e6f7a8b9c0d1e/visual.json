@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "2b3c4d5e6f7a8b9c0d1e",
   "position": {
-    "x": 20,
+    "x": 0,
     "y": 0,
     "z": 1,
-    "width": 900,
+    "width": 1600,
     "height": 70,
     "tabOrder": 1
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "NHS Trust Financial Analytics",
+                    "value": "   NHS Trust Financial Analytics",
                     "textStyle": {
                       "fontSize": "20px",
                       "fontWeight": "bold",
@@ -39,6 +39,17 @@
                 "horizontalTextAlignment": "left"
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+            "transparency": { "expr": { "Literal": { "Value": "0D" } } }
           }
         }
       ]

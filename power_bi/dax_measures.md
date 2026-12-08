@@ -1,6 +1,6 @@
 # DAX Measures — NHS Finance Analytics Dashboard
 
-All 56 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
+All 59 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
 never inside a fact table. Follow the naming conventions in `power_bi/CLAUDE.md`: Title Case, `%` suffix
 for percentages, `(£m)` suffix for millions, `(£000s)` suffix where values remain in thousands.
 
@@ -166,14 +166,14 @@ DIVIDE(
 -- ── Deficit counts ────────────────────────────────────────────────────────
 
 Deficit Trusts =
-COUNTROWS(
+CALCULATE(
+    DISTINCTCOUNT( fact_kpis[org_code] ),
     FILTER( fact_kpis, fact_kpis[operating_surplus_000s] < 0 )
 )
+-- Distinct trusts count, not org-year rows, so multi-year selections don't double-count a trust that was in deficit in more than one year.
 
 Surplus Trusts =
-COUNTROWS(
-    FILTER( fact_kpis, fact_kpis[operating_surplus_000s] >= 0 )
-)
+[Total Trusts] - [Deficit Trusts]
 
 Total Trusts =
 DISTINCTCOUNT( fact_kpis[org_code] )
@@ -338,6 +338,26 @@ RETURN
         "Red"
     )
 
+Operating Surplus Margin % =
+DIVIDE(
+    SUMX( fact_ie_summary, fact_ie_summary[operating_surplus_000s] ),
+    SUMX( fact_ie_summary, fact_ie_summary[total_income_000s] ),
+    BLANK()
+) * 100
+
+Operating Surplus RAG =
+-- Same thresholds as Surplus RAG, but based on Operating Surplus (before impairments/financing),
+-- so the Executive Summary surplus KPI card's colour matches the figure it actually displays
+VAR _margin = [Operating Surplus Margin %]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK( _margin ),    "Grey",
+        _margin >= 0,           "Green",
+        _margin >= -2,          "Amber",
+        "Red"
+    )
+
 Pay RAG =
 -- RAG based on acute sector benchmark (65% amber threshold)
 -- Adjust threshold via What-If parameter or sector slicer context for multi-sector use
@@ -365,6 +385,15 @@ SWITCH(
 Surplus RAG Colour =
 SWITCH(
     [Surplus RAG],
+    "Green", "#009639",
+    "Amber", "#FFB81C",
+    "Red",   "#DA291C",
+    "#E8EDEE"
+)
+
+Operating Surplus RAG Colour =
+SWITCH(
+    [Operating Surplus RAG],
     "Green", "#009639",
     "Amber", "#FFB81C",
     "Red",   "#DA291C",
