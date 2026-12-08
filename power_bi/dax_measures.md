@@ -1,6 +1,6 @@
 # DAX Measures — NHS Finance Analytics Dashboard
 
-All 55 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
+All 56 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
 never inside a fact table. Follow the naming conventions in `power_bi/CLAUDE.md`: Title Case, `%` suffix
 for percentages, `(£m)` suffix for millions, `(£000s)` suffix where values remain in thousands.
 
@@ -196,6 +196,10 @@ DIVIDE(
     1000,
     0
 )
+
+-- Used on the Workforce page KPI card, where a £bn figure reads better than £m at trust-wide scale
+Total Staff Cost (£bn) =
+DIVIDE( [Total Staff Cost (£m)], 1000, 0 )
 
 Avg Cost per WTE (£000s) =
 DIVIDE(
