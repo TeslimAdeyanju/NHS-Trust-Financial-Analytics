@@ -1,6 +1,6 @@
 # DAX Measures — NHS Finance Analytics Dashboard
 
-All 53 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
+All 55 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
 never inside a fact table. Follow the naming conventions in `power_bi/CLAUDE.md`: Title Case, `%` suffix
 for percentages, `(£m)` suffix for millions, `(£000s)` suffix where values remain in thousands.
 
@@ -396,6 +396,18 @@ AVERAGEX(
 -- EBITDA vs sector benchmark (for KPI variance visual)
 EBITDA vs Sector Benchmark pp =
 [EBITDA Margin %] - [Sector Benchmark EBITDA %]
+
+-- Sector average pay % of income — same pre-aggregated pattern, using avg_pay_pct_income
+-- Used on the Expenditure Detail page table (trust pay % vs its sector benchmark)
+Sector Benchmark Pay % =
+AVERAGEX(
+    VALUES( fact_sector_benchmarks[sector] ),
+    CALCULATE( AVERAGE( fact_sector_benchmarks[avg_pay_pct_income] ) )
+)
+
+-- Pay % vs sector benchmark (pp variance, for the same table)
+Pay % vs Sector Benchmark pp =
+[Pay % of Income] - [Sector Benchmark Pay %]
 ```
 
 ---

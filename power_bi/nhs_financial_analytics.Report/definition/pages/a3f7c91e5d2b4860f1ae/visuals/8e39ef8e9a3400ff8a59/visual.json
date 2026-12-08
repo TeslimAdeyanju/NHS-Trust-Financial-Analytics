@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "8e39ef8e9a3400ff8a59",
+  "position": { "x": 800, "y": 475, "z": 1000, "width": 790, "height": 410, "tabOrder": 1003 },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_trust" } }, "Property": "organisation_name" } },
+              "queryRef": "dim_trust.organisation_name",
+              "nativeQueryRef": "organisation_name",
+              "active": true
+            },
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_trust" } }, "Property": "sector" } },
+              "queryRef": "dim_trust.sector",
+              "nativeQueryRef": "sector"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Pay % of Income" } },
+              "queryRef": "_Measures.Pay % of Income",
+              "nativeQueryRef": "Pay % of Income"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Sector Benchmark Pay %" } },
+              "queryRef": "_Measures.Sector Benchmark Pay %",
+              "nativeQueryRef": "Sector Benchmark Pay %"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Pay % vs Sector Benchmark pp" } },
+              "queryRef": "_Measures.Pay % vs Sector Benchmark pp",
+              "nativeQueryRef": "Pay % vs Sector Benchmark pp"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [{ "properties": {
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+        "backColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } }
+      }}],
+      "grid": [{ "properties": { "gridVertical": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "title": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'Pay % of Income by Trust vs Sector Benchmark'" } } },
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
+      }}]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }]
+    }
+  }
+}

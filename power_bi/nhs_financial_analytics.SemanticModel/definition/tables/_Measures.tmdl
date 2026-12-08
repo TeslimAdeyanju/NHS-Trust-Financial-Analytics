@@ -202,6 +202,14 @@ table _Measures
 		formatString: 0.0\ pp;-0.0\ pp;0.0\ pp
 		lineageTag: c572d03f-cfee-4210-9d80-5468d71b5591
 
+	measure 'Sector Benchmark Pay %' = AVERAGEX(VALUES(fact_sector_benchmarks[sector]), CALCULATE(AVERAGE(fact_sector_benchmarks[avg_pay_pct_income])))
+		formatString: 0.0\%;-0.0\%;0.0\%
+		lineageTag: fe74a415-a1c3-4942-a841-8af165b0e9db
+
+	measure 'Pay % vs Sector Benchmark pp' = [Pay % of Income] - [Sector Benchmark Pay %]
+		formatString: 0.0\ pp;-0.0\ pp;0.0\ pp
+		lineageTag: 873592e3-d526-4086-b786-990146077a90
+
 	column 'Measure Placeholder'
 		lineageTag: fe223266-9d5f-4019-ac70-2624aa0990e8
 		isNameInferred
