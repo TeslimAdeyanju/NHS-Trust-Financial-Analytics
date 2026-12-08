@@ -135,7 +135,7 @@ table fact_cash_flow
 		queryGroup: stagging_data
 		source =
 				let
-				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\fact_cash_flow.csv"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics_repo\power_bi\data\fact_cash_flow.csv"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org_code", type text}, {"organisation_name", type text}, {"sector", type text}, {"region", type text}, {"trust_type", type text}, {"financial_year", type text}, {"operating_cash_flow_000s", type number}, {"investing_cash_flow_000s", type number}, {"financing_cash_flow_000s", type number}, {"net_cash_change_000s", type number}, {"opening_cash_restated_000s", type number}, {"closing_cash_000s", type number}, {"absorption_cash_transfer_000s", type number}, {"authorisation_cash_transfer_000s", type number}, {"new_ft_opening_cash_000s", type number}}, "en-GB")
 				in

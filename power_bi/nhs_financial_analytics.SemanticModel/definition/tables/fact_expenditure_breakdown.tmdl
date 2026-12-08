@@ -108,7 +108,7 @@ table fact_expenditure_breakdown
 		queryGroup: stagging_data
 		source =
 				let
-				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\fact_expenditure_breakdown.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics_repo\power_bi\data\fact_expenditure_breakdown.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org_code", type text}, {"organisation_name", type text}, {"sector", type text}, {"region", type text}, {"trust_type", type text}, {"financial_year", type text}, {"pay_000s", type number}, {"non_pay_000s", type number}, {"depreciation_amort_000s", type number}, {"drugs_cost_000s", type number}, {"staff_cost_000s", type number}, {"total_expenditure_000s", type number}})
 				in

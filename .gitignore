@@ -35,3 +35,6 @@ build/
 # Power BI local-only cache (PBIP format)
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Power BI project's CSV import source — re-exported from data/processed/, not source controlled
+power_bi/data/
