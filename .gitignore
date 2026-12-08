@@ -31,3 +31,7 @@ build/
 
 # Claude settings (local only)
 .claude/
+
+# Power BI local-only cache (PBIP format)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

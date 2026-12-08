@@ -1,0 +1,83 @@
+table dim_trust
+	lineageTag: ea4c0bce-8356-47e9-904b-04e62c303a97
+
+	column org_code
+		dataType: string
+		lineageTag: 82977fdc-7580-4e75-a5c5-adeef8e7fb54
+		summarizeBy: none
+		sourceColumn: org_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisation_name
+		dataType: string
+		lineageTag: 5a73dad7-7f94-4793-a119-6ef277afd56a
+		summarizeBy: none
+		sourceColumn: organisation_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column trust_type
+		dataType: string
+		lineageTag: efd1ba96-5dbc-4bb3-afb7-4c11fc387869
+		summarizeBy: none
+		sourceColumn: trust_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 2ada3940-455f-43c2-a5e1-042b94a47324
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 82d57c67-0d09-4a5b-a337-fc69b1f858c7
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_foundation
+		dataType: int64
+		formatString: 0
+		lineageTag: 515c71d0-3973-4781-87e3-2012bc895860
+		summarizeBy: sum
+		sourceColumn: is_foundation
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_year_seen
+		dataType: string
+		lineageTag: b30e6f32-9987-440e-abaf-fe21684a8753
+		summarizeBy: none
+		sourceColumn: first_year_seen
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_year_seen
+		dataType: string
+		lineageTag: d5f57add-a430-4155-a532-4d6e91f42f5a
+		summarizeBy: none
+		sourceColumn: last_year_seen
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_trust = m
+		mode: import
+		queryGroup: stagging_data
+		source =
+				let
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\dim_trust.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org_code", type text}, {"organisation_name", type text}, {"trust_type", type text}, {"sector", type text}, {"region", type text}, {"is_foundation", Int64.Type}, {"first_year_seen", type text}, {"last_year_seen", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

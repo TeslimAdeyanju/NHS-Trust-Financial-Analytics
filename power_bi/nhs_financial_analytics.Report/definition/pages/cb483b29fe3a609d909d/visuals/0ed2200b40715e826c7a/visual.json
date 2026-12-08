@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "0ed2200b40715e826c7a",
+  "position": { "x": 800, "y": 475, "z": 1000, "width": 790, "height": 410, "tabOrder": 1003 },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_trust" } }, "Property": "organisation_name" } },
+            "queryRef": "dim_trust.organisation_name",
+            "nativeQueryRef": "organisation_name",
+            "active": true
+          }]
+        },
+        "Y": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Total Income (£m)" } },
+            "queryRef": "_Measures.Total Income (£m)",
+            "nativeQueryRef": "Total Income (£m)"
+          }]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [{ "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } } } }],
+      "categoryAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "valueAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "title": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'Trusts by Income (apply Top 10 filter)'" } } },
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
+      }}]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }]
+    }
+  }
+}

@@ -1,0 +1,425 @@
+table fact_balance_sheet
+	lineageTag: 1c737929-bb0b-4951-9a58-b406fc9f76d0
+
+	column org_code
+		dataType: string
+		lineageTag: dc55d379-2ccb-42b7-9fcf-6326704cc4c6
+		summarizeBy: none
+		sourceColumn: org_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisation_name
+		dataType: string
+		lineageTag: 21614db8-470e-4520-9492-5d0689801206
+		summarizeBy: none
+		sourceColumn: organisation_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 36fd14ce-e612-410b-be7d-f952ffad5f0e
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 4944b65d-f837-4a71-9a7c-435900904b32
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column trust_type
+		dataType: string
+		lineageTag: dba0714e-dd2f-4efa-8014-4dd450cf1bcd
+		summarizeBy: none
+		sourceColumn: trust_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: 7b9b2c40-3016-45eb-908c-f4a4873fd9d1
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column intangible_assets_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 00070b8e-426a-41ca-88c7-bff9968e7aef
+		summarizeBy: sum
+		sourceColumn: intangible_assets_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_plant_equipment_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1ad8b0d4-a217-43ab-af88-7516688279e1
+		summarizeBy: sum
+		sourceColumn: property_plant_equipment_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column right_of_use_assets_000s
+		dataType: string
+		lineageTag: d9923513-53aa-4aee-9278-10883343e5d2
+		summarizeBy: none
+		sourceColumn: right_of_use_assets_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column investment_property_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cf46b510-60a5-4394-86aa-cfb54dcab1e8
+		summarizeBy: sum
+		sourceColumn: investment_property_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column investments_jv_associates_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 94c50444-a3b5-472c-bf90-abbc0d144125
+		summarizeBy: sum
+		sourceColumn: investments_jv_associates_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_investments_nca_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 64561754-0c7a-421d-8b5b-dee09aa0c7ba
+		summarizeBy: sum
+		sourceColumn: other_investments_nca_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column receivables_nca_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 87695cc8-3631-4eda-8899-f6372886bba1
+		summarizeBy: sum
+		sourceColumn: receivables_nca_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_assets_nca_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d625a0ca-cb34-484d-9038-f719d749ea84
+		summarizeBy: sum
+		sourceColumn: other_assets_nca_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_non_current_assets_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 48d64bb1-5270-4b78-acd6-9886621e411f
+		summarizeBy: sum
+		sourceColumn: total_non_current_assets_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column inventories_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7cf2d78f-a5a2-462d-93b4-dcb3d7b6b4ba
+		summarizeBy: sum
+		sourceColumn: inventories_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column receivables_ca_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 40e7d41f-9fd3-4f96-ad32-6f4c13fa0e38
+		summarizeBy: sum
+		sourceColumn: receivables_ca_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_investments_ca_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4e620fed-b416-46c8-b0b0-8e3d5f42d12f
+		summarizeBy: sum
+		sourceColumn: other_investments_ca_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_assets_ca_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f1d97380-3933-4757-ae6a-6d08049079dc
+		summarizeBy: sum
+		sourceColumn: other_assets_ca_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column assets_held_for_sale_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e5bc5242-cf6e-491b-b1f2-53f0fa7e728b
+		summarizeBy: sum
+		sourceColumn: assets_held_for_sale_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column cash_and_cash_equivalents_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 138708f9-611f-417f-9815-8a61d88e2785
+		summarizeBy: sum
+		sourceColumn: cash_and_cash_equivalents_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_current_assets_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 81582af3-0179-40c2-a813-bcf6fa44579d
+		summarizeBy: sum
+		sourceColumn: total_current_assets_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column payables_cl_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c4ae0e78-b3d6-4a9e-a2bb-9759e055e9ad
+		summarizeBy: sum
+		sourceColumn: payables_cl_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column borrowings_cl_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3f342fd8-8a3b-4de4-9486-ccef0792e8ae
+		summarizeBy: sum
+		sourceColumn: borrowings_cl_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_financial_liabilities_cl_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3ad87a5b-263a-4cfd-95f5-33c167cfe4d8
+		summarizeBy: sum
+		sourceColumn: other_financial_liabilities_cl_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column provisions_cl_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 537d8a85-805c-43df-a921-7ce7c6a2f2a7
+		summarizeBy: sum
+		sourceColumn: provisions_cl_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_liabilities_cl_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d5fe23b7-68cf-4dff-828f-06184a879110
+		summarizeBy: sum
+		sourceColumn: other_liabilities_cl_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column liabilities_disposal_groups_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8a20a352-de98-4423-94d4-86bdeb6d36e4
+		summarizeBy: sum
+		sourceColumn: liabilities_disposal_groups_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_current_liabilities_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a1e00f47-d97b-4534-b98f-68a3e85ef1a1
+		summarizeBy: sum
+		sourceColumn: total_current_liabilities_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_assets_less_current_liabilities_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fa2d0f64-2248-43dd-8776-2d74b005bd85
+		summarizeBy: sum
+		sourceColumn: total_assets_less_current_liabilities_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column payables_ncl_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c065569e-60db-4ef0-a1d0-2c077c252e79
+		summarizeBy: sum
+		sourceColumn: payables_ncl_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column borrowings_ncl_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 02890327-00f3-467d-b59d-fc58508dd737
+		summarizeBy: sum
+		sourceColumn: borrowings_ncl_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_financial_liabilities_ncl_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a3a11186-de1e-4049-adb5-fd0ecbe2d4e8
+		summarizeBy: sum
+		sourceColumn: other_financial_liabilities_ncl_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column provisions_ncl_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b82fb131-f3ce-420b-8c95-8660bf2af467
+		summarizeBy: sum
+		sourceColumn: provisions_ncl_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_liabilities_ncl_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 973ad448-ed88-485b-9a43-40cc9d19757d
+		summarizeBy: sum
+		sourceColumn: other_liabilities_ncl_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_non_current_liabilities_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b52b1d4b-2bd2-4287-aa1e-92e222342a15
+		summarizeBy: sum
+		sourceColumn: total_non_current_liabilities_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_assets_employed_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f10e0da0-a3ed-4269-9aa3-af43ac7a986f
+		summarizeBy: sum
+		sourceColumn: total_assets_employed_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column public_dividend_capital_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d77f2779-18fd-4600-a472-cfaf1ae44f38
+		summarizeBy: sum
+		sourceColumn: public_dividend_capital_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column revaluation_reserve_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 58efc4ff-13f7-494f-9d5e-6d460030f08f
+		summarizeBy: sum
+		sourceColumn: revaluation_reserve_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column fv_through_oci_reserve_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e0fb1f17-ed7b-4fef-b16f-65e0deab262c
+		summarizeBy: sum
+		sourceColumn: fv_through_oci_reserve_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_reserves_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7141a796-f39a-40cf-8c9b-5c334f2921c9
+		summarizeBy: sum
+		sourceColumn: other_reserves_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column merger_reserve_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e285245e-c0d8-4a93-90a1-0d3485712843
+		summarizeBy: sum
+		sourceColumn: merger_reserve_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column income_expenditure_reserve_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 34116543-c5b1-4656-a4c6-ed946ab52303
+		summarizeBy: sum
+		sourceColumn: income_expenditure_reserve_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column non_controlling_interest_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5a04d144-2f24-4fd3-8cb3-769a39165fd9
+		summarizeBy: sum
+		sourceColumn: non_controlling_interest_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column charitable_fund_reserves_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 11700a46-4925-4507-ae31-690ff00ccb64
+		summarizeBy: sum
+		sourceColumn: charitable_fund_reserves_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_equity_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 76ab8972-8654-464f-98c3-593c7b62b25d
+		summarizeBy: sum
+		sourceColumn: total_equity_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_balance_sheet = m
+		mode: import
+		queryGroup: stagging_data
+		source =
+				let
+				  Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\fact_balance_sheet.csv"), [Delimiter = ",", Columns = 46, Encoding = 65001, QuoteStyle=QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"org_code", type text}, {"organisation_name", type text}, {"sector", type text}, {"region", type text}, {"trust_type", type text}, {"financial_year", type text}, {"intangible_assets_000s", type number}, {"property_plant_equipment_000s", type number}, {"right_of_use_assets_000s", type text}, {"investment_property_000s", type number}, {"investments_jv_associates_000s", type number}, {"other_investments_nca_000s", type number}, {"receivables_nca_000s", type number}, {"other_assets_nca_000s", type number}, {"total_non_current_assets_000s", type number}, {"inventories_000s", type number}, {"receivables_ca_000s", type number}, {"other_investments_ca_000s", type number}, {"other_assets_ca_000s", type number}, {"assets_held_for_sale_000s", type number}, {"cash_and_cash_equivalents_000s", type number}, {"total_current_assets_000s", type number}, {"payables_cl_000s", type number}, {"borrowings_cl_000s", type number}, {"other_financial_liabilities_cl_000s", type number}, {"provisions_cl_000s", type number}, {"other_liabilities_cl_000s", type number}, {"liabilities_disposal_groups_000s", type number}, {"total_current_liabilities_000s", type number}, {"total_assets_less_current_liabilities_000s", type number}, {"payables_ncl_000s", type number}, {"borrowings_ncl_000s", type number}, {"other_financial_liabilities_ncl_000s", type number}, {"provisions_ncl_000s", type number}, {"other_liabilities_ncl_000s", type number}, {"total_non_current_liabilities_000s", type number}, {"total_assets_employed_000s", type number}, {"public_dividend_capital_000s", type number}, {"revaluation_reserve_000s", type number}, {"fv_through_oci_reserve_000s", type number}, {"other_reserves_000s", type number}, {"merger_reserve_000s", type number}, {"income_expenditure_reserve_000s", type number}, {"non_controlling_interest_000s", type number}, {"charitable_fund_reserves_000s", type number}, {"total_equity_000s", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

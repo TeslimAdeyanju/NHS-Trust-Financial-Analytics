@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "cb483b29fe3a609d909d",
+  "displayName": "Income & Expenditure",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [{
+      "properties": {
+        "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#F3F2F1'" } } } } },
+        "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+      }
+    }]
+  }
+}

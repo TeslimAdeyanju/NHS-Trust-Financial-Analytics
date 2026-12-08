@@ -1,0 +1,91 @@
+table fact_expenditure_detail
+	lineageTag: e020d243-58c5-45f4-b40e-688cdbb4e5f7
+
+	column org_code
+		dataType: string
+		lineageTag: 7c400dbd-9f05-40e1-8ca5-001c3073b21d
+		summarizeBy: none
+		sourceColumn: org_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisation_name
+		dataType: string
+		lineageTag: 5d2c7248-d883-40ea-aa29-f9588bf2017e
+		summarizeBy: none
+		sourceColumn: organisation_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 48d8ac8b-6aa1-4a8e-b92f-5d16e20f9447
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column trust_type
+		dataType: string
+		lineageTag: de743fdc-3ff4-4fe0-b2a0-4e45d8b1e27b
+		summarizeBy: none
+		sourceColumn: trust_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: f18a6b36-e313-4732-a0e8-bbbadbe0e28a
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_code
+		dataType: string
+		lineageTag: 692cabb0-326b-443b-b79c-9940432068a4
+		summarizeBy: none
+		sourceColumn: sub_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_item
+		dataType: string
+		lineageTag: 029604bf-bc40-4857-b951-5d3c2ffdb011
+		summarizeBy: none
+		sourceColumn: line_item
+
+		annotation SummarizationSetBy = Automatic
+
+	column analytics_category
+		dataType: string
+		lineageTag: e9f7b155-4949-45c8-95b3-4c369bbec9d4
+		summarizeBy: none
+		sourceColumn: analytics_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 79b5b16f-430e-4e14-b2f8-68d6d16d6990
+		summarizeBy: sum
+		sourceColumn: amount_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_expenditure_detail = m
+		mode: import
+		queryGroup: stagging_data
+		source =
+				let
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\fact_expenditure_detail.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org_code", type text}, {"organisation_name", type text}, {"sector", type text}, {"trust_type", type text}, {"financial_year", type text}, {"sub_code", type text}, {"line_item", type text}, {"analytics_category", type text}, {"amount_000s", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

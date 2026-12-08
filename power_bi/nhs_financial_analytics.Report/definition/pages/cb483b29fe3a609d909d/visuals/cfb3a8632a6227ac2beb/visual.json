@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "cfb3a8632a6227ac2beb",
+  "position": { "x": 800, "y": 85, "z": 1000, "width": 790, "height": 380, "tabOrder": 1001 },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_trust" } }, "Property": "organisation_name" } },
+              "queryRef": "dim_trust.organisation_name",
+              "nativeQueryRef": "organisation_name",
+              "active": true
+            },
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_financial_year" } }, "Property": "financial_year" } },
+              "queryRef": "dim_financial_year.financial_year",
+              "nativeQueryRef": "financial_year"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Total Income (£m)" } },
+              "queryRef": "_Measures.Total Income (£m)",
+              "nativeQueryRef": "Total Income (£m)"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Total Expenditure (£m)" } },
+              "queryRef": "_Measures.Total Expenditure (£m)",
+              "nativeQueryRef": "Total Expenditure (£m)"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Net Surplus (£m)" } },
+              "queryRef": "_Measures.Net Surplus (£m)",
+              "nativeQueryRef": "Net Surplus (£m)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [{ "properties": {
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+        "backColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } }
+      }}],
+      "grid": [{ "properties": { "gridVertical": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "title": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'Trust / Year Income, Expenditure, Surplus'" } } },
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
+      }}]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }]
+    }
+  }
+}

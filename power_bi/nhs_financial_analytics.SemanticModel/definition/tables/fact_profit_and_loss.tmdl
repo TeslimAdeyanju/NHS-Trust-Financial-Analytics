@@ -1,0 +1,309 @@
+table fact_profit_and_loss
+	lineageTag: 748f4646-4d7e-4f2e-9dc7-c16f22253ed4
+
+	column org_code
+		dataType: string
+		lineageTag: bfe0605d-f657-402d-8844-4ac5fdc5a55a
+		summarizeBy: none
+		sourceColumn: org_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisation_name
+		dataType: string
+		lineageTag: 93a65ce8-7c3d-48b7-bd2e-9b0daa4ef2b1
+		summarizeBy: none
+		sourceColumn: organisation_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 1a5c46d3-fd8e-489a-bc6a-0b7467bf58d7
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 1c7f08c0-dc46-46df-9f04-d91ddbd22996
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column trust_type
+		dataType: string
+		lineageTag: ed007490-e6f5-44f3-9f10-8860d61f22d6
+		summarizeBy: none
+		sourceColumn: trust_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: 8dbf1e2c-e9a2-431c-89ca-674088b07779
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_care_income_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 07c41596-f81a-4a90-adaa-fddb64ecfa13
+		summarizeBy: sum
+		sourceColumn: patient_care_income_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_operating_income_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b90c5480-cac6-472e-b090-333d1fff24f3
+		summarizeBy: sum
+		sourceColumn: other_operating_income_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_expenses_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c2b65fe9-b480-4cc5-a33b-c2b5b1543289
+		summarizeBy: sum
+		sourceColumn: operating_expenses_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_surplus_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 86b72985-2f19-496e-8a51-d587565a68fd
+		summarizeBy: sum
+		sourceColumn: operating_surplus_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column finance_income_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 417c0a8f-a56f-485d-a60c-a2e946b91cc2
+		summarizeBy: sum
+		sourceColumn: finance_income_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column finance_expense_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ec1a988e-3753-41f0-86c0-3235de64b009
+		summarizeBy: sum
+		sourceColumn: finance_expense_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column pdc_dividend_expense_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 59ba200e-a941-46dd-b0df-a9ea5a99128e
+		summarizeBy: sum
+		sourceColumn: pdc_dividend_expense_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_finance_costs_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bc6f4462-15d5-4119-a271-286629bf3c49
+		summarizeBy: sum
+		sourceColumn: net_finance_costs_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_gains_losses_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6462c18a-9f54-4731-843c-cc0f7b03cb9d
+		summarizeBy: sum
+		sourceColumn: other_gains_losses_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_associates_jv_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 444c9595-aba7-4513-a18a-a61d8fb9b3c5
+		summarizeBy: sum
+		sourceColumn: share_of_associates_jv_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column gains_losses_transfers_absorption_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 66074474-6064-4c97-88e7-5df76da4b784
+		summarizeBy: sum
+		sourceColumn: gains_losses_transfers_absorption_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column corporation_tax_expense_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bfbae60a-6f3a-4885-a555-aac7f608ead7
+		summarizeBy: sum
+		sourceColumn: corporation_tax_expense_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column surplus_continuing_operations_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 933ba9c2-c500-497a-9890-83f1ea291850
+		summarizeBy: sum
+		sourceColumn: surplus_continuing_operations_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column surplus_discontinued_operations_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6b29f20a-f370-4371-a37a-cb3c333b39d6
+		summarizeBy: sum
+		sourceColumn: surplus_discontinued_operations_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column surplus_for_year_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 007d5fe6-dcd0-4ca7-a5fe-2aab06c1dc23
+		summarizeBy: sum
+		sourceColumn: surplus_for_year_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_impairments_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a57d8002-47a8-4ecb-bcb8-60425cfad833
+		summarizeBy: sum
+		sourceColumn: oci_impairments_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_revaluations_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4608c0b4-2e7f-4af9-91ba-0f48dbc82a3a
+		summarizeBy: sum
+		sourceColumn: oci_revaluations_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_share_ci_associates_jv_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7b2c3888-1447-4845-86f4-f0e4978355f8
+		summarizeBy: sum
+		sourceColumn: oci_share_ci_associates_jv_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_fv_gains_equity_instruments_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5058e5c6-a07f-4d33-9fdc-f897f8b8fe8d
+		summarizeBy: sum
+		sourceColumn: oci_fv_gains_equity_instruments_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_other_gains_losses_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 88fb4b6f-4389-4f8a-a0e3-447925107127
+		summarizeBy: sum
+		sourceColumn: oci_other_gains_losses_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_pension_remeasurement_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5c1ba68e-4979-4798-a7e7-c94f44ee019e
+		summarizeBy: sum
+		sourceColumn: oci_pension_remeasurement_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_gain_loss_transfers_absorption_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6c675869-143f-461c-b224-c8071031143e
+		summarizeBy: sum
+		sourceColumn: oci_gain_loss_transfers_absorption_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_other_reserve_movements_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b3693ef9-7fcd-4849-8765-b54ba44556ea
+		summarizeBy: sum
+		sourceColumn: oci_other_reserve_movements_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_fv_gains_financial_assets_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 020899e2-695c-41d9-ba2a-5d89e15e3174
+		summarizeBy: sum
+		sourceColumn: oci_fv_gains_financial_assets_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_recycling_gains_disposal_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cefa7d0c-5e27-408d-9845-d7222f59b2b7
+		summarizeBy: sum
+		sourceColumn: oci_recycling_gains_disposal_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column oci_foreign_exchange_gains_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2cb80041-cb44-42af-afda-6710acb60543
+		summarizeBy: sum
+		sourceColumn: oci_foreign_exchange_gains_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_comprehensive_income_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9d53d776-63ff-417a-bffb-5c3438ebb61f
+		summarizeBy: sum
+		sourceColumn: total_comprehensive_income_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_profit_and_loss = m
+		mode: import
+		queryGroup: stagging_data
+		source =
+				let
+				  Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\fact_profit_and_loss.csv"), [Delimiter = ",", Columns = 33, Encoding = 65001, QuoteStyle=QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"org_code", type text}, {"organisation_name", type text}, {"sector", type text}, {"region", type text}, {"trust_type", type text}, {"financial_year", type text}, {"patient_care_income_000s", type number}, {"other_operating_income_000s", type number}, {"operating_expenses_000s", type number}, {"operating_surplus_000s", type number}, {"finance_income_000s", type number}, {"finance_expense_000s", type number}, {"pdc_dividend_expense_000s", type number}, {"net_finance_costs_000s", type number}, {"other_gains_losses_000s", type number}, {"share_of_associates_jv_000s", type number}, {"gains_losses_transfers_absorption_000s", type number}, {"corporation_tax_expense_000s", type number}, {"surplus_continuing_operations_000s", type number}, {"surplus_discontinued_operations_000s", type number}, {"surplus_for_year_000s", type number}, {"oci_impairments_000s", type number}, {"oci_revaluations_000s", type number}, {"oci_share_ci_associates_jv_000s", type number}, {"oci_fv_gains_equity_instruments_000s", type number}, {"oci_other_gains_losses_000s", type number}, {"oci_pension_remeasurement_000s", type number}, {"oci_gain_loss_transfers_absorption_000s", type number}, {"oci_other_reserve_movements_000s", type number}, {"oci_fv_gains_financial_assets_000s", type number}, {"oci_recycling_gains_disposal_000s", type number}, {"oci_foreign_exchange_gains_000s", type number}, {"total_comprehensive_income_000s", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

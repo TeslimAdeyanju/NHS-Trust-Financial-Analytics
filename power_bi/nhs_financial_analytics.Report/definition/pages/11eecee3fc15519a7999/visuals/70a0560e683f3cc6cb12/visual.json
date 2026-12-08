@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "70a0560e683f3cc6cb12",
+  "position": { "x": 10, "y": 165, "z": 1000, "width": 380, "height": 130, "tabOrder": 1004 },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Total Income (£m)" } },
+            "queryRef": "_Measures.Total Income (£m)",
+            "nativeQueryRef": "Total Income (£m)"
+          }]
+        }
+      }
+    },
+    "objects": {
+      "value": [{ "properties": { "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } } } }]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }],
+      "dropShadow": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "shadowBlur": { "expr": { "Literal": { "Value": "8D" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#000000'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "88D" } } }
+        }
+      }]
+    }
+  }
+}

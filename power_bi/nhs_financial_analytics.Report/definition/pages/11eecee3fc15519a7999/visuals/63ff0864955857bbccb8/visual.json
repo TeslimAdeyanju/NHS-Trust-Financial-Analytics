@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "63ff0864955857bbccb8",
+  "position": { "x": 800, "y": 310, "z": 1000, "width": 390, "height": 320, "tabOrder": 1009 },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Surplus Trusts" } },
+              "queryRef": "_Measures.Surplus Trusts",
+              "nativeQueryRef": "Surplus Trusts"
+            },
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Deficit Trusts" } },
+              "queryRef": "_Measures.Deficit Trusts",
+              "nativeQueryRef": "Deficit Trusts"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "legend": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "position": { "expr": { "Literal": { "Value": "'Right'" } } }
+      }}],
+      "dataPoint": [
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#009639'" } } } } } },
+          "selector": { "metadata": "_Measures.Surplus Trusts" }
+        },
+        {
+          "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#DA291C'" } } } } } },
+          "selector": { "metadata": "_Measures.Deficit Trusts" }
+        }
+      ],
+      "title": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'Surplus vs Deficit Trusts'" } } },
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
+      }}]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }]
+    }
+  }
+}

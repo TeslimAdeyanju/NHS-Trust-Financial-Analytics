@@ -1,0 +1,65 @@
+table dim_financial_year
+	lineageTag: b5b0feb0-2810-404f-bdcd-fc8046b0fa16
+
+	column financial_year
+		dataType: string
+		lineageTag: 8244943f-fc18-4151-9765-5bf6a620ca85
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f3d2eb04-96f1-4b5b-9e12-3a70fb04ca11
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dda113da-49ea-4b12-b59c-b1632cf57f8f
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_label_short
+		dataType: string
+		lineageTag: 25c47914-2b94-4019-af3b-ec15fdfb932b
+		summarizeBy: none
+		sourceColumn: year_label_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_complete
+		dataType: int64
+		formatString: 0
+		lineageTag: e3871da4-03ab-47c9-bd40-1565b1c73a16
+		summarizeBy: sum
+		sourceColumn: is_complete
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_financial_year = m
+		mode: import
+		queryGroup: stagging_data
+		source =
+				let
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\dim_financial_year.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"financial_year", type text}, {"start_date", type date}, {"end_date", type date}, {"year_label_short", type text}, {"is_complete", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

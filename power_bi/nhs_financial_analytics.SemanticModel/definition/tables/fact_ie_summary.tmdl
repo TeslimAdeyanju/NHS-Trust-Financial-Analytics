@@ -1,0 +1,120 @@
+table fact_ie_summary
+	lineageTag: 504a9bd0-1085-4f80-855f-67e2915f002a
+
+	column org_code
+		dataType: string
+		lineageTag: 9b9a623c-be45-4be9-a393-a34c738879b6
+		summarizeBy: none
+		sourceColumn: org_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisation_name
+		dataType: string
+		lineageTag: e95d5349-450e-44a1-b469-f3087e73bb30
+		summarizeBy: none
+		sourceColumn: organisation_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: f130acd2-707c-44ac-a4b6-e06c95fe5228
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 26e6546b-88ac-4e1e-921e-720d2bf9f3f4
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column trust_type
+		dataType: string
+		lineageTag: 3c8c3334-bcee-48fc-9c2b-094214930946
+		summarizeBy: none
+		sourceColumn: trust_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: 18f8b928-ad75-4a1a-9077-56465a835d21
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_care_income_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 37e707ff-ca9f-4ffd-91c7-014c0c7e4798
+		summarizeBy: sum
+		sourceColumn: patient_care_income_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_income_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dea45498-d86f-4fd8-baca-a2e68903a9fa
+		summarizeBy: sum
+		sourceColumn: other_income_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_income_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0d906050-d932-4bf8-9955-90485bd31fa1
+		summarizeBy: sum
+		sourceColumn: total_income_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_expenditure_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eadf0eed-d7de-4f8c-9fc8-54267c4b9913
+		summarizeBy: sum
+		sourceColumn: total_expenditure_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_surplus_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c0435811-5152-4d02-ba75-bf341dcd4097
+		summarizeBy: sum
+		sourceColumn: operating_surplus_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_surplus_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 153cf5cf-456b-49ff-90f7-97df7e46b5d7
+		summarizeBy: sum
+		sourceColumn: net_surplus_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_ie_summary = m
+		mode: import
+		queryGroup: stagging_data
+		source =
+				let
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\fact_ie_summary.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org_code", type text}, {"organisation_name", type text}, {"sector", type text}, {"region", type text}, {"trust_type", type text}, {"financial_year", type text}, {"patient_care_income_000s", type number}, {"other_income_000s", type number}, {"total_income_000s", type number}, {"total_expenditure_000s", type number}, {"operating_surplus_000s", type number}, {"net_surplus_000s", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

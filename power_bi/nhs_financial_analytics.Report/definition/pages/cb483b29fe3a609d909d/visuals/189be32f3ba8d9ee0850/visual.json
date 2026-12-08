@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "189be32f3ba8d9ee0850",
+  "position": { "x": 10, "y": 85, "z": 1000, "width": 780, "height": 380, "tabOrder": 1000 },
+  "visual": {
+    "visualType": "waterfallChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_financial_year" } }, "Property": "financial_year" } },
+            "queryRef": "dim_financial_year.financial_year",
+            "nativeQueryRef": "financial_year",
+            "active": true
+          }]
+        },
+        "Y": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Net Surplus (£m)" } },
+            "queryRef": "_Measures.Net Surplus (£m)",
+            "nativeQueryRef": "Net Surplus (£m)"
+          }]
+        }
+      }
+    },
+    "objects": {
+      "sentimentColors": [{
+        "properties": {
+          "increaseFill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#009639'" } } } } },
+          "decreaseFill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#DA291C'" } } } } },
+          "totalFill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } }
+        }
+      }],
+      "categoryAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "valueAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "title": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'Net Surplus Bridge by Year'" } } },
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
+      }}]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }]
+    }
+  }
+}

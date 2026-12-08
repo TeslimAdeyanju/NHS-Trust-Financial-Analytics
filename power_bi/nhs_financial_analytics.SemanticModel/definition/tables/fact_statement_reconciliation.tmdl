@@ -1,0 +1,130 @@
+table fact_statement_reconciliation
+	lineageTag: bd67f370-a425-4598-92b6-1695adf8b74d
+
+	column org_code
+		dataType: string
+		lineageTag: d26d6dda-63ef-4a0d-95d0-d57f151c949e
+		summarizeBy: none
+		sourceColumn: org_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisation_name
+		dataType: string
+		lineageTag: 093647de-7453-4983-9ed8-33f6801c6ed4
+		summarizeBy: none
+		sourceColumn: organisation_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: e602b22a-030b-4325-83fe-fd011764c777
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: f8b14182-bb58-46e6-8e5f-186cece749a2
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: fd60cd6c-e073-442d-9159-f0eea1c6e7b8
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_soci
+		dataType: int64
+		formatString: 0
+		lineageTag: 845ec499-d764-49e8-948d-db3ae4c9849f
+		summarizeBy: sum
+		sourceColumn: has_soci
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_sofp
+		dataType: int64
+		formatString: 0
+		lineageTag: 41448604-96d5-4ba0-a6d2-944be1b21973
+		summarizeBy: sum
+		sourceColumn: has_sofp
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_socf
+		dataType: int64
+		formatString: 0
+		lineageTag: 603c0496-9008-4c2c-a92b-4bfa0153eac8
+		summarizeBy: sum
+		sourceColumn: has_socf
+
+		annotation SummarizationSetBy = Automatic
+
+	column soci_operating_residual_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c040c6a0-8f29-4b2d-b0b8-88f64f0c2f0d
+		summarizeBy: sum
+		sourceColumn: soci_operating_residual_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column sofp_equity_residual_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f284396a-254e-4dcb-b547-27edfdbf4113
+		summarizeBy: sum
+		sourceColumn: sofp_equity_residual_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column socf_cash_movement_residual_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 23573e28-d50f-406e-9e4c-df02e04b900d
+		summarizeBy: sum
+		sourceColumn: socf_cash_movement_residual_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column cash_overdrafts_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fdff5ec8-c4c2-429e-bc66-6a5fe1857aff
+		summarizeBy: sum
+		sourceColumn: cash_overdrafts_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column cash_cross_statement_residual_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b5a4b718-06a2-4c52-a2fb-8e494ba51688
+		summarizeBy: sum
+		sourceColumn: cash_cross_statement_residual_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_statement_reconciliation = m
+		mode: import
+		queryGroup: stagging_data
+		source =
+				let
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\fact_statement_reconciliation.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org_code", type text}, {"organisation_name", type text}, {"sector", type text}, {"region", type text}, {"financial_year", type text}, {"has_soci", Int64.Type}, {"has_sofp", Int64.Type}, {"has_socf", Int64.Type}, {"soci_operating_residual_000s", type number}, {"sofp_equity_residual_000s", type number}, {"socf_cash_movement_residual_000s", type number}, {"cash_overdrafts_000s", type number}, {"cash_cross_statement_residual_000s", type number}}, "en-GB")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,147 @@
+table fact_cash_flow
+	lineageTag: 9e82da0e-f4cd-4206-b352-3402da2321e2
+
+	column org_code
+		dataType: string
+		lineageTag: 85ae6d1d-ee0d-496a-a87d-17ce0eef34e7
+		summarizeBy: none
+		sourceColumn: org_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisation_name
+		dataType: string
+		lineageTag: 746c8ec7-86cc-4c0f-b7ea-7a090af55e33
+		summarizeBy: none
+		sourceColumn: organisation_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: f90ded6d-8900-45a1-9e71-8921524c488a
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 55adb398-4301-478a-bb95-919806931f6b
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column trust_type
+		dataType: string
+		lineageTag: 864c3383-ee8c-447e-86d2-78b232ac5a6d
+		summarizeBy: none
+		sourceColumn: trust_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: e58bd0e9-7eb0-4e1f-beae-d9b08d56fd72
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_cash_flow_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 560cf7a5-ffcb-4fdc-bb7e-5b2fb4665960
+		summarizeBy: sum
+		sourceColumn: operating_cash_flow_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column investing_cash_flow_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 159dc291-bcc6-4210-9915-4927a019766d
+		summarizeBy: sum
+		sourceColumn: investing_cash_flow_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column financing_cash_flow_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0bac6dbe-75e2-4afd-8837-de6c47013958
+		summarizeBy: sum
+		sourceColumn: financing_cash_flow_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_cash_change_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 704ac3a9-56d3-42a7-8508-9aaf3811c683
+		summarizeBy: sum
+		sourceColumn: net_cash_change_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column opening_cash_restated_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8ba016a6-82ac-4cee-9451-7944dc06b66e
+		summarizeBy: sum
+		sourceColumn: opening_cash_restated_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column closing_cash_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 992535b3-3927-4f79-a0e2-82af35a1e1e0
+		summarizeBy: sum
+		sourceColumn: closing_cash_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column absorption_cash_transfer_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 470e61f4-cc6b-4060-9a63-5e7b9898892f
+		summarizeBy: sum
+		sourceColumn: absorption_cash_transfer_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column authorisation_cash_transfer_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d44f53e0-a5da-49a6-b551-feccc9879bf0
+		summarizeBy: sum
+		sourceColumn: authorisation_cash_transfer_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column new_ft_opening_cash_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0a2c5870-a503-4d9c-a743-04532c5aa2a0
+		summarizeBy: sum
+		sourceColumn: new_ft_opening_cash_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_cash_flow = m
+		mode: import
+		queryGroup: stagging_data
+		source =
+				let
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\fact_cash_flow.csv"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org_code", type text}, {"organisation_name", type text}, {"sector", type text}, {"region", type text}, {"trust_type", type text}, {"financial_year", type text}, {"operating_cash_flow_000s", type number}, {"investing_cash_flow_000s", type number}, {"financing_cash_flow_000s", type number}, {"net_cash_change_000s", type number}, {"opening_cash_restated_000s", type number}, {"closing_cash_000s", type number}, {"absorption_cash_transfer_000s", type number}, {"authorisation_cash_transfer_000s", type number}, {"new_ft_opening_cash_000s", type number}}, "en-GB")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
