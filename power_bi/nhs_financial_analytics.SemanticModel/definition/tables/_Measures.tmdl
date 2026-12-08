@@ -224,6 +224,70 @@ table _Measures
 		formatString: £#,0.00bn;£-#,0.00bn;£0.00bn
 		lineageTag: 731d73a4-f5b2-4d73-ab87-9ed6c36cbf9c
 
+	measure 'Other Operating Income (£m)' = DIVIDE(SUMX(fact_profit_and_loss, fact_profit_and_loss[other_operating_income_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: d1e2f3a4-5b6c-4d7e-8f9a-0b1c2d3e4f5a
+
+	measure 'Net Finance Costs (£m)' = DIVIDE(SUMX(fact_profit_and_loss, fact_profit_and_loss[net_finance_costs_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: e2f3a4b5-6c7d-4e8f-9a0b-1c2d3e4f5a6b
+
+	measure 'Surplus for Year (£m)' = DIVIDE(SUMX(fact_profit_and_loss, fact_profit_and_loss[surplus_for_year_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: f3a4b5c6-7d8e-4f9a-0b1c-2d3e4f5a6b7c
+
+	measure 'Total Comprehensive Income (£m)' = DIVIDE(SUMX(fact_profit_and_loss, fact_profit_and_loss[total_comprehensive_income_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: a4b5c6d7-8e9f-4a0b-1c2d-3e4f5a6b7c8d
+
+	measure 'Total Current Assets (£m)' = DIVIDE(SUMX(fact_balance_sheet, fact_balance_sheet[total_current_assets_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: b5c6d7e8-9fa0-4b1c-2d3e-4f5a6b7c8d9e
+
+	measure 'Total Current Liabilities (£m)' = DIVIDE(SUMX(fact_balance_sheet, fact_balance_sheet[total_current_liabilities_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: c6d7e8f9-a0b1-4c2d-3e4f-5a6b7c8d9e0f
+
+	measure 'Total Non-Current Assets (£m)' = DIVIDE(SUMX(fact_balance_sheet, fact_balance_sheet[total_non_current_assets_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: d7e8f9a0-b1c2-4d3e-4f5a-6b7c8d9e0f1a
+
+	measure 'Total Non-Current Liabilities (£m)' = DIVIDE(SUMX(fact_balance_sheet, fact_balance_sheet[total_non_current_liabilities_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: e8f9a0b1-c2d3-4e4f-5a6b-7c8d9e0f1a2b
+
+	measure 'Total Borrowings (£m)' = DIVIDE(SUMX(fact_balance_sheet, fact_balance_sheet[borrowings_cl_000s]) + SUMX(fact_balance_sheet, fact_balance_sheet[borrowings_ncl_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: f9a0b1c2-d3e4-4f5a-6b7c-8d9e0f1a2b3c
+
+	measure 'Total Equity (£m)' = DIVIDE(SUMX(fact_balance_sheet, fact_balance_sheet[total_equity_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: a0b1c2d3-e4f5-4a6b-7c8d-9e0f1a2b3c4d
+
+	measure 'Total Assets Employed (£m)' = DIVIDE(SUMX(fact_balance_sheet, fact_balance_sheet[total_assets_employed_000s]), 1000, 0)
+		formatString: £#,0.0m;£-#,0.0m;£0.0m
+		lineageTag: b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e
+
+	measure 'Current Ratio' = DIVIDE(SUMX(fact_balance_sheet, fact_balance_sheet[total_current_assets_000s]), SUMX(fact_balance_sheet, fact_balance_sheet[total_current_liabilities_000s]), BLANK())
+		formatString: 0.00
+		lineageTag: c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f
+
+	measure 'Gearing Ratio %' = DIVIDE(SUMX(fact_balance_sheet, fact_balance_sheet[borrowings_cl_000s]) + SUMX(fact_balance_sheet, fact_balance_sheet[borrowings_ncl_000s]), SUMX(fact_balance_sheet, fact_balance_sheet[total_equity_000s]), BLANK()) * 100
+		formatString: 0.0\%;-0.0\%;0.0\%
+		lineageTag: d3e4f5a6-b7c8-4d9e-0f1a-2b3c4d5e6f7a
+
+	measure 'Current Ratio RAG' = VAR _ratio = [Current Ratio] RETURN SWITCH(TRUE(), ISBLANK(_ratio), "Grey", _ratio >= 1, "Green", _ratio >= 0.75, "Amber", "Red")
+		lineageTag: e4f5a6b7-c8d9-4e0f-1a2b-3c4d5e6f7a8b
+
+	measure 'Current Ratio RAG Colour' = SWITCH([Current Ratio RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
+		lineageTag: f5a6b7c8-d9e0-4f1a-2b3c-4d5e6f7a8b9c
+
+	measure 'Gearing Ratio RAG' = VAR _gearing = [Gearing Ratio %] RETURN SWITCH(TRUE(), ISBLANK(_gearing), "Grey", _gearing <= 20, "Green", _gearing <= 40, "Amber", "Red")
+		lineageTag: a6b7c8d9-e0f1-4a2b-3c4d-5e6f7a8b9c0d
+
+	measure 'Gearing Ratio RAG Colour' = SWITCH([Gearing Ratio RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
+		lineageTag: b7c8d9e0-f1a2-4b3c-4d5e-6f7a8b9c0d1e
+
 	column 'Measure Placeholder'
 		lineageTag: fe223266-9d5f-4019-ac70-2624aa0990e8
 		isNameInferred

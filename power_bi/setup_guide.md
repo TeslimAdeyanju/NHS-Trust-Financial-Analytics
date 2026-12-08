@@ -81,7 +81,7 @@ that connect to anything, created purely to hold measures.
 ## 3. DAX Measures
 
 Create a dedicated **`_Measures`** table (Enter Data → blank table named `_Measures`) and add every
-measure to it — never to a fact table. The full set is 59 measures across seven families (base £m
+measure to it — never to a fact table. The full set is 76 measures across eight families (base £m
 conversions, KPI ratios, workforce, year-on-year comparisons, RAG status and colour, slicer-aware dynamic
 text, sector benchmarking).
 
@@ -167,8 +167,26 @@ Operating Surplus Before Impairments (£m) =
 |--------|---------|
 | Waterfall | Income → Expenditure → Surplus bridge |
 | Matrix | Trust / Year / Income / Expenditure / Surplus |
-| Scatter | EBITDA Margin % vs Total Income (£m) |
+| Bar | EBITDA Margin % by sector (replaces scatter — analytical ranking, not a correlation cloud) |
 | Bar | Top 10 trusts by income |
+
+### Page 2a — Statutory Financial Statements
+
+Built from the full statutory statements (`fact_profit_and_loss`, `fact_balance_sheet`) rather than the
+summarised `fact_ie_summary`/`fact_kpis` tables used elsewhere — deep financial analysis of the SoCI and
+Balance Sheet, with liquidity/gearing ratio interpretation.
+
+| Visual | Fields |
+|--------|---------|
+| KPI Card | Surplus for Year (£m) |
+| KPI Card | Total Equity (£m) |
+| KPI Card | Current Ratio, RAG coloured (>=1.0 Green, 0.75–1.0 Amber, <0.75 Red) |
+| KPI Card | Gearing Ratio %, RAG coloured (<=20% Green, 20–40% Amber, >40% Red) |
+| Column chart | SoCI bridge: Patient Care Income, Other Operating Income, Operating Surplus, Net Finance Costs, Surplus for Year — by year |
+| Clustered bar | Balance Sheet structure by sector: Non-Current/Current Assets, Current/Non-Current Liabilities, Total Equity |
+| Line chart | Current Ratio trend |
+| Line chart | Gearing Ratio % trend |
+| Pivot table | Trust-level SoCI summary: Patient Care Income, Operating Surplus, Net Finance Costs, Surplus for Year, Current Ratio |
 
 ### Page 3 — Expenditure Detail
 
@@ -184,7 +202,7 @@ Operating Surplus Before Impairments (£m) =
 | Visual | Fields |
 |--------|---------|
 | Box plot / Bar | EBITDA margin distribution by sector |
-| Scatter | Pay % vs EBITDA Margin |
+| Clustered bar | Pay % of Income vs EBITDA Margin %, by sector (replaces scatter — shows the trade-off per sector directly) |
 | Table | Worst 20 trusts by net surplus margin |
 | Table | Best 20 trusts by EBITDA margin |
 | Clustered bar | Operating Surplus (£m) against Operating Surplus Before Impairments (£m), worst 20 trusts |

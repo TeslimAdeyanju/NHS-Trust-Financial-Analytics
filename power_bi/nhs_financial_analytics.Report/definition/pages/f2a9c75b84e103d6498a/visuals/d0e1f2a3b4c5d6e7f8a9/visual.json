@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d0e1f2a3b4c5d6e7f8a9",
+  "position": { "x": 800, "y": 635, "z": 1000, "height": 255, "width": 790, "tabOrder": 1008 },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": { "SourceRef": { "Entity": "dim_trust" } },
+                  "Property": "organisation_name"
+                }
+              },
+              "queryRef": "dim_trust.organisation_name",
+              "nativeQueryRef": "organisation_name",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Measures" } },
+                  "Property": "Patient Care Income (£m)"
+                }
+              },
+              "queryRef": "_Measures.Patient Care Income (£m)",
+              "nativeQueryRef": "Patient Care Income (£m)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Measures" } },
+                  "Property": "Operating Surplus (£m)"
+                }
+              },
+              "queryRef": "_Measures.Operating Surplus (£m)",
+              "nativeQueryRef": "Operating Surplus (£m)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Measures" } },
+                  "Property": "Net Finance Costs (£m)"
+                }
+              },
+              "queryRef": "_Measures.Net Finance Costs (£m)",
+              "nativeQueryRef": "Net Finance Costs (£m)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Measures" } },
+                  "Property": "Surplus for Year (£m)"
+                }
+              },
+              "queryRef": "_Measures.Surplus for Year (£m)",
+              "nativeQueryRef": "Surplus for Year (£m)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": { "SourceRef": { "Entity": "_Measures" } },
+                  "Property": "Current Ratio"
+                }
+              },
+              "queryRef": "_Measures.Current Ratio",
+              "nativeQueryRef": "Current Ratio"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+            "backColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": { "expr": { "Literal": { "Value": "false" } } }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+            "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+            "radius": { "expr": { "Literal": { "Value": "6D" } } }
+          }
+        }
+      ]
+    }
+  }
+}

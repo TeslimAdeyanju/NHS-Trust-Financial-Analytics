@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "9f1a2b3c4d5e6f7a8b9c",
+  "position": { "x": 0, "y": 0, "z": 1, "width": 1600, "height": 70, "tabOrder": 1 },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [{
+        "properties": {
+          "paragraphs": [{
+            "textRuns": [
+              {
+                "value": "   NHS Trust Financial Analytics",
+                "textStyle": { "fontSize": "20px", "fontWeight": "bold", "fontFamily": "Segoe UI Semibold, wf_segoe-ui_semibold, helvetica, arial, sans-serif", "color": "#FFFFFF" }
+              },
+              {
+                "value": "   Statutory Financial Statements",
+                "textStyle": { "fontSize": "14px", "fontFamily": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif", "color": "#DEEFFF" }
+              }
+            ],
+            "horizontalTextAlignment": "left"
+          }]
+        }
+      }]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+            "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+          }
+        }
+      ]
+    }
+  }
+}
