@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ad04c0bf7066c277b34b",
+  "position": { "x": 240, "y": 85, "z": 1000, "width": 220, "height": 60, "tabOrder": 1001 },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_trust" } }, "Property": "sector" } },
+            "queryRef": "dim_trust.sector",
+            "nativeQueryRef": "sector"
+          }]
+        }
+      }
+    },
+    "objects": {
+      "data": [{ "properties": { "mode": { "expr": { "Literal": { "Value": "'Dropdown'" } } } } }],
+      "header": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'Sector'" } } }
+      }}]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "11eecee3fc15519a7999",
+  "displayName": "Executive Summary",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [{
+      "properties": {
+        "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#F3F2F1'" } } } } },
+        "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+      }
+    }]
+  }
+}

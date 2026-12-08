@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "fa8fdca74d572749ab62",
+  "position": { "x": 10, "y": 85, "z": 1000, "width": 220, "height": 60, "tabOrder": 1000 },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_financial_year" } }, "Property": "financial_year" } },
+            "queryRef": "dim_financial_year.financial_year",
+            "nativeQueryRef": "financial_year"
+          }]
+        }
+      }
+    },
+    "objects": {
+      "data": [{ "properties": { "mode": { "expr": { "Literal": { "Value": "'Dropdown'" } } } } }],
+      "header": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'Financial Year'" } } }
+      }}]
+    }
+  }
+}

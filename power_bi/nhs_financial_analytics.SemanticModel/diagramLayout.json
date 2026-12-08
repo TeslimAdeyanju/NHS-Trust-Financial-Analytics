@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 1
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 3.6666666666666572,
+            "y": 0
+          },
+          "nodeIndex": "dim_trust",
+          "nodeLineageTag": "ea4c0bce-8356-47e9-904b-04e62c303a97",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 625.66666666666674,
+            "y": 651
+          },
+          "nodeIndex": "dim_financial_year",
+          "nodeLineageTag": "b5b0feb0-2810-404f-bdcd-fc8046b0fa16",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 330.875
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "acdb8095-693e-4cad-8488-f23822fb4bf5",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1109.75,
+            "y": 1326.5
+          },
+          "nodeIndex": "fact_expenditure_breakdown",
+          "nodeLineageTag": "d9fd524e-5057-49b0-bad6-238ef37599d0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1902,
+            "y": 23
+          },
+          "nodeIndex": "fact_expenditure_detail",
+          "nodeLineageTag": "e020d243-58c5-45f4-b40e-688cdbb4e5f7",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 440,
+            "y": 306
+          },
+          "nodeIndex": "fact_ie_summary",
+          "nodeLineageTag": "504a9bd0-1085-4f80-855f-67e2915f002a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1847,
+            "y": 428
+          },
+          "nodeIndex": "fact_income_detail",
+          "nodeLineageTag": "2513e78d-506c-49e4-884c-a3c4f7cc3b39",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 65.416666666666629,
+            "y": 938.75
+          },
+          "nodeIndex": "fact_kpis",
+          "nodeLineageTag": "31bcbd34-a571-4785-a411-1ea3f18f5153",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1770,
+            "y": 952
+          },
+          "nodeIndex": "fact_sector_benchmarks",
+          "nodeLineageTag": "b8917674-af3a-43e1-a0e4-d7f506145932",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1246,
+            "y": 585
+          },
+          "nodeIndex": "fact_workforce",
+          "nodeLineageTag": "0f8a0f7f-cb17-45fd-9d3b-df05fa7b665d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 542.25
+          },
+          "nodeIndex": "fact_profit_and_loss",
+          "nodeLineageTag": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408,
+            "y": 0
+          },
+          "nodeIndex": "fact_balance_sheet",
+          "nodeLineageTag": "1c737929-bb0b-4951-9a58-b406fc9f76d0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3688.3333333333335,
+            "y": 663.25
+          },
+          "nodeIndex": "fact_cash_flow",
+          "nodeLineageTag": "9e82da0e-f4cd-4206-b352-3402da2321e2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3972.3333333333335,
+            "y": 663.25
+          },
+          "nodeIndex": "fact_statement_reconciliation",
+          "nodeLineageTag": "bd67f370-a425-4598-92b6-1695adf8b74d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

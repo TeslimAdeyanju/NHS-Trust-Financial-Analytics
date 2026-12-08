@@ -1,0 +1,39 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup stagging_data
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup dimension_table
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_financial_year","fact_kpis","fact_sector_benchmarks","fact_expenditure_breakdown","fact_income_detail","fact_ie_summary","fact_expenditure_detail","fact_workforce","fact_profit_and_loss","dim_trust","fact_balance_sheet","fact_cash_flow","fact_statement_reconciliation"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling","TMDL-Extension"]
+
+ref table dim_trust
+ref table dim_financial_year
+ref table fact_kpis
+ref table fact_ie_summary
+ref table fact_sector_benchmarks
+ref table fact_expenditure_breakdown
+ref table fact_income_detail
+ref table fact_workforce
+ref table fact_expenditure_detail
+ref table _Measures
+ref table fact_profit_and_loss
+ref table fact_balance_sheet
+ref table fact_cash_flow
+ref table fact_statement_reconciliation
+
+ref cultureInfo en-US
+

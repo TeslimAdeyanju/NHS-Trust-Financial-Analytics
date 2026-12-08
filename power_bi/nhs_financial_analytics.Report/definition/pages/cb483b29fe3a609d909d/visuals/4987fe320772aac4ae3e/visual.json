@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "4987fe320772aac4ae3e",
+  "position": { "x": 10, "y": 475, "z": 1000, "width": 780, "height": 410, "tabOrder": 1002 },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_trust" } }, "Property": "organisation_name" } },
+            "queryRef": "dim_trust.organisation_name",
+            "nativeQueryRef": "organisation_name",
+            "active": true
+          }]
+        },
+        "X": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Total Income (£m)" } },
+            "queryRef": "_Measures.Total Income (£m)",
+            "nativeQueryRef": "Total Income (£m)"
+          }]
+        },
+        "Y": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "EBITDA Margin %" } },
+            "queryRef": "_Measures.EBITDA Margin %",
+            "nativeQueryRef": "EBITDA Margin %"
+          }]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [{ "properties": { "fill": { "solid": { "color": { "expr": { "Literal": { "Value": "'#0072CE'" } } } } } } }],
+      "categoryAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "valueAxis": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "gridlineStyle": { "expr": { "Literal": { "Value": "'none'" } } }
+      }}],
+      "title": [{ "properties": {
+        "show": { "expr": { "Literal": { "Value": "true" } } },
+        "text": { "expr": { "Literal": { "Value": "'EBITDA Margin % vs Total Income (£m)'" } } },
+        "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
+        "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
+      }}]
+    },
+    "visualContainerObjects": {
+      "background": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#FFFFFF'" } } } } },
+          "transparency": { "expr": { "Literal": { "Value": "0D" } } }
+        }
+      }],
+      "border": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E8EDEE'" } } } } },
+          "radius": { "expr": { "Literal": { "Value": "6D" } } }
+        }
+      }]
+    }
+  }
+}

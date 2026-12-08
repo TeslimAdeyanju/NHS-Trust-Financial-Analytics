@@ -1,0 +1,84 @@
+relationship fact_kpis_org_code_dim_trust_org_code
+	fromColumn: fact_kpis.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_kpis_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_kpis.financial_year
+	toColumn: dim_financial_year.financial_year
+
+relationship fact_ie_summary_org_code_dim_trust_org_code
+	fromColumn: fact_ie_summary.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_ie_summary_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_ie_summary.financial_year
+	toColumn: dim_financial_year.financial_year
+
+relationship fact_expenditure_breakdown_org_code_dim_trust_org_code
+	fromColumn: fact_expenditure_breakdown.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_expenditure_breakdown_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_expenditure_breakdown.financial_year
+	toColumn: dim_financial_year.financial_year
+
+relationship fact_income_detail_org_code_dim_trust_org_code
+	fromColumn: fact_income_detail.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_income_detail_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_income_detail.financial_year
+	toColumn: dim_financial_year.financial_year
+
+relationship fact_expenditure_detail_org_code_dim_trust_org_code
+	fromColumn: fact_expenditure_detail.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_expenditure_detail_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_expenditure_detail.financial_year
+	toColumn: dim_financial_year.financial_year
+
+relationship fact_workforce_org_code_dim_trust_org_code
+	fromColumn: fact_workforce.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_workforce_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_workforce.financial_year
+	toColumn: dim_financial_year.financial_year
+
+relationship fact_sector_benchmarks_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_sector_benchmarks.financial_year
+	toColumn: dim_financial_year.financial_year
+
+relationship fact_profit_and_loss_org_code_dim_trust_org_code
+	fromColumn: fact_profit_and_loss.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_profit_and_loss_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_profit_and_loss.financial_year
+	toColumn: dim_financial_year.financial_year
+
+relationship fact_balance_sheet_org_code_dim_trust_org_code
+	fromColumn: fact_balance_sheet.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_balance_sheet_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_balance_sheet.financial_year
+	toColumn: dim_financial_year.financial_year
+
+relationship fact_cash_flow_org_code_dim_trust_org_code
+	fromColumn: fact_cash_flow.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_cash_flow_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_cash_flow.financial_year
+	toColumn: dim_financial_year.financial_year
+
+relationship fact_statement_reconciliation_org_code_dim_trust_org_code
+	fromColumn: fact_statement_reconciliation.org_code
+	toColumn: dim_trust.org_code
+
+relationship fact_statement_reconciliation_financial_year_dim_financial_year_financial_year
+	fromColumn: fact_statement_reconciliation.financial_year
+	toColumn: dim_financial_year.financial_year
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "nhs_financial_analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5ae859b8-04cd-4605-9450-276626527ed1"
+  }
+}

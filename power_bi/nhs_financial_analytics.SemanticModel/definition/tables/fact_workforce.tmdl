@@ -1,0 +1,148 @@
+table fact_workforce
+	lineageTag: 0f8a0f7f-cb17-45fd-9d3b-df05fa7b665d
+
+	column org_code
+		dataType: string
+		lineageTag: 6eb853dc-f4eb-486c-a1c7-9a66e8e9d7b8
+		summarizeBy: none
+		sourceColumn: org_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column organisation_name
+		dataType: string
+		lineageTag: 19c6fde4-ca47-4d77-8aec-a960e023b579
+		summarizeBy: none
+		sourceColumn: organisation_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 0d818502-9440-4db5-b380-f4ce4b40ba67
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 7da2f033-34c3-4cc0-a30c-a64a9d0d37e4
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column trust_type
+		dataType: string
+		lineageTag: 920def86-92f2-4ce6-b51f-e911f2195f0f
+		summarizeBy: none
+		sourceColumn: trust_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: 7ce292f4-42bb-49b2-93c8-037b21706bcf
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_staff_cost_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 961e07a5-ae70-4ad2-8a2f-d671f3abb440
+		summarizeBy: sum
+		sourceColumn: total_staff_cost_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_staff_cost_000s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 11107123-fc64-4b9d-9d93-7ad09c5dadfe
+		summarizeBy: sum
+		sourceColumn: gross_staff_cost_000s
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_wte
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 8a4f4fd9-7e97-457e-8de5-cdfb4503e0a5
+		summarizeBy: sum
+		sourceColumn: total_wte
+
+		annotation SummarizationSetBy = Automatic
+
+	column medical_wte
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 0c961fdb-3c0d-44b0-8e4c-368207c813e1
+		summarizeBy: sum
+		sourceColumn: medical_wte
+
+		annotation SummarizationSetBy = Automatic
+
+	column nursing_wte
+		dataType: double
+		formatString: #,0.0
+		lineageTag: a1d2480b-16f0-4ec4-babc-9d137d26c94d
+		summarizeBy: sum
+		sourceColumn: nursing_wte
+
+		annotation SummarizationSetBy = Automatic
+
+	column admin_estates_wte
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 3fa67c71-ae17-43a1-98ea-2612a24e6923
+		summarizeBy: sum
+		sourceColumn: admin_estates_wte
+
+		annotation SummarizationSetBy = Automatic
+
+	column scientific_tech_wte
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2080725b-b3ce-4f5d-8458-6dbb189e001a
+		summarizeBy: sum
+		sourceColumn: scientific_tech_wte
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_days_lost_per_wte
+		dataType: double
+		lineageTag: adcc3e1f-0547-4f2e-b685-f1da2bdcdf8f
+		summarizeBy: sum
+		sourceColumn: avg_days_lost_per_wte
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_workforce = m
+		mode: import
+		queryGroup: stagging_data
+		source =
+				let
+				    Source = Csv.Document(File.Contents("X:\MicrosoftPowerBI\The-PowerBI-Project-Collection\p10_nhs_trust_financial_analytics\data\fact_workforce.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"org_code", type text}, {"organisation_name", type text}, {"sector", type text}, {"region", type text}, {"trust_type", type text}, {"financial_year", type text}, {"total_staff_cost_000s", type number}, {"gross_staff_cost_000s", type text}, {"total_wte", type number}, {"medical_wte", type number}, {"nursing_wte", type number}, {"admin_estates_wte", type number}, {"scientific_tech_wte", type number}, {"avg_days_lost_per_wte", type text}}),
+				    #"Clean Numeric Columns" = Table.TransformColumns(
+				        #"Changed Type",
+				        {
+				            {"gross_staff_cost_000s", each let t = if _ = null then null else Text.Trim(Text.From(_)) in if t = null or t = "" then null else Number.FromText(t), type number},
+				            {"avg_days_lost_per_wte", each let t = if _ = null then null else Text.Trim(Text.From(_)) in if t = null or t = "" then null else Number.FromText(t), type number}
+				        }
+				    ),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Clean Numeric Columns",{{"gross_staff_cost_000s", type number}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
