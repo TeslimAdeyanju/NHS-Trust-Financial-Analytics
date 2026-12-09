@@ -58,6 +58,7 @@
       }}]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Bar chart: operating surplus in £ millions by trust, before and after impairments.'"}}}}}],
       "background": [{
         "properties": {
           "show": { "expr": { "Literal": { "Value": "true" } } },

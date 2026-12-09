@@ -61,6 +61,7 @@
       }}]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Bar chart: pay costs as a percentage of income and EBITDA margin percentage by trust sector.'"}}}}}],
       "background": [{
         "properties": {
           "show": { "expr": { "Literal": { "Value": "true" } } },

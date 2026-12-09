@@ -108,6 +108,7 @@
       ]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Donut chart: share of trusts in surplus versus in deficit.'"}}}}}],
       "background": [
         {
           "properties": {

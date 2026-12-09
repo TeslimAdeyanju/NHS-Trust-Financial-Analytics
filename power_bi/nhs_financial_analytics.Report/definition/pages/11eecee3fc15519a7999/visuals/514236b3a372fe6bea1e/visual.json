@@ -60,6 +60,7 @@
       ]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'KPI card: number of trusts in deficit out of all trusts, for the selected year and sector.'"}}}}}],
       "background": [
         {
           "properties": {

@@ -134,6 +134,7 @@
       ]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Waterfall chart: net surplus or deficit in £ millions by financial year.'"}}}}}],
       "background": [
         {
           "properties": {

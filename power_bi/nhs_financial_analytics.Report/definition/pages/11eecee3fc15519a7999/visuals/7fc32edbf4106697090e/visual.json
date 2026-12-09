@@ -119,6 +119,7 @@
       ]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Bar chart: total income in £ millions by trust sector.'"}}}}}],
       "background": [
         {
           "properties": {

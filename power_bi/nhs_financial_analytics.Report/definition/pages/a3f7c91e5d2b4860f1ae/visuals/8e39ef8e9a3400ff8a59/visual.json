@@ -56,6 +56,7 @@
       }}]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Matrix: pay costs as a percentage of income for each trust, compared with its sector benchmark, with the difference in percentage points.'"}}}}}],
       "background": [{
         "properties": {
           "show": { "expr": { "Literal": { "Value": "true" } } },

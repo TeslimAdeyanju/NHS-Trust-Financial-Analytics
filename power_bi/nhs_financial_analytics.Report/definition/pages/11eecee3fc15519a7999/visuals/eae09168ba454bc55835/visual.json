@@ -41,10 +41,22 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#252423'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Operating Surplus RAG Text Colour"
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
                 }
               }
             }
@@ -53,6 +65,7 @@
       ]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'KPI card: operating surplus or deficit in £ millions, with background coloured green, amber or red by operating surplus margin.'"}}}}}],
       "background": [
         {
           "properties": {

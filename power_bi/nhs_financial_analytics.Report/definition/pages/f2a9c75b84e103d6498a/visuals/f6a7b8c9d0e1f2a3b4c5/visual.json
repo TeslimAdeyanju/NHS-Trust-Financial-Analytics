@@ -89,6 +89,7 @@
       }}]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Bar chart: non-current assets, current assets, current liabilities, non-current liabilities and total equity in £ millions by trust sector.'"}}}}}],
       "background": [{
         "properties": {
           "show": { "expr": { "Literal": { "Value": "true" } } },
