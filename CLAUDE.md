@@ -110,6 +110,24 @@ copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone 
 `python/ingestion/build_subcode_reference.py`. Re-run that script if NHS England revises the illustrative
 file in a future year; it writes to `data/processed/` for review before hand-merging into the schema.
 
+### Power BI report (PBIP)
+
+The report is committed as a Power BI Project (`power_bi/nhs_financial_analytics.pbip`): the
+`.SemanticModel/definition/` folder holds TMDL (tables, `relationships.tmdl`, `tables/_Measures.tmdl`) and
+`.Report/definition/pages/<id>/visuals/<id>/visual.json` holds each page and visual as JSON. Recent work edits
+these files directly; Power BI Desktop must be reopened to see the changes.
+
+- **The model does not read the export folder.** The model's Power Query reads `power_bi/data/fact_*.csv` (and
+  `dim_*.csv`) through **absolute** `X:\...` paths in each table's `.tmdl` partition. That folder is
+  git-ignored and no script fills it: `export_for_powerbi.py` writes `data/processed/powerbi_export/` with
+  different names (`kpis.csv`, not `fact_kpis.csv`), so after a re-export you must copy and rename the files by hand.
+- **Measures live in more than one place.** `SemanticModel/definition/tables/_Measures.tmdl` is the one the
+  report actually loads, and it is ahead of `power_bi/dax/_Measures.tmdl` (an older Desktop export that
+  `power_bi/CLAUDE.md` and `dax_measures.md` still call authoritative). When you add or change a measure, edit
+  the SemanticModel copy and keep `power_bi/dax_measures.md` (the prose catalogue) in step.
+- Visuals reference measures and columns by name, so renaming a measure or column means updating every
+  `visual.json` that uses it (grep the `.Report` folder).
+
 ### Two of the agent_docs/ files describe a stale, aspirational model — the subfolder CLAUDE.md files do not
 
 `agent_docs/kpi_definitions.md` and `agent_docs/report_calendar.md` were written against a more general
