@@ -383,6 +383,15 @@ SWITCH(
     "#E8EDEE"
 )
 
+-- Text colour for a card coloured by [EBITDA RAG Colour]: white on red/green, dark on amber/grey
+EBITDA RAG Text Colour =
+SWITCH(
+    [EBITDA RAG],
+    "Red",   "#FFFFFF",
+    "Green", "#FFFFFF",
+    "#252423"
+)
+
 Surplus RAG Colour =
 SWITCH(
     [Surplus RAG],
@@ -390,6 +399,15 @@ SWITCH(
     "Amber", "#FFB81C",
     "Red",   "#DA291C",
     "#E8EDEE"
+)
+
+-- Text colour for a card coloured by [Surplus RAG Colour]: white on red/green, dark on amber/grey
+Surplus RAG Text Colour =
+SWITCH(
+    [Surplus RAG],
+    "Red",   "#FFFFFF",
+    "Green", "#FFFFFF",
+    "#252423"
 )
 
 Operating Surplus RAG Colour =
@@ -401,6 +419,15 @@ SWITCH(
     "#E8EDEE"
 )
 
+-- Text colour for a card coloured by [Operating Surplus RAG Colour]: white on red/green, dark on amber/grey
+Operating Surplus RAG Text Colour =
+SWITCH(
+    [Operating Surplus RAG],
+    "Red",   "#FFFFFF",
+    "Green", "#FFFFFF",
+    "#252423"
+)
+
 Pay RAG Colour =
 SWITCH(
     [Pay RAG],
@@ -408,6 +435,15 @@ SWITCH(
     "Amber", "#FFB81C",
     "Red",   "#DA291C",
     "#E8EDEE"
+)
+
+-- Text colour for a card coloured by [Pay RAG Colour]: white on red/green, dark on amber/grey
+Pay RAG Text Colour =
+SWITCH(
+    [Pay RAG],
+    "Red",   "#FFFFFF",
+    "Green", "#FFFFFF",
+    "#252423"
 )
 ```
 
@@ -568,6 +604,15 @@ SWITCH(
     "#E8EDEE"
 )
 
+-- Text colour for a card coloured by [Current Ratio RAG Colour]: white on red/green, dark on amber/grey
+Current Ratio RAG Text Colour =
+SWITCH(
+    [Current Ratio RAG],
+    "Red",   "#FFFFFF",
+    "Green", "#FFFFFF",
+    "#252423"
+)
+
 Gearing Ratio RAG =
 VAR _gearing = [Gearing Ratio %]
 RETURN
@@ -586,6 +631,15 @@ SWITCH(
     "Amber", "#FFB81C",
     "Red",   "#DA291C",
     "#E8EDEE"
+)
+
+-- Text colour for a card coloured by [Gearing Ratio RAG Colour]: white on red/green, dark on amber/grey
+Gearing Ratio RAG Text Colour =
+SWITCH(
+    [Gearing Ratio RAG],
+    "Red",   "#FFFFFF",
+    "Green", "#FFFFFF",
+    "#252423"
 )
 ```
 

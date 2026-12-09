@@ -89,6 +89,7 @@
       }}]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Column chart: patient care income, other operating income, operating surplus, net finance costs and surplus for the year in £ millions by financial year.'"}}}}}],
       "background": [{
         "properties": {
           "show": { "expr": { "Literal": { "Value": "true" } } },

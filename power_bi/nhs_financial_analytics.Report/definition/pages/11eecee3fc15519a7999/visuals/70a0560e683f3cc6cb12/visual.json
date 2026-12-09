@@ -53,6 +53,7 @@
       ]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'KPI card: total income of all trusts, in £ millions.'"}}}}}],
       "background": [
         {
           "properties": {

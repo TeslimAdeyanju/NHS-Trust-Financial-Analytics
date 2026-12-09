@@ -19,6 +19,7 @@
       "value": [{ "properties": { "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } } } }]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'KPI card: total equity (taxpayers'' equity) in £ millions, from the balance sheet.'"}}}}}],
       "background": [{
         "properties": {
           "show": { "expr": { "Literal": { "Value": "true" } } },

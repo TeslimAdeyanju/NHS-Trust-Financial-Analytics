@@ -95,6 +95,7 @@
       ]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Matrix: patient care income, operating surplus, net finance costs and surplus for the year in £ millions, and current ratio, for each trust.'"}}}}}],
       "background": [
         {
           "properties": {

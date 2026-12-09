@@ -67,6 +67,7 @@
       }}]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Column chart: pay, non-pay, and depreciation and amortisation costs in £ millions by financial year.'"}}}}}],
       "background": [{
         "properties": {
           "show": { "expr": { "Literal": { "Value": "true" } } },

@@ -174,14 +174,30 @@ table _Measures
 	measure 'EBITDA RAG Colour' = SWITCH([EBITDA RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 		lineageTag: 180e87e3-0253-4a59-b053-773842ef6be2
 
+	/// Text colour for a card whose background is [EBITDA RAG Colour]: white on red and green, dark on amber and grey (WCAG contrast; pair with a value of 18 pt or more on green)
+	measure 'EBITDA RAG Text Colour' = SWITCH([EBITDA RAG], "Red", "#FFFFFF", "Green", "#FFFFFF", "#252423")
+		lineageTag: c39306ba-dd60-4fa8-93e2-d9a4c07bab58
+
 	measure 'Surplus RAG Colour' = SWITCH([Surplus RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 		lineageTag: 513b0735-e646-4072-ad21-7980dd341893
+
+	/// Text colour for a card whose background is [Surplus RAG Colour]: white on red and green, dark on amber and grey (WCAG contrast; pair with a value of 18 pt or more on green)
+	measure 'Surplus RAG Text Colour' = SWITCH([Surplus RAG], "Red", "#FFFFFF", "Green", "#FFFFFF", "#252423")
+		lineageTag: eacab7f7-fc8c-4a9a-a193-8dc4e071a632
 
 	measure 'Operating Surplus RAG Colour' = SWITCH([Operating Surplus RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 		lineageTag: c6d8e1a3-7b5f-4a04-9c93-8e0f7a4b3d6c
 
+	/// Text colour for a card whose background is [Operating Surplus RAG Colour]: white on red and green, dark on amber and grey (WCAG contrast; pair with a value of 18 pt or more on green)
+	measure 'Operating Surplus RAG Text Colour' = SWITCH([Operating Surplus RAG], "Red", "#FFFFFF", "Green", "#FFFFFF", "#252423")
+		lineageTag: 20851492-49f3-42e1-8617-f245a2ed89a0
+
 	measure 'Pay RAG Colour' = SWITCH([Pay RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 		lineageTag: 976e8998-9ad7-4d3f-8588-61e8cfc4fc66
+
+	/// Text colour for a card whose background is [Pay RAG Colour]: white on red and green, dark on amber and grey (WCAG contrast; pair with a value of 18 pt or more on green)
+	measure 'Pay RAG Text Colour' = SWITCH([Pay RAG], "Red", "#FFFFFF", "Green", "#FFFFFF", "#252423")
+		lineageTag: c2f37df0-159c-45c2-9611-b7a82dbe8a61
 
 	measure 'Selected Year' = SELECTEDVALUE(dim_financial_year[financial_year], "All Years")
 		lineageTag: cd1f0b47-9226-4cf1-9a12-f37d52f1d5d8
@@ -282,11 +298,19 @@ table _Measures
 	measure 'Current Ratio RAG Colour' = SWITCH([Current Ratio RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 		lineageTag: f5a6b7c8-d9e0-4f1a-2b3c-4d5e6f7a8b9c
 
+	/// Text colour for a card whose background is [Current Ratio RAG Colour]: white on red and green, dark on amber and grey (WCAG contrast; pair with a value of 18 pt or more on green)
+	measure 'Current Ratio RAG Text Colour' = SWITCH([Current Ratio RAG], "Red", "#FFFFFF", "Green", "#FFFFFF", "#252423")
+		lineageTag: 475f3267-df5a-4624-b30e-036fa0d24168
+
 	measure 'Gearing Ratio RAG' = VAR _gearing = [Gearing Ratio %] RETURN SWITCH(TRUE(), ISBLANK(_gearing), "Grey", _gearing <= 20, "Green", _gearing <= 40, "Amber", "Red")
 		lineageTag: a6b7c8d9-e0f1-4a2b-3c4d-5e6f7a8b9c0d
 
 	measure 'Gearing Ratio RAG Colour' = SWITCH([Gearing Ratio RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 		lineageTag: b7c8d9e0-f1a2-4b3c-4d5e-6f7a8b9c0d1e
+
+	/// Text colour for a card whose background is [Gearing Ratio RAG Colour]: white on red and green, dark on amber and grey (WCAG contrast; pair with a value of 18 pt or more on green)
+	measure 'Gearing Ratio RAG Text Colour' = SWITCH([Gearing Ratio RAG], "Red", "#FFFFFF", "Green", "#FFFFFF", "#252423")
+		lineageTag: 704c4e0f-1880-47db-bc73-64fb83cb7f2b
 
 	column 'Measure Placeholder'
 		lineageTag: fe223266-9d5f-4019-ac70-2624aa0990e8

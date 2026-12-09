@@ -19,6 +19,7 @@
       "value": [{ "properties": { "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } } } }]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'KPI card: surplus or deficit for the year in £ millions, from the statement of comprehensive income.'"}}}}}],
       "background": [{
         "properties": {
           "show": { "expr": { "Literal": { "Value": "true" } } },

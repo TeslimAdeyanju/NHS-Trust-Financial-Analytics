@@ -119,6 +119,7 @@
       ]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Line chart: total income in £ millions by financial year.'"}}}}}],
       "background": [
         {
           "properties": {

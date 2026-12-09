@@ -139,6 +139,7 @@
       ]
     },
     "visualContainerObjects": {
+      "general": [{"properties": {"altText": {"expr": {"Literal": {"Value": "'Matrix: total income, total expenditure and net surplus in £ millions for each trust by financial year.'"}}}}}],
       "background": [
         {
           "properties": {
