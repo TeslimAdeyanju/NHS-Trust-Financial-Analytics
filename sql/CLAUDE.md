@@ -113,8 +113,8 @@ UPSERT pattern, and why `sub_code` stays unconstrained is in `project_documentat
 
 - Every view is `USE nhs_gold;` then `DROP VIEW IF EXISTS ...; CREATE VIEW ... AS`, with `FROM`/`JOIN`
   qualifying `nhs_silver.*` for every base table (views live in `nhs_gold`, their source tables live in
-  `nhs_silver` — a different database), defined identically in both `create_tables_mysql.sql` and its own
-  file under `sql/views/` — the standalone file is canonical if the two ever drift. Views that only
+  `nhs_silver`, a different database). The file under `sql/views/` is canonical;
+  `create_tables_mysql.sql` still embeds older copies of seven views, which its final `SOURCE` overwrites. Views that only
   reference other `nhs_gold` views (`v_kpis`, `v_trust_annual_scorecard`) leave those refs unqualified.
 - `sql/schema/deploy_gold_views.sql` is the canonical ordered deployment entrypoint. The main MySQL schema
   sources it at the end, so the standalone definitions always overwrite any older embedded copies. Use
