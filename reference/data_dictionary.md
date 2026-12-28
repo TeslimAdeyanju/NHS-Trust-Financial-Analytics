@@ -8,11 +8,10 @@ code means, so that someone who knows accounting but has never worked in the NHS
 project back to a line in a trust's accounts.
 
 Read it in order the first time. Sections 1 to 3 explain the Excel files. Section 4 introduces the worksheets as
-books of account. Section 5 helps you find the book for any code. Section 6 links to five
-detail pages that explain every ledger and every code. After that, use the detail pages for looking things up.
+books of account. Section 5 is the chart of accounts, which links each code to the page that explains it.
 
-**To look up a code quickly:** use its first letters to find its book in
-[Which book does a code belong to?](#5-which-book-does-a-code-belong-to), follow the link, then press Ctrl+F (Command+F on a
+**To look up a code quickly:** use its first letters to find its book in the
+[chart of accounts](#5-chart-of-accounts), follow the link, then press Ctrl+F (Command+F on a
 Mac) and type the code, for example `EXP0170`.
 
 ## Contents
@@ -25,15 +24,14 @@ Mac) and type the code, for example `EXP0170`.
    - [MainCode explained](#maincode-explained)
    - [Units and signs](#units-and-signs)
 4. [WorkSheetName: the books of account](#4-worksheetname-the-books-of-account)
-5. [Which book does a code belong to?](#5-which-book-does-a-code-belong-to)
-6. [What every SubCode means: the detail pages](#6-what-every-subcode-means-the-detail-pages)
+5. [Chart of accounts](#5-chart-of-accounts)
    - [Main statements](books/1_main_statements.md)
    - [Income and costs](books/2_income_and_costs.md)
    - [Assets](books/3_assets.md)
    - [Liabilities](books/4_liabilities.md)
    - [Other disclosures](books/5_other_disclosures.md)
-7. [Points to watch](#7-points-to-watch)
-8. [Abbreviations](#8-abbreviations)
+6. [Points to watch](#6-points-to-watch)
+7. [Abbreviations](#7-abbreviations)
 
 ---
 
@@ -148,8 +146,8 @@ has several columns, which one. In `TAC14 PPE`, for example, land, buildings and
 their printed order. It can change from year to year, so never use it to identify a line.
 
 **SubCode: which line is it?** This is the **account code**, the most important column. `SCI0100A` always
-means operating income from patient care, for every trust. [Section 6](#6-what-every-subcode-means-the-detail-pages)
-explains every one.
+means operating income from patient care, for every trust. The
+[chart of accounts](#5-chart-of-accounts) links to an explanation of every one.
 
 **Total: how much?** The amount, normally in thousands of pounds. The 2021/22 files call this column `Value number`.
 
@@ -268,135 +266,66 @@ The numbers have gaps where forms have been withdrawn.
 
 ---
 
-## 5. Which book does a code belong to?
+## 5. Chart of accounts
 
-In any accounting system, transactions are not kept in one long list. They are posted to **ledger accounts**, and the accounts
-are grouped by type: income, expenditure, assets, liabilities and equity. Each account has a code, and the first part of the
-code normally tells you which type it is. In many companies, for example, codes starting with 4 are sales and codes starting
-with 5 are cost of sales. The list of all these codes is the **chart of accounts**.
+SubCodes form the chart of accounts for the NHS data. Each code is one ledger account, and its first letters show the type of
+account. The book column links to the page that explains every ledger and code.
 
-The NHS data works the same way. Each book in section 4 holds one or more ledgers, each ledger holds its accounts, and every
-account has a SubCode. The difference is that NHS England starts its codes with **letters** instead of numbers, and the letters
-are usually short for the subject. `EXP0170` is an expenditure account (drugs costs), and `PAY0010` is a payables account (trade payables).
+| Account type | Code starts with | Subject | Example | Book |
+|---|---|---|---|---|
+| **Income** | `INC` | Income | `INC1115` Income from integrated care boards | [TAC06 Op Inc 1](books/2_income_and_costs.md#tac06-op-inc-1), [TAC07 Op Inc 2](books/2_income_and_costs.md#tac07-op-inc-2) |
+| | `OPP` | Extra lines on patient income | `OPP0010` Income from overseas visitors | [TAC06 Op Inc 1](books/2_income_and_costs.md#tac06-op-inc-1) |
+| | `OPO` | Extra lines on other income | `OPO0320` Operating lease income for the year | [TAC07 Op Inc 2](books/2_income_and_costs.md#tac07-op-inc-2) |
+| | `FIN` | Finance income and other gains | `FIN0010` Interest on bank accounts | [TAC11 Finance & other](books/2_income_and_costs.md#tac11-finance--other) |
+| **Expenditure** | `EXP` | Expenditure | `EXP0170` Drugs costs | [TAC08 Op Exp](books/2_income_and_costs.md#tac08-op-exp) |
+| | `OPX` | Extra lines on expenditure | `OPX0060` Audit-related assurance services | [TAC08 Op Exp](books/2_income_and_costs.md#tac08-op-exp) |
+| | `STA` | Staff | `STA0490` Total average staff numbers | [TAC09 Staff](books/2_income_and_costs.md#tac09-staff) |
+| | `IMP` | Impairments | `IMP0040` Impairment from changes in market price | [TAC12 Impairment](books/3_assets.md#tac12-impairment) |
+| **Assets** | `PPE` | Property, plant and equipment | `PPE0060` Additions, purchased | [TAC14 PPE](books/3_assets.md#tac14-ppe) |
+| | `ROU` | Right of use (leased) assets | `ROU0070` Additions, lease liability | [TAC14 PPE](books/3_assets.md#tac14-ppe), [TAC14A RoU Assets](books/3_assets.md#tac14a-rou-assets) |
+| | `INT` | Intangible assets | `INT0060` Additions, purchased or internally generated | [TAC13 Intangibles](books/3_assets.md#tac13-intangibles) |
+| | `IGR` | Investments | `IGR0060` Additions to investment property | [TAC15 Investments & groups](books/3_assets.md#tac15-investments--groups) |
+| | `AHS` | Assets held for sale | `AHS0070` Assets sold in the year | [TAC16 AHFS](books/3_assets.md#tac16-ahfs) |
+| | `INV` | Inventories | `INV0070` Inventories consumed | [TAC17 Inventories](books/3_assets.md#tac17-inventories) |
+| | `REC` | Receivables | `REC0001` Contract receivables, invoiced | [TAC18 Receivables](books/3_assets.md#tac18-receivables) |
+| | `CCE` | Cash | `CCE0100` Cash with the Government Banking Service | [TAC19 CCE](books/3_assets.md#tac19-cce) |
+| **Liabilities** | `PAY` | Payables, **not** staff pay | `PAY0010` Trade payables | [TAC20 Payables](books/4_liabilities.md#tac20-payables) |
+| | `BOR` | Borrowing movements and lease payments | `BOR0470` Repayments of principal | [TAC21 Borrowings](books/4_liabilities.md#tac21-borrowings) |
+| | `SFP` | Loan, lease and private finance balances | `SFP0600` Capital loans from the Department of Health and Social Care | [TAC21 Borrowings](books/4_liabilities.md#tac21-borrowings) |
+| | `PRO` | Provisions | `PRO0020` Legal claims | [TAC22 Provisions](books/4_liabilities.md#tac22-provisions) |
+| | `PFI` | Private finance schemes | `PFI0060` Net obligation for the schemes | [TAC24 On-SoFP PFI](books/4_liabilities.md#tac24-on-sofp-pfi), [TAC25 Off-SoFP PFI](books/4_liabilities.md#tac25-off-sofp-pfi) |
+| | `CAP` | Private finance payments | `CAP2610` Interest charge | [TAC24 On-SoFP PFI](books/4_liabilities.md#tac24-on-sofp-pfi) |
+| **Equity** | `SCE` | Changes in equity | `SCE0200` Public dividend capital received | [TAC04 SOCIE](books/1_main_statements.md#tac04-socie) |
+| **Main statements** | `SCI` | Income statement and finance lines | `SCI0100A` Income from patient care | [TAC02 SoCI](books/1_main_statements.md#tac02-soci), [TAC11 Finance & other](books/2_income_and_costs.md#tac11-finance--other), [TAC22 Provisions](books/4_liabilities.md#tac22-provisions) |
+| | `SOC` | Other comprehensive income | `SOC0110` Revaluations | [TAC02 SoCI](books/1_main_statements.md#tac02-soci) |
+| | `BAL` | Balance sheet | `BAL1240` Cash and cash equivalents | [TAC03 SoFP](books/1_main_statements.md#tac03-sofp) |
+| | `SCF` | Cash flow | `SCF0210` Purchase of property, plant and equipment | [TAC05 SoCF](books/1_main_statements.md#tac05-socf) |
+| | `CFS` | Cash flow, loans and charitable funds | `CFS1000` Movement in loans from the Department of Health and Social Care | [TAC05 SoCF](books/1_main_statements.md#tac05-socf) |
+| **Disclosures** | `PEN` | Pensions | `PEN0060` Current service cost | [TAC26 Pension](books/5_other_disclosures.md#tac26-pension) |
+| | `FI` | Financial instruments | `FI0050` Cash and cash equivalents | [TAC27 Fin Inst](books/5_other_disclosures.md#tac27-fin-inst) |
+| | `OTD` | Other disclosures | `OTD0460` Capital Resource Limit | [TAC28 Disclosures](books/5_other_disclosures.md#tac28-disclosures) |
+| | `LSP` | Losses and special payments | `LSP0010` Losses of cash due to theft and fraud | [TAC29 Losses+SP](books/5_other_disclosures.md#tac29-lossessp) |
 
-Grouped as an accountant would group them, the main codes are:
+Ledger totals feed the main statements. For example, the running costs in `TAC08 Op Exp` add up to total operating expenditure
+(`EXP0390`), which is reported as operating expenses (`SCI0125A`) on the income statement.
 
-- **Income:** what the trust earned. `INC` is income from patients and other sources, and `FIN` is mostly interest received and
-  other gains.
-- **Expenditure:** what the trust spent. `EXP` is running costs, `STA` is the detail behind the pay bill, and `IMP` is the fall in
-  value of assets.
-- **Assets:** what the trust owns or is owed. `PPE` is land, buildings and equipment, `ROU` is leased assets, `INT` is intangible
-  assets, `INV` is stock, `REC` is receivables and `CCE` is cash.
-- **Liabilities:** what the trust owes. `PAY` is payables, `BOR` is borrowings, `PRO` is provisions and `PFI` is private finance
-  schemes.
-- **Equity:** what is left after liabilities are taken from assets. `SCE` is the movement in each reserve.
-- **The main statements:** the summary that the ledgers feed into. `SCI` is the income statement, `BAL` is the balance sheet and
-  `SCF` is the cash flow statement.
-
-The remaining codes, such as `OTD` and `LSP`, are disclosures: extra information the accounts must give. The index covers them all.
-
-**How a ledger account reaches the main statements.** The detail sits in the ledger, and only its total is carried to the
-statement. Drugs (`EXP0170`), staff (`EXP0130`) and every other running cost add up to total operating expenditure (`EXP0390`)
-in the expenditure book. That total then appears as one line, operating expenses (`SCI0125A`), on the income statement. It is
-shown there as a negative, and any discontinued operations are reported separately. So start from the statement to see **what**
-the figure is, and go to the ledger to see **why**.
-
-**What the index below is for.** Use it like the index at the back of a textbook. When you meet a code in the Excel file and do
-not know what it is:
-
-1. Take the letters at the start of the code. For `REC0001`, that is `REC`.
-2. Find those letters in the index. `REC` is receivables, in the book `TAC18 Receivables`.
-3. Click the book to open its page, then find the full code. `REC0001` is contract receivables that have been invoiced.
-
-| Code starts with | Subject | Book |
-|---|---|---|
-| `AHS` | Assets held for sale | [TAC16 AHFS](books/3_assets.md#tac16-ahfs) |
-| `BAL` | Balance sheet | [TAC03 SoFP](books/1_main_statements.md#tac03-sofp) |
-| `BOR` | Borrowings | [TAC21 Borrowings](books/4_liabilities.md#tac21-borrowings) |
-| `CAP` | Private finance payments | [TAC24 On-SoFP PFI](books/4_liabilities.md#tac24-on-sofp-pfi) |
-| `CCE` | Cash | [TAC19 CCE](books/3_assets.md#tac19-cce) |
-| `CFS` | Cash flow, loans and charitable funds | [TAC05 SoCF](books/1_main_statements.md#tac05-socf) |
-| `EXP` | Expenditure | [TAC08 Op Exp](books/2_income_and_costs.md#tac08-op-exp) |
-| `FI` | Financial instruments | [TAC27 Fin Inst](books/5_other_disclosures.md#tac27-fin-inst) |
-| `FIN` | Finance income and other gains | [TAC11 Finance & other](books/2_income_and_costs.md#tac11-finance--other) |
-| `IGR` | Investments | [TAC15 Investments & groups](books/3_assets.md#tac15-investments--groups) |
-| `IMP` | Impairments | [TAC12 Impairment](books/3_assets.md#tac12-impairment) |
-| `INC` | Income | [TAC06 Op Inc 1](books/2_income_and_costs.md#tac06-op-inc-1), [TAC07 Op Inc 2](books/2_income_and_costs.md#tac07-op-inc-2) |
-| `INT` | Intangible assets | [TAC13 Intangibles](books/3_assets.md#tac13-intangibles) |
-| `INV` | Inventories | [TAC17 Inventories](books/3_assets.md#tac17-inventories) |
-| `LSP` | Losses and special payments | [TAC29 Losses+SP](books/5_other_disclosures.md#tac29-lossessp) |
-| `OPO` | Extra lines on other income | [TAC07 Op Inc 2](books/2_income_and_costs.md#tac07-op-inc-2) |
-| `OPP` | Extra lines on patient income | [TAC06 Op Inc 1](books/2_income_and_costs.md#tac06-op-inc-1) |
-| `OPX` | Extra lines on expenditure | [TAC08 Op Exp](books/2_income_and_costs.md#tac08-op-exp) |
-| `OTD` | Other disclosures | [TAC28 Disclosures](books/5_other_disclosures.md#tac28-disclosures) |
-| `PAY` | Payables, **not** staff pay | [TAC20 Payables](books/4_liabilities.md#tac20-payables) |
-| `PEN` | Pensions | [TAC26 Pension](books/5_other_disclosures.md#tac26-pension) |
-| `PFI` | Private finance schemes | [TAC24 On-SoFP PFI](books/4_liabilities.md#tac24-on-sofp-pfi), [TAC25 Off-SoFP PFI](books/4_liabilities.md#tac25-off-sofp-pfi) |
-| `PPE` | Property, plant and equipment | [TAC14 PPE](books/3_assets.md#tac14-ppe) |
-| `PRO` | Provisions | [TAC22 Provisions](books/4_liabilities.md#tac22-provisions) |
-| `REC` | Receivables | [TAC18 Receivables](books/3_assets.md#tac18-receivables) |
-| `ROU` | Right of use (leased) assets | [TAC14 PPE](books/3_assets.md#tac14-ppe), [TAC14A RoU Assets](books/3_assets.md#tac14a-rou-assets) |
-| `SCE` | Changes in equity | [TAC04 SOCIE](books/1_main_statements.md#tac04-socie) |
-| `SCF` | Cash flow | [TAC05 SoCF](books/1_main_statements.md#tac05-socf) |
-| `SCI` | Income statement and finance lines | [TAC02 SoCI](books/1_main_statements.md#tac02-soci), [TAC11 Finance & other](books/2_income_and_costs.md#tac11-finance--other), [TAC22 Provisions](books/4_liabilities.md#tac22-provisions) |
-| `SFP` | Movements in debt | [TAC21 Borrowings](books/4_liabilities.md#tac21-borrowings) |
-| `SOC` | Other comprehensive income | [TAC02 SoCI](books/1_main_statements.md#tac02-soci) |
-| `STA` | Staff | [TAC09 Staff](books/2_income_and_costs.md#tac09-staff) |
-
-**Check the book as well as the letters.** A few codes sit in a book you would not expect. `SCI` is the main example: it starts
-on the income statement but also appears in the finance and provisions books, so check the WorkSheetName as well.
+`SCI` codes appear in three books, so check the WorkSheetName as well as the code.
 
 ---
 
-## 6. What every SubCode means: the detail pages
+## 6. Points to watch
 
-The codes inside each ledger are described on five separate pages, in the order of a set of accounts. The `TAC` links in
-sections 4 and 5 also take you straight to the right book.
-
-- **[Main statements](books/1_main_statements.md):** The four main financial statements: the income statement, the balance sheet, changes in equity and cash flow. Books: `TAC02 SoCI`, `TAC03 SoFP`, `TAC04 SOCIE`, `TAC05 SoCF`.
-- **[Income and costs](books/2_income_and_costs.md):** What trusts earn and what they spend: patient income, other income, operating costs, staff, and finance costs. Books: `TAC06 Op Inc 1`, `TAC07 Op Inc 2`, `TAC08 Op Exp`, `TAC09 Staff`, `TAC11 Finance & other`.
-- **[Assets](books/3_assets.md):** What trusts own: buildings, equipment, leased assets, investments, stock, money owed to them and cash. Impairments, the falls in asset values, are here too. Books: `TAC12 Impairment`, `TAC13 Intangibles`, `TAC14 PPE`, `TAC14A RoU Assets`, `TAC14X RoU Assets PY`, `TAC15 Investments & groups`, `TAC16 AHFS`, `TAC17 Inventories`, `TAC18 Receivables`, `TAC19 CCE`.
-- **[Liabilities](books/4_liabilities.md):** What trusts owe: payables, borrowings, provisions and private finance schemes. Books: `TAC20 Payables`, `TAC21 Borrowings`, `TAC22 Provisions`, `TAC24 On-SoFP PFI`, `TAC25 Off-SoFP PFI`.
-- **[Other disclosures](books/5_other_disclosures.md):** Pensions, financial instruments, commitments, breakeven duty, and losses. Books: `TAC26 Pension`, `TAC27 Fin Inst`, `TAC28 Disclosures`, `TAC29 Losses+SP`.
-
----
-
-## 7. Points to watch
-
-**Use only current year rows.** Each file repeats last year's figures as `PY`. Combining files without removing them
-counts every year twice.
-
-**Two codes have changed meaning.** Do not compare them across years:
-
-- `SCE0032` was the change to IFRS 16 on 1 April 2022. In the 2025/26 guide it is the withdrawal of the revaluation
-  model for intangible assets on 1 April 2025.
-- `SCI1150A` was the loss on returning donated COVID assets. In the 2025/26 guide it is capital grants in kind issued.
-
-**Sickness figures cover a calendar year.** `STA0530`, `STA0540` and `STA0550` do not follow the April to March
-financial year.
-
-**Three books have been withdrawn.** You will meet them only in the older files:
-
-- `TAC00 - IFRS 16 Transition`, codes beginning `TRA`: the one-off effect of the new lease standard, 2022/23 only.
-- `TAC10 Op leases`, codes beginning `OPE`: operating leases before the new standard, 2021/22 only.
-- `TAC23 Reval Res`, codes beginning `RER`: movements in the revaluation reserve, 2021/22 only.
-
-**Some older codes are not listed here.** These pages follow the 2025/26 guide and cover every code in the 2025/26 data. Codes
-retired before then can still appear in earlier years. The 2023/24 guide, `tac_illustrative_2023_24.xlsx`, describes
-some of them.
-
-**Figures cover the whole group.** They include any subsidiary companies and NHS charities the trust consolidates.
-Codes beginning `OPO`, `OPP` and `OPX`, and columns labelled charitable fund, often relate to these.
-
-**Trust figures do not add up to the national accounts.** NHS England removes trading between trusts when it consolidates,
-and these files are before that adjustment. Some trusts may also be missing.
-
-**Some codes have no label in the database.** A code described here may still have no matching description in the
-`dim_subcode` table, which was built from the 2023/24 guide.
+- **Use only current year rows.** Each file repeats last year's figures as `PY`. Including them counts every year twice.
+- **Totals will not match the national accounts.** The files are taken before NHS England removes trading between trusts, and some
+  trusts may be missing.
+- **Figures cover the whole group.** They include the subsidiaries and charities a trust consolidates.
+- **Sickness figures cover the calendar year,** not the April to March financial year.
+- **Codes can change between years.** This guide follows 2025/26. Some older codes and books have been withdrawn, and `SCE0032` and
+  `SCI1150A` now mean something different, so do not compare those two across years.
 
 ---
 
-## 8. Abbreviations
+## 7. Abbreviations
 
 - **AHFS:** assets held for sale
 - **API:** aligned payment and incentive, the main NHS contract type
