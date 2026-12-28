@@ -13,6 +13,15 @@ PROVIDER_NAME_ALIASES_RAW = {
         "South Warwickshire NHS Foundation Trust",
     "West Hertfordshire Teaching Hospitals NHS Trust":
         "West Hertfordshire Hospitals NHS Trust",
+    # 2025/26: the data sheet uses the new name, the provider list still has the old one
+    "Sheffield Health Partnership University NHS Foundation Trust":
+        "Sheffield Health and Social Care NHS Foundation Trust",
+    "Wrightington, Wigan and Leigh Teaching Hospitals NHS Foundation Trust":
+        "Wrightington, Wigan and Leigh NHS Foundation Trust",
+    "East and North Hertfordshire Teaching NHS Trust":
+        "East and North Hertfordshire NHS Trust",
+    "Kent and Medway Mental Health NHS Trust":
+        "Kent and Medway NHS and Social Care Partnership Trust",
 }
 
 

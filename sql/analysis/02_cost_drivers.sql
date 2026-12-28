@@ -160,39 +160,35 @@ FROM medians
 ORDER BY sector, financial_year;
 
 
--- name: wte_data_quality
--- Why cost per WTE is not used: trusts whose reported whole-time-equivalent
--- staff (TAC09) cannot support their pay bill. Each trust's pay per WTE is
--- compared with its sector median; more than three times the median is flagged.
--- Technique: a median per group as a CTE, joined back to the detail rows, with
--- a ratio test as the anomaly rule.
-WITH base AS (
-    SELECT org_code, organisation_name, sector, financial_year,
-           pay_000s, total_wte, pay_000s / NULLIF(total_wte, 0) AS pay_per_wte_000s
+-- name: cost_per_wte_by_sector
+-- What one whole-time-equivalent member of staff costs at the median trust in
+-- each sector, and how fast that is rising: the price side of the pay bill,
+-- separate from how many staff are employed. The median is used because trusts
+-- that merged part-way through a year report a part-year pay bill against
+-- average staff numbers, which distorts a simple average.
+-- Technique: a median per group from ROW_NUMBER() and COUNT() OVER, then LAG()
+-- on the medians for the yearly growth.
+WITH ranked AS (
+    SELECT
+        sector, financial_year, cost_per_wte_000s,
+        ROW_NUMBER() OVER (PARTITION BY sector, financial_year ORDER BY cost_per_wte_000s) AS rn,
+        COUNT(*)     OVER (PARTITION BY sector, financial_year)                            AS n
     FROM v_kpis
-    WHERE total_wte > 0
-),
-ranked AS (
-    SELECT b.*,
-           ROW_NUMBER() OVER (PARTITION BY sector, financial_year ORDER BY pay_per_wte_000s) AS rn,
-           COUNT(*)     OVER (PARTITION BY sector, financial_year)                           AS n
-    FROM base b
+    WHERE cost_per_wte_000s IS NOT NULL
 ),
 medians AS (
-    SELECT sector, financial_year,
-           AVG(CASE WHEN rn IN (FLOOR((n + 1) / 2), CEIL((n + 1) / 2)) THEN pay_per_wte_000s END) AS median_pay_per_wte
+    SELECT
+        sector, financial_year, MAX(n) AS trusts,
+        AVG(CASE WHEN rn IN (FLOOR((n + 1) / 2), CEIL((n + 1) / 2)) THEN cost_per_wte_000s END) AS median_cost_000s
     FROM ranked
     GROUP BY sector, financial_year
 )
 SELECT
-    b.financial_year,
-    b.sector,
-    b.organisation_name,
-    ROUND(b.pay_000s / 1000, 1)                         AS pay_m,
-    ROUND(b.total_wte, 0)                               AS reported_wte,
-    ROUND(b.pay_per_wte_000s, 1)                        AS pay_per_wte_000s,
-    ROUND(b.pay_per_wte_000s / m.median_pay_per_wte, 1) AS times_sector_median
-FROM base b
-JOIN medians m ON m.sector = b.sector AND m.financial_year = b.financial_year
-WHERE b.pay_per_wte_000s > 3 * m.median_pay_per_wte
-ORDER BY b.financial_year, times_sector_median DESC;
+    sector,
+    financial_year,
+    trusts,
+    ROUND(median_cost_000s, 1)                                               AS median_cost_per_wte_000s,
+    ROUND(100 * (median_cost_000s / LAG(median_cost_000s) OVER w - 1), 1)    AS growth_pct
+FROM medians
+WINDOW w AS (PARTITION BY sector ORDER BY financial_year)
+ORDER BY sector, financial_year;

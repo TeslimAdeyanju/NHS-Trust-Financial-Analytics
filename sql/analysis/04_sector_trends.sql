@@ -52,6 +52,46 @@ FROM yearly
 ORDER BY financial_year;
 
 
+-- name: like_for_like_trend
+-- The same trend for only the trusts that reported in every year. The trusts in
+-- the TAC files change each year: some merge, and some are left out because
+-- their accounts were not adopted in time. National totals therefore move for
+-- reasons that have nothing to do with performance; this removes that effect.
+-- Trusts that absorbed another trust stay in, so a little merger growth remains.
+-- Technique: COUNT(*) OVER each trust against the number of years loaded, to
+-- keep a constant cohort, then the usual yearly aggregate with LAG().
+WITH cohort AS (
+    SELECT k.*, COUNT(*) OVER (PARTITION BY org_code) AS years_reported
+    FROM v_kpis k
+),
+yearly AS (
+    SELECT
+        financial_year,
+        COUNT(*)                        AS trusts,
+        SUM(operating_surplus_000s < 0) AS trusts_in_deficit,
+        SUM(total_income_000s)          AS income_000s,
+        SUM(total_expenditure_000s)     AS expenditure_000s,
+        SUM(operating_surplus_000s)     AS operating_surplus_000s,
+        SUM(ebitda_000s)                AS ebitda_000s
+    FROM cohort
+    WHERE years_reported = (SELECT COUNT(DISTINCT financial_year) FROM nhs_silver.fct_tac)
+    GROUP BY financial_year
+)
+SELECT
+    financial_year,
+    trusts,
+    trusts_in_deficit,
+    ROUND(100 * trusts_in_deficit / trusts, 1)                               AS pct_in_deficit,
+    ROUND(income_000s / 1e6, 2)                                              AS income_bn,
+    ROUND(100 * (income_000s / LAG(income_000s) OVER w - 1), 1)              AS income_growth_pct,
+    ROUND(100 * (expenditure_000s / LAG(expenditure_000s) OVER w - 1), 1)    AS cost_growth_pct,
+    ROUND(operating_surplus_000s / 1000, 1)                                  AS operating_surplus_m,
+    ROUND(100 * ebitda_000s / income_000s, 2)                                AS ebitda_margin_pct
+FROM yearly
+WINDOW w AS (ORDER BY financial_year)
+ORDER BY financial_year;
+
+
 -- name: sector_kpis_latest_year
 -- Each sector in the latest year, split by NHS trust and foundation trust, with
 -- a subtotal per sector and a national total.

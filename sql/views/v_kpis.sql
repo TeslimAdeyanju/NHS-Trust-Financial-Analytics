@@ -67,7 +67,7 @@ SELECT
     1) AS pay_pct_income,
 
     -- ── KPI 3: Cost per WTE (£000s per WTE) ─────────────────────────────────
-    -- Uses net staff cost (STA0250) / total average WTE (STA0410)
+    -- Uses staff cost (EXP0130, TAC08) / total average WTE (STA0490, TAC09)
     ROUND(
         ex.staff_cost_000s / NULLIF(wf.total_wte, 0),
     1) AS cost_per_wte_000s,

@@ -46,7 +46,7 @@ RAW_DIR       = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
 
 # Financial year regex --
-YEAR_RE = re.compile(r"(\d{4})[-_](\d{2})")   # 2023-24 or 2023_24
+YEAR_RE = re.compile(r"(\d{4})[-_](\d{2})")   # 2025-26 or 2025_26
 
 # Raw TAC Excel columns from All Sheets 
 RAW_COLUMNS = [
@@ -103,7 +103,9 @@ def read_provider_list(
     path: Path, source_file: str, source_sha256: str, financial_year: str
 ) -> pd.DataFrame:
     log.info("  Reading provider list...")
-    df = pd.read_excel(path, sheet_name="List of Providers", header=0)
+    # Capitalisation varies by year: "List of Providers" / "List of providers"
+    sheet_name = find_sheet_name(path, "List of Providers")
+    df = pd.read_excel(path, sheet_name=sheet_name, header=0)
     df = df.rename(columns={
         "Full name of Provider": "organisation_name",
         "NHS code":              "org_code",
@@ -128,7 +130,8 @@ def read_provider_list(
     df["source_sha256"]     = source_sha256
     df["financial_year"]    = financial_year
     df = df[
-        df["org_code"].str.fullmatch(r"[A-Za-z0-9]{3}", na=False)
+        # ODS codes are 3 characters, except newer ones such as G6V2S (North London NHS FT)
+        df["org_code"].str.fullmatch(r"[A-Za-z0-9]{3}(?:[A-Za-z0-9]{2})?", na=False)
         & df["organisation_name"].ne("")
     ].copy()
     log.info("  Found %d providers", len(df))
@@ -168,7 +171,7 @@ def read_all_data(
     )
 
     # Normalise column names across file versions
-    # 2023/24: OrganisationName, Total
+    # 2023/24 onwards: OrganisationName, Total
     # 2021/22: Organisation Name, Value number
     col_map = {
         "Organisation Name": "OrganisationName",
@@ -380,7 +383,7 @@ def populate_dim_trust(financial_year: str, trust_type: str) -> None:
         "SELECT DISTINCT org_code, organisation_name, sector, region, trust_type "
         "FROM stg_provider_list "
         "WHERE financial_year = %(fy)s AND trust_type = %(tt)s "
-        "AND LENGTH(TRIM(org_code)) = 3",
+        "AND LENGTH(TRIM(org_code)) IN (3, 5)",
         stg_engine,
         params={"fy": financial_year, "tt": trust_type},
     )

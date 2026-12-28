@@ -109,6 +109,8 @@ overdraft, and each residual equalled the trust's overdraft (`CCE0140`) to withi
 | Royal Cornwall Hospitals NHS Trust — 2022/23 | 3.00000 | −3 |
 | Royal Cornwall Hospitals NHS Trust — 2023/24 | 5.00000 | −5 |
 | Tees, Esk and Wear Valleys NHS Foundation Trust — 2023/24 | 269.99410 | −270 |
+| Royal Cornwall Hospitals NHS Trust — 2024/25 | 7.00000 | −7 |
+| Royal Cornwall Hospitals NHS Trust — 2025/26 | 8.00000 | −8 |
 
 Full analysis, including a trap in the cash note's two value columns:
 [financial reconciliation workpaper, section 4.1](../../../reports/nhs_financial_reconciliation.md#41-closing-cash-exceptions-explained-by-bank-overdrafts).
@@ -145,9 +147,10 @@ as it was in the latest year it appears. Three things about it are deliberate:
 - **It doesn't depend on load order.** Files load in filename order — all Foundation Trust years, then
   all NHS Trust years — not chronologically. `LEAST`/`GREATEST` mean the year range can only widen, and
   the "is this the latest year?" test means an older file can never overwrite newer details. Loading the
-  six files in reverse gives an identical table.
-- **Renamed trusts show their current name.** Three trusts were renamed under the same ODS code in this
-  period — `RQX` Homerton University Hospital → Homerton Healthcare, `RH8` Royal Devon and Exeter → Royal
+  files in any order gives the same table.
+- **Renamed trusts show their current name.** Several trusts were renamed under the same ODS code in this
+  period, for example `RW1` Southern Health → Hampshire and Isle of Wight Healthcare, `RAX` Kingston
+  Hospital → Kingston and Richmond, `RQX` Homerton University Hospital → Homerton Healthcare, `RH8` Royal Devon and Exeter → Royal
   Devon University Healthcare, `RBN` St Helens and Knowsley → Mersey and West Lancashire. NHS England also
   changes capitalisation between years ("Maidstone And Tunbridge Wells"); the latest spelling wins.
 - **Order of assignments matters.** MySQL evaluates the `UPDATE` assignments left to right, and later ones
@@ -155,7 +158,10 @@ as it was in the latest year it appears. Three things about it are deliberate:
   `COALESCE(VALUES(sector), sector)` keeps an existing value if a newer file has a blank.
 
 Trusts that closed keep their final year: The Pennine Acute Hospitals and North West Boroughs end at
-2021/22; Yeovil District Hospital and Northern Devon Healthcare end at 2022/23.
+2021/22; Yeovil District Hospital and Northern Devon Healthcare end at 2022/23; Southport and Ormskirk Hospital
+and Camden and Islington end at 2023/24; Solent, North Middlesex University Hospital, Barnet, Enfield and
+Haringey Mental Health, Hounslow and Richmond Community Healthcare, and Dudley Integrated Health and Care
+end at 2024/25. North London NHS Foundation Trust first appears in 2024/25.
 
 ## 4.5 `promote_to_fact()` — The Critical Join
 
@@ -227,7 +233,7 @@ ON DUPLICATE KEY UPDATE
 Chunked because `to_sql()` — used for the simpler staging load — doesn't support
 `ON DUPLICATE KEY UPDATE`; this uses parameterised SQL instead.
 
-**Why scoped replacement plus UPSERT?** `fct_tac` accumulates all six files, so a table-wide truncate would
+**Why scoped replacement plus UPSERT?** `fct_tac` accumulates all ten files, so a table-wide truncate would
 erase other years and trust types. An UPSERT alone, however, cannot remove stale facts that disappeared
 from a corrected workbook. The pipeline therefore opens one transaction, deletes only the current
 `(financial_year, trust_type)` scope, and inserts the freshly validated rows. The unique key remains a
@@ -261,7 +267,7 @@ so the schedule-level relationship is enforced one join away, on a table 2.21 mi
 ```sql
 CREATE TABLE fct_tac (
     tac_id          BIGINT        AUTO_INCREMENT PRIMARY KEY,
-    org_code        CHAR(3)       NOT NULL,
+    org_code        VARCHAR(5)    NOT NULL,
     financial_year  CHAR(7)       NOT NULL,
     worksheet_name  VARCHAR(50)   NOT NULL,
     table_id        SMALLINT      NOT NULL,
@@ -411,8 +417,8 @@ GROUP BY f.financial_year
 ORDER BY f.financial_year;
 ```
 
-`SCI0140A` already has impairments deducted, so adding `EXP0260` back gives the result before them. Several
-of the largest 2023/24 deficits turn out to be mostly these non-cash charges.
+`SCI0140A` already has impairments deducted, so adding `EXP0260` back gives the result before them. In
+2025/26, impairments made up more than half of the deficit at eight of the ten trusts with the largest ones.
 
 ### 4.8.2 Design rules
 
@@ -422,8 +428,8 @@ of the largest 2023/24 deficits turn out to be mostly these non-cash charges.
   rebuilds a join over the whole fact table each time it is referenced, so it is several times slower.
 - **Margins are income-weighted** (`SUM(surplus) / SUM(income)`), so a £2bn trust counts for more than a
   £50m one; a simple average across trusts is labelled as such.
-- **No cost per WTE.** The TAC09 staff numbers (section 4.7, `v_workforce`) are incomplete for some trusts:
-  `wte_data_quality` in `02_cost_drivers.sql` lists them.
+- **Cost per WTE is a median.** Trusts that merged part-way through a year report part-year pay against
+  average staff numbers, so `cost_per_wte_by_sector` compares sector medians.
 
 ### 4.8.3 Where to read the results
 

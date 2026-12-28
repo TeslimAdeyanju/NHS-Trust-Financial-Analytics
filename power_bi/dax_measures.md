@@ -236,14 +236,17 @@ DIVIDE( [Nursing WTE], [Total WTE], BLANK() ) * 100
 -- Requires a slicer connected to dim_financial_year[financial_year]
 
 Prior Year =
+-- Latest year before the selected one. YYYY/YY labels sort in date order, so no list of years to maintain.
+-- ALL() removes the slicer on dim_financial_year so earlier years are visible to the FILTER.
 VAR _current = SELECTEDVALUE( dim_financial_year[financial_year] )
 RETURN
-    SWITCH(
-        _current,
-        "2023/24", "2022/23",
-        "2022/23", "2021/22",
-        "2021/22", "2020/21",
-        BLANK()
+    IF(
+        ISBLANK( _current ),
+        BLANK(),
+        CALCULATE(
+            MAX( dim_financial_year[financial_year] ),
+            FILTER( ALL( dim_financial_year ), dim_financial_year[financial_year] < _current )
+        )
     )
 
 Prior Year Income (£m) =

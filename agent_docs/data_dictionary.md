@@ -4,16 +4,20 @@
 
 | File | Size | Trusts | Years covered |
 |------|------|--------|---------------|
-| `tac_nhs_trusts_2021_22.xlsx` | 16MB | 66 NHS Trusts | 2021/22 (CY) + 2020/21 (PY) |
-| `tac_nhs_foundation_trusts_2021_22.xlsx` | 33MB | 140 Foundation Trusts | 2021/22 (CY) + 2020/21 (PY) |
-| `tac_nhs_trusts_2022_23.xlsx` | 20MB | 66 NHS Trusts | 2022/23 (CY) + 2021/22 (PY) |
-| `tac_nhs_foundation_trusts_2022_23.xlsx` | 36MB | 140 Foundation Trusts | 2022/23 (CY) + 2021/22 (PY) |
+| `tac_nhs_trusts_2021_22.xlsx` | 16MB | 70 NHS Trusts | 2021/22 (CY) + 2020/21 (PY) |
+| `tac_nhs_foundation_trusts_2021_22.xlsx` | 33MB | 145 Foundation Trusts | 2021/22 (CY) + 2020/21 (PY) |
+| `tac_nhs_trusts_2022_23.xlsx` | 20MB | 68 NHS Trusts | 2022/23 (CY) + 2021/22 (PY) |
+| `tac_nhs_foundation_trusts_2022_23.xlsx` | 36MB | 144 Foundation Trusts | 2022/23 (CY) + 2021/22 (PY) |
 | `tac_nhs_trusts_2023_24.xlsx` | 18MB | 66 NHS Trusts | 2023/24 (CY) + 2022/23 (PY) |
 | `tac_nhs_foundation_trusts_2023_24.xlsx` | 38MB | 140 Foundation Trusts | 2023/24 (CY) + 2022/23 (PY) |
-| `tac_illustrative_2023_24.xlsx` | 299KB | Reference only | Schema/subcode guide |
+| `tac_nhs_trusts_2024_25.xlsx` | 18MB | 66 NHS Trusts | 2024/25 (CY) + 2023/24 (PY) |
+| `tac_nhs_foundation_trusts_2024_25.xlsx` | 37MB | 141 Foundation Trusts | 2024/25 (CY) + 2023/24 (PY) |
+| `tac_nhs_trusts_2025_26.xlsx` | 19MB | 61 NHS Trusts | 2025/26 (CY) + 2024/25 (PY) |
+| `tac_nhs_foundation_trusts_2025_26.xlsx` | 40MB | 139 Foundation Trusts | 2025/26 (CY) + 2024/25 (PY) |
+| `tac_illustrative_2023_24.xlsx`, `tac_illustrative_2024_25.xlsx`, `tac_illustrative_2025_26.xlsx` | 186KB to 305KB | Reference only | Schema/subcode guide for each year |
 
-Total providers: **206** (66 NHS Trusts + 140 Foundation Trusts)
-Total data rows per file: ~481,000 (trusts) / ~1.1M (foundation trusts)
+Providers with data by year: **215, 212, 206, 207 and 200** (2021/22 to 2025/26)
+Total data rows per file: about 433,000 to 481,000 (trusts) / 884,000 to 1.01 million (foundation trusts)
 
 ---
 
@@ -38,14 +42,14 @@ Base format: `A{sheet_number}{CY|PY}{table_number}[optional suffix]`
 | Part | Meaning | Example |
 |------|---------|---------|
 | `A02` | TAC sheet number (02 = SoCI) | A02, A06, A08, A09 |
-| `CY` | Current Year relative to the workbook's financial year | 2023/24 in the 2023/24 file |
-| `PY` | Prior Year relative to the workbook's financial year | 2022/23 in the 2023/24 file |
+| `CY` | Current Year relative to the workbook's financial year | 2025/26 in the 2025/26 file |
+| `PY` | Prior Year relative to the workbook's financial year | 2024/25 in the 2025/26 file |
 | `01` | Table ID within sheet | 01, 02, 03… |
 | Optional suffix | A schedule-specific category; for TAC09, `P` means permanent staff and `O` means other staff | `A09CY01P`, `A09CY01O` |
 
 **How the year labels work:** `CY` and `PY` are relative to the financial year named by the workbook, not
-fixed labels across all files. NHS accounts show two years side by side. The 2023/24 workbook has 2023/24
-values marked `CY` and 2022/23 values marked `PY`; the 2022/23 workbook also has 2022/23 values, marked
+fixed labels across all files. NHS accounts show two years side by side. The 2025/26 workbook has 2025/26
+values marked `CY` and 2024/25 values marked `PY`; the 2024/25 workbook also has 2024/25 values, marked
 `CY`.
 
 | Workbook | Rows marked CY | Rows marked PY |
@@ -53,6 +57,8 @@ values marked `CY` and 2022/23 values marked `PY`; the 2022/23 workbook also has
 | 2021/22  | 2021/22        | 2020/21        |
 | 2022/23  | 2022/23        | 2021/22        |
 | 2023/24  | 2023/24        | 2022/23        |
+| 2024/25  | 2024/25        | 2023/24        |
+| 2025/26  | 2025/26        | 2024/25        |
 
 The ingestion pipeline keeps only `CY` rows when combining the annual workbooks. This retains one copy of
 each target financial year and drops the repeated comparison-year values carried as `PY`. In
@@ -182,29 +188,40 @@ each target financial year and drops the repeated comparison-year values carried
 
 | SubCode | Description | Unit |
 |---------|-------------|------|
-| `STA0100` | Salaries and wages | £000 |
-| `STA0110` | Social security costs | £000 |
-| `STA0120` | Apprenticeship levy | £000 |
-| `STA0130` | Pension cost — employer contributions | £000 |
-| `STA0150` | Pension cost — other | £000 |
-| `STA0190` | Temporary staff — external bank | £000 |
-| `STA0200` | Temporary staff — agency/contract | £000 |
-| `STA0220` | **Total gross staff costs** | £000 |
-| `STA0250` | **Total staff costs** | £000 |
+| `STA0230` | Salaries and wages | £000 |
+| `STA0240` | Social security costs | £000 |
+| `STA0245` | Apprenticeship levy | £000 |
+| `STA0250` | Pension cost: employer contributions to the NHS scheme | £000 |
+| `STA0250A` | Pension cost: contributions paid by NHS England on the provider's behalf | £000 |
+| `STA0260` | Pension cost: other | £000 |
+| `STA0290` | Termination benefits | £000 |
+| `STA0300` | Temporary staff: external bank | £000 |
+| `STA0310` | Temporary staff: agency/contract | £000 |
+| `STA0330` | **Total gross staff costs** | £000 |
+| `STA0340` | Recoveries from DHSC Group bodies | £000 |
+| `STA0350` | Recoveries from other bodies | £000 |
+| `STA0360` | **Total staff costs** | £000 |
+| `STA0365` | Costs capitalised as part of assets | £000 |
+| `STA0366` | **Total employee benefits excluding capitalised costs** | £000 |
 
 **Table: Note 5.3 Average WTE numbers (MainCode A09CY01)**
 
 | SubCode | Description | Unit |
 |---------|-------------|------|
-| `STA0310` | Medical and dental (WTE) | No. |
-| `STA0320` | Ambulance staff (WTE) | No. |
-| `STA0330` | Administration and estates (WTE) | No. |
-| `STA0340` | Healthcare assistants and other support (WTE) | No. |
-| `STA0350` | Nursing, midwifery and health visiting (WTE) | No. |
-| `STA0370` | Scientific, therapeutic and technical (WTE) | No. |
-| `STA0390` | Social care staff (WTE) | No. |
-| `STA0400` | Other (WTE) | No. |
-| `STA0410` | **Total average WTE** | No. |
+| `STA0370` | Medical and dental | No. |
+| `STA0380` | Ambulance staff | No. |
+| `STA0390` | Administration and estates | No. |
+| `STA0400` | Healthcare assistants and other support | No. |
+| `STA0410` | Nursing, midwifery and health visiting | No. |
+| `STA0420` | Nursing, midwifery and health visiting learners | No. |
+| `STA0430` | Scientific, therapeutic and technical | No. |
+| `STA0440` | Healthcare science | No. |
+| `STA0450` | Social care | No. |
+| `STA0480` | Other | No. |
+| `STA0490` | **Total average WTE** | No. |
+
+Main codes `A09CY01P` and `A09CY01O` split each line into permanent and other staff, and `A09CY01A` (2025/26)
+repeats the total. Always filter to `A09CY01`.
 
 ---
 

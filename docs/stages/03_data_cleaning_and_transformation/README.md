@@ -29,7 +29,7 @@ trust**, rather than loading most of it and hoping for the best.
 
 I split the warehouse into three MySQL databases, each with one job. Data only ever moves forward:
 
-![NHS England financial data pipeline: six workbooks are read, standardised and checked, then flow through the Bronze source layer (this stage), the Silver clean and modelled layer and the Gold reporting layer (stage 4), which feed Power BI and the CSV exports.](../../images/nhs_england_financial_data_pipeline.png)
+![NHS England financial data pipeline: ten workbooks are read, standardised and checked, then flow through the Bronze source layer (this stage), the Silver clean and modelled layer and the Gold reporting layer (stage 4), which feed Power BI and the CSV exports.](../../images/nhs_england_financial_data_pipeline.png)
 
 This is the "medallion" pattern used widely in data engineering. I chose it because each layer answers a
 different question:
@@ -72,7 +72,7 @@ other five files are never touched, and if the reload fails the previous version
 reads both versions the same way, so the pipeline doesn't need a special case for "the old files".
 
 **Every figure appears twice.** Each workbook repeats the previous year's figures as a comparison column.
-Loading three years of files without care would count most years twice. I tag every row as current year or
+Loading several years of files without care would count most years twice. I tag every row as current year or
 prior year, keep both in Bronze as evidence, and move only current-year figures into Silver.
 
 **Trust names don't always match.** The financial data identifies trusts by name, but the stable identifier
@@ -127,7 +127,7 @@ Two things connect the Python code to those definitions:
   exactly the names in the `CREATE TABLE` (`organisation_name`, `row_num`, `total` ...). That is what lets
   `DataFrame.to_sql()` write a DataFrame straight into the table with no column mapping.
 - **`financial_year` and `trust_type` are on every row.** Python adds them from the file name. Together
-  they identify which of the six workbooks a row came from, so every `DELETE` the loader runs is filtered
+  they identify which of the ten workbooks a row came from, so every `DELETE` the loader runs is filtered
   on them and a reload only ever touches its own file's rows.
 
 ### 3.6.2 How Python connects to MySQL

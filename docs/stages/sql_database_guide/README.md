@@ -130,7 +130,7 @@ CREATE TABLE stg_tac_raw (
     source_file        VARCHAR(200)  NOT NULL,
     source_sha256      CHAR(64)      NOT NULL,
     trust_type         VARCHAR(20)   NOT NULL,   -- NHS_TRUST | FOUNDATION_TRUST
-    financial_year     CHAR(7)       NOT NULL,   -- e.g. 2023/24
+    financial_year     CHAR(7)       NOT NULL,   -- e.g. 2025/26
     year_type          CHAR(2)       NOT NULL,   -- CY or PY
     load_ts            TIMESTAMP     DEFAULT CURRENT_TIMESTAMP,
 
@@ -152,7 +152,7 @@ distinct from a genuine zero, and `DECIMAL(18,5)` keeps the source's five decima
 CREATE TABLE stg_provider_list (
     id                 INT           NOT NULL AUTO_INCREMENT PRIMARY KEY,
     organisation_name  VARCHAR(300)  NOT NULL,   -- as published
-    org_code           CHAR(3)       NOT NULL,   -- the ODS code, e.g. RCF
+    org_code           VARCHAR(5)    NOT NULL,   -- the ODS code, e.g. RCF
     region             VARCHAR(100),
     sector             VARCHAR(50),              -- Acute, Mental Health, ...
     comments           TEXT,
@@ -189,7 +189,7 @@ The script switches to Silver with `USE nhs_silver;` and runs these steps in ord
 |---|-----------|-----------------|-----------|
 | 1 | `DROP TABLE IF EXISTS fct_tac; DROP TABLE IF EXISTS dim_subcode;` | Nothing. It clears the two tables that hold foreign keys first, because MySQL won't drop a table another table still points to | — |
 | 2 | `CREATE TABLE dim_trust` | One row per trust (ODS code). **Created empty** | Python: `populate_dim_trust()` |
-| 3 | `CREATE TABLE dim_financial_year` + `INSERT` | The five years 2019/20 to 2023/24, with their 1 April and 31 March dates. A newer year must be added here before its facts can load | SQL only |
+| 3 | `CREATE TABLE dim_financial_year` + `INSERT` | The seven years 2019/20 to 2025/26, with their 1 April and 31 March dates. A newer year must be added here before its facts can load | SQL only |
 | 4 | `CREATE TABLE dim_worksheet` + `INSERT` | The 28 TAC schedules (`TAC02 SoCI` ... `TAC29 Losses+SP`), each with a title and category such as `BALANCE_SHEET` | SQL, plus Python adds any schedule that's missing |
 | 5 | `CREATE TABLE dim_subcode` + `INSERT` | About 1,000 SubCode labels. 59 are hand-written with an `analytics_category` (`PAY`, `NON_PAY` ...). The rest were generated from NHS England's illustrative workbook by `build_subcode_reference.py` | SQL only |
 | 6 | `CREATE TABLE fct_tac` | The fact table, **created empty**, with a unique key and three foreign keys | Python: `promote_to_fact()` |
@@ -212,7 +212,7 @@ patient care income and another for total pay costs), because that is the shape 
 ```sql
 CREATE TABLE fct_tac (
     tac_id          BIGINT        NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    org_code        CHAR(3)       NOT NULL,
+    org_code        VARCHAR(5)    NOT NULL,
     financial_year  CHAR(7)       NOT NULL,
     worksheet_name  VARCHAR(50)   NOT NULL,
     table_id        SMALLINT      NOT NULL,
