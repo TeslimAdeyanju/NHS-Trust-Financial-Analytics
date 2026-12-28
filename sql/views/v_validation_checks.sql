@@ -22,7 +22,7 @@ FROM fct_tac
 WHERE sub_code = 'SCI0100A'
 GROUP BY financial_year
 ORDER BY financial_year;
--- Expected: ~£100bn (2021/22) → ~£118bn (2023/24), rising each year
+-- Expected: rising each year, from ~£105bn (2021/22) to ~£133bn (2025/26)
 
 -- ── 3. Year-on-year I&E summary ───────────────────────────────────────────
 SELECT financial_year,
@@ -37,7 +37,7 @@ GROUP BY financial_year
 ORDER BY financial_year;
 -- Expected trend: income rising ~7-8% per year, expenditure growing faster → worsening surplus
 
--- ── 4. KPI summary by sector 2023/24 ─────────────────────────────────────
+-- ── 4. KPI summary by sector latest year ─────────────────────────────────────
 SELECT sector,
        trust_type,
        COUNT(DISTINCT org_code)             AS providers,
@@ -45,13 +45,13 @@ SELECT sector,
        ROUND(AVG(pay_pct_income), 1)        AS avg_pay_pct_income,
        ROUND(AVG(net_surplus_margin_pct), 1) AS avg_net_surplus_pct
 FROM nhs_gold.v_kpis
-WHERE financial_year = '2023/24'
+WHERE financial_year = (SELECT MAX(financial_year) FROM nhs_silver.dim_financial_year)
   AND total_income_000s > 0
 GROUP BY sector, trust_type
 ORDER BY sector, trust_type;
--- Expected: EBITDA 3-6%, Pay 60-75%, Net surplus typically negative in 2023/24
+-- Expected: EBITDA 3-6%, Pay 60-75%, Net surplus typically negative
 
--- ── 5. Deficit vs surplus count 2023/24 ──────────────────────────────────
+-- ── 5. Deficit vs surplus count latest year ──────────────────────────────────
 SELECT
     COUNT(CASE WHEN operating_surplus_000s <  0 THEN 1 END)  AS deficit_trusts,
     COUNT(CASE WHEN operating_surplus_000s >= 0 THEN 1 END)  AS surplus_trusts,
@@ -61,10 +61,10 @@ SELECT
     FORMAT(SUM(CASE WHEN operating_surplus_000s >= 0
                THEN operating_surplus_000s ELSE 0 END) / 1000, 1) AS total_surplus_m
 FROM nhs_gold.v_income_expenditure
-WHERE financial_year = '2023/24';
--- Expected: ~60% of trusts in deficit in 2023/24, total sector deficit ~£1.5-2.5bn
+WHERE financial_year = (SELECT MAX(financial_year) FROM nhs_silver.dim_financial_year);
+-- Expected (2025/26): ~50% of trusts in deficit, total sector deficit ~£1.3bn
 
--- ── 6. Top 10 trusts by total income 2023/24 ─────────────────────────────
+-- ── 6. Top 10 trusts by total income latest year ─────────────────────────────
 SELECT organisation_name,
        sector,
        trust_type,
@@ -72,11 +72,11 @@ SELECT organisation_name,
        FORMAT(operating_surplus_000s / 1000, 1)   AS op_surplus_m,
        CONCAT(ROUND(net_surplus_margin_pct, 1), '%') AS net_margin
 FROM nhs_gold.v_kpis
-WHERE financial_year = '2023/24'
+WHERE financial_year = (SELECT MAX(financial_year) FROM nhs_silver.dim_financial_year)
 ORDER BY total_income_000s DESC
 LIMIT 10;
 
--- ── 7. Worst performing trusts (largest deficit) 2023/24 ──────────────────
+-- ── 7. Worst performing trusts (largest deficit) latest year ──────────────────
 SELECT organisation_name,
        sector,
        trust_type,
@@ -84,12 +84,12 @@ SELECT organisation_name,
        FORMAT(operating_surplus_000s / 1000, 1)   AS op_surplus_m,
        CONCAT(ROUND(ebitda_margin_pct, 1), '%')   AS ebitda_margin
 FROM nhs_gold.v_kpis
-WHERE financial_year = '2023/24'
+WHERE financial_year = (SELECT MAX(financial_year) FROM nhs_silver.dim_financial_year)
   AND operating_surplus_000s IS NOT NULL
 ORDER BY operating_surplus_000s ASC
 LIMIT 10;
 
--- ── 8. Pay and drugs cost breakdown 2023/24 ───────────────────────────────
+-- ── 8. Pay and drugs cost breakdown latest year ───────────────────────────────
 SELECT financial_year,
        FORMAT(SUM(pay_000s) / 1000000, 1)           AS total_pay_bn,
        FORMAT(SUM(drugs_cost_000s) / 1000000, 1)    AS total_drugs_bn,

@@ -95,10 +95,20 @@ DIVIDE(
     BLANK()
 ) * 100
 
--- Year-on-year: resolve the prior year via a lookup SWITCH, then re-evaluate a base measure against it
+-- Year-on-year: resolve the prior year from the calendar table, then re-evaluate a base measure against it
 Prior Year =
-VAR _current = SELECTEDVALUE(dim_financial_year[financial_year])
-RETURN SWITCH(_current, "2023/24", "2022/23", "2022/23", "2021/22", "2021/22", "2020/21", BLANK())
+-- Latest year before the selected one. YYYY/YY labels sort in date order, so no list of years to maintain.
+-- ALL() removes the slicer on dim_financial_year so earlier years are visible to the FILTER.
+VAR _current = SELECTEDVALUE( dim_financial_year[financial_year] )
+RETURN
+    IF(
+        ISBLANK( _current ),
+        BLANK(),
+        CALCULATE(
+            MAX( dim_financial_year[financial_year] ),
+            FILTER( ALL( dim_financial_year ), dim_financial_year[financial_year] < _current )
+        )
+    )
 
 Prior Year Income (£m) =
 VAR _py = [Prior Year]
@@ -169,23 +179,21 @@ balance, so the counts differ from the official ones until the
 
 | Finding | Report page | Source |
 |---------|-------------|--------|
-| Trusts in operating deficit rose from 38 of 215 (17.7%) in 2021/22 to 124 of 206 (60.2%) in 2023/24, and every sector got worse | Executive Summary | [01](../../../analysis/notebooks/01_financial_pressure.ipynb) |
-| Expenditure overtook income in 2023/24 as income growth slowed from 7.7% to 3.8%; the EBITDA margin fell every year (4.70% → 3.71%) | Executive Summary | [04](../../../analysis/notebooks/04_sector_trends.ipynb) |
-| The acute sector swung from a £1,274m surplus to a £1,282m deficit, and accounts for 79% of the money lost by trusts in deficit | Executive Summary | [01](../../../analysis/notebooks/01_financial_pressure.ipynb), [04](../../../analysis/notebooks/04_sector_trends.ipynb) |
-| Income rose £13.6bn over two years, but staff costs alone rose £10.7bn; the bridge from a £1,690m surplus to a £1,634m deficit reconciles exactly | Income & Expenditure (waterfall) | [02](../../../analysis/notebooks/02_cost_drivers.ipynb) |
-| Pay is 61% of the cost increase; drugs and impairments add £1.4bn each, and net finance costs rose from £1,794m to £2,743m | Expenditure Detail | [02](../../../analysis/notebooks/02_cost_drivers.ipynb), [04](../../../analysis/notebooks/04_sector_trends.ipynb) |
-| Some of the largest deficits are mostly non-cash impairments (University Hospitals Sussex: £153m deficit after £164m of impairments) | Benchmarking | [01](../../../analysis/notebooks/01_financial_pressure.ipynb) |
-| NHS trusts out-performed foundation trusts every year; North East and Yorkshire had the highest share in deficit (81.3%) | Benchmarking | [05](../../../analysis/notebooks/05_benchmarking.ipynb) |
-| 17 of the 25 biggest pay-share outliers against their sector median are in the two northern regions | Workforce | [05](../../../analysis/notebooks/05_benchmarking.ipynb) |
+| Trusts in operating deficit peaked at 124 of 206 (60.2%) in 2023/24 and eased to 103 of 200 (51.5%) in 2025/26 | Executive Summary | [01](../../../analysis/notebooks/01_financial_pressure.ipynb) |
+| The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and has recovered to 4.15% | Executive Summary | [04](../../../analysis/notebooks/04_sector_trends.ipynb) |
+| Acute trusts account for 88% of the money lost by trusts in deficit | Executive Summary | [04](../../../analysis/notebooks/04_sector_trends.ipynb) |
+| Income rose £30.2bn over four years and staff costs £22.9bn; the bridge from a £1,690m surplus to a £1,308m deficit reconciles exactly | Income & Expenditure (waterfall) | [02](../../../analysis/notebooks/02_cost_drivers.ipynb) |
+| Pay is 68% of the cost increase; drugs add £2.3bn and impairments £2.0bn | Expenditure Detail | [02](../../../analysis/notebooks/02_cost_drivers.ipynb) |
+| Before non-cash impairments, trusts in deficit fell from 72 to 42 in two years | Benchmarking | [01](../../../analysis/notebooks/01_financial_pressure.ipynb) |
+| NHS trusts out-performed foundation trusts every year; the North West had the highest share in deficit (66.7%) | Benchmarking | [05](../../../analysis/notebooks/05_benchmarking.ipynb) |
+| The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k | Workforce | [02](../../../analysis/notebooks/02_cost_drivers.ipynb) |
 
 Two findings affect the report design itself:
 
 - **Show the result before impairments next to the reported result.** Without it, the Benchmarking page
-  would rank trusts like University Hospitals Sussex among the worst performers on a mostly non-cash charge.
-- **Drop or caveat cost per WTE on the Workforce page.** The TAC09 staff numbers are incomplete for some
-  trusts (`wte_data_quality` in
-  [`02_cost_drivers.sql`](../../../sql/analysis/02_cost_drivers.sql) lists them), so a cost-per-WTE visual
-  would show figures many times the sector median. Pay as a percentage of income is the reliable measure.
+  would rank trusts like University Hospital Southampton among the worst performers on a mostly non-cash charge.
+- **Caveat cost per WTE for merged trusts.** Trusts that merged part-way through a year report a part-year pay
+  bill against average staff numbers, so show the sector median rather than a trust ranking.
 
 The full findings for each question are at the end of each [notebook](../../../analysis/notebooks/), and
 summarised in the [analysis README](../../../analysis/README.md#key-findings).

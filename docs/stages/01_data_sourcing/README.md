@@ -19,7 +19,7 @@ markmap:
 statutory accounts of every NHS Trust and NHS Foundation Trust, in a standardised Excel template, and
 publishing the consolidated result as open data.
 
-- **Source:** [NHS England — Trust Accounts Consolidation (TAC)](https://www.england.nhs.uk/financial-accounting-reporting-systems/nhs-england-finance-returns-publications-guidance/trust-accounts-consolidation-tac/)
+- **Source:** [NHS England — Trust Accounts Consolidation (TAC)](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/)
 - **Cadence:** annual, published after year-end audit sign-off — this is why the dataset has no monthly
   grain anywhere downstream. TAC is a year-end return, not an in-year management report.
 - **Format:** one workbook per year per trust population (NHS Trusts / Foundation Trusts are published
@@ -41,7 +41,7 @@ reference point independent of anything in this repository.
 
 Two conventions established at the source apply to every table, column, and file downstream:
 
-- **Financial year:** 1 April – 31 March, labelled `YYYY/YY` (e.g. `2023/24`). Every filter in every SQL
+- **Financial year:** 1 April – 31 March, labelled `YYYY/YY` (e.g. `2025/26`). Every filter in every SQL
   view, every Python script, and every DAX measure in this project uses `financial_year` — never a
   calendar-year or calendar-month column, because none exists.
 - **Currency:** every monetary figure NHS England publishes is in **£ thousands (£000s)**. This project

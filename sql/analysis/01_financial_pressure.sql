@@ -115,6 +115,36 @@ GROUP BY prior_year, financial_year
 ORDER BY financial_year;
 
 
+-- name: underlying_result_by_year
+-- The national result with and without impairments. Impairments are non-cash
+-- write-downs, so a trust can report a deficit while its day-to-day finances
+-- are in balance. NHS England's headline measure also excludes them (it makes
+-- further adjustments too, so these figures are close to it, not equal).
+-- Technique: pivot one SubCode out of the fact table in a CTE, LEFT JOIN it to
+-- the KPI view, and count deficits on both bases side by side.
+WITH impairments AS (
+    SELECT org_code, financial_year, SUM(total_000s) AS impairments_000s
+    FROM nhs_silver.fct_tac
+    WHERE worksheet_name = 'TAC08 Op Exp'
+      AND sub_code = 'EXP0260'               -- Impairments net of reversals
+    GROUP BY org_code, financial_year
+)
+SELECT
+    k.financial_year,
+    COUNT(*)                                                                        AS trusts,
+    ROUND(SUM(k.operating_surplus_000s) / 1000, 1)                                  AS reported_result_m,
+    ROUND(SUM(COALESCE(i.impairments_000s, 0)) / 1000, 1)                           AS impairments_m,
+    ROUND(SUM(k.operating_surplus_000s + COALESCE(i.impairments_000s, 0)) / 1000, 1) AS underlying_result_m,
+    SUM(k.operating_surplus_000s < 0)                                               AS deficits_reported,
+    SUM(k.operating_surplus_000s + COALESCE(i.impairments_000s, 0) < 0)             AS deficits_underlying,
+    ROUND(100 * AVG(k.operating_surplus_000s + COALESCE(i.impairments_000s, 0) < 0), 1)
+                                                                                    AS pct_underlying_deficit
+FROM v_kpis k
+LEFT JOIN impairments i ON i.org_code = k.org_code AND i.financial_year = k.financial_year
+GROUP BY k.financial_year
+ORDER BY k.financial_year;
+
+
 -- name: largest_deficits_with_impairments
 -- The three largest operating deficits in each sector in the latest year, with
 -- the impairment charge pulled straight from the fact table. Impairments are

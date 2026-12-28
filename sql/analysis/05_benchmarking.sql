@@ -5,9 +5,8 @@
 --
 -- Replaces the older benchmarking_analysis.sql. No query names a year, and no
 -- threshold is typed in: size bands and pay outliers are computed from the
--- data. Cost per WTE and other WTE-based measures are left out, because the
--- TAC09 staff numbers are incomplete for some trusts (see wte_data_quality in
--- 02_cost_drivers.sql).
+-- data. Cost per WTE is covered by cost_per_wte_by_sector in
+-- 02_cost_drivers.sql.
 -- All money is £000s in the data; columns ending _m are converted for reading.
 -- =============================================================================
 

@@ -35,7 +35,7 @@
       }}],
       "title": [{ "properties": {
         "show": { "expr": { "Literal": { "Value": "true" } } },
-        "text": { "expr": { "Literal": { "Value": "'WTE by Sector (incomplete TAC09 staff data for some trusts)'" } } },
+        "text": { "expr": { "Literal": { "Value": "'WTE by Sector'" } } },
         "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#003087'" } } } } },
         "fontSize": { "expr": { "Literal": { "Value": "14D" } } }
       }}]

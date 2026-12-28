@@ -45,7 +45,7 @@ GOLD_DB     = "nhs_gold"   # views live here; nhs_silver.* is qualified in queri
 PROCESSED_DIR    = Path("data/processed")
 TRANSFORMED_DIR  = PROCESSED_DIR / "transformed"
 
-FINANCIAL_YEARS  = ["2021/22", "2022/23", "2023/24"]
+FINANCIAL_YEARS  = ["2021/22", "2022/23", "2023/24", "2024/25", "2025/26"]
 
 # NHS England sector labels — canonical form used throughout the project
 SECTOR_ALIASES = {

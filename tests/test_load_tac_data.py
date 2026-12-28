@@ -33,6 +33,24 @@ class ProviderNameTests(unittest.TestCase):
             source_integrity.provider_name_key("South Warwickshire NHS Foundation Trust"),
         )
 
+    def test_2025_26_renamed_trusts_resolve_to_their_listed_name(self):
+        renamed = {
+            "Sheffield Health Partnership University NHS Foundation Trust":
+                "Sheffield Health and Social Care NHS Foundation Trust",
+            "Wrightington, Wigan and Leigh Teaching Hospitals NHS Foundation Trust":
+                "Wrightington, Wigan and Leigh NHS Foundation Trust",
+            "East and North Hertfordshire Teaching NHS Trust":
+                "East And North Hertfordshire NHS Trust",
+            "Kent and Medway Mental Health NHS Trust":
+                "Kent and Medway NHS and Social Care Partnership Trust",
+        }
+        for new_name, listed_name in renamed.items():
+            with self.subTest(new_name):
+                self.assertEqual(
+                    source_integrity.provider_name_key(new_name),
+                    source_integrity.provider_name_key(listed_name),
+                )
+
 
 class SourceValidationTests(unittest.TestCase):
     @staticmethod

@@ -136,7 +136,7 @@ def build(sql_file: Path) -> None:
 
     findings = FINDINGS_DIR / f"{stem}.md"
     if findings.exists():
-        cells += [md("___"), md("### Key findings\n\n_From the 2021/22 to 2023/24 TAC returns. Rewrite "
+        cells += [md("___"), md("### Key findings\n\n_From the 2021/22 to 2025/26 TAC returns. Rewrite "
                                 f"[`analysis/findings/{stem}.md`](../findings/{stem}.md) after loading a new year._\n\n"
                                 + findings.read_text(encoding="utf-8"))]
 

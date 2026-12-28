@@ -21,7 +21,7 @@ python/
 │   └── build_subcode_reference.py  # NHS illustrative TAC workbook → dim_subcode label seed (one-off, not in the pipeline)
 ├── transformation/
 │   ├── transform_tac_data.py    # Enrichment: sector flags, YoY, income mix, sector benchmarks — stage ④
-│   └── validate_tac_data.py     # 12 check functions (19 result rows) → data/processed/validation_report.csv — stage ④
+│   └── validate_tac_data.py     # 13 check functions (23 result rows) → data/processed/validation_report.csv — stage ④
 └── reporting/
     └── export_for_powerbi.py    # nhs_gold views + nhs_silver dims → 13 CSVs in data/processed/powerbi_export/ — stage ⑤
 ```
@@ -60,7 +60,7 @@ DB_PORT = int(os.getenv("DB_PORT", "3306"))
 - `pd.read_excel(path, sheet_name=...)` for the two sheets that matter per workbook (`List of Providers`,
   `All data`) — see `find_sheet_name()` in `load_tac_data.py` for handling sheet-name drift across years
 - Column-name normalisation via an explicit rename map for the 2021/22 files, which used different header
-  text (`Organisation Name` with a space, `Value number`) than 2022/23 and 2023/24
+  text (`Organisation Name` with a space, `Value number`) than 2022/23 onwards
 - `engine.begin()` for scoped staging replacement and atomic fact-scope replacement
 - deterministic provider-name keys plus reviewed aliases; unresolved mappings halt before writes
 - SHA-256 import metadata in `nhs_bronze.import_batch`

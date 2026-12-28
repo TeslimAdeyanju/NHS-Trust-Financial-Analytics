@@ -43,15 +43,17 @@ REPORT_PATH = Path("data/processed/validation_report.csv")
 
 # Expected values derived from the published NHS TAC data
 EXPECTED = {
-    "fact_row_min":           2_000_000,   # should be ~2.18M rows total
+    "fact_row_min":           3_500_000,   # five years, roughly 0.66M to 0.80M rows each
     "trust_count_min":        200,          # at least 200 active trusts
-    "income_total_2324_bn":   (125, 135),   # £125–135bn total income in 2023/24
-    "deficit_trusts_2324":    (100, 140),   # 100–140 trusts in deficit in 2023/24
-    "avg_ebitda_2324":        (2.0, 6.0),   # avg EBITDA margin 2–6% in 2023/24
+    # Bands for the latest year. Review them when a new year is loaded.
+    "income_total_bn":        (140, 152),   # sector total income
+    "deficit_trusts":         (70, 140),    # trusts with a negative operating result
+    "avg_ebitda":             (2.0, 7.0),   # average EBITDA margin %
     "avg_pay_pct_acute":      (60, 75),     # pay as % of income, acute sector
 }
 
-FINANCIAL_YEARS = ["2021/22", "2022/23", "2023/24"]
+FINANCIAL_YEARS = ["2021/22", "2022/23", "2023/24", "2024/25", "2025/26"]
+LATEST_YEAR = FINANCIAL_YEARS[-1]
 
 
 # ── Result collector ─────────────────────────────────────────────────────────
@@ -143,16 +145,16 @@ def check_no_duplicate_keys(conn) -> None:
 
 
 def check_income_totals(conn) -> None:
-    """Sector total income for 2023/24 should be within expected range."""
+    """Sector total income for the latest year should be within expected range."""
     row = conn.execute(text("""
         SELECT SUM(total_income_000s) / 1e6
         FROM nhs_gold.v_income_expenditure
-        WHERE financial_year = '2023/24'
-    """)).fetchone()
+        WHERE financial_year = :fy
+    """), {"fy": LATEST_YEAR}).fetchone()
     total_bn = float(row[0]) if row[0] else 0
-    lo, hi = EXPECTED["income_total_2324_bn"]
+    lo, hi = EXPECTED["income_total_bn"]
     record(
-        "total income 2023/24 in expected range",
+        f"total income {LATEST_YEAR} in expected range",
         "WARNING",
         lo <= total_bn <= hi,
         f"£{total_bn:.1f}bn (expected £{lo}–{hi}bn)",
@@ -160,15 +162,15 @@ def check_income_totals(conn) -> None:
 
 
 def check_deficit_count(conn) -> None:
-    """Number of deficit trusts in 2023/24 should match published NHS England figures."""
+    """Number of deficit trusts in the latest year should be in the expected band."""
     count = conn.execute(text("""
         SELECT SUM(is_deficit)
         FROM nhs_gold.v_trust_annual_scorecard
-        WHERE financial_year = '2023/24'
-    """)).scalar() or 0
-    lo, hi = EXPECTED["deficit_trusts_2324"]
+        WHERE financial_year = :fy
+    """), {"fy": LATEST_YEAR}).scalar() or 0
+    lo, hi = EXPECTED["deficit_trusts"]
     record(
-        "deficit trust count 2023/24",
+        f"deficit trust count {LATEST_YEAR}",
         "WARNING",
         lo <= int(count) <= hi,
         f"{count} deficit trusts (expected {lo}–{hi})",
@@ -176,17 +178,17 @@ def check_deficit_count(conn) -> None:
 
 
 def check_ebitda_margin(conn) -> None:
-    """Average EBITDA margin 2023/24 should be in the expected band."""
+    """Average EBITDA margin in the latest year should be in the expected band."""
     row = conn.execute(text("""
         SELECT ROUND(AVG(ebitda_margin_pct), 1)
         FROM nhs_gold.v_kpis
-        WHERE financial_year = '2023/24'
+        WHERE financial_year = :fy
           AND total_income_000s > 0
-    """)).fetchone()
+    """), {"fy": LATEST_YEAR}).fetchone()
     avg = float(row[0]) if row[0] else 0
-    lo, hi = EXPECTED["avg_ebitda_2324"]
+    lo, hi = EXPECTED["avg_ebitda"]
     record(
-        "avg EBITDA margin 2023/24",
+        f"avg EBITDA margin {LATEST_YEAR}",
         "WARNING",
         lo <= avg <= hi,
         f"{avg}% (expected {lo}–{hi}%)",
@@ -198,14 +200,14 @@ def check_pay_pct_acute(conn) -> None:
     row = conn.execute(text("""
         SELECT ROUND(AVG(pay_pct_income), 1)
         FROM nhs_gold.v_kpis
-        WHERE financial_year = '2023/24'
+        WHERE financial_year = :fy
           AND sector = 'Acute'
           AND total_income_000s > 0
-    """)).fetchone()
+    """), {"fy": LATEST_YEAR}).fetchone()
     avg = float(row[0]) if row[0] else 0
     lo, hi = EXPECTED["avg_pay_pct_acute"]
     record(
-        "avg pay % acute trusts 2023/24",
+        f"avg pay % acute trusts {LATEST_YEAR}",
         "WARNING",
         lo <= avg <= hi,
         f"{avg}% (NHS benchmark {lo}–{hi}%)",
@@ -243,6 +245,52 @@ def check_wte_plausibility(conn) -> None:
         "WARNING",
         implausible == 0,
         f"{implausible} trust-years with implausible WTE",
+    )
+
+
+def check_workforce_mapping(conn) -> None:
+    """Prove v_workforce reads the right TAC09 lines, not just plausible numbers.
+
+    A range check cannot spot a wrong SubCode: nursing WTE alone looks like a plausible
+    total. These two checks tie the view back to independent figures instead.
+    """
+    # 1. The published staff groups must add up to the total WTE the view uses.
+    mismatched = conn.execute(text("""
+        SELECT COUNT(*) FROM (
+            SELECT f.org_code, f.financial_year, SUM(f.total_000s) AS group_wte
+            FROM fct_tac f
+            WHERE f.worksheet_name = 'TAC09 Staff' AND f.main_code = 'A09CY01'
+              AND f.sub_code IN ('STA0370','STA0380','STA0390','STA0400','STA0410',
+                                 'STA0420','STA0430','STA0440','STA0450','STA0480')
+            GROUP BY f.org_code, f.financial_year
+        ) g
+        JOIN nhs_gold.v_workforce w
+          ON w.org_code = g.org_code AND w.financial_year = g.financial_year
+        WHERE w.total_wte IS NULL OR ABS(g.group_wte - w.total_wte) > 1
+    """)).scalar() or 0
+    record(
+        "staff groups sum to total WTE",
+        "CRITICAL",
+        mismatched == 0,
+        f"{mismatched} trust-years where staff groups differ from total WTE by more than 1",
+    )
+
+    # 2. The TAC09 pay bill must be close to staff costs in the TAC08 expenditure note.
+    #    They differ a little (research, education and redundancy staff sit on other TAC08
+    #    lines), so the sector ratio is tested, not each trust.
+    rows = conn.execute(text("""
+        SELECT w.financial_year, SUM(w.total_staff_cost_000s) / SUM(e.staff_cost_000s)
+        FROM nhs_gold.v_workforce w
+        JOIN nhs_gold.v_expenditure_breakdown e
+          ON e.org_code = w.org_code AND e.financial_year = w.financial_year
+        GROUP BY w.financial_year ORDER BY w.financial_year
+    """)).fetchall()
+    ratios = {year: float(ratio or 0) for year, ratio in rows}
+    record(
+        "TAC09 staff cost agrees to TAC08 staff cost",
+        "CRITICAL",
+        bool(ratios) and all(0.95 <= v <= 1.05 for v in ratios.values()),
+        "; ".join(f"{y} ratio {v:.3f}" for y, v in ratios.items()) + " (expected 0.95 to 1.05)",
     )
 
 
@@ -323,6 +371,7 @@ def run_all_checks(conn) -> None:
         check_pay_pct_acute,
         check_income_expenditure_balance,
         check_wte_plausibility,
+        check_workforce_mapping,
         check_statement_reconciliation,
     ]
     for check_fn in checks:

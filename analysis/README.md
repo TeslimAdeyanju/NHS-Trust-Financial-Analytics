@@ -15,48 +15,38 @@ its result. Python does no analysis: it only connects to MySQL and runs the SQL.
 
 ## Key findings
 
-From the 2021/22 to 2023/24 TAC returns. Each notebook ends with its full findings, kept in
+From the 2021/22 to 2025/26 TAC returns. Each notebook ends with its full findings, kept in
 [`findings/`](findings/); these are the headlines. Deficits here are the TAC operating result (`SCI0140A`),
 not NHS England's before-impairments-and-transfers balance, so the counts differ from the official ones.
 
 **[01 Financial pressure](notebooks/01_financial_pressure.ipynb)**
 
-- Trusts in operating deficit rose from 38 of 215 (17.7%) to 87 (41.0%) and then 124 of 206 (60.2%). Every
-  sector got worse; eight of the ten ambulance trusts were in deficit in 2023/24.
-- The acute sector swung from a £1,274m surplus to a £1,282m deficit in two years.
-- Few trusts recover: between 2022/23 and 2023/24, 58 fell into deficit and only 19 recovered.
-- Some of the largest deficits are mostly non-cash. University Hospitals Sussex reported a £153m deficit
-  after £164m of impairments.
+- Trusts in operating deficit peaked at 124 of 206 (60.2%) in 2023/24 and eased to 103 of 200 (51.5%) in
+  2025/26. Acute trusts have not recovered: 63.5% were in deficit, losing £1,271m between them.
+- Before non-cash impairments, trusts in deficit fell from 72 in 2023/24 to 42 in 2025/26.
 
 **[02 Cost drivers](notebooks/02_cost_drivers.ipynb)**
 
-- Costs grew faster than income in every sector.
-- Income rose £13.6bn over two years, but staff costs alone rose £10.7bn, 61% of the total cost increase.
-  The bridge from a £1,690m surplus to a £1,634m deficit reconciles exactly.
-- Impairments grew fastest (+203%), but they are non-cash.
+- Income rose £30.2bn over four years and staff costs rose £22.9bn, 68% of the total cost increase. The bridge
+  from a £1,690m surplus to a £1,308m deficit reconciles exactly.
+- The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k.
 
-**[03 Peer benchmarking](notebooks/03_peer_benchmarking.ipynb)** (default trust: West Suffolk)
+**[03 Peer benchmarking](notebooks/03_peer_benchmarking.ipynb)** (default trust: Airedale)
 
-- The lowest operating margin of 118 acute trusts (−22.9%, against a median of −0.8%), yet a near-median
-  EBITDA margin: the deficit is almost all an £89.6m impairment.
-- Its pay share has risen every year, to 69.7% (79th percentile in its sector).
+- The lowest operating margin of 115 acute trusts (−15.5%, against a median of −0.9%). Impairments explain
+  about two thirds of it, but its EBITDA margin is also negative and pay takes 74.2% of income.
 
 **[04 Sector trends](notebooks/04_sector_trends.ipynb)**
 
-- Expenditure overtook income in 2023/24 as income growth slowed from 7.7% to 3.8%. The EBITDA margin
-  fell every year (4.70% → 4.31% → 3.71%).
-- Acute trusts account for 79% of the money lost by trusts in deficit.
-- The 20 largest trusts take 28% of national income, and 11 of them were in deficit.
-- Net finance costs rose from £1,794m to £2,743m as finance expense more than doubled.
+- The operating deficit held at £1.3bn in 2025/26. The EBITDA margin has recovered just under half of what it lost
+  (4.70% to 3.71%, now 4.15%).
+- Like for like, across the 197 trusts present in all five years, income and costs both grew 5.5% in 2025/26.
+- Acute trusts account for 88% of the money lost by trusts in deficit.
 
 **[05 Benchmarking](notebooks/05_benchmarking.ipynb)**
 
-- NHS trusts out-performed foundation trusts every year on EBITDA margin and share in deficit.
-- Larger trusts had stronger margins, partly because of sector mix.
-- North East and Yorkshire had the highest share of trusts in deficit (81.3%). 17 of the 25 biggest
-  pay-share outliers are in the two northern regions.
-- Private patient income is concentrated in London (10 of the top 15). Academic income doesn't predict
-  margins.
+- NHS trusts out-performed foundation trusts in all five years on EBITDA margin and share in deficit.
+- The North West is under the most strain (66.7% in deficit); London is the only region in surplus.
 
 ## SQL techniques shown
 
@@ -78,7 +68,8 @@ not NHS England's before-impairments-and-transfers balance, so the counts differ
 | Unpivoting measures to rows with `UNION ALL` | `peer_position` |
 | CTE self-join for nearest-neighbour peer groups | `nearest_peers` |
 | Session-variable parameters (`@org_code`) with a `COALESCE` default | `03_peer_benchmarking.sql` |
-| Data-quality anomaly rule against a group median | `wte_data_quality` |
+| Constant cohort with `COUNT(*) OVER` | `like_for_like_trend` |
+| `LAG()` over a median | `cost_per_wte_by_sector` |
 
 No query names a year or a trust. Years come from `MIN`/`MAX(financial_year)` in the data, and the trust is
 the `@org_code` parameter, so the files keep working when a new year is loaded.
@@ -131,5 +122,7 @@ after every data load so the results never go stale.
   which are non-cash write-downs of buildings and equipment. NHS England's own performance measure
   excludes them, so several queries show the result before impairments alongside. The reconciliation to
   NHS England's figures is in the [financial reconciliation workpaper](../reports/nhs_financial_reconciliation.md).
-- **Cost per WTE is not used.** The `wte_data_quality` query shows why: the TAC09 staff numbers are
-  incomplete for some trusts.
+- **The set of trusts changes each year.** Trusts merge, and those without adopted accounts are left out of
+  that year's file. Use the `like_for_like_trend` query, not raw totals, to judge growth.
+- **Cost per WTE is quoted as a median.** Trusts that merged part-way through a year report a part-year pay
+  bill against average staff numbers, so their own ratio is not meaningful.

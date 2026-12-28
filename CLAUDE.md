@@ -5,9 +5,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this project is
 
 An end-to-end financial analytics pipeline built on **real NHS England Trust Accounts Consolidation (TAC)
-data**: 6 Excel source files → MySQL → SQL analytical views → CSV export for Power BI. It covers 215 NHS
-Trusts/Foundation Trusts (211–215 in any one year, because of mergers and dissolutions) across financial
-years 2021/22–2023/24. See [README.md](README.md) for headline
+data**: 10 Excel source files → MySQL → SQL analytical views → CSV export for Power BI. It covers 200 to 215 NHS
+Trusts/Foundation Trusts a year (mergers, plus trusts left out because their accounts were not adopted) across
+financial years 2021/22 to 2025/26. See [README.md](README.md) for headline
 findings and [project_documentation.md](project_documentation.md) for the full domain/data walkthrough
 (NHS background, TAC file format, KPI methodology, glossary).
 
@@ -58,8 +58,8 @@ SQL goes into a code cell run by a one-cell `execute_query()` helper), so never 
 change the `.sql` file and rebuild. Each notebook's "Key findings" section comes from
 `analysis/findings/<file>.md`, hand-written from the results — rewrite it whenever the results change. Keep the logic in the `.sql` files, not in pandas. Queries read `v_kpis` once each (not `v_trust_annual_scorecard`, which is several
 times slower) and never hardcode a year or ODS code. The notebooks are committed **with outputs** so the
-queries and results show on GitHub — re-execute them after any data change. Don't reintroduce cost per
-WTE: TAC09 staff numbers are incomplete (`wte_data_quality` in `02_cost_drivers.sql` shows why).
+queries and results show on GitHub — re-execute them after any data change. Quote cost per
+WTE as a median: trusts that merged mid-year report part-year pay against average staff numbers.
 
 Each Excel file drives one `financial_year` × `trust_type` (`NHS_TRUST` or `FOUNDATION_TRUST`) load. Each
 annual file contains both Current Year (CY) and Prior Year (PY) rows for comparison. Bronze preserves both;
@@ -88,7 +88,8 @@ copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone 
 - `v_profit_and_loss` — full statutory Profit & Loss: all ~27 real TAC02 SoCI/SOC lines (operating result,
   finance costs, other comprehensive income), down to `total_comprehensive_income_000s`
 - `v_expenditure_breakdown` — pivots TAC08 into pay/non-pay/depreciation/drugs/clinical-negligence
-- `v_workforce` — pivots TAC09 into staff costs and WTE
+- `v_workforce` — pivots TAC09 into staff costs and WTE. Total WTE is `STA0490` and the pay bill `STA0366`,
+  read only from main code `A09CY01` (other main codes repeat or split the same lines)
 - `v_balance_sheet` — full statutory Balance Sheet: all 40 real TAC03 SoFP `BAL*` lines, non-current/
   current assets and liabilities down to `total_equity_000s`. Unlike SoCI/EXP, this schedule already
   stores correctly signed values in the raw data (liabilities negative) — no sign-flipping in the pivot
@@ -174,8 +175,12 @@ mysql --commands -u root -p < sql/schema/create_tables_mysql.sql
 # Redeploy only the nine Gold views (safe; touches no data):
 mysql --commands -u root -p < sql/schema/deploy_gold_views.sql
 
-# 2. Ingest all 6 TAC files found in data/raw/ (~10-15 min)
+# 2. Ingest all 10 TAC files found in data/raw/ (~15-20 min)
 python python/ingestion/load_tac_data.py
+
+# Existing warehouse built before 2024/25 was added: run this once instead of the DROP/CREATE script,
+# then redeploy the Gold views. It drops nothing.
+mysql --commands -u root -p < sql/schema/migrate_tac_2024_25_2025_26.sql
 
 # 3. Validate the load — writes data/processed/validation_report.csv
 python python/transformation/validate_tac_data.py
@@ -198,17 +203,18 @@ All database scripts read `DB_PASSWORD` from the environment (no default — the
 it's unset; `export DB_PASSWORD='...'` first); `DB_USER`, `DB_HOST`, and `DB_PORT` also support
 environment overrides and default to `root`, `127.0.0.1`, and `3306`.
 
-`data/raw/` (source Excel, ~170MB) and `data/processed/` (generated) are git-ignored — regenerate rather
+`data/raw/` (source Excel, ~290MB) and `data/processed/` (generated) are git-ignored — regenerate rather
 than expecting them to be present after a fresh clone.
 
 ## NHS domain conventions
 
-- Financial year: 1 April–31 March, labelled `YYYY/YY` (e.g. `2023/24`). Filter by `financial_year`, never
+- Financial year: 1 April–31 March, labelled `YYYY/YY` (e.g. `2025/26`). Filter by `financial_year`, never
   calendar month.
 - Currency: all monetary columns are **£000s**; suffix them `_000s`. Never mix £000s and £m in one
   table/visual. In narrative report text (`reports/`), spell out thousands/millions instead of using
   `_000s` notation.
-- Org identifiers: `org_code` is the 3-character ODS code (e.g. `R1H` = Barts Health NHS Trust).
+- Org identifiers: `org_code` is the ODS code: 3 characters (e.g. `R1H` = Barts Health NHS Trust), or 5 for
+  North London NHS Foundation Trust (`G6V2S`).
 - `data/raw/` — source files from NHS England, do not modify. `data/processed/` — pipeline output, always
   regenerable.
 

@@ -65,7 +65,7 @@ CREATE TABLE stg_tac_raw (
     source_file         VARCHAR(200)    NOT NULL,
     source_sha256       CHAR(64)        NOT NULL,
     trust_type          VARCHAR(20)     NOT NULL,        -- NHS_TRUST | FOUNDATION_TRUST
-    financial_year      CHAR(7)         NOT NULL,        -- e.g. 2023/24
+    financial_year      CHAR(7)         NOT NULL,        -- e.g. 2025/26
     year_type           CHAR(2)         NOT NULL,        -- CY | PY
     load_ts             TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_stg_org_year  (organisation_name(100), financial_year),
@@ -78,7 +78,7 @@ DROP TABLE IF EXISTS stg_provider_list;
 CREATE TABLE stg_provider_list (
     id                  INT             NOT NULL AUTO_INCREMENT PRIMARY KEY,
     organisation_name   VARCHAR(300)    NOT NULL,
-    org_code            CHAR(3)         NOT NULL,
+    org_code            VARCHAR(5)      NOT NULL,
     region              VARCHAR(100),
     sector              VARCHAR(50),
     comments            TEXT,
@@ -109,7 +109,7 @@ DROP TABLE IF EXISTS dim_subcode;
 
 DROP TABLE IF EXISTS dim_trust;
 CREATE TABLE dim_trust (
-    org_code            CHAR(3)         NOT NULL PRIMARY KEY,
+    org_code            VARCHAR(5)      NOT NULL PRIMARY KEY,
     organisation_name   VARCHAR(300)    NOT NULL,
     trust_type          VARCHAR(20)     NOT NULL,        -- NHS_TRUST | FOUNDATION_TRUST
     sector              VARCHAR(50),                     -- Acute | Mental Health | Community | Ambulance
@@ -122,7 +122,7 @@ CREATE TABLE dim_trust (
 
 DROP TABLE IF EXISTS dim_financial_year;
 CREATE TABLE dim_financial_year (
-    financial_year      CHAR(7)         NOT NULL PRIMARY KEY,  -- e.g. 2023/24
+    financial_year      CHAR(7)         NOT NULL PRIMARY KEY,  -- e.g. 2025/26
     start_date          DATE            NOT NULL,              -- 1 April
     end_date            DATE            NOT NULL,              -- 31 March
     year_label_short    CHAR(5)         NOT NULL,              -- e.g. 23/24
@@ -134,7 +134,9 @@ INSERT INTO dim_financial_year VALUES
     ('2020/21', '2020-04-01', '2021-03-31', '20/21', 1),
     ('2021/22', '2021-04-01', '2022-03-31', '21/22', 1),
     ('2022/23', '2022-04-01', '2023-03-31', '22/23', 1),
-    ('2023/24', '2023-04-01', '2024-03-31', '23/24', 1);
+    ('2023/24', '2023-04-01', '2024-03-31', '23/24', 1),
+    ('2024/25', '2024-04-01', '2025-03-31', '24/25', 1),
+    ('2025/26', '2025-04-01', '2026-03-31', '25/26', 1);
 
 DROP TABLE IF EXISTS dim_worksheet;
 CREATE TABLE dim_worksheet (
@@ -250,15 +252,20 @@ INSERT INTO dim_subcode VALUES
     ('EXP0370',  'TAC08 Op Exp', 'PFI / LIFT charges (on-SoFP)',                       '+',   '£000', 0, 'NON_PAY'),
     ('EXP0390',  'TAC08 Op Exp', 'Total operating expenditure',                         '+',   '£000', 1, 'TOTAL_EXPENDITURE'),
     -- Staff costs
-    ('STA0220',  'TAC09 Staff', 'Total gross staff costs',                              '+',   '£000', 1, 'PAY'),
-    ('STA0250',  'TAC09 Staff', 'Total staff costs (net of recoveries)',                '+',   '£000', 1, 'PAY'),
+    ('STA0250',  'TAC09 Staff', 'Employer contributions to the NHS pension scheme', '+', '£000', 0, 'PAY'),
+    ('STA0310',  'TAC09 Staff', 'Temporary staff - agency/contract staff', '+', '£000', 0, 'PAY'),
+    ('STA0330',  'TAC09 Staff', 'Total gross staff costs', '+', '£000', 1, 'PAY'),
+    ('STA0340',  'TAC09 Staff', 'Recoveries from DHSC Group bodies netted off staff costs', '-', '£000', 0, 'PAY'),
+    ('STA0350',  'TAC09 Staff', 'Recoveries from other bodies netted off staff costs', '-', '£000', 0, 'PAY'),
+    ('STA0360',  'TAC09 Staff', 'Total staff costs', '+', '£000', 1, 'PAY'),
+    ('STA0366',  'TAC09 Staff', 'Total employee benefits excluding capitalised costs', '+', '£000', 1, 'PAY'),
     -- WTE numbers
-    ('STA0310',  'TAC09 Staff', 'Medical and dental WTE',                               '+',   'No.',  0, 'STAFF_WTE'),
-    ('STA0330',  'TAC09 Staff', 'Administration and estates WTE',                       '+',   'No.',  0, 'STAFF_WTE'),
-    ('STA0340',  'TAC09 Staff', 'Healthcare assistants WTE',                            '+',   'No.',  0, 'STAFF_WTE'),
-    ('STA0350',  'TAC09 Staff', 'Nursing, midwifery and health visiting WTE',           '+',   'No.',  0, 'STAFF_WTE'),
-    ('STA0370',  'TAC09 Staff', 'Scientific, therapeutic and technical WTE',            '+',   'No.',  0, 'STAFF_WTE'),
-    ('STA0410',  'TAC09 Staff', 'Total average WTE',                                    '+',   'No.',  1, 'STAFF_WTE'),
+    ('STA0370',  'TAC09 Staff', 'Medical and dental WTE', '+', 'No.', 0, 'STAFF_WTE'),
+    ('STA0390',  'TAC09 Staff', 'Administration and estates WTE', '+', 'No.', 0, 'STAFF_WTE'),
+    ('STA0400',  'TAC09 Staff', 'Healthcare assistants and other support staff WTE', '+', 'No.', 0, 'STAFF_WTE'),
+    ('STA0410',  'TAC09 Staff', 'Nursing, midwifery and health visiting WTE', '+', 'No.', 0, 'STAFF_WTE'),
+    ('STA0430',  'TAC09 Staff', 'Scientific, therapeutic and technical WTE', '+', 'No.', 0, 'STAFF_WTE'),
+    ('STA0490',  'TAC09 Staff', 'Total average WTE', '+', 'No.', 1, 'STAFF_WTE'),
     ('STA0530',  'TAC09 Staff', 'Total days lost to sickness',                          '+',   'No.',  0, 'STAFF_WTE'),
     ('STA0550',  'TAC09 Staff', 'Average working days lost per WTE',                    '+',   'No.',  0, 'STAFF_WTE');
 
@@ -1285,7 +1292,7 @@ USE nhs_silver;
 DROP TABLE IF EXISTS fct_tac;
 CREATE TABLE fct_tac (
     tac_id              BIGINT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    org_code            CHAR(3)         NOT NULL,
+    org_code            VARCHAR(5)      NOT NULL,
     financial_year      CHAR(7)         NOT NULL,
     worksheet_name      VARCHAR(50)     NOT NULL,
     table_id            SMALLINT        NOT NULL,
@@ -1368,18 +1375,35 @@ SELECT
     t.region,
     t.trust_type,
     f.financial_year,
-    MAX(CASE WHEN f.sub_code = 'STA0250' THEN f.total_000s END) AS total_staff_cost_000s,
-    MAX(CASE WHEN f.sub_code = 'STA0220' THEN f.total_000s END) AS gross_staff_cost_000s,
-    MAX(CASE WHEN f.sub_code = 'STA0410' THEN f.total_000s END) AS total_wte,
-    MAX(CASE WHEN f.sub_code = 'STA0310' THEN f.total_000s END) AS medical_wte,
-    MAX(CASE WHEN f.sub_code = 'STA0350' THEN f.total_000s END) AS nursing_wte,
-    MAX(CASE WHEN f.sub_code = 'STA0330' THEN f.total_000s END) AS admin_estates_wte,
-    MAX(CASE WHEN f.sub_code = 'STA0370' THEN f.total_000s END) AS scientific_tech_wte,
+
+    -- main_code A09CY01 is the published total. The same SubCodes repeat under
+    -- A09CY01P (permanent), A09CY01O (other) and, in 2025/26, A09CY01A.
+    -- Staff costs (£000s)
+    MAX(CASE WHEN f.main_code = 'A09CY01' AND f.sub_code = 'STA0366' THEN f.total_000s END) AS total_staff_cost_000s,
+    MAX(CASE WHEN f.main_code = 'A09CY01' AND f.sub_code = 'STA0330' THEN f.total_000s END) AS gross_staff_cost_000s,
+
+    -- Average staff numbers (WTE, not £)
+    MAX(CASE WHEN f.main_code = 'A09CY01' AND f.sub_code = 'STA0490' THEN f.total_000s END) AS total_wte,
+    MAX(CASE WHEN f.main_code = 'A09CY01' AND f.sub_code = 'STA0370' THEN f.total_000s END) AS medical_wte,
+    MAX(CASE WHEN f.main_code = 'A09CY01' AND f.sub_code = 'STA0410' THEN f.total_000s END) AS nursing_wte,
+    MAX(CASE WHEN f.main_code = 'A09CY01' AND f.sub_code = 'STA0390' THEN f.total_000s END) AS admin_estates_wte,
+    MAX(CASE WHEN f.main_code = 'A09CY01' AND f.sub_code = 'STA0400' THEN f.total_000s END) AS healthcare_assistant_wte,
+    MAX(CASE WHEN f.main_code = 'A09CY01' AND f.sub_code = 'STA0430' THEN f.total_000s END) AS scientific_tech_wte,
+
+    -- Sickness absence
+    MAX(CASE WHEN f.sub_code = 'STA0530' THEN f.total_000s END) AS total_days_lost_sickness,
     MAX(CASE WHEN f.sub_code = 'STA0550' THEN f.total_000s END) AS avg_days_lost_per_wte
+
 FROM nhs_silver.fct_tac f
 JOIN nhs_silver.dim_trust t ON f.org_code = t.org_code
 WHERE f.worksheet_name = 'TAC09 Staff'
-GROUP BY t.org_code, t.organisation_name, t.sector, t.region, t.trust_type, f.financial_year;
+GROUP BY
+    t.org_code,
+    t.organisation_name,
+    t.sector,
+    t.region,
+    t.trust_type,
+    f.financial_year;
 
 -- v_kpis: computed KPIs
 DROP VIEW IF EXISTS v_kpis;

@@ -42,7 +42,7 @@ a `CREATE OR REPLACE VIEW`.
 ### `dim_trust`
 
 ```text
-org_code            CHAR(3)       PRIMARY KEY   -- ODS code, e.g. 'R1H'
+org_code            VARCHAR(5)    PRIMARY KEY   -- ODS code, e.g. 'R1H' or 'G6V2S'
 organisation_name   VARCHAR(300)
 trust_type          VARCHAR(20)                 -- NHS_TRUST | FOUNDATION_TRUST (governance, not sector)
 sector               VARCHAR(50)                -- Acute | Mental Health | Community | Ambulance | Specialist
@@ -58,16 +58,16 @@ labels — don't conflate them. There is no `icb_code` anywhere in this schema.
 ### `dim_financial_year`
 
 ```text
-financial_year      CHAR(7)       PRIMARY KEY   -- '2023/24'
+financial_year      CHAR(7)       PRIMARY KEY   -- '2025/26'
 start_date           DATE                        -- 1 April
 end_date             DATE                        -- 31 March
 year_label_short      CHAR(5)                    -- '23/24'
 ```
 
 There is no monthly grain (`period_key`, `period_label`, M01–M12) anywhere in this project — TAC is an
-**annual** return. Five years are seeded (2019/20–2023/24) even though only three (2021/22–2023/24) are
+**annual** return. Seven years are seeded (2019/20 to 2025/26) even though only five (2021/22 to 2025/26) are
 actually loaded with data, which leaves room for two older years. Newer years are **not** seeded: before
-loading a 2024/25 or later workbook, add its row here (and to the seed in `create_tables_mysql.sql`), or
+loading a 2026/27 or later workbook, add its row here (and to the seed in `create_tables_mysql.sql`), or
 `promote_to_fact()` fails on the `fct_tac → dim_financial_year` foreign key.
 
 ### `dim_worksheet` and `dim_subcode`
@@ -93,7 +93,7 @@ now fixed.
 
 ```text
 tac_id              BIGINT        PRIMARY KEY AUTO_INCREMENT
-org_code            CHAR(3)       FK → dim_trust
+org_code            VARCHAR(5)    FK → dim_trust
 financial_year      CHAR(7)       FK → dim_financial_year
 worksheet_name      VARCHAR(50)   FK → dim_worksheet
 table_id            SMALLINT

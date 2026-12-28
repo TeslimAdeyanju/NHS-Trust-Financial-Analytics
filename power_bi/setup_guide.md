@@ -15,19 +15,19 @@ import is done (see the model diagram in `project_documentation.md`, stage ⑤):
 
 | CSV file | Imported as | Rows | Description |
 |------|------|------|-------------|
-| `dim_trust.csv` | `dim_trust` | 215 | Provider master — org_code, sector, region, trust_type |
-| `dim_financial_year.csv` | `dim_financial_year` | 5 | Calendar — 2019/20 to 2023/24 |
-| `kpis.csv` | `fact_kpis` | 633 | Pre-built KPIs (1 row per trust per year) |
-| `ie_summary.csv` | `fact_ie_summary` | 633 | I&E summary (income, expenditure, surplus) |
-| `expenditure_breakdown.csv` | `fact_expenditure_breakdown` | 633 | Pay / non-pay / drugs split |
-| `workforce.csv` | `fact_workforce` | 633 | Staff costs and WTE |
-| `income_detail.csv` | `fact_income_detail` | 9,271 | Income by line item |
-| `expenditure_detail.csv` | `fact_expenditure_detail` | 12,027 | Expenditure by line item |
-| `profit_and_loss.csv` | `fact_profit_and_loss` | 633 | Full statutory P&L (all real TAC02 SoCI/SOC lines) |
-| `balance_sheet.csv` | `fact_balance_sheet` | 633 | Full statutory Balance Sheet (all 40 TAC03 SoFP `BAL*` lines) |
-| `cash_flow.csv` | `fact_cash_flow` | 633 | Statutory cash-flow summary |
-| `statement_reconciliation.csv` | `fact_statement_reconciliation` | 633 | Statement coverage and reconciliation residuals |
-| `sector_benchmarks.csv` | `fact_sector_benchmarks` | 30 | Aggregated sector totals |
+| `dim_trust.csv` | `dim_trust` | 216 | Provider master — org_code, sector, region, trust_type |
+| `dim_financial_year.csv` | `dim_financial_year` | 7 | Calendar, 2019/20 to 2025/26 |
+| `kpis.csv` | `fact_kpis` | 1,040 | Pre-built KPIs (1 row per trust per year) |
+| `ie_summary.csv` | `fact_ie_summary` | 1,040 | I&E summary (income, expenditure, surplus) |
+| `expenditure_breakdown.csv` | `fact_expenditure_breakdown` | 1,040 | Pay / non-pay / drugs split |
+| `workforce.csv` | `fact_workforce` | 1,040 | Staff costs and WTE |
+| `income_detail.csv` | `fact_income_detail` | 15,783 | Income by line item |
+| `expenditure_detail.csv` | `fact_expenditure_detail` | 19,760 | Expenditure by line item |
+| `profit_and_loss.csv` | `fact_profit_and_loss` | 1,040 | Full statutory P&L (all real TAC02 SoCI/SOC lines) |
+| `balance_sheet.csv` | `fact_balance_sheet` | 1,040 | Full statutory Balance Sheet (all 40 TAC03 SoFP `BAL*` lines) |
+| `cash_flow.csv` | `fact_cash_flow` | 1,040 | Statutory cash-flow summary |
+| `statement_reconciliation.csv` | `fact_statement_reconciliation` | 1,040 | Statement coverage and reconciliation residuals |
+| `sector_benchmarks.csv` | `fact_sector_benchmarks` | 50 | Aggregated sector totals |
 
 ### Import steps
 1. **Get Data → Text/CSV** → select each file → Load
@@ -110,24 +110,23 @@ balance, so they won't match the official deficit counts until the
 
 | Page | Check | Expected (from the SQL analysis) | Source |
 |------|-------|----------------------------------|--------|
-| Executive Summary | Trusts in operating deficit | 38 of 215 (2021/22), 87 of 212 (2022/23), 124 of 206 (2023/24) | [01](../analysis/notebooks/01_financial_pressure.ipynb) |
-| Executive Summary | Total income | £115.6bn, £124.4bn, £129.2bn | [04](../analysis/notebooks/04_sector_trends.ipynb) |
-| Executive Summary | Operating surplus | £1,690m, £211m, −£1,634m | [04](../analysis/notebooks/04_sector_trends.ipynb) |
-| Executive Summary | EBITDA margin (income-weighted) | 4.70%, 4.31%, 3.71% | [04](../analysis/notebooks/04_sector_trends.ipynb) |
-| Income & Expenditure | Waterfall, 2021/22 to 2023/24 | Income +£13.6bn, staff costs −£10.7bn, drugs −£1.4bn, impairments −£1.4bn, depreciation and amortisation −£1.3bn, other −£2.2bn; reconciles from £1,690m to −£1,634m | [02](../analysis/notebooks/02_cost_drivers.ipynb) |
-| Expenditure Detail | Median pay % of income, 2023/24 | Acute 64.8%, Ambulance 71.3%, Community 71.2%, Mental Health 72.8%, Specialist 57.0% | [02](../analysis/notebooks/02_cost_drivers.ipynb) |
-| Benchmarking | Trusts in deficit by type, 2023/24 | Foundation trusts 62.9%, NHS trusts 54.5% | [05](../analysis/notebooks/05_benchmarking.ipynb) |
-| Benchmarking | Worst net surplus margin, 2023/24 | Southport and Ormskirk (−177.1%, a part-year return), then West Suffolk (−24.2%) | [04](../analysis/notebooks/04_sector_trends.ipynb) |
+| Executive Summary | Trusts in operating deficit | 38 of 215 (2021/22), 87 of 212 (2022/23), 124 of 206 (2023/24), 113 of 207 (2024/25), 103 of 200 (2025/26) | [01](../analysis/notebooks/01_financial_pressure.ipynb) |
+| Executive Summary | Total income | £115.6bn, £124.4bn, £129.2bn, £141.1bn, £145.8bn | [04](../analysis/notebooks/04_sector_trends.ipynb) |
+| Executive Summary | Operating surplus | £1,690m, £211m, −£1,634m, −£1,301m, −£1,302m | [04](../analysis/notebooks/04_sector_trends.ipynb) |
+| Executive Summary | EBITDA margin (income-weighted) | 4.70%, 4.31%, 3.71%, 4.20%, 4.15% | [04](../analysis/notebooks/04_sector_trends.ipynb) |
+| Income & Expenditure | Waterfall, 2021/22 to 2025/26 | Income +£30.2bn, staff costs −£22.9bn, drugs −£2.3bn, impairments −£2.0bn, depreciation and amortisation −£1.6bn, other −£4.4bn; reconciles from £1,690m to −£1,308m | [02](../analysis/notebooks/02_cost_drivers.ipynb) |
+| Expenditure Detail | Median pay % of income, 2025/26 | Acute 65.8%, Ambulance 75.8%, Community 73.0%, Mental Health 74.4%, Specialist 56.0% | [02](../analysis/notebooks/02_cost_drivers.ipynb) |
+| Workforce | Total staff cost and WTE, 2025/26 | £95.2bn and 1,427,913 WTE | `v_workforce` |
+| Benchmarking | Trusts in deficit by type, 2025/26 | Foundation trusts 54.7%, NHS trusts 44.3% | [05](../analysis/notebooks/05_benchmarking.ipynb) |
+| Benchmarking | Worst net surplus margin, 2025/26 | Airedale and East Cheshire (both −15.8%) | [04](../analysis/notebooks/04_sector_trends.ipynb) |
 
 Two findings change the page design below:
 
 - **Impairments distort the rankings.** Several of the largest deficits are mostly non-cash impairments:
-  University Hospitals Sussex reported a £153m deficit after £164m of impairments. The Benchmarking page
+  University Hospital Southampton reported a £183m deficit after £150m of impairments. The Benchmarking page
   therefore shows the result before impairments next to the reported result.
-- **Cost per WTE is unreliable.** The TAC09 staff numbers are incomplete for some trusts (the Tavistock and
-  Portman reports 14 WTE against £57m of pay; `wte_data_quality` in
-  [`02_cost_drivers.sql`](../sql/analysis/02_cost_drivers.sql) lists the rest), so cost-per-WTE visuals are
-  replaced with pay as a percentage of income, which doesn't depend on headcount.
+- **Cost per WTE needs care for merged trusts.** Trusts that merged part-way through a year report a part-year
+  pay bill against average staff numbers. Show the sector median, not a ranking of individual trusts.
 
 The result before impairments uses two measures in [`_Measures.tmdl`](dax/_Measures.tmdl) (Core I&E
 family in [`dax_measures.md`](dax_measures.md)). Impairments are SubCode `EXP0260` in
@@ -159,7 +158,7 @@ Operating Surplus Before Impairments (£m) =
 | KPI Card | EBITDA Margin % | Sector slicer |
 | Bar chart | Income by sector (stacked) | — |
 | Donut | Deficit vs Surplus count | — |
-| Line chart | Total Income trend (3 years) | — |
+| Line chart | Total Income trend (5 years) | — |
 
 ### Page 2 — Income & Expenditure
 
@@ -214,8 +213,8 @@ Balance Sheet, with liquidity/gearing ratio interpretation.
 | KPI Card | Total Staff Cost (£bn) |
 | KPI Card | Pay % of Income (replaces Avg Cost per WTE) |
 | Bar | Pay % of income by sector |
-| Bar | WTE by sector, captioned as incomplete for some trusts |
-| Line | Staff cost trend (3 years) |
+| Bar | WTE by sector, latest year |
+| Line | Staff cost trend (5 years) |
 
 ---
 
@@ -245,7 +244,7 @@ NHS Orange:        #ED8B00
 
 ## 6. Slicers (add to all pages)
 
-- `dim_financial_year[financial_year]` — single-select, 3 years
+- `dim_financial_year[financial_year]` — single-select, five years (2021/22 to 2025/26)
 - `dim_trust[sector]` — multi-select: Acute, Ambulance, Community, Mental Health, Specialist
 - `dim_trust[trust_type]` — NHS Trust / Foundation Trust
 - `dim_trust[region]` — NHS England regions

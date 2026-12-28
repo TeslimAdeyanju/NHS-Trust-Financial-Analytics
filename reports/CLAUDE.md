@@ -1,14 +1,14 @@
 # Reports Layer — Narrative Standards
 
 This describes the one report type that actually exists in `reports/`:
-[`nhs_sector_financial_review_2324.md`](nhs_sector_financial_review_2324.md), an annual sector-level
+[`nhs_sector_financial_review_2526.md`](nhs_sector_financial_review_2526.md), an annual sector-level
 outturn analysis built on the `nhs_gold`/`nhs_silver` data. There is no monthly or quarterly board-report pipeline,
 and no budget/variance data source to report against — see the top-level `CLAUDE.md` for why.
 
 ## What this report is
 
 An **annual, sector-wide outturn narrative** — not a single-Trust board report. It reads like something a
-national or regional finance analytics function would produce from the consolidated TAC data: three-year
+national or regional finance analytics function would produce from the consolidated TAC data: five-year
 trend, income/expenditure composition, sector-by-sector comparison, and a set of data-backed findings. It
 is actuals-only, in line with the rest of this project — there is no `[FORECAST]` or `[PLAN]` figure
 anywhere in it, and none should be added.
@@ -18,7 +18,7 @@ anywhere in it, and none should be added.
 ```text
 1. Executive Summary          (headline deficit/surplus swing, 2-3 driving factors)
 2. Income & Expenditure — Sector Outturn
-   2.1 Three-Year Trend        (income, expenditure, surplus/deficit, deficit-trust count)
+   2.1 Five-Year Trend          (income, expenditure, surplus/deficit, deficit-trust count)
    2.2 Income Composition      (patient care vs other income, API contract mechanism)
    2.3 Expenditure Composition (pay / non-pay / depreciation split)
 3. Sector-by-sector comparison (Acute / Mental Health / Specialist / Community / Ambulance)

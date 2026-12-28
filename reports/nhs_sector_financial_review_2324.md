@@ -1,3 +1,5 @@
+> **Superseded.** Several figures below do not match the validated data (for example income of £110.3bn for 2021/22 against £115.6bn, and a 2023/24 net deficit of £2.1bn against £4.3bn). Use the [2025/26 review](nhs_sector_financial_review_2526.md) instead. This version is kept for history only.
+
 # NHS Provider Sector Financial Review
 ## Financial Year 2023/24 — Annual Outturn Analysis
 

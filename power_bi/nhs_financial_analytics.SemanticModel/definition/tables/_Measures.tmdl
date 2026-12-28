@@ -120,7 +120,7 @@ table _Measures
 		formatString: 0.0\%;-0.0\%;0.0\%
 		lineageTag: d0689602-04bb-4166-8da5-5b61f81c8b76
 
-	measure 'Prior Year' = VAR _current = SELECTEDVALUE(dim_financial_year[financial_year]) RETURN SWITCH(_current, "2023/24", "2022/23", "2022/23", "2021/22", "2021/22", "2020/21", BLANK())
+	measure 'Prior Year' = VAR _current = SELECTEDVALUE(dim_financial_year[financial_year]) RETURN IF(ISBLANK(_current), BLANK(), CALCULATE(MAX(dim_financial_year[financial_year]), FILTER(ALL(dim_financial_year), dim_financial_year[financial_year] < _current)))
 		lineageTag: 02dd6b3c-82e7-413e-9e30-a0fc42517f48
 
 	measure 'Prior Year Income (£m)' = VAR _py = [Prior Year] RETURN IF(NOT ISBLANK(_py), CALCULATE([Total Income (£m)], dim_financial_year[financial_year] = _py), BLANK())

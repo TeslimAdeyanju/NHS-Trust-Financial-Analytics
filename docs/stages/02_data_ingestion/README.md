@@ -14,7 +14,7 @@ markmap:
 
 ---
 
-## 2.1 The 6 Files
+## 2.1 The 10 Files
 
 ```text
 data/raw/
@@ -24,6 +24,10 @@ data/raw/
   tac_nhs_foundation_trusts_2022_23.xlsx  36MB  — 144 provider-list rows
   tac_nhs_trusts_2023_24.xlsx             18MB  —  68 provider-list rows
   tac_nhs_foundation_trusts_2023_24.xlsx  38MB  — 143 provider-list rows
+  tac_nhs_trusts_2024_25.xlsx             18MB  —  67 provider-list rows
+  tac_nhs_foundation_trusts_2024_25.xlsx  37MB  — 143 provider-list rows
+  tac_nhs_trusts_2025_26.xlsx             19MB  —  62 provider-list rows
+  tac_nhs_foundation_trusts_2025_26.xlsx  40MB  — 143 provider-list rows
 ```
 
 **Why 2 files per year?** NHS Trusts and Foundation Trusts are published separately. Same column
@@ -31,10 +35,10 @@ structure, different populations. The pipeline treats them identically — the f
 which type it is.
 
 **Why are they large?** Long/narrow format — roughly 7,000 rows per listed provider, covering both the
-current year and the prior-year comparison. The 2023/24 NHS Trusts file alone has 481,140 rows for 68
+current year and the prior-year comparison. The 2025/26 NHS Trusts file alone has 444,019 rows for 62
 listed providers.
 
-**The illustrative file** (`tac_illustrative_2023_24.xlsx`) is a reference schema file showing every
+**The illustrative file** (one a year, such as `tac_illustrative_2025_26.xlsx`) is a reference schema file showing every
 SubCode and its description, not real trust data. The pipeline explicitly skips it:
 
 ```python
@@ -157,11 +161,11 @@ rather than special-casing "the old files" by hand.
 Two critical facts live only in the filename, not inside the workbook:
 
 ```python
-YEAR_RE = re.compile(r"(\d{4})[-_](\d{2})")   # 2023-24 or 2023_24
+YEAR_RE = re.compile(r"(\d{4})[-_](\d{2})")   # 2025-26 or 2025_26
 
 def filename_to_financial_year(filename: str) -> str:
     match = YEAR_RE.search(filename)
-    return f"{match.group(1)}/{match.group(2)}"   # "2023_24" → "2023/24"
+    return f"{match.group(1)}/{match.group(2)}"   # "2025_26" → "2025/26"
 
 def filename_to_trust_type(filename: str) -> str:
     return "FOUNDATION_TRUST" if "foundation" in filename.lower() else "NHS_TRUST"
