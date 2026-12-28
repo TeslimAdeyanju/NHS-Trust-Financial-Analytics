@@ -4,19 +4,22 @@
 
 | File | Size | Trusts | Years covered |
 |------|------|--------|---------------|
-| `tac_nhs_trusts_2021_22.xlsx` | 16MB | 70 NHS Trusts | 2021/22 (CY) + 2020/21 (PY) |
-| `tac_nhs_foundation_trusts_2021_22.xlsx` | 33MB | 145 Foundation Trusts | 2021/22 (CY) + 2020/21 (PY) |
-| `tac_nhs_trusts_2022_23.xlsx` | 20MB | 68 NHS Trusts | 2022/23 (CY) + 2021/22 (PY) |
-| `tac_nhs_foundation_trusts_2022_23.xlsx` | 36MB | 144 Foundation Trusts | 2022/23 (CY) + 2021/22 (PY) |
-| `tac_nhs_trusts_2023_24.xlsx` | 18MB | 66 NHS Trusts | 2023/24 (CY) + 2022/23 (PY) |
-| `tac_nhs_foundation_trusts_2023_24.xlsx` | 38MB | 140 Foundation Trusts | 2023/24 (CY) + 2022/23 (PY) |
-| `tac_nhs_trusts_2024_25.xlsx` | 18MB | 66 NHS Trusts | 2024/25 (CY) + 2023/24 (PY) |
-| `tac_nhs_foundation_trusts_2024_25.xlsx` | 37MB | 141 Foundation Trusts | 2024/25 (CY) + 2023/24 (PY) |
-| `tac_nhs_trusts_2025_26.xlsx` | 19MB | 61 NHS Trusts | 2025/26 (CY) + 2024/25 (PY) |
-| `tac_nhs_foundation_trusts_2025_26.xlsx` | 40MB | 139 Foundation Trusts | 2025/26 (CY) + 2024/25 (PY) |
-| `tac_illustrative_2023_24.xlsx`, `tac_illustrative_2024_25.xlsx`, `tac_illustrative_2025_26.xlsx` | 186KB to 305KB | Reference only | Schema/subcode guide for each year |
+| `tac_nhs_trusts_2021_22.xlsx` | 16MB | 70&nbsp;NHS&nbsp;Trusts | 2021/22&nbsp;(CY)&nbsp;+&nbsp;2020/21&nbsp;(PY) |
+| `tac_nhs_foundation_trusts_2021_22.xlsx` | 33MB | 145&nbsp;Foundation&nbsp;Trusts | 2021/22&nbsp;(CY)&nbsp;+&nbsp;2020/21&nbsp;(PY) |
+| `tac_nhs_trusts_2022_23.xlsx` | 20MB | 68&nbsp;NHS&nbsp;Trusts | 2022/23&nbsp;(CY)&nbsp;+&nbsp;2021/22&nbsp;(PY) |
+| `tac_nhs_foundation_trusts_2022_23.xlsx` | 36MB | 144&nbsp;Foundation&nbsp;Trusts | 2022/23&nbsp;(CY)&nbsp;+&nbsp;2021/22&nbsp;(PY) |
+| `tac_nhs_trusts_2023_24.xlsx` | 18MB | 66&nbsp;NHS&nbsp;Trusts | 2023/24&nbsp;(CY)&nbsp;+&nbsp;2022/23&nbsp;(PY) |
+| `tac_nhs_foundation_trusts_2023_24.xlsx` | 38MB | 140&nbsp;Foundation&nbsp;Trusts | 2023/24&nbsp;(CY)&nbsp;+&nbsp;2022/23&nbsp;(PY) |
+| `tac_nhs_trusts_2024_25.xlsx` | 18MB | 66&nbsp;NHS&nbsp;Trusts | 2024/25&nbsp;(CY)&nbsp;+&nbsp;2023/24&nbsp;(PY) |
+| `tac_nhs_foundation_trusts_2024_25.xlsx` | 37MB | 141&nbsp;Foundation&nbsp;Trusts | 2024/25&nbsp;(CY)&nbsp;+&nbsp;2023/24&nbsp;(PY) |
+| `tac_nhs_trusts_2025_26.xlsx` | 19MB | 61&nbsp;NHS&nbsp;Trusts | 2025/26&nbsp;(CY)&nbsp;+&nbsp;2024/25&nbsp;(PY) |
+| `tac_nhs_foundation_trusts_2025_26.xlsx` | 40MB | 139&nbsp;Foundation&nbsp;Trusts | 2025/26&nbsp;(CY)&nbsp;+&nbsp;2024/25&nbsp;(PY) |
+| `tac_illustrative_2023_24.xlsx` | 186KB | Reference&nbsp;only | SubCode&nbsp;guide&nbsp;2023/24 |
+| `tac_illustrative_2024_25.xlsx` | 296KB | Reference&nbsp;only | SubCode&nbsp;guide&nbsp;2024/25 |
+| `tac_illustrative_2025_26.xlsx` | 305KB | Reference&nbsp;only | SubCode&nbsp;guide&nbsp;2025/26 |
 
 Providers with data by year: **215, 212, 206, 207 and 200** (2021/22 to 2025/26)
+
 Total data rows per file: about 433,000 to 481,000 (trusts) / 884,000 to 1.01 million (foundation trusts)
 
 ---
