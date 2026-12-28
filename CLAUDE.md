@@ -36,8 +36,7 @@ pre-pivoted income-statement table. Getting a trust's income/expenditure require
 (e.g. `SCI0100A` = patient care income, `SCI0140A` = operating surplus, `EXP0130` = staff costs, `BAL1500`
 = total equity) — this is exactly what the SQL views do. `promote_to_fact()` in `load_tac_data.py` loads
 **every** worksheet indiscriminately (no worksheet filter), so all 30 TAC worksheets present in the source
-files — not just the handful with a dedicated view — already flow into `fct_tac` (`dim_worksheet` seeds 32;
-two of those never appear in the data). See `agent_docs/data_dictionary.md` for the
+files — not just the handful with a dedicated view — already flow into `fct_tac` (`dim_worksheet` seeds 28). See `agent_docs/data_dictionary.md` for the
 SubCode reference and `project_documentation.md`, stage ④, for the full star-schema diagram.
 
 **Pipeline flow** (each stage reads what the last stage wrote — run them in order):
@@ -123,7 +122,7 @@ these files directly; Power BI Desktop must be reopened to see the changes.
   different names (`kpis.csv`, not `fact_kpis.csv`), so after a re-export you must copy and rename the files by hand.
 - **Measures live in more than one place.** `SemanticModel/definition/tables/_Measures.tmdl` is the one the
   report actually loads, and it is ahead of `power_bi/dax/_Measures.tmdl` (an older Desktop export that
-  `power_bi/CLAUDE.md` and `dax_measures.md` still call authoritative). When you add or change a measure, edit
+  `dax_measures.md` may still call authoritative). When you add or change a measure, edit
   the SemanticModel copy and keep `power_bi/dax_measures.md` (the prose catalogue) in step.
 - Visuals reference measures and columns by name, so renaming a measure or column means updating every
   `visual.json` that uses it (grep the `.Report` folder).
