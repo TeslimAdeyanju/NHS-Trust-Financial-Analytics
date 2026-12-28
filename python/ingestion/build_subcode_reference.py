@@ -149,7 +149,7 @@ def write_sql(reference: dict[str, list[dict]]) -> None:
 def write_markdown(reference: dict[str, list[dict]]) -> None:
     lines = ["# Full SubCode Reference (generated)", "",
               "Generated from `data/raw/tac_illustrative_2023_24.xlsx`. Covers every TAC worksheet",
-              "not already documented by hand in `agent_docs/data_dictionary.md`.", ""]
+              "not already documented by hand in `reference/data_dictionary.md`.", ""]
     for worksheet_name, rows in reference.items():
         if not rows:
             continue

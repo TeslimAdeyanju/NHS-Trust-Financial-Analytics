@@ -77,11 +77,11 @@ rows in the verified files). Not every listed provider necessarily has populated
 this sheet resolves that gap. The source also includes authorisation dates, but the current pipeline does
 not load that field; it carries the provider name, ODS code, region, and sector into staging.
 
-The pipeline keeps only rows with a name and an `org_code` of exactly 3 letters or digits:
+The pipeline keeps only rows with a name and an `org_code` of 3 letters or digits, or 5 for newer codes such as `G6V2S`:
 
 ```python
 df = df[
-    df["org_code"].str.fullmatch(r"[A-Za-z0-9]{3}", na=False)   # drops blank rows, header artefacts
+    df["org_code"].str.fullmatch(r"[A-Za-z0-9]{3}(?:[A-Za-z0-9]{2})?", na=False)   # drops blank rows, header artefacts
     & df["organisation_name"].ne("")
 ]
 ```
@@ -206,7 +206,7 @@ else happens. Rename a file and the pipeline mis-tags every row inside it — th
 | File | What to Read |
 |------|-------------|
 | `data/raw/` (git-ignored, local only) | Open any TAC `.xlsx` in Excel — examine both sheets directly |
-| [agent_docs/data_dictionary.md](../../../agent_docs/data_dictionary.md) | Full SubCode reference, MainCode format, data-quality notes |
+| [reference/data_dictionary.md](../../../reference/data_dictionary.md) | Full SubCode reference, MainCode format, data-quality notes |
 | [project_documentation.md](../../../project_documentation.md), stage ② | The narrative version, plus the "how I sourced the data" story |
 | [python/ingestion/load_tac_data.py](../../../python/ingestion/load_tac_data.py) | `filename_to_financial_year()`, `filename_to_trust_type()`, `read_provider_list()`, `read_all_data()` |
 

@@ -508,8 +508,8 @@ Even in its current state, the repository demonstrates a coherent approach to ha
 
 - [Financial reconciliation and accounting bridge](reports/nhs_financial_reconciliation.md)
 - [2025/26 financial review](reports/nhs_sector_financial_review_2526.md) (the [2023/24 review](reports/nhs_sector_financial_review_2324.md) is superseded)
-- [TAC SubCode data dictionary](agent_docs/data_dictionary.md)
-- [KPI definitions and project thresholds](agent_docs/kpi_definitions.md)
+- [TAC SubCode data dictionary](reference/data_dictionary.md)
+- [KPI definitions and project thresholds](reference/kpi_definitions.md)
 - [SQL views](sql/views/) and [analysis SQL](sql/analysis/)
 - [SQL analysis README](analysis/README.md) and [notebooks](analysis/notebooks/)
 - [Python ingestion, transformation and export](python/)

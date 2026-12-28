@@ -3,8 +3,8 @@
 -- Joins v_income_expenditure + v_expenditure_breakdown + v_workforce
 -- All monetary values in £000s; percentages rounded to 1 decimal place
 --
--- KPIs implemented (per agent_docs/kpi_definitions.md):
---   1. EBITDA Margin %         — operating surplus + depreciation/amort as % of income
+-- KPIs implemented (per reference/kpi_definitions.md):
+--   1. EBITDA Margin %         — operating surplus + depreciation/amort/impairments as % of income
 --   2. Pay as % of Income      — total pay costs / total income
 --   3. Cost per WTE (£000s)    — net staff costs / total average WTE
 --   4. Net Surplus Margin %    — bottom-line surplus / total income

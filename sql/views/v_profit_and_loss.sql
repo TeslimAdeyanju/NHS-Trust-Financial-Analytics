@@ -10,7 +10,7 @@
 -- interest and owners of the parent. Not part of the primary statement, and blank for the
 -- great majority of single-entity NHS trusts.
 --
--- Sub-codes used (see agent_docs/data_dictionary.md / dim_subcode for the full reference):
+-- Sub-codes used (see reference/data_dictionary.md / dim_subcode for the full reference):
 --   SCI0100A-SCI0240   Operating result down to surplus/(deficit) for the year
 --   SOC0100-SOC0190    Other comprehensive income (OCI), down to total comprehensive income
 

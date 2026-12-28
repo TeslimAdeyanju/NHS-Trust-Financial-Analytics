@@ -36,7 +36,7 @@ pre-pivoted income-statement table. Getting a trust's income/expenditure require
 (e.g. `SCI0100A` = patient care income, `SCI0140A` = operating surplus, `EXP0130` = staff costs, `BAL1500`
 = total equity) — this is exactly what the SQL views do. `promote_to_fact()` in `load_tac_data.py` loads
 **every** worksheet indiscriminately (no worksheet filter), so all 30 TAC worksheets present in the source
-files — not just the handful with a dedicated view — already flow into `fct_tac` (`dim_worksheet` seeds 28). See `agent_docs/data_dictionary.md` for the
+files — not just the handful with a dedicated view — already flow into `fct_tac` (`dim_worksheet` seeds 28). See `reference/data_dictionary.md` for the
 SubCode reference and `project_documentation.md`, stage ④, for the full star-schema diagram.
 
 **Pipeline flow** (each stage reads what the last stage wrote — run them in order):
@@ -128,32 +128,26 @@ these files directly; Power BI Desktop must be reopened to see the changes.
 - Visuals reference measures and columns by name, so renaming a measure or column means updating every
   `visual.json` that uses it (grep the `.Report` folder).
 
-### Two of the agent_docs/ files describe a stale, aspirational model — the subfolder CLAUDE.md files do not
+### The `reference/` folder
 
-`agent_docs/kpi_definitions.md` and `agent_docs/report_calendar.md` were written against a more general
-finance-analytics schema (PostgreSQL, monthly `period_key`/`period_label` M01–M12, a
-`fct_income_expenditure` fact table with `account_type`/`data_type`/`budget_000s` vs `actual_000s`, a
-`fct_workforce` fact with staff groups and contract types, `icb_code` on `dim_trust`, a CIP tracker,
-scripts like `load_workforce.py`/`load_eric.py`) — **none of that is what's implemented**. The actual
-pipeline is MySQL, annual-only (no period/month grain — TAC is an annual return), actuals-only (no
-budget/forecast data exists), and uses the EAV `fct_tac` design above. Concretely:
+`reference/` (formerly `agent_docs/`) holds lookup pages:
 
-- `dim_trust.trust_type` is `NHS_TRUST` | `FOUNDATION_TRUST` — not the `ACUTE`/`MENTAL_HEALTH`/etc. values
-  the trust *sector* takes. Sector (`Acute`, `Mental Health`, `Community`, `Ambulance`, `Specialist`)
-  lives in `dim_trust.sector`, sourced from NHS England's own labels.
-- There is no `icb_code`, no `period_key`, no `data_type`, no `subjective_code`, no CIP/budget/capital
-  data anywhere in the schema or source files.
-- Of the 6 core KPIs listed below, only 4 are implemented in `v_kpis` (EBITDA margin, pay % of income,
-  cost per WTE, net surplus margin). CIP Achievement %, Budget Variance %, and Capital Spend % of Plan are
-  explicitly out of scope — `sql/views/v_kpis.sql`'s header comment says why (they need data sources —
-  CIP tracker, in-year budget returns, ERIC estates — that aren't part of this project).
+- `data_dictionary.md`: a descriptive guide for readers new to the NHS. It explains the two source sheets, then
+  WorkSheetName as books of account, TableID as ledgers and SubCode as account lines, worded as in NHS England's
+  2025/26 illustrative workbook. The codes themselves are on five subject pages in `reference/books/`. Some codes listed there have no label in `dim_subcode` yet.
+- `kpi_definitions.md`: the four KPIs implemented in `v_kpis` (EBITDA margin, pay % of income, cost per WTE, net
+  surplus margin). Change it whenever the view changes; if they disagree, trust the view.
+- `report_calendar.md`: a generic NHS monthly and quarterly reporting calendar. **Background only.** This
+  pipeline is annual and actuals-only, and the scripts it names (`load_workforce.py`, `load_eric.py`) do not exist.
 
-`agent_docs/data_dictionary.md` does not have this problem — its source-file/SubCode reference is accurate
-and is what stage ④ above points you to. Likewise the per-folder `python/CLAUDE.md`, `sql/CLAUDE.md`,
-`power_bi/CLAUDE.md`, and `reports/CLAUDE.md` were rewritten to describe only what's actually implemented
-(each says so in its own opening line) — treat them as reliable, not as the aspirational layer. Where
-`agent_docs/kpi_definitions.md` or `agent_docs/report_calendar.md` disagree with the code or with those
-CLAUDE.md files, trust the code.
+Points that are easy to get wrong:
+
+- `dim_trust.trust_type` is `NHS_TRUST` | `FOUNDATION_TRUST`. The sector (`Acute`, `Mental Health`, `Community`,
+  `Ambulance`, `Specialist`) lives in `dim_trust.sector`, sourced from NHS England's own labels.
+- There is no `icb_code`, `period_key`, `data_type` or `subjective_code`, and no budget, forecast or savings
+  plan data anywhere in the schema. CIP Achievement %, Budget Variance % and Capital Spend % of Plan are out of scope.
+- The per-folder `python/CLAUDE.md`, `sql/CLAUDE.md`, `power_bi/CLAUDE.md` and `reports/CLAUDE.md` describe only
+  what is implemented.
 
 ## Commands
 
