@@ -270,11 +270,43 @@ The numbers have gaps where forms have been withdrawn.
 
 ## 5. Which book does a code belong to?
 
-Inside each book are one or more **ledgers**, each with its own heading and its own set of account codes. The ledger number is
-the `TableID` in the Excel file. Some numbers are missed out: some hold only prior year figures, and others do not appear in the
-2025/26 guide. Every ledger is explained at the top of its own detail page, listed in [section 6](#6-what-every-subcode-means-the-detail-pages).
+In any accounting system, transactions are not kept in one long list. They are posted to **ledger accounts**, and the accounts
+are grouped by type: income, expenditure, assets, liabilities and equity. Each account has a code, and the first part of the
+code normally tells you which type it is. In many companies, for example, codes starting with 4 are sales and codes starting
+with 5 are cost of sales. The list of all these codes is the **chart of accounts**.
 
-The letters at the start of a SubCode tell you the subject, and usually the book:
+The NHS data works the same way. Each book in section 4 holds one or more ledgers, each ledger holds its accounts, and every
+account has a SubCode. The difference is that NHS England starts its codes with **letters** instead of numbers, and the letters
+are usually short for the subject. `EXP0170` is an expenditure account (drugs costs), and `PAY0010` is a payables account (trade payables).
+
+Grouped as an accountant would group them, the main codes are:
+
+- **Income:** what the trust earned. `INC` is income from patients and other sources, and `FIN` is mostly interest received and
+  other gains.
+- **Expenditure:** what the trust spent. `EXP` is running costs, `STA` is the detail behind the pay bill, and `IMP` is the fall in
+  value of assets.
+- **Assets:** what the trust owns or is owed. `PPE` is land, buildings and equipment, `ROU` is leased assets, `INT` is intangible
+  assets, `INV` is stock, `REC` is receivables and `CCE` is cash.
+- **Liabilities:** what the trust owes. `PAY` is payables, `BOR` is borrowings, `PRO` is provisions and `PFI` is private finance
+  schemes.
+- **Equity:** what is left after liabilities are taken from assets. `SCE` is the movement in each reserve.
+- **The main statements:** the summary that the ledgers feed into. `SCI` is the income statement, `BAL` is the balance sheet and
+  `SCF` is the cash flow statement.
+
+The remaining codes, such as `OTD` and `LSP`, are disclosures: extra information the accounts must give. The index covers them all.
+
+**How a ledger account reaches the main statements.** The detail sits in the ledger, and only its total is carried to the
+statement. Drugs (`EXP0170`), staff (`EXP0130`) and every other running cost add up to total operating expenditure (`EXP0390`)
+in the expenditure book. That total then appears as one line, operating expenses (`SCI0125A`), on the income statement. It is
+shown there as a negative, and any discontinued operations are reported separately. So start from the statement to see **what**
+the figure is, and go to the ledger to see **why**.
+
+**What the index below is for.** Use it like the index at the back of a textbook. When you meet a code in the Excel file and do
+not know what it is:
+
+1. Take the letters at the start of the code. For `REC0001`, that is `REC`.
+2. Find those letters in the index. `REC` is receivables, in the book `TAC18 Receivables`.
+3. Click the book to open its page, then find the full code. `REC0001` is contract receivables that have been invoiced.
 
 | Code starts with | Subject | Book |
 |---|---|---|
@@ -311,8 +343,8 @@ The letters at the start of a SubCode tell you the subject, and usually the book
 | `SOC` | Other comprehensive income | [TAC02 SoCI](books/1_main_statements.md#tac02-soci) |
 | `STA` | Staff | [TAC09 Staff](books/2_income_and_costs.md#tac09-staff) |
 
-A few codes sit in a book you would not expect. `SCI` is the main example: it starts on the income statement but also appears
-in the finance and provisions books, so check the WorkSheetName as well.
+**Check the book as well as the letters.** A few codes sit in a book you would not expect. `SCI` is the main example: it starts
+on the income statement but also appears in the finance and provisions books, so check the WorkSheetName as well.
 
 ---
 
