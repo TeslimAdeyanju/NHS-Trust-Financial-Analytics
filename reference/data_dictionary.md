@@ -271,40 +271,40 @@ The numbers have gaps where forms have been withdrawn.
 SubCodes form the chart of accounts for the NHS data. Each code is one ledger account, and its first letters show the type of
 account. The book column links to the page that explains every ledger and code.
 
-| Account type | Code starts with | Subject | Example | Book |
-|---|---|---|---|---|
-| **Income** | `INC` | Income | `INC1115` Income from integrated care boards | [TAC06 Op Inc 1](books/2_income_and_costs.md#tac06-op-inc-1), [TAC07 Op Inc 2](books/2_income_and_costs.md#tac07-op-inc-2) |
-| | `OPP` | Extra lines on patient income | `OPP0010` Income from overseas visitors | [TAC06 Op Inc 1](books/2_income_and_costs.md#tac06-op-inc-1) |
-| | `OPO` | Extra lines on other income | `OPO0320` Operating lease income for the year | [TAC07 Op Inc 2](books/2_income_and_costs.md#tac07-op-inc-2) |
-| | `FIN` | Finance income and other gains | `FIN0010` Interest on bank accounts | [TAC11 Finance & other](books/2_income_and_costs.md#tac11-finance--other) |
-| **Expenditure** | `EXP` | Expenditure | `EXP0170` Drugs costs | [TAC08 Op Exp](books/2_income_and_costs.md#tac08-op-exp) |
-| | `OPX` | Extra lines on expenditure | `OPX0060` Audit-related assurance services | [TAC08 Op Exp](books/2_income_and_costs.md#tac08-op-exp) |
-| | `STA` | Staff | `STA0490` Total average staff numbers | [TAC09 Staff](books/2_income_and_costs.md#tac09-staff) |
-| | `IMP` | Impairments | `IMP0040` Impairment from changes in market price | [TAC12 Impairment](books/3_assets.md#tac12-impairment) |
-| **Assets** | `PPE` | Property, plant and equipment | `PPE0060` Additions, purchased | [TAC14 PPE](books/3_assets.md#tac14-ppe) |
-| | `ROU` | Right of use (leased) assets | `ROU0070` Additions, lease liability | [TAC14 PPE](books/3_assets.md#tac14-ppe), [TAC14A RoU Assets](books/3_assets.md#tac14a-rou-assets) |
-| | `INT` | Intangible assets | `INT0060` Additions, purchased or internally generated | [TAC13 Intangibles](books/3_assets.md#tac13-intangibles) |
-| | `IGR` | Investments | `IGR0060` Additions to investment property | [TAC15 Investments & groups](books/3_assets.md#tac15-investments--groups) |
-| | `AHS` | Assets held for sale | `AHS0070` Assets sold in the year | [TAC16 AHFS](books/3_assets.md#tac16-ahfs) |
-| | `INV` | Inventories | `INV0070` Inventories consumed | [TAC17 Inventories](books/3_assets.md#tac17-inventories) |
-| | `REC` | Receivables | `REC0001` Contract receivables, invoiced | [TAC18 Receivables](books/3_assets.md#tac18-receivables) |
-| | `CCE` | Cash | `CCE0100` Cash with the Government Banking Service | [TAC19 CCE](books/3_assets.md#tac19-cce) |
-| **Liabilities** | `PAY` | Payables, **not** staff pay | `PAY0010` Trade payables | [TAC20 Payables](books/4_liabilities.md#tac20-payables) |
-| | `BOR` | Borrowing movements and lease payments | `BOR0470` Repayments of principal | [TAC21 Borrowings](books/4_liabilities.md#tac21-borrowings) |
-| | `SFP` | Loan, lease and private finance balances | `SFP0600` Capital loans from the Department of Health and Social Care | [TAC21 Borrowings](books/4_liabilities.md#tac21-borrowings) |
-| | `PRO` | Provisions | `PRO0020` Legal claims | [TAC22 Provisions](books/4_liabilities.md#tac22-provisions) |
-| | `PFI` | Private finance schemes | `PFI0060` Net obligation for the schemes | [TAC24 On-SoFP PFI](books/4_liabilities.md#tac24-on-sofp-pfi), [TAC25 Off-SoFP PFI](books/4_liabilities.md#tac25-off-sofp-pfi) |
-| | `CAP` | Private finance payments | `CAP2610` Interest charge | [TAC24 On-SoFP PFI](books/4_liabilities.md#tac24-on-sofp-pfi) |
-| **Equity** | `SCE` | Changes in equity | `SCE0200` Public dividend capital received | [TAC04 SOCIE](books/1_main_statements.md#tac04-socie) |
-| **Main statements** | `SCI` | Income statement and finance lines | `SCI0100A` Income from patient care | [TAC02 SoCI](books/1_main_statements.md#tac02-soci), [TAC11 Finance & other](books/2_income_and_costs.md#tac11-finance--other), [TAC22 Provisions](books/4_liabilities.md#tac22-provisions) |
-| | `SOC` | Other comprehensive income | `SOC0110` Revaluations | [TAC02 SoCI](books/1_main_statements.md#tac02-soci) |
-| | `BAL` | Balance sheet | `BAL1240` Cash and cash equivalents | [TAC03 SoFP](books/1_main_statements.md#tac03-sofp) |
-| | `SCF` | Cash flow | `SCF0210` Purchase of property, plant and equipment | [TAC05 SoCF](books/1_main_statements.md#tac05-socf) |
-| | `CFS` | Cash flow, loans and charitable funds | `CFS1000` Movement in loans from the Department of Health and Social Care | [TAC05 SoCF](books/1_main_statements.md#tac05-socf) |
-| **Disclosures** | `PEN` | Pensions | `PEN0060` Current service cost | [TAC26 Pension](books/5_other_disclosures.md#tac26-pension) |
-| | `FI` | Financial instruments | `FI0050` Cash and cash equivalents | [TAC27 Fin Inst](books/5_other_disclosures.md#tac27-fin-inst) |
-| | `OTD` | Other disclosures | `OTD0460` Capital Resource Limit | [TAC28 Disclosures](books/5_other_disclosures.md#tac28-disclosures) |
-| | `LSP` | Losses and special payments | `LSP0010` Losses of cash due to theft and fraud | [TAC29 Losses+SP](books/5_other_disclosures.md#tac29-lossessp) |
+| Account type | Code&nbsp;starts&nbsp;with | Subject | Book |
+|---|---|---|---|
+| **Income** | `INC` | Income | [TAC06 Op Inc 1](books/2_income_and_costs.md#tac06-op-inc-1)<br>[TAC07 Op Inc 2](books/2_income_and_costs.md#tac07-op-inc-2) |
+| | `OPP` | Extra lines on patient income | [TAC06 Op Inc 1](books/2_income_and_costs.md#tac06-op-inc-1) |
+| | `OPO` | Extra lines on other income | [TAC07 Op Inc 2](books/2_income_and_costs.md#tac07-op-inc-2) |
+| | `FIN` | Finance income and other gains | [TAC11 Finance & other](books/2_income_and_costs.md#tac11-finance--other) |
+| **Expenditure** | `EXP` | Expenditure | [TAC08 Op Exp](books/2_income_and_costs.md#tac08-op-exp) |
+| | `OPX` | Extra lines on expenditure | [TAC08 Op Exp](books/2_income_and_costs.md#tac08-op-exp) |
+| | `STA` | Staff | [TAC09 Staff](books/2_income_and_costs.md#tac09-staff) |
+| | `IMP` | Impairments | [TAC12 Impairment](books/3_assets.md#tac12-impairment) |
+| **Assets** | `PPE` | Property, plant and equipment | [TAC14 PPE](books/3_assets.md#tac14-ppe) |
+| | `ROU` | Right of use (leased) assets | [TAC14 PPE](books/3_assets.md#tac14-ppe)<br>[TAC14A RoU Assets](books/3_assets.md#tac14a-rou-assets) |
+| | `INT` | Intangible assets | [TAC13 Intangibles](books/3_assets.md#tac13-intangibles) |
+| | `IGR` | Investments | [TAC15 Investments & groups](books/3_assets.md#tac15-investments--groups) |
+| | `AHS` | Assets held for sale | [TAC16 AHFS](books/3_assets.md#tac16-ahfs) |
+| | `INV` | Inventories | [TAC17 Inventories](books/3_assets.md#tac17-inventories) |
+| | `REC` | Receivables | [TAC18 Receivables](books/3_assets.md#tac18-receivables) |
+| | `CCE` | Cash | [TAC19 CCE](books/3_assets.md#tac19-cce) |
+| **Liabilities** | `PAY` | Payables, **not** staff pay | [TAC20 Payables](books/4_liabilities.md#tac20-payables) |
+| | `BOR` | Borrowing movements and lease payments | [TAC21 Borrowings](books/4_liabilities.md#tac21-borrowings) |
+| | `SFP` | Loan, lease and private finance balances | [TAC21 Borrowings](books/4_liabilities.md#tac21-borrowings) |
+| | `PRO` | Provisions | [TAC22 Provisions](books/4_liabilities.md#tac22-provisions) |
+| | `PFI` | Private finance schemes | [TAC24 On-SoFP PFI](books/4_liabilities.md#tac24-on-sofp-pfi)<br>[TAC25 Off-SoFP PFI](books/4_liabilities.md#tac25-off-sofp-pfi) |
+| | `CAP` | Private finance payments | [TAC24 On-SoFP PFI](books/4_liabilities.md#tac24-on-sofp-pfi) |
+| **Equity** | `SCE` | Changes in equity | [TAC04 SOCIE](books/1_main_statements.md#tac04-socie) |
+| **Main statements** | `SCI` | Income statement and finance lines | [TAC02 SoCI](books/1_main_statements.md#tac02-soci)<br>[TAC11 Finance & other](books/2_income_and_costs.md#tac11-finance--other)<br>[TAC22 Provisions](books/4_liabilities.md#tac22-provisions) |
+| | `SOC` | Other comprehensive income | [TAC02 SoCI](books/1_main_statements.md#tac02-soci) |
+| | `BAL` | Balance sheet | [TAC03 SoFP](books/1_main_statements.md#tac03-sofp) |
+| | `SCF` | Cash flow | [TAC05 SoCF](books/1_main_statements.md#tac05-socf) |
+| | `CFS` | Cash flow, loans and charitable funds | [TAC05 SoCF](books/1_main_statements.md#tac05-socf) |
+| **Disclosures** | `PEN` | Pensions | [TAC26 Pension](books/5_other_disclosures.md#tac26-pension) |
+| | `FI` | Financial instruments | [TAC27 Fin Inst](books/5_other_disclosures.md#tac27-fin-inst) |
+| | `OTD` | Other disclosures | [TAC28 Disclosures](books/5_other_disclosures.md#tac28-disclosures) |
+| | `LSP` | Losses and special payments | [TAC29 Losses+SP](books/5_other_disclosures.md#tac29-lossessp) |
 
 Ledger totals feed the main statements. For example, the running costs in `TAC08 Op Exp` add up to total operating expenditure
 (`EXP0390`), which is reported as operating expenses (`SCI0125A`) on the income statement.
