@@ -9,7 +9,7 @@ The four statements at the front of every set of accounts: the income statement,
 3. [Statement of Changes in Equity (TAC04 SOCIE)](#statement-of-changes-in-equity-tac04-socie)
 4. [Statement of Cash Flows (TAC05 SoCF)](#statement-of-cash-flows-tac05-socf)
 
-**See the figures:** the [statement notebooks](../../analysis/README.md#the-financial-statements) extract each statement from the data with SQL.
+**See the figures:** the [statement notebooks](../../insights/README.md#the-financial-statements) extract each statement from the data with SQL.
 
 Each statement is explained in the same order: what it is, what it contains, the NHS England form and what the figures show.
 
@@ -34,7 +34,7 @@ Two ledgers, 32 accounts.
 
 ## The TAC02 SoCI form
 
-![The TAC02 SoCI sheet in NHS England's 2025/26 guide, showing ledger 1, the Statement of Comprehensive Income, and ledger 2, the allocation of the surplus or deficit.](../../docs/images/tac02_soci_guide.png)
+![The TAC02 SoCI sheet in NHS England's 2025/26 guide, showing ledger 1, the Statement of Comprehensive Income, and ledger 2, the allocation of the surplus or deficit.](../../project_guide/images/tac02_soci_guide.png)
 
 *The TAC02 SoCI sheet in NHS England's 2025/26 guide. It is a blank form, so the figures are zero.*
 
@@ -101,7 +101,7 @@ One ledger, 40 accounts.
 
 ## The TAC03 SoFP form
 
-![The TAC03 SoFP sheet in NHS England's 2025/26 guide, showing the Statement of Financial Position with its account codes.](../../docs/images/tac03_sofp_guide.png)
+![The TAC03 SoFP sheet in NHS England's 2025/26 guide, showing the Statement of Financial Position with its account codes.](../../project_guide/images/tac03_sofp_guide.png)
 
 *The TAC03 SoFP sheet in NHS England's 2025/26 guide. The liability lines have a minus sign in the Expected sign column.*
 
@@ -171,11 +171,11 @@ One ledger, 30 accounts.
 
 ## The TAC04 SOCIE form
 
-![Ledger 1 of the TAC04 SOCIE sheet in NHS England's 2025/26 guide, with one column for the total and one for each reserve.](../../docs/images/tac04_socie_guide.png)
+![Ledger 1 of the TAC04 SOCIE sheet in NHS England's 2025/26 guide, with one column for the total and one for each reserve.](../../project_guide/images/tac04_socie_guide.png)
 
 *Ledger 1 of the TAC04 SOCIE sheet in NHS England's 2025/26 guide.*
 
-![Ledger 2 of the TAC04 SOCIE sheet in NHS England's 2025/26 guide, showing the prior year with the same reserve columns.](../../docs/images/tac04_socie_prior_year_guide.png)
+![Ledger 2 of the TAC04 SOCIE sheet in NHS England's 2025/26 guide, showing the prior year with the same reserve columns.](../../project_guide/images/tac04_socie_prior_year_guide.png)
 
 *Ledger 2, the prior year. Its MainCodes contain `PY`, so the project keeps these rows only in the raw layer and leaves them out of the analysis.*
 
@@ -232,7 +232,7 @@ One ledger, 64 accounts.
 
 ## The TAC05 SoCF form
 
-![The TAC05 SoCF sheet in NHS England's 2025/26 guide, showing operating, investing and financing cash flows.](../../docs/images/tac05_socf_guide.png)
+![The TAC05 SoCF sheet in NHS England's 2025/26 guide, showing operating, investing and financing cash flows.](../../project_guide/images/tac05_socf_guide.png)
 
 *The TAC05 SoCF sheet in NHS England's 2025/26 guide. The three totals to look for are `SCF0180` for operations, `SCF0240` for investing and `SCF0315` for financing.*
 

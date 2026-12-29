@@ -8,12 +8,21 @@ An end-to-end financial analytics pipeline built on **real NHS England Trust Acc
 data**: 10 Excel source files → MySQL → SQL analytical views → CSV export for Power BI. It covers 200 to 215 NHS
 Trusts/Foundation Trusts a year (mergers, plus trusts left out because their accounts were not adopted) across
 financial years 2021/22 to 2025/26. See [README.md](README.md) for headline
-findings and [project_documentation.md](project_documentation.md) for the full domain/data walkthrough
+findings and [project_guide/project_documentation.md](project_guide/project_documentation.md) for the full domain/data walkthrough
 (NHS background, TAC file format, KPI methodology, glossary).
+
+## Where things live
+
+- `insights/`: findings for the reader. Notebooks (`financial_statements/`, `board_questions/`), `reports/`, `measures/`, and
+  `written_findings/`, the hand-written text that `build_notebooks.py` puts inside the notebooks.
+- `data_guide/`: what the source data means, plus the official accounts PDF in `official_accounts/`.
+- `analytics/`: the tools. `sql/`, `python/` (with its `tests/`) and `power_bi/`.
+- `project_guide/`: project documentation, the six stage guides and images.
+- `data/`: local only, git-ignored.
 
 ## Architecture (read this before touching the pipeline)
 
-**Three-database MySQL medallion pattern**, built by `sql/schema/create_tables_mysql.sql`:
+**Three-database MySQL medallion pattern**, built by `analytics/sql/schema/create_tables_mysql.sql`:
 
 - `nhs_bronze` — raw landing: `stg_tac_raw` (CY and PY rows, including blank amounts),
   `stg_provider_list` (normalised trust-name → ODS lookup), and `import_batch` (SHA-256 and load audit).
@@ -37,26 +46,26 @@ pre-pivoted income-statement table. Getting a trust's income/expenditure require
 = total equity) — this is exactly what the SQL views do. `promote_to_fact()` in `load_tac_data.py` loads
 **every** worksheet indiscriminately (no worksheet filter), so all 30 TAC worksheets present in the source
 files — not just the handful with a dedicated view — already flow into `fct_tac` (`dim_worksheet` seeds 28). See `data_guide/account_codes.md` for the
-SubCode reference and `docs/stages/04_data_modelling_and_analytics/README.md`, section 4.6, for the star-schema diagram.
+SubCode reference and `project_guide/stages/04_data_modelling_and_analytics/README.md`, section 4.6, for the star-schema diagram.
 
 **Pipeline flow** (each stage reads what the last stage wrote — run them in order):
 
 ```
-data/raw/*.xlsx  →  python/ingestion/load_tac_data.py       →  nhs_bronze.* , nhs_silver.dim_trust / fct_tac
-                 →  sql/views/*.sql (or create_tables_mysql.sql)  →  nhs_gold.v_*
-                 →  python/transformation/transform_tac_data.py   →  data/processed/transformed/*.csv
-                 →  python/transformation/validate_tac_data.py    →  data/processed/validation_report.csv
-                 →  python/reporting/export_for_powerbi.py        →  data/processed/powerbi_export/*.csv
-                 →  sql/statements/0[1-4]_*.sql (via analysis/statements)  →  the four main financial statements
-                 →  sql/analysis/0[1-5]_*.sql (via analysis/notebooks)  →  board-question results
+data/raw/*.xlsx  →  analytics/python/ingestion/load_tac_data.py       →  nhs_bronze.* , nhs_silver.dim_trust / fct_tac
+                 →  analytics/sql/views/*.sql (or create_tables_mysql.sql)  →  nhs_gold.v_*
+                 →  analytics/python/transformation/transform_tac_data.py   →  data/processed/transformed/*.csv
+                 →  analytics/python/transformation/validate_tac_data.py    →  data/processed/validation_report.csv
+                 →  analytics/python/reporting/export_for_powerbi.py        →  data/processed/powerbi_export/*.csv
+                 →  analytics/sql/financial_statements/0[1-4]_*.sql (via insights/statements)  →  the four main financial statements
+                 →  analytics/sql/board_questions/0[1-5]_*.sql (via insights/notebooks)  →  board-question results
 ```
 
-The analysis layer is **SQL-first**: `sql/analysis/01_financial_pressure.sql` through `05_benchmarking.sql`
-hold the analysis, split into queries by `-- name:` marker lines. `analysis/build_notebooks.py` generates
+The analysis layer is **SQL-first**: `analytics/sql/board_questions/01_financial_pressure.sql` through `05_benchmarking.sql`
+hold the analysis, split into queries by `-- name:` marker lines. `analytics/python/reporting/build_notebooks.py` generates
 the notebooks from them (one "Question" per named query: comments become the objective and technique, the
 SQL goes into a code cell run by a one-cell `execute_query()` helper), so never hand-edit a notebook —
 change the `.sql` file and rebuild. Each notebook's "Key findings" section comes from
-`analysis/findings/<file>.md`, hand-written from the results — rewrite it whenever the results change. Keep the logic in the `.sql` files, not in pandas. Queries read `v_kpis` once each (not `v_trust_annual_scorecard`, which is several
+`insights/written_findings/board_questions/<file>.md`, hand-written from the results — rewrite it whenever the results change. Keep the logic in the `.sql` files, not in pandas. Queries read `v_kpis` once each (not `v_trust_annual_scorecard`, which is several
 times slower) and never hardcode a year or ODS code. The notebooks are committed **with outputs** so the
 queries and results show on GitHub — re-execute them after any data change. Quote cost per
 WTE as a median: trusts that merged mid-year report part-year pay against average staff numbers.
@@ -72,15 +81,15 @@ Things that span several files and are easy to break:
   years). `populate_dim_trust()` is written to be order-independent — `first_year_seen`/`last_year_seen`
   only widen, and name/type/sector/region come from the latest year seen. Keep it that way.
 - **Trust names join on a normalised key**, not the raw name (`provider_name_key()` in
-  `python/ingestion/source_integrity.py`). A name that can't be matched to the provider list is a
+  `analytics/python/ingestion/source_integrity.py`). A name that can't be matched to the provider list is a
   *critical* validation failure that stops the load. When NHS England publishes a trust under two
   spellings, add a reviewed entry to `PROVIDER_NAME_ALIASES_RAW` there rather than loosening the match.
 - **Every load is logged** in `nhs_bronze.import_batch` (file SHA-256, row counts, status
   `STARTED`/`VALIDATED`/`LOADED`/`FAILED`), and each fact row carries its file's `source_sha256`.
 
-**View layer** (`nhs_gold.v_*`). The standalone files under `sql/views/` are canonical.
+**View layer** (`nhs_gold.v_*`). The standalone files under `analytics/sql/views/` are canonical.
 `create_tables_mysql.sql` still embeds older copies of seven of them, but its last line `SOURCE`s
-`sql/schema/deploy_gold_views.sql`, which recreates all ten in dependency order and overwrites those
+`analytics/sql/schema/deploy_gold_views.sql`, which recreates all ten in dependency order and overwrites those
 copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone files:
 
 - `v_income_expenditure` — pivots the 5 core TAC02 SoCI SubCodes into I&E summary per trust/year; feeds
@@ -101,19 +110,19 @@ copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone 
   must always be summed
 - `v_financial_statements` — long format: one row per trust, year and printed line for all four main statements (one
   row per reserve too for Changes in Equity). Reads its layout from `nhs_silver.dim_statement_line`, seeded by
-  `sql/schema/create_statement_lines.sql`. Always filter on `statement` and never sum `is_total = 1` rows with their
+  `analytics/sql/schema/create_statement_lines.sql`. Always filter on `statement` and never sum `is_total = 1` rows with their
   lines. Relies on the covering index `idx_fct_statement`; without it a statement takes about 9 seconds, not 0.1.
   A new SubCode in TAC02 to TAC05 needs a row in that seed, or the "check the totals" query stops agreeing
 - `v_kpis` — joins income/expenditure/workforce views and computes EBITDA margin, pay % of income, cost
   per WTE, net surplus margin, plus RAG flags
 - `v_trust_annual_scorecard` — wide view combining everything, built for DirectQuery and ad-hoc SQL; used
-  by `transform_tac_data.py` and `validate_tac_data.py` (the `sql/analysis/` queries use the faster `v_kpis`). **Not** what
+  by `transform_tac_data.py` and `validate_tac_data.py` (the `analytics/sql/board_questions/` queries use the faster `v_kpis`). **Not** what
   `export_for_powerbi.py` queries for its core exports — the CSV export reads the individual views
   (including `v_profit_and_loss`/`v_balance_sheet`) separately instead
 
 **SubCode labels**: `dim_subcode` must hold a row for every SubCode in `fct_tac`, because an unlabelled code
 silently drops out of every inner join (the note lines then stop adding up to their totals). The main schema script seeds
-about 1,000; `sql/schema/add_subcode_labels.sql` adds the rest, including codes withdrawn since 2021/22, from NHS England's
+about 1,000; `analytics/sql/schema/add_subcode_labels.sql` adds the rest, including codes withdrawn since 2021/22, from NHS England's
 illustrative forms. The schema script `SOURCE`s it, and it can be run alone on a loaded warehouse. When NHS England adds codes
 in a new year, add them there. `validate_tac_data.py` fails if a code has no label or if the TAC06, TAC07 or TAC08 lines do
 not add up to the reported total. `is_subtotal = 1` marks totals **and** memorandum lines; never sum those.
@@ -121,18 +130,18 @@ TAC06 lists patient income twice, by nature (`INC0…`) and by source (`INC1100`
 
 ### Power BI report (PBIP)
 
-The report is committed as a Power BI Project (`power_bi/nhs_financial_analytics.pbip`): the
+The report is committed as a Power BI Project (`analytics/power_bi/nhs_financial_analytics.pbip`): the
 `.SemanticModel/definition/` folder holds TMDL (tables, `relationships.tmdl`, `tables/_Measures.tmdl`) and
 `.Report/definition/pages/<id>/visuals/<id>/visual.json` holds each page and visual as JSON. Recent work edits
 these files directly; Power BI Desktop must be reopened to see the changes.
 
-- **The model does not read the export folder.** The model's Power Query reads `power_bi/data/fact_*.csv` (and
+- **The model does not read the export folder.** The model's Power Query reads `analytics/power_bi/data/fact_*.csv` (and
   `dim_*.csv`) through **absolute** `X:\...` paths in each table's `.tmdl` partition. That folder is
   git-ignored and no script fills it: `export_for_powerbi.py` writes `data/processed/powerbi_export/` with
   different names (`kpis.csv`, not `fact_kpis.csv`), so after a re-export you must copy and rename the files by hand.
 - **Measures live in more than one place.** `SemanticModel/definition/tables/_Measures.tmdl` is the one the
-  report actually loads, and it is ahead of `power_bi/dax/_Measures.tmdl` (an older Desktop export). When you add or change a measure, edit
-  the SemanticModel copy and keep `power_bi/dax_measures.md` (the prose catalogue) in step.
+  report actually loads, and it is ahead of `analytics/power_bi/dax/_Measures.tmdl` (an older Desktop export). When you add or change a measure, edit
+  the SemanticModel copy and keep `analytics/power_bi/dax_measures.md` (the prose catalogue) in step.
 - Visuals reference measures and columns by name, so renaming a measure or column means updating every
   `visual.json` that uses it (grep the `.Report` folder).
 
@@ -146,11 +155,11 @@ these files directly; Power BI Desktop must be reopened to see the changes.
   for each heading in its section 4 (every book in the same order: what it is, what it contains, the form, what the
   figures show, block by block: a bold heading for each block of the form, its lines as bullets with their codes, then a
   short conclusion, with no £ amounts; books with no form image yet list their codes instead of the form; each page's Contents lists the book titles
-  only, and ratios belong in `analysis/`, not here), and `data_guide/account_codes.md` lists every code on one page.
+  only, and ratios belong in `insights/`, not here), and `data_guide/account_codes.md` lists every code on one page.
 - `nhs_reporting_calendar.md`: a generic NHS monthly and quarterly reporting calendar. **Background only.** This
   pipeline is annual and actuals-only, and the scripts it names (`load_workforce.py`, `load_eric.py`) do not exist.
 
-Ratios live in `analysis/`: `key_ratios.md` (ratios by statement, each with its SQL) and `kpi_definitions.md` (the four
+Ratios live in `insights/measures/`: `key_ratios.md` (ratios by statement, each with its SQL) and `kpi_definitions.md` (the four
 KPIs implemented in `v_kpis`; change it whenever the view changes, and if they disagree, trust the view).
 
 Points that are easy to get wrong:
@@ -159,7 +168,7 @@ Points that are easy to get wrong:
   `Ambulance`, `Specialist`) lives in `dim_trust.sector`, sourced from NHS England's own labels.
 - There is no `icb_code`, `period_key`, `data_type` or `subjective_code`, and no budget, forecast or savings
   plan data anywhere in the schema. CIP Achievement %, Budget Variance % and Capital Spend % of Plan are out of scope.
-- The per-folder `python/CLAUDE.md`, `sql/CLAUDE.md`, `power_bi/CLAUDE.md` and `reports/CLAUDE.md` describe only
+- The per-folder `analytics/python/CLAUDE.md`, `analytics/sql/CLAUDE.md`, `analytics/power_bi/CLAUDE.md` and `insights/reports/CLAUDE.md` describe only
   what is implemented.
 
 ## Commands
@@ -172,40 +181,39 @@ relative `data/` paths, and the schema's `SOURCE` lines resolve relative to the 
 # Dependencies
 pip install -r requirements.txt
 
-# Focused regression tests (single test: python -m unittest tests.test_load_tac_data.SourceValidationTests -v)
-python -m unittest discover -s tests -v
+# Focused regression tests (single test: add -k SourceValidationTests)
+python -m unittest discover -s analytics/python/tests -v
 
 # 1. Build schema (databases, tables, seed dimensions, views). DROPs and recreates every table.
 #    --commands is required on MySQL 9+, otherwise the trailing SOURCE of the Gold views is skipped.
-mysql --commands -u root -p < sql/schema/create_tables_mysql.sql
+mysql --commands -u root -p < analytics/sql/schema/create_tables_mysql.sql
 # Redeploy only the ten Gold views (safe; touches no data):
-mysql --commands -u root -p < sql/schema/deploy_gold_views.sql
+mysql --commands -u root -p < analytics/sql/schema/deploy_gold_views.sql
 
 # 2. Ingest all 10 TAC files found in data/raw/ (~15-20 min)
-python python/ingestion/load_tac_data.py
+python analytics/python/ingestion/load_tac_data.py
 
 # Add the remaining account labels to a warehouse that is already loaded (drops nothing, safe to rerun)
-mysql -u root -p < sql/schema/add_subcode_labels.sql
+mysql -u root -p < analytics/sql/schema/add_subcode_labels.sql
 
 # Existing warehouse built before 2024/25 was added: run this once instead of the DROP/CREATE script,
 # then redeploy the Gold views. It drops nothing.
-mysql --commands -u root -p < sql/schema/migrate_tac_2024_25_2025_26.sql
+mysql --commands -u root -p < analytics/sql/schema/migrate_tac_2024_25_2025_26.sql
 
 # 3. Validate the load — writes data/processed/validation_report.csv
-python python/transformation/validate_tac_data.py
+python analytics/python/transformation/validate_tac_data.py
 # or run the ad-hoc checks directly:
-mysql -u root -p nhs_silver < sql/views/v_validation_checks.sql
+mysql -u root -p nhs_silver < analytics/sql/views/v_validation_checks.sql
 
 # 4. Enrichment/benchmarking transforms
-python python/transformation/transform_tac_data.py
+python analytics/python/transformation/transform_tac_data.py
 
 # 5. Export CSVs for Power BI → data/processed/powerbi_export/
-python python/reporting/export_for_powerbi.py
+python analytics/python/reporting/export_for_powerbi.py
 
-# 6. SQL analysis (optional) — see analysis/README.md
-pip install -r requirements-analysis.txt
-python analysis/build_notebooks.py                                              # notebooks from sql/statements and sql/analysis
-jupyter nbconvert --to notebook --execute --inplace analysis/statements/*.ipynb analysis/notebooks/*.ipynb   # run them, saving outputs
+# 6. SQL analysis (optional) — see insights/README.md
+python analytics/python/reporting/build_notebooks.py                                              # notebooks from the .sql files
+jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/board_questions/*.ipynb   # run them, saving outputs
 ```
 
 All database scripts read `DB_PASSWORD` from the environment (no default — they raise `RuntimeError` if
@@ -220,7 +228,7 @@ than expecting them to be present after a fresh clone.
 - Financial year: 1 April–31 March, labelled `YYYY/YY` (e.g. `2025/26`). Filter by `financial_year`, never
   calendar month.
 - Currency: all monetary columns are **£000s**; suffix them `_000s`. Never mix £000s and £m in one
-  table/visual. In narrative report text (`reports/`), spell out thousands/millions instead of using
+  table/visual. In narrative report text (`insights/reports/`), spell out thousands/millions instead of using
   `_000s` notation.
 - Org identifiers: `org_code` is the ODS code: 3 characters (e.g. `R1H` = Barts Health NHS Trust), or 5 for
   North London NHS Foundation Trust (`G6V2S`).
@@ -242,7 +250,7 @@ than expecting them to be present after a fresh clone.
 - Do not hardcode trust ODS codes in queries or scripts — parameterise.
 - Do not commit `data/raw/` or `data/processed/` (already git-ignored).
 - Do not use calendar-year grouping — always `financial_year`.
-- Do not present forecast/plan figures as actuals in `reports/` output — this dataset is actuals-only, so
+- Do not present forecast/plan figures as actuals in `insights/reports/` output — this dataset is actuals-only, so
   any forecast/budget figure is necessarily sourced from outside this pipeline and must be labelled.
 - Do not add dated "Verified run" or "reproduced on" sections, or hardcoded row counts and per-workbook load
   tables, to the stage READMEs or other docs. The pipeline changes often, so those figures go stale. Point to

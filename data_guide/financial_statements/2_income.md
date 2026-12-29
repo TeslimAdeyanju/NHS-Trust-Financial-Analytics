@@ -31,7 +31,7 @@ Three ledgers, 38 accounts.
 
 ## The TAC06 Op Inc 1 form
 
-![The TAC06 Op Inc 1 sheet in NHS England's 2025/26 guide, showing patient care income by nature, by source, and from overseas visitors.](../../docs/images/tac06_op_inc_1_guide.png)
+![The TAC06 Op Inc 1 sheet in NHS England's 2025/26 guide, showing patient care income by nature, by source, and from overseas visitors.](../../project_guide/images/tac06_op_inc_1_guide.png)
 
 *The TAC06 Op Inc 1 sheet in NHS England's 2025/26 guide. The total by nature is `INC0350` and the same total by source is `INC1220`.*
 
@@ -99,7 +99,7 @@ Three ledgers, 44 accounts.
 
 ## The TAC07 Op Inc 2 form
 
-![The TAC07 Op Inc 2 sheet in NHS England's 2025/26 guide, showing other operating income, fees and charges, and operating lease income.](../../docs/images/tac07_op_inc_2_guide.png)
+![The TAC07 Op Inc 2 sheet in NHS England's 2025/26 guide, showing other operating income, fees and charges, and operating lease income.](../../project_guide/images/tac07_op_inc_2_guide.png)
 
 *The TAC07 Op Inc 2 sheet in NHS England's 2025/26 guide. The ledger numbers go 1, 3, 4: there is no ledger 2.*
 

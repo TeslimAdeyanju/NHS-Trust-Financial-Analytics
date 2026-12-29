@@ -33,11 +33,11 @@ Three ledgers, 74 accounts.
 
 ## The TAC08 Op Exp form
 
-![TAC08 Op Exp in the NHS England guide](../../docs/images/tac08_op_exp_guide.png)
+![TAC08 Op Exp in the NHS England guide](../../project_guide/images/tac08_op_exp_guide.png)
 
 *The TAC08 Op Exp sheet in NHS England's 2025/26 guide.*
 
-![TAC08 auditor ledgers in the NHS England guide](../../docs/images/tac08_auditor_guide.png)
+![TAC08 auditor ledgers in the NHS England guide](../../project_guide/images/tac08_auditor_guide.png)
 
 *Ledgers 2 and 3 of the TAC08 Op Exp sheet in NHS England's 2025/26 guide.*
 
@@ -118,15 +118,15 @@ Six ledgers, 51 accounts.
 
 ## The TAC09 Staff form
 
-![Ledgers 2 and 3 of the TAC09 Staff sheet in NHS England's 2025/26 guide, showing the pay bill and staff numbers.](../../docs/images/tac09_staff_guide.png)
+![Ledgers 2 and 3 of the TAC09 Staff sheet in NHS England's 2025/26 guide, showing the pay bill and staff numbers.](../../project_guide/images/tac09_staff_guide.png)
 
 *Ledgers 2 and 3 of the TAC09 Staff sheet in NHS England's 2025/26 guide: the pay bill, then the staff numbers. The chequered cells are blocked, because bank and agency staff cannot be permanent.*
 
-![Ledgers 5, 6 and 7 of the TAC09 Staff sheet in NHS England's 2025/26 guide, showing ill health retirements, sickness absence and exit packages.](../../docs/images/tac09_sickness_and_exits_guide.png)
+![Ledgers 5, 6 and 7 of the TAC09 Staff sheet in NHS England's 2025/26 guide, showing ill health retirements, sickness absence and exit packages.](../../project_guide/images/tac09_sickness_and_exits_guide.png)
 
 *Ledgers 5, 6 and 7: ill health retirements, sickness absence and exit packages.*
 
-![Ledger 9 of the TAC09 Staff sheet in NHS England's 2025/26 guide, showing non-compulsory departure payments.](../../docs/images/tac09_departures_guide.png)
+![Ledger 9 of the TAC09 Staff sheet in NHS England's 2025/26 guide, showing non-compulsory departure payments.](../../project_guide/images/tac09_departures_guide.png)
 
 *Ledger 9 of the TAC09 Staff sheet in NHS England's 2025/26 guide.*
 
