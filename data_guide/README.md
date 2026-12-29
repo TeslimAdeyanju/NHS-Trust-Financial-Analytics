@@ -33,12 +33,12 @@ books of account. Section 5 is the chart of accounts, which links each code to t
 **Other pages in this guide:** [Account codes](account_codes.md), every code on one page, and the
 [NHS reporting calendar](nhs_reporting_calendar.md), for background.
 
-**The official accounts:** the [consolidated NHS provider accounts 2025/26](../docs/source_reports/README.md) are
+**The official accounts:** the [consolidated NHS provider accounts 2025/26](official_accounts/README.md) are
 NHS England's published totals built from these files, with a list showing where each book appears in the report.
 
-**The rest of the project:** [Project documentation](../project_documentation.md) explains how the data is loaded, checked and
-analysed. The ratios calculated from the accounts are in the analysis folder, on the
-[Key ratios](../analysis/key_ratios.md) and [KPI definitions](../analysis/kpi_definitions.md) pages.
+**The rest of the project:** [Project documentation](../project_guide/project_documentation.md) explains how the data is loaded, checked and
+analysed. The ratios calculated from the accounts are in the insights folder, on the
+[Key ratios](../insights/measures/key_ratios.md) and [KPI definitions](../insights/measures/kpi_definitions.md) pages.
 
 ---
 
@@ -83,7 +83,7 @@ does not use.
 Think of this sheet as the **customer master file** in an accounting system. It holds no money. It has one row for each trust
 in the file and gives the fixed details about it.
 
-![The List of providers sheet, showing each trust's full name, NHS code, authorisation date, region and sector.](../docs/images/list_of_providers.png)
+![The List of providers sheet, showing each trust's full name, NHS code, authorisation date, region and sector.](../project_guide/images/list_of_providers.png)
 
 *The 2021/22 foundation trusts file, opened in Excel.*
 
@@ -128,7 +128,7 @@ That layout is why it looks strange at first. A normal set of accounts is a grid
 years across the top. Here each cell of the grid has been turned into its own row, and the descriptions have been
 replaced with codes. A single file therefore has hundreds of thousands of rows but only seven columns.
 
-![The All data sheet for Airedale NHS Foundation Trust, showing the seven columns and the rows of the Statement of Comprehensive Income.](../docs/images/data_sample.png)
+![The All data sheet for Airedale NHS Foundation Trust, showing the seven columns and the rows of the Statement of Comprehensive Income.](../project_guide/images/data_sample.png)
 
 *The first rows of the 2021/22 foundation trusts file, all from Airedale NHS Foundation Trust.*
 

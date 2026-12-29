@@ -88,10 +88,10 @@ For this analytics project, align data refresh with NHS reporting milestones:
 
 | Data source               | Refresh frequency | Script                          |
 |---------------------------|-------------------|---------------------------------|
-| Provider Finance Return   | Annual (when published) | `python/ingestion/load_trust_returns.py` |
-| Workforce Statistics      | Monthly           | `python/ingestion/load_workforce.py`     |
-| Reference Costs           | Annual (when published) | `python/ingestion/load_reference_costs.py` |
-| ERIC Estates              | Annual (when published) | `python/ingestion/load_eric.py`          |
+| Provider Finance Return   | Annual (when published) | `analytics/python/ingestion/load_trust_returns.py` |
+| Workforce Statistics      | Monthly           | `analytics/python/ingestion/load_workforce.py`     |
+| Reference Costs           | Annual (when published) | `analytics/python/ingestion/load_reference_costs.py` |
+| ERIC Estates              | Annual (when published) | `analytics/python/ingestion/load_eric.py`          |
 
 NHS England typically publishes annual data 6–9 months after the financial year ends.
 The 2025/26 TAC data is already published and loaded in this project.
