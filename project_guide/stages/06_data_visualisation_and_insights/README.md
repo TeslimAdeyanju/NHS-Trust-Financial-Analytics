@@ -155,7 +155,7 @@ semantic model folder, so that file is the correct version if any two disagree.
 The specification for each visual, and the figures each page should reproduce, are in the
 [setup guide](../../../analytics/power_bi/setup_guide.md#4-report-pages).
 
-### 6.4.1 To fix before publishing
+### 6.4.1 To Fix Before Publishing
 
 **Five pages have no year filter.** The slicers for year, sector, trust type and region are on the Executive
 Summary only, and they are not synced to the other pages. Without a year selected, a visual with no year on its
@@ -183,7 +183,7 @@ Red (unsustainable):  #DA291C     Grey (no data):  #E8EDEE
 ## 6.6 Key Findings
 
 These findings come from the SQL analysis
-([stage ④, section 4.8](../04_data_modelling_and_analytics/README.md#48-analysis-layer--board-questions-in-sql)),
+([stage ④, section 4.8](../04_data_modelling_and_analytics/README.md#48-analysis-layer--financial-performance-in-sql)),
 which reads the same Gold views the CSVs are exported from. The table gives the page each finding belongs to, so
 the report can be checked against it. Some do not have their own visual yet: the cost bridge from surplus to
 deficit, results by region and by trust type, and the median cost per whole-time equivalent.
@@ -194,14 +194,14 @@ balance, so the counts differ from the official ones until the
 
 | Finding | Report page | Source |
 |---------|-------------|--------|
-| Trusts in operating deficit peaked at 124 of 206 (60.2%) in 2023/24 and eased to 103 of 200 (51.5%) in 2025/26 | Executive Summary | [01](../../../insights/board_questions/01_financial_pressure.ipynb) |
-| The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and has recovered to 4.15% | Executive Summary | [04](../../../insights/board_questions/04_sector_trends.ipynb) |
-| Acute trusts account for 88% of the money lost by trusts in deficit | Executive Summary | [04](../../../insights/board_questions/04_sector_trends.ipynb) |
-| Income rose £30.2bn over four years and staff costs £22.9bn; the bridge from a £1,690m surplus to a £1,308m deficit reconciles exactly | Income & Expenditure (waterfall) | [02](../../../insights/board_questions/02_cost_drivers.ipynb) |
-| Pay is 69% of the cost increase; drugs add £2.3bn and impairments £2.0bn | Expenditure Detail | [02](../../../insights/board_questions/02_cost_drivers.ipynb) |
-| Before non-cash impairments, trusts in deficit fell from 72 to 42 in two years | Benchmarking | [01](../../../insights/board_questions/01_financial_pressure.ipynb) |
-| NHS trusts out-performed foundation trusts every year; the North West had the highest share in deficit (66.7%) | Benchmarking | [05](../../../insights/board_questions/05_benchmarking.ipynb) |
-| The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k | Workforce | [02](../../../insights/board_questions/02_cost_drivers.ipynb) |
+| Trusts in operating deficit peaked at 124 of 206 (60.2%) in 2023/24 and eased to 103 of 200 (51.5%) in 2025/26 | Executive Summary | [01](../../../insights/financial_performance/01_financial_pressure.ipynb) |
+| The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and has recovered to 4.15% | Executive Summary | [04](../../../insights/financial_performance/04_sector_trends.ipynb) |
+| Acute trusts account for 88% of the money lost by trusts in deficit | Executive Summary | [04](../../../insights/financial_performance/04_sector_trends.ipynb) |
+| Income rose £30.2bn over four years and staff costs £22.9bn; the bridge from a £1,690m surplus to a £1,308m deficit reconciles exactly | Income & Expenditure (waterfall) | [02](../../../insights/financial_performance/02_cost_drivers.ipynb) |
+| Pay is 69% of the cost increase; drugs add £2.3bn and impairments £2.0bn | Expenditure Detail | [02](../../../insights/financial_performance/02_cost_drivers.ipynb) |
+| Before non-cash impairments, trusts in deficit fell from 72 to 42 in two years | Benchmarking | [01](../../../insights/financial_performance/01_financial_pressure.ipynb) |
+| NHS trusts out-performed foundation trusts every year; the North West had the highest share in deficit (66.7%) | Benchmarking | [05](../../../insights/financial_performance/05_benchmarking.ipynb) |
+| The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k | Workforce | [02](../../../insights/financial_performance/02_cost_drivers.ipynb) |
 
 Two findings affect the report design itself:
 
@@ -211,7 +211,7 @@ Two findings affect the report design itself:
   bill against average staff numbers. The report shows pay as a share of income instead, and any future cost per
   WTE visual should use the sector median.
 
-The full findings for each question are at the end of each [notebook](../../../insights/board_questions/), and
+The full findings for each question are at the end of each [notebook](../../../insights/financial_performance/), and
 summarised in the [analysis README](../../../insights/README.md#key-findings).
 
 ---
@@ -239,7 +239,7 @@ summarised in the [analysis README](../../../insights/README.md#key-findings).
 | [relationships.tmdl](../../../analytics/power_bi/nhs_financial_analytics.SemanticModel/definition/relationships.tmdl) | The model relationships |
 | [analytics/power_bi/CLAUDE.md](../../../analytics/power_bi/CLAUDE.md) | Naming conventions, standard measure patterns, visual standards |
 | [insights/measures/kpi_definitions.md](../../../insights/measures/kpi_definitions.md) | What each KPI on the report means |
-| [insights/board_questions/](../../../insights/board_questions/) | The SQL analysis behind the key findings, with each query's result |
+| [insights/financial_performance/](../../../insights/financial_performance/) | The SQL analysis behind the key findings, with each query's result |
 | [Project documentation, section 2.7](../../project_documentation.md#27-data-visualisation--insights-stage-6) | The purpose of this stage |
 
 ---

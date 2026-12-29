@@ -4,7 +4,7 @@ build_notebooks.py
 Build the notebooks from the .sql files:
 
     analytics/sql/financial_statements/0[1-4]_*.sql  ->  insights/financial_statements/*.ipynb   one financial statement each
-    analytics/sql/board_questions/0[1-5]_*.sql    ->  insights/board_questions/*.ipynb    one board question each
+    analytics/sql/financial_performance/0[1-5]_*.sql    ->  insights/financial_performance/*.ipynb    one question each
 
 The .sql files are the single source: every "-- name:" block becomes one question in its
 notebook. The comment lines under the marker become the question's objective and technique,
@@ -12,7 +12,7 @@ and the SQL itself goes into a code cell. insights/written_findings/, written fr
 becomes the notebook's "Key findings" section. Edit the .sql file, then rebuild and re-run:
 
     python analytics/python/reporting/build_notebooks.py
-    jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/board_questions/*.ipynb
+    jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/financial_performance/*.ipynb
 """
 
 import re
@@ -21,26 +21,26 @@ from pathlib import Path
 import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[3]
-SQL_DIR = ROOT / "analytics" / "sql" / "board_questions"
-OUT_DIR = ROOT / "insights" / "board_questions"
+SQL_DIR = ROOT / "analytics" / "sql" / "financial_performance"
+OUT_DIR = ROOT / "insights" / "financial_performance"
 FINDINGS_DIR = ROOT / "insights" / "written_findings"
 
 STATEMENT_SQL_DIR = ROOT / "analytics" / "sql" / "financial_statements"
 STATEMENT_OUT_DIR = ROOT / "insights" / "financial_statements"
 
 TITLES = {
-    "01_financial_pressure": "Financial pressure across NHS trusts",
-    "02_cost_drivers": "What drives the deficits?",
-    "03_peer_benchmarking": "Benchmarking one trust against its peers",
-    "04_sector_trends": "Sector and regional trends",
-    "05_benchmarking": "Which trusts stand out?",
+    "01_financial_pressure": "Financial Pressure Across NHS Trusts",
+    "02_cost_drivers": "What Drives the Deficits?",
+    "03_peer_benchmarking": "Benchmarking One Trust against Its Peers",
+    "04_sector_trends": "Sector and Regional Trends",
+    "05_benchmarking": "Which Trusts Stand Out?",
 }
 
 INTRO = """> This notebook is part of a SQL portfolio built on real NHS England financial data. Every
 > answer below is a MySQL query, run against the warehouse this project builds, with its
 > result shown underneath."""
 
-DATABASE_OVERVIEW = """### Database overview
+DATABASE_OVERVIEW = """### Database Overview
 
 The queries run against the MySQL warehouse built from NHS England's Trust Accounts Consolidation (TAC)
 returns, one row per trust per year:
@@ -83,8 +83,8 @@ PARAMETER_NOTE = """To benchmark a different trust, run `execute_query("SET @org
 this cell. Left unset, the query picks the trust with the lowest operating margin in the latest year."""
 
 
-def parse(sql_file: Path, label: str = "Board question"):
-    """Return (board question or statement name, [(name, objective, technique, [statements])])."""
+def parse(sql_file: Path, label: str = "Question"):
+    """Return (question or statement name, [(name, objective, technique, [statements])])."""
     text = sql_file.read_text(encoding="utf-8")
     header, *rest = re.split(r"^-- name:\s*(\w+)\s*$", text, flags=re.MULTILINE)
 
@@ -105,6 +105,29 @@ def parse(sql_file: Path, label: str = "Board question"):
     return question, queries
 
 
+# Words that stay in small letters inside a headline, and short forms that stay in capitals
+SMALL_WORDS = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "for", "by", "with", "from",
+               "against", "at", "as", "vs", "per", "over"}
+SHORT_FORMS = {"kpis": "KPIs", "wte": "WTE", "ebitda": "EBITDA", "nhs": "NHS", "sql": "SQL"}
+
+
+def proper_case(text: str) -> str:
+    """Write a headline in proper case: "check the totals" becomes "Check the Totals"."""
+    words = text.split(" ")
+    result = []
+    for i, word in enumerate(words):
+        starts = i == 0 or words[i - 1].endswith((":", "—", ".")) or i == len(words) - 1
+        if word.lower() in SHORT_FORMS:
+            word = SHORT_FORMS[word.lower()]
+        elif word in SMALL_WORDS and not starts:
+            pass
+        elif word[1:] == word[1:].lower() and not re.search(r"[`_/\d]", word):
+            # Capitalise each part of a hyphenated word, and skip an opening bracket
+            word = re.sub(r"(^\(?|-)([a-z])", lambda m: m[1] + m[2].upper(), word)
+        result.append(word)
+    return " ".join(result)
+
+
 def md(text):
     return nbf.v4.new_markdown_cell(text.strip())
 
@@ -123,14 +146,14 @@ def build(sql_file: Path) -> None:
                            for i, (_, _, t, _) in enumerate(queries, 1))
     cells = [
         md(f"# 📊 {number}. {TITLES[stem]}\n___\n\n{INTRO}"),
-        md(f"**Board question:** {question[0].upper() + question[1:]}\n\n"
-           f"The queries come from [`analytics/sql/board_questions/{stem}.sql`](../../analytics/sql/board_questions/{stem}.sql). "
+        md(f"**Question:** {question[0].upper() + question[1:]}\n\n"
+           f"The queries come from [`analytics/sql/financial_performance/{stem}.sql`](../../analytics/sql/financial_performance/{stem}.sql). "
            f"The SQL techniques they show:\n\n{techniques}\n\n---\n\n{DATABASE_OVERVIEW}"),
         code(SETUP),
     ]
 
     for i, (name, objective, technique, statements) in enumerate(queries, 1):
-        heading = name.replace("_", " ").capitalize()
+        heading = proper_case(name.replace("_", " "))
         text = f"### Question {i}: {heading}\n\n**Objective:** {objective}\n\n**SQL technique:** {technique}"
         if name == "choose_trust":
             text += f"\n\n{PARAMETER_NOTE}"
@@ -140,13 +163,13 @@ def build(sql_file: Path) -> None:
         for statement in statements:
             cells.append(code(f'sqlquery = """\n{statement}\n"""\n\nexecute_query(sqlquery)'))
 
-    findings = FINDINGS_DIR / "board_questions" / f"{stem}.md"
+    findings = FINDINGS_DIR / "financial_performance" / f"{stem}.md"
     if findings.exists():
-        cells += [md("___"), md("### Key findings\n\n_From the 2021/22 to 2025/26 TAC returns. Rewrite "
-                                f"[`insights/written_findings/board_questions/{stem}.md`](../written_findings/board_questions/{stem}.md) after loading a new year._\n\n"
+        cells += [md("___"), md("### Key Findings\n\n_From the 2021/22 to 2025/26 TAC returns. Rewrite "
+                                f"[`insights/written_findings/financial_performance/{stem}.md`](../written_findings/financial_performance/{stem}.md) after loading a new year._\n\n"
                                 + findings.read_text(encoding="utf-8"))]
 
-    cells += [md("___"), md(f"### Summary\n\nThis notebook answered one board question with "
+    cells += [md("___"), md(f"### Summary\n\nThis notebook answered one question with "
                             f"{len(queries)} queries, using:\n\n{techniques}\n\n"
                             "Every figure above comes straight from the SQL: nothing is calculated in Python.")]
 
@@ -194,7 +217,7 @@ def build_statement(sql_file: Path) -> None:
     # The paragraph under the "Statement:" line in the file header says what the statement is
     header = sql_file.read_text(encoding="utf-8").split("-- Statement:")[1]
     about = " ".join(line.lstrip("- ").strip() for line in header.split("\n--\n")[1].splitlines())
-    contents = "\n".join(f"{i}. {name.replace('_', ' ').capitalize()}" for i, (name, *_) in enumerate(queries, 1))
+    contents = "\n".join(f"{i}. {proper_case(name.replace('_', ' '))}" for i, (name, *_) in enumerate(queries, 1))
 
     cells = [md(
         f"# {statement}\n\n{about}\n\n"
@@ -209,11 +232,11 @@ def build_statement(sql_file: Path) -> None:
     )]
     findings = FINDINGS_DIR / "financial_statements" / f"{stem}.md"
     if findings.exists():
-        cells.append(md("## What the statement shows\n\n" + findings.read_text(encoding="utf-8")))
-    cells += [md("## Connect to the database"), code(STATEMENT_CONNECT), code(STATEMENT_HELPER)]
+        cells.append(md("## What the Statement Shows\n\n" + findings.read_text(encoding="utf-8")))
+    cells += [md("## Connect to the Database"), code(STATEMENT_CONNECT), code(STATEMENT_HELPER)]
 
     for i, (name, objective, technique, statements) in enumerate(queries, 1):
-        text = (f"## {i}. {name.replace('_', ' ').capitalize()}\n\n{objective}\n\n"
+        text = (f"## {i}. {proper_case(name.replace('_', ' '))}\n\n{objective}\n\n"
                 f"**How the SQL works:** {technique[0].upper() + technique[1:]}")
         if name == "choose_trust":
             text += f"\n\n{STATEMENT_PARAMETER_NOTE}"

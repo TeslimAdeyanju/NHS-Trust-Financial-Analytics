@@ -1,36 +1,36 @@
-# Notes on what the trust owes
+# Notes on What the Trust Owes
 
 The three books behind the liability side of the balance sheet: creditors, debt, and costs that are expected but not yet certain.
 
 ## Contents
 
-1. [Payables and other liabilities (TAC20 Payables)](#payables-and-other-liabilities-tac20-payables)
+1. [Payables and Other Liabilities (TAC20 Payables)](#payables-and-other-liabilities-tac20-payables)
 2. [Borrowings (TAC21 Borrowings)](#borrowings-tac21-borrowings)
-3. [Provisions and contingent liabilities (TAC22 Provisions)](#provisions-and-contingent-liabilities-tac22-provisions)
+3. [Provisions and Contingent Liabilities (TAC22 Provisions)](#provisions-and-contingent-liabilities-tac22-provisions)
 
 Each book is explained in the same order: what it is, what it contains, what the figures show and its account codes.
 
 ---
 
-# Payables and other liabilities (TAC20 Payables)
+# Payables and Other Liabilities (TAC20 Payables)
 
-## What TAC20 Payables is
+## What TAC20 Payables Is
 
 This is the creditors note. **Accruals** are costs incurred but not yet invoiced. **Capital payables** are unpaid bills for buildings and equipment. **Other liabilities** are mainly deferred income, which is money received before the work was done. The insurance ledger was added in 2025/26, when IFRS 17 came into effect in this data.
 
-## What TAC20 Payables contains
+## What TAC20 Payables Contains
 
 Five ledgers, 71 accounts.
 
 | Ledger | What it shows | Accounts | Codes begin with |
 |---|---|:---:|---|
-| [Ledger 1: Trade and other payables](#ledger-1-trade-and-other-payables) | Lists trade creditors, accruals, tax and unpaid capital bills, split between those due within a year and later. | 27 | `PAY` |
-| [Ledger 2: Early retirements in other payables above](#ledger-2-early-retirements-in-other-payables-above) | The amount owed to buy out early retirement costs, and the number of cases. | 2 | `PAY` |
-| [Ledger 4: Other liabilities](#ledger-4-other-liabilities) | Mostly deferred income: money received before the trust has done the work. | 20 | `PAY` |
-| [Ledger 5: Reconciliation of movements in insurance contract liabilities / assets](#ledger-5-reconciliation-of-movements-in-insurance-contract-liabilities--assets) | Follows the liability on contracts treated as insurance under IFRS 17, from opening to closing balance. | 16 | `PAY` |
-| [Ledger 7: Other financial liabilities](#ledger-7-other-financial-liabilities) | Derivatives and other unusual financial debts. | 6 | `PAY` |
+| [Ledger 1: Trade and Other Payables](#ledger-1-trade-and-other-payables) | Lists trade creditors, accruals, tax and unpaid capital bills, split between those due within a year and later. | 27 | `PAY` |
+| [Ledger 2: Early Retirements in Other Payables Above](#ledger-2-early-retirements-in-other-payables-above) | The amount owed to buy out early retirement costs, and the number of cases. | 2 | `PAY` |
+| [Ledger 4: Other Liabilities](#ledger-4-other-liabilities) | Mostly deferred income: money received before the trust has done the work. | 20 | `PAY` |
+| [Ledger 5: Reconciliation of Movements in Insurance Contract Liabilities / Assets](#ledger-5-reconciliation-of-movements-in-insurance-contract-liabilities--assets) | Follows the liability on contracts treated as insurance under IFRS 17, from opening to closing balance. | 16 | `PAY` |
+| [Ledger 7: Other Financial Liabilities](#ledger-7-other-financial-liabilities) | Derivatives and other unusual financial debts. | 6 | `PAY` |
 
-## What the TAC20 Payables figures show
+## What the TAC20 Payables Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -55,9 +55,9 @@ The total is `PAY0120`, which is `BAL1260` on the balance sheet, where it is neg
 
 **Insurance contracts and other financial liabilities.** Ledger 5 follows insurance contract liabilities under IFRS 17, and no trust had any in 2025/26. Ledger 7 covers derivatives and similar debts, which are very rare.
 
-## TAC20 Payables account codes
+## TAC20 Payables Account Codes
 
-### Ledger 1: Trade and other payables
+### Ledger 1: Trade and Other Payables
 
 Lists trade creditors, accruals, tax and unpaid capital bills, split between those due within a year and later. It also shows how much is owed to other NHS bodies.
 
@@ -97,7 +97,7 @@ Lists trade creditors, accruals, tax and unpaid capital bills, split between tho
 | `PAY0210` | Current | + |
 | `PAY0220` | Non-current | + |
 
-### Ledger 2: Early retirements in other payables above
+### Ledger 2: Early Retirements in Other Payables Above
 
 The amount owed to buy out early retirement costs, and the number of cases.
 
@@ -115,7 +115,7 @@ The amount owed to buy out early retirement costs, and the number of cases.
 | `PAY0230` | To buy out the liability for early retirements over 5 years | + |
 | `PAY0240` | Number of cases | + |
 
-### Ledger 4: Other liabilities
+### Ledger 4: Other Liabilities
 
 Mostly deferred income: money received before the trust has done the work.
 
@@ -147,7 +147,7 @@ Mostly deferred income: money received before the trust has done the work.
 | | **Other lines** | |
 | `PAY0425` | Total other liabilities | + |
 
-### Ledger 5: Reconciliation of movements in insurance contract liabilities / assets
+### Ledger 5: Reconciliation of Movements in Insurance Contract Liabilities / Assets
 
 Follows the liability on contracts treated as insurance under IFRS 17, from opening to closing balance. No trust had figures in it in 2025/26.
 
@@ -184,7 +184,7 @@ Follows the liability on contracts treated as insurance under IFRS 17, from open
 | `PAY0650` | Transfer to FT upon authorisation | - |
 | `PAY0690` | Net balance on insurance contracts at 31 March | + |
 
-### Ledger 7: Other financial liabilities
+### Ledger 7: Other Financial Liabilities
 
 Derivatives and other unusual financial debts. Few trusts have any.
 
@@ -207,22 +207,22 @@ Derivatives and other unusual financial debts. Few trusts have any.
 
 # Borrowings (TAC21 Borrowings)
 
-## What TAC21 Borrowings is
+## What TAC21 Borrowings Is
 
 This shows the trust's debt: loans from the Department of Health and Social Care, lease liabilities and private finance schemes. Ledger 1 gives the balances. The others show when lease payments fall due and how the debt moved in the year.
 
-## What TAC21 Borrowings contains
+## What TAC21 Borrowings Contains
 
 Four ledgers, 61 accounts.
 
 | Ledger | What it shows | Accounts | Codes begin with |
 |---|---|:---:|---|
 | [Ledger 1: Borrowings](#ledger-1-borrowings) | Lists loans, leases and private finance debt, split between amounts due within a year and later. | 18 | `SFP`, `BOR` |
-| [Ledger 2: Lease liabilities - maturity analysis](#ledger-2-lease-liabilities---maturity-analysis) | Future lease payments by period, less the interest within them. | 8 | `BOR` |
-| [Ledger 4: Movements in the carrying value of lease liabilities](#ledger-4-movements-in-the-carrying-value-of-lease-liabilities) | How the lease debt changed, through new leases, interest and payments. | 19 | `BOR` |
-| [Ledger 6: Reconciliation of liabilities arising from financing activities](#ledger-6-reconciliation-of-liabilities-arising-from-financing-activities) | The same kind of movement for loans, leases and private finance together, separating cash payments from changes that involve no cash. | 16 | `BOR` |
+| [Ledger 2: Lease Liabilities - Maturity Analysis](#ledger-2-lease-liabilities---maturity-analysis) | Future lease payments by period, less the interest within them. | 8 | `BOR` |
+| [Ledger 4: Movements in the Carrying Value of Lease Liabilities](#ledger-4-movements-in-the-carrying-value-of-lease-liabilities) | How the lease debt changed, through new leases, interest and payments. | 19 | `BOR` |
+| [Ledger 6: Reconciliation of Liabilities Arising from Financing Activities](#ledger-6-reconciliation-of-liabilities-arising-from-financing-activities) | The same kind of movement for loans, leases and private finance together, separating cash payments from changes that involve no cash. | 16 | `BOR` |
 
-## What the TAC21 Borrowings figures show
+## What the TAC21 Borrowings Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -249,7 +249,7 @@ In 2025/26 repayments were higher than new leases and remeasurements together, s
 
 **How all debt moved.** Ledger 6 does the same for loans, leases and private finance together, with one column for each. It separates cash payments from changes that involve no cash, such as the remeasurement of private finance debt when prices rise (`BOR0517`). That line pushed the debt up in 2025/26, although repayments took it down by more.
 
-## TAC21 Borrowings account codes
+## TAC21 Borrowings Account Codes
 
 ### Ledger 1: Borrowings
 
@@ -283,7 +283,7 @@ Lists loans, leases and private finance debt, split between amounts due within a
 | `BOR0030` | NHS charitable funds: other non-current borrowings | + |
 | `SFP0710` | Total non-current borrowings | + |
 
-### Ledger 2: Lease liabilities - maturity analysis
+### Ledger 2: Lease Liabilities - Maturity Analysis
 
 Future lease payments by period, less the interest within them.
 
@@ -305,7 +305,7 @@ Future lease payments by period, less the interest within them.
 
 The prior year figures are in ledger 3, with the same lines.
 
-### Ledger 4: Movements in the carrying value of lease liabilities
+### Ledger 4: Movements in the Carrying Value of Lease Liabilities
 
 How the lease debt changed, through new leases, interest and payments.
 
@@ -342,7 +342,7 @@ The prior year figures are in ledger 5, which uses the same lines and adds these
 | `BOR0450` | Prior period adjustment | +/- |
 | `BOR0460` | Carrying value at 1 April 2024 - restated | + |
 
-### Ledger 6: Reconciliation of liabilities arising from financing activities
+### Ledger 6: Reconciliation of Liabilities Arising from Financing Activities
 
 The same kind of movement for loans, leases and private finance together, separating cash payments from changes that involve no cash.
 
@@ -390,24 +390,24 @@ The prior year figures are in ledger 7, which uses the same lines and adds these
 
 ---
 
-# Provisions and contingent liabilities (TAC22 Provisions)
+# Provisions and Contingent Liabilities (TAC22 Provisions)
 
-## What TAC22 Provisions is
+## What TAC22 Provisions Is
 
 A provision is an estimate for something the trust expects to pay, such as a legal claim or redundancy. A **contingent liability** is only possible, so it is disclosed but not charged. **Clinical negligence liabilities** (`PRO0160`) are held by NHS Resolution on the trust's behalf and are **not** in the trust's own balance sheet, although the figure can be very large.
 
-## What TAC22 Provisions contains
+## What TAC22 Provisions Contains
 
 Four ledgers, 38 accounts.
 
 | Ledger | What it shows | Accounts | Codes begin with |
 |---|---|:---:|---|
-| [Ledger 1: Provisions for liabilities and charges](#ledger-1-provisions-for-liabilities-and-charges) | Closing balances by type, such as legal claims, pensions and redundancy, split between current and non-current. | 11 | `PRO` |
-| [Ledger 2: Movements in provisions for liabilities and charges](#ledger-2-movements-in-provisions-for-liabilities-and-charges) | New provisions, amounts paid and amounts no longer needed, with one column for each type. | 18 | `SCI`, `PRO` |
-| [Ledger 6: Clinical negligence liabilities](#ledger-6-clinical-negligence-liabilities) | One figure, held by NHS Resolution for the trust. | 1 | `PRO` |
-| [Ledger 7: Contingent (liabilities) / assets](#ledger-7-contingent-liabilities--assets) | Contingent items: costs or gains that depend on something uncertain. | 8 | `PRO` |
+| [Ledger 1: Provisions for Liabilities and Charges](#ledger-1-provisions-for-liabilities-and-charges) | Closing balances by type, such as legal claims, pensions and redundancy, split between current and non-current. | 11 | `PRO` |
+| [Ledger 2: Movements in Provisions for Liabilities and Charges](#ledger-2-movements-in-provisions-for-liabilities-and-charges) | New provisions, amounts paid and amounts no longer needed, with one column for each type. | 18 | `SCI`, `PRO` |
+| [Ledger 6: Clinical Negligence Liabilities](#ledger-6-clinical-negligence-liabilities) | One figure, held by NHS Resolution for the trust. | 1 | `PRO` |
+| [Ledger 7: Contingent (Liabilities) / Assets](#ledger-7-contingent-liabilities--assets) | Contingent items: costs or gains that depend on something uncertain. | 8 | `PRO` |
 
-## What the TAC22 Provisions figures show
+## What the TAC22 Provisions Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -436,9 +436,9 @@ In 2025/26 trusts reversed more than they paid out, and the total fell.
 
 **Contingent items.** Ledger 7 lists costs that are only possible, such as legal claims (`PRO0170`). They are disclosed, not charged. The net total is `PRO0230`, and possible gains are `PRO0240`.
 
-## TAC22 Provisions account codes
+## TAC22 Provisions Account Codes
 
-### Ledger 1: Provisions for liabilities and charges
+### Ledger 1: Provisions for Liabilities and Charges
 
 Closing balances by type, such as legal claims, pensions and redundancy, split between current and non-current.
 
@@ -465,7 +465,7 @@ Closing balances by type, such as legal claims, pensions and redundancy, split b
 | `PRO0075` | Charitable fund provisions | + |
 | `PRO0080` | Total | + |
 
-### Ledger 2: Movements in provisions for liabilities and charges
+### Ledger 2: Movements in Provisions for Liabilities and Charges
 
 New provisions, amounts paid and amounts no longer needed, with one column for each type. It also shows when payment is expected.
 
@@ -509,7 +509,7 @@ New provisions, amounts paid and amounts no longer needed, with one column for e
 | `PRO0140` | Later than one year and not later than five years | + |
 | `PRO0150` | Later than five years | + |
 
-### Ledger 6: Clinical negligence liabilities
+### Ledger 6: Clinical Negligence Liabilities
 
 One figure, held by NHS Resolution for the trust. It is not in the trust's own balance sheet.
 
@@ -519,7 +519,7 @@ One figure, held by NHS Resolution for the trust. It is not in the trust's own b
 |---|---|:---:|
 | `PRO0160` | Amount included in provisions of the NHS Resolution in respect of clinical negligence liabilities of the trust |  |
 
-### Ledger 7: Contingent (liabilities) / assets
+### Ledger 7: Contingent (Liabilities) / Assets
 
 Contingent items: costs or gains that depend on something uncertain. They are disclosed, not charged.
 
@@ -542,4 +542,4 @@ Contingent items: costs or gains that depend on something uncertain. They are di
 
 ---
 
-Previous: [Notes on what the trust owns](5_what_the_trust_owns.md) | [Data guide](../README.md) | [Account codes](../account_codes.md) | Next: [Notes on private finance, pensions and financial instruments](7_private_finance_pensions_and_financial_instruments.md)
+Previous: [Notes on What the Trust Owns](5_what_the_trust_owns.md) | [Data guide](../README.md) | [Account Codes](../account_codes.md) | Next: [Notes on Private Finance, Pensions and Financial Instruments](7_private_finance_pensions_and_financial_instruments.md)

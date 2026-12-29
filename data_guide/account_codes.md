@@ -1,4 +1,4 @@
-# Account codes
+# Account Codes
 
 Every SubCode in the NHS accounts data, grouped by book. The descriptions come from NHS England's 2025/26 guide,
 with the heading added where a line is unclear without it. Each book title links to its full explanation.
@@ -6,7 +6,7 @@ Where a form has several columns, such as land, buildings and equipment, the col
 
 [Back to the data guide](README.md)
 
-## The main financial statements
+## The Main Financial Statements
 
 ### [TAC02 SoCI](financial_statements/1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci): Statement of Comprehensive Income
 
@@ -212,9 +212,9 @@ Where a form has several columns, such as land, buildings and equipment, the col
 | `SCF0340` | Cash transferred to NHS foundation trust upon authorisation as FT | 1 | +/- |
 | `SCF0355` | Cash and cash equivalents at 31 March | 1 | +/- |
 
-## Notes on income
+## Notes on Income
 
-### [TAC06 Op Inc 1](financial_statements/2_income.md#operating-income-from-patient-care-tac06-op-inc-1): Operating income from patient care
+### [TAC06 Op Inc 1](financial_statements/2_income.md#operating-income-from-patient-care-tac06-op-inc-1): Operating Income from Patient Care
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -257,7 +257,7 @@ Where a form has several columns, such as land, buildings and equipment, the col
 | `OPP0030` | Amounts added to allowance for impairment of receivables (relating to invoices raised in current and prior years) | 3 | + |
 | `OPP0040` | Amounts written off in-year (relating to invoices raised in current and previous years) | 3 | + |
 
-### [TAC07 Op Inc 2](financial_statements/2_income.md#other-operating-income-tac07-op-inc-2): Other operating income
+### [TAC07 Op Inc 2](financial_statements/2_income.md#other-operating-income-tac07-op-inc-2): Other Operating Income
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -306,9 +306,9 @@ Where a form has several columns, such as land, buildings and equipment, the col
 | `OPO0400` | Future minimum lease receipts due: Later than five years | 4 | + |
 | `OPO0410` | Total | 4 | + |
 
-## Notes on expenditure and staff
+## Notes on Expenditure and Staff
 
-### [TAC08 Op Exp](financial_statements/3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp): Operating expenditure
+### [TAC08 Op Exp](financial_statements/3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp): Operating Expenditure
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -387,7 +387,7 @@ Where a form has several columns, such as land, buildings and equipment, the col
 | `OPX0130` | Other auditor remuneration paid to the external auditor is analysed as follows: TOTAL | 2 | + |
 | `OPX0140` | Limitation on auditor's liability | 3 | + |
 
-### [TAC09 Staff](financial_statements/3_expenditure_and_staff.md#staff-costs-and-numbers-tac09-staff): Staff costs and numbers
+### [TAC09 Staff](financial_statements/3_expenditure_and_staff.md#staff-costs-and-numbers-tac09-staff): Staff Costs and Numbers
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -466,9 +466,9 @@ Where a form has several columns, such as land, buildings and equipment, the col
 | `A09CY25` | Payments agreed (number) | 9 |
 | `A09CY26` | Total value of agreements | 9 |
 
-## Notes on finance costs, gains and impairments
+## Notes on Finance Costs, Gains and Impairments
 
-### [TAC11 Finance & other](financial_statements/4_finance_costs_gains_and_impairments.md#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other): Finance income, finance costs, other gains and losses
+### [TAC11 Finance & other](financial_statements/4_finance_costs_gains_and_impairments.md#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other): Finance Income, Finance Costs, Other Gains and Losses
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -562,9 +562,9 @@ Where a form has several columns, such as land, buildings and equipment, the col
 | `A12CY02` | Impairments | 1 |
 | `A12CY03` | Reversals | 1 |
 
-## Notes on what the trust owns
+## Notes on What the Trust Owns
 
-### [TAC13 Intangibles](financial_statements/5_what_the_trust_owns.md#intangible-assets-tac13-intangibles): Intangible assets
+### [TAC13 Intangibles](financial_statements/5_what_the_trust_owns.md#intangible-assets-tac13-intangibles): Intangible Assets
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -633,7 +633,7 @@ Where a form has several columns, such as land, buildings and equipment, the col
 | `A13CY15` | Min life (years) | 6 |
 | `A13CY16` | Max life (years) | 6 |
 
-### [TAC14 PPE](financial_statements/5_what_the_trust_owns.md#property-plant-and-equipment-tac14-ppe): Property, plant and equipment
+### [TAC14 PPE](financial_statements/5_what_the_trust_owns.md#property-plant-and-equipment-tac14-ppe): Property, Plant and Equipment
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -723,7 +723,7 @@ Where a form has several columns, such as land, buildings and equipment, the col
 | `A14CY15` | Min life (years) | 10 |
 | `A14CY16` | Max life (years) | 10 |
 
-### [TAC14A RoU Assets](financial_statements/5_what_the_trust_owns.md#right-of-use-assets-tac14a-rou-assets): Right of use assets
+### [TAC14A RoU Assets](financial_statements/5_what_the_trust_owns.md#right-of-use-assets-tac14a-rou-assets): Right of Use Assets
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -800,7 +800,7 @@ Where a form has several columns, such as land, buildings and equipment, the col
 | `A14ACY08` | Charitable fund RoU assets | 1 |
 | `A14ACY13` | Of which: leased from DHSC group bodies | 1 |
 
-### [TAC14X RoU Assets PY](financial_statements/5_what_the_trust_owns.md#right-of-use-assets-prior-year-tac14x-rou-assets-py): Right of use assets, prior year
+### [TAC14X RoU Assets PY](financial_statements/5_what_the_trust_owns.md#right-of-use-assets-prior-year-tac14x-rou-assets-py): Right of Use Assets, Prior Year
 
 The same codes as `TAC14A RoU Assets`, for the prior year.
 
@@ -877,7 +877,7 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `A15CY01` | Other investment / financial assets | 4 |
 | `A15CY02` | Charitable fund investments | 4 |
 
-### [TAC16 AHFS](financial_statements/5_what_the_trust_owns.md#assets-held-for-sale-tac16-ahfs): Assets held for sale
+### [TAC16 AHFS](financial_statements/5_what_the_trust_owns.md#assets-held-for-sale-tac16-ahfs): Assets Held for Sale
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1067,7 +1067,7 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `A18CY15A` | All other receivables due from DHSC group bodies | 2 |
 | `A18CY15B` | All other receivables due from other bodies | 2 |
 
-### [TAC19 CCE](financial_statements/5_what_the_trust_owns.md#cash-and-cash-equivalents-tac19-cce): Cash and cash equivalents
+### [TAC19 CCE](financial_statements/5_what_the_trust_owns.md#cash-and-cash-equivalents-tac19-cce): Cash and Cash Equivalents
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1100,9 +1100,9 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `A19CY01` | Cash and cash equivalents | 2 |
 | `A19CY02` | Charitable funds: cash and cash equivalents | 2 |
 
-## Notes on what the trust owes
+## Notes on What the Trust Owes
 
-### [TAC20 Payables](financial_statements/6_what_the_trust_owes.md#payables-and-other-liabilities-tac20-payables): Payables and other liabilities
+### [TAC20 Payables](financial_statements/6_what_the_trust_owes.md#payables-and-other-liabilities-tac20-payables): Payables and Other Liabilities
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1269,7 +1269,7 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `A21CY19A` | Lease liabilities | 6 |
 | `A21CY20` | PFI, LIFT and other service concession obligations | 6 |
 
-### [TAC22 Provisions](financial_statements/6_what_the_trust_owes.md#provisions-and-contingent-liabilities-tac22-provisions): Provisions and contingent liabilities
+### [TAC22 Provisions](financial_statements/6_what_the_trust_owes.md#provisions-and-contingent-liabilities-tac22-provisions): Provisions and Contingent Liabilities
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1330,9 +1330,9 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `A22CY08` | Other (Includes lease dilapidations previously charged to revenue) | 2 |
 | `A22CY09` | Charitable fund provisions | 2 |
 
-## Notes on private finance, pensions and financial instruments
+## Notes on Private Finance, Pensions and Financial Instruments
 
-### [TAC24 On-SoFP PFI](financial_statements/7_private_finance_pensions_and_financial_instruments.md#private-finance-schemes-on-the-balance-sheet-tac24-on-sofp-pfi): Private finance schemes on the balance sheet
+### [TAC24 On-SoFP PFI](financial_statements/7_private_finance_pensions_and_financial_instruments.md#private-finance-schemes-on-the-balance-sheet-tac24-on-sofp-pfi): Private Finance Schemes on the Balance Sheet
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1385,7 +1385,7 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `A24CY03` | LIFT schemes | 5 |
 | `A24CY04` | Other service concessions | 5 |
 
-### [TAC25 Off-SoFP PFI](financial_statements/7_private_finance_pensions_and_financial_instruments.md#private-finance-schemes-off-the-balance-sheet-tac25-off-sofp-pfi): Private finance schemes off the balance sheet
+### [TAC25 Off-SoFP PFI](financial_statements/7_private_finance_pensions_and_financial_instruments.md#private-finance-schemes-off-the-balance-sheet-tac25-off-sofp-pfi): Private Finance Schemes Off the Balance Sheet
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1407,7 +1407,7 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `A25CY02` | PFI schemes (number) | 2 |
 | `A25CY03` | LIFT schemes (number) | 2 |
 
-### [TAC26 Pension](financial_statements/7_private_finance_pensions_and_financial_instruments.md#defined-benefit-pension-schemes-tac26-pension): Defined benefit pension schemes
+### [TAC26 Pension](financial_statements/7_private_finance_pensions_and_financial_instruments.md#defined-benefit-pension-schemes-tac26-pension): Defined Benefit Pension Schemes
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1454,7 +1454,7 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `PEN0410` | Gains / (losses) on curtailment and settlement | 3 | +/- |
 | `PEN0420` | Total net (charge)/gain recognised in SoCI | 3 |  |
 
-### [TAC27 Fin Inst](financial_statements/7_private_finance_pensions_and_financial_instruments.md#financial-instruments-tac27-fin-inst): Financial instruments
+### [TAC27 Fin Inst](financial_statements/7_private_finance_pensions_and_financial_instruments.md#financial-instruments-tac27-fin-inst): Financial Instruments
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1509,9 +1509,9 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `A27CY14` | Book value | 6 |
 | `A27CY15` | Fair value | 6 |
 
-## Other disclosures
+## Other Disclosures
 
-### [TAC28 Disclosures](financial_statements/8_other_disclosures.md#commitments-related-parties-and-breakeven-duty-tac28-disclosures): Commitments, related parties and breakeven duty
+### [TAC28 Disclosures](financial_statements/8_other_disclosures.md#commitments-related-parties-and-breakeven-duty-tac28-disclosures): Commitments, Related Parties and Breakeven Duty
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1578,7 +1578,7 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `A28CY02` | Receivables | 5 |
 | `A28CY03` | Payables | 5 |
 
-### [TAC29 Losses+SP](financial_statements/8_other_disclosures.md#losses-and-special-payments-tac29-lossessp): Losses and special payments
+### [TAC29 Losses+SP](financial_statements/8_other_disclosures.md#losses-and-special-payments-tac29-lossessp): Losses and Special Payments
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|

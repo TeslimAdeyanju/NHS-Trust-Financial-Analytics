@@ -1,6 +1,6 @@
 -- =============================================================================
 -- 01_financial_pressure.sql
--- Board question: where does the financial pressure sit, and is it getting worse?
+-- Question: where does the financial pressure sit, and is it getting worse?
 --
 -- Runs against nhs_gold (views) and nhs_silver (fact table). Every query derives
 -- the years it needs from the data, so nothing here is pinned to one year.
@@ -8,7 +8,7 @@
 --
 -- Each query starts with a "-- name:" line. analytics/python/reporting/build_notebooks.py turns
 -- each one into a question in the matching notebook; the file also runs top
--- to bottom in any MySQL client:  mysql nhs_gold < analytics/sql/board_questions/01_financial_pressure.sql
+-- to bottom in any MySQL client:  mysql nhs_gold < analytics/sql/financial_performance/01_financial_pressure.sql
 -- =============================================================================
 
 USE nhs_gold;

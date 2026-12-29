@@ -1,4 +1,4 @@
-# The main financial statements
+# The Main Financial Statements
 
 The four statements at the front of every set of accounts: the income statement, the balance sheet, the movements in equity and the cash flow. Every other book explains a line in one of these.
 
@@ -17,13 +17,13 @@ Each statement is explained in the same order: what it is, what it contains, the
 
 # Statement of Comprehensive Income (TAC02 SoCI)
 
-## What TAC02 SoCI is
+## What TAC02 SoCI Is
 
 This is the profit and loss account. It sets the trust's income against its costs for the year, then adds the changes in asset values that bypass the result. NHS bodies do not aim to make a profit, so it speaks of a **surplus** or a **deficit** instead.
 
 **In this project:** the source of the income, operating result and net result, through `v_income_expenditure` and `v_profit_and_loss`.
 
-## What TAC02 SoCI contains
+## What TAC02 SoCI Contains
 
 Two ledgers, 32 accounts.
 
@@ -32,13 +32,13 @@ Two ledgers, 32 accounts.
 | Ledger 1: Statement of comprehensive income | Runs from income, through costs and the surplus or deficit for the year, down to total comprehensive income. This is where most analysis starts. | 26 | `SCI`, `SOC` |
 | Ledger 2: Allocation of surplus/ (deficit) for the period | Splits the same surplus or deficit between the trust and any outside owners of its subsidiaries. It adds no new income or cost. | 6 | `SOC` |
 
-## The TAC02 SoCI form
+## The TAC02 SoCI Form
 
 ![The TAC02 SoCI sheet in NHS England's 2025/26 guide, showing ledger 1, the Statement of Comprehensive Income, and ledger 2, the allocation of the surplus or deficit.](../../project_guide/images/tac02_soci_guide.png)
 
 *The TAC02 SoCI sheet in NHS England's 2025/26 guide. It is a blank form, so the figures are zero.*
 
-## What the TAC02 SoCI figures show
+## What the TAC02 SoCI Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -83,7 +83,7 @@ The last line is total comprehensive income/(expense) (`SOC0190`). In 2025/26 it
 
 # Statement of Financial Position (TAC03 SoFP)
 
-## What TAC03 SoFP is
+## What TAC03 SoFP Is
 
 This is the balance sheet: what the trust owns, what it owes and how it is financed. The layout is the usual one, except for the last part. A trust has no shareholders, so its equity is called **taxpayers' equity**. The largest item is normally **public dividend capital** (`BAL1410`), the government's long-term stake in the trust, which works much like share capital.
 
@@ -91,7 +91,7 @@ Liabilities are stored as negative figures here, so the sections can simply be a
 
 **In this project:** the source of `v_balance_sheet`.
 
-## What TAC03 SoFP contains
+## What TAC03 SoFP Contains
 
 One ledger, 40 accounts.
 
@@ -99,13 +99,13 @@ One ledger, 40 accounts.
 |---|---|:---:|---|
 | Ledger 1: Statement of financial position | Lists assets, liabilities and equity at 31 March. It is the only ledger in this book. | 40 | `BAL` |
 
-## The TAC03 SoFP form
+## The TAC03 SoFP Form
 
 ![The TAC03 SoFP sheet in NHS England's 2025/26 guide, showing the Statement of Financial Position with its account codes.](../../project_guide/images/tac03_sofp_guide.png)
 
 *The TAC03 SoFP sheet in NHS England's 2025/26 guide. The liability lines have a minus sign in the Expected sign column.*
 
-## What the TAC03 SoFP figures show
+## What the TAC03 SoFP Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -157,11 +157,11 @@ Total equity (`BAL1500`) always equals total assets employed (`BAL1400`).
 
 # Statement of Changes in Equity (TAC04 SOCIE)
 
-## What TAC04 SOCIE is
+## What TAC04 SOCIE Is
 
 This book explains why taxpayers' equity changed during the year. The rows are the reasons, such as the surplus for the year, revaluations and new public dividend capital. The columns are the reserves, so every line can appear up to nine times, once for each reserve and once for the total.
 
-## What TAC04 SOCIE contains
+## What TAC04 SOCIE Contains
 
 One ledger, 30 accounts.
 
@@ -169,7 +169,7 @@ One ledger, 30 accounts.
 |---|---|:---:|---|
 | Ledger 1: Statement of changes in equity | Shows what changed each reserve during the year, with one column for each reserve. | 30 | `SCE` |
 
-## The TAC04 SOCIE form
+## The TAC04 SOCIE Form
 
 ![Ledger 1 of the TAC04 SOCIE sheet in NHS England's 2025/26 guide, with one column for the total and one for each reserve.](../../project_guide/images/tac04_socie_guide.png)
 
@@ -179,7 +179,7 @@ One ledger, 30 accounts.
 
 *Ledger 2, the prior year. Its MainCodes contain `PY`, so the project keeps these rows only in the raw layer and leaves them out of the analysis.*
 
-## What the TAC04 SOCIE figures show
+## What the TAC04 SOCIE Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -214,7 +214,7 @@ The statement runs from equity at the start of the year to equity at the end. Th
 
 # Statement of Cash Flows (TAC05 SoCF)
 
-## What TAC05 SoCF is
+## What TAC05 SoCF Is
 
 This is a standard indirect cash flow statement. It starts with the operating surplus, removes items that involve no cash such as depreciation, and then shows cash from operations, investment and financing. A trust can report a surplus and still run short of cash, so it is worth reading beside the income statement.
 
@@ -222,7 +222,7 @@ Closing cash here is shown **after** bank overdrafts, while the balance sheet sh
 
 **In this project:** the source of `v_cash_flow`.
 
-## What TAC05 SoCF contains
+## What TAC05 SoCF Contains
 
 One ledger, 64 accounts.
 
@@ -230,13 +230,13 @@ One ledger, 64 accounts.
 |---|---|:---:|---|
 | Ledger 1: Statement of cash flows | Shows cash from operations, investing and financing, and agrees opening cash to closing cash. | 64 | `SCF`, `CFS` |
 
-## The TAC05 SoCF form
+## The TAC05 SoCF Form
 
 ![The TAC05 SoCF sheet in NHS England's 2025/26 guide, showing operating, investing and financing cash flows.](../../project_guide/images/tac05_socf_guide.png)
 
 *The TAC05 SoCF sheet in NHS England's 2025/26 guide. The three totals to look for are `SCF0180` for operations, `SCF0240` for investing and `SCF0315` for financing.*
 
-## What the TAC05 SoCF figures show
+## What the TAC05 SoCF Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -275,4 +275,4 @@ The total is `SCF0315`. In 2025/26 cash from operations did not cover the capita
 
 ---
 
-[Data guide](../README.md) | [Account codes](../account_codes.md) | Next: [Notes on income](2_income.md)
+[Data guide](../README.md) | [Account Codes](../account_codes.md) | Next: [Notes on Income](2_income.md)

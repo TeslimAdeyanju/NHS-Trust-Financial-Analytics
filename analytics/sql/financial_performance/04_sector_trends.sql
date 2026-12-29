@@ -1,6 +1,6 @@
 -- =============================================================================
 -- 04_sector_trends.sql
--- Board question: how have NHS trust finances moved over time, nationally, by
+-- Question: how have NHS trust finances moved over time, nationally, by
 -- sector and by region?
 --
 -- Replaces the older sector_trend_analysis.sql. No query names a year: the year
@@ -10,7 +10,7 @@
 -- All money is £000s in the data; columns ending _m or _bn are converted.
 --
 -- Each query starts with a "-- name:" line (used by analytics/python/reporting/build_notebooks.py);
--- the file also runs top to bottom:  mysql nhs_gold < analytics/sql/board_questions/04_sector_trends.sql
+-- the file also runs top to bottom:  mysql nhs_gold < analytics/sql/financial_performance/04_sector_trends.sql
 -- =============================================================================
 
 USE nhs_gold;

@@ -13,12 +13,16 @@ findings and [project_guide/project_documentation.md](project_guide/project_docu
 
 ## Where things live
 
-- `insights/`: findings for the reader. Notebooks (`financial_statements/`, `board_questions/`), `reports/`, `measures/`, and
+- `insights/`: findings for the reader. Notebooks (`financial_statements/`, `financial_performance/`), `reports/`, `measures/`, and
   `written_findings/`, the hand-written text that `build_notebooks.py` puts inside the notebooks.
 - `data_guide/`: what the source data means, plus the official accounts PDF in `official_accounts/`.
 - `analytics/`: the tools. `sql/`, `python/` (with its `tests/`) and `power_bi/`.
 - `project_guide/`: project documentation, the six stage guides and images.
 - `data/`: local only, git-ignored.
+
+Naming: a statement file is number, short form, plain name (`01_soci_comprehensive_income`), the same in SQL, notebook and
+written findings. Headlines use proper case; `proper_case()` in `build_notebooks.py` does this for the notebooks. Landing pages
+(`README.md` in each folder) are written as short descriptions with links, not tables.
 
 ## Architecture (read this before touching the pipeline)
 
@@ -57,15 +61,15 @@ data/raw/*.xlsx  →  analytics/python/ingestion/load_tac_data.py       →  nhs
                  →  analytics/python/transformation/validate_tac_data.py    →  data/processed/validation_report.csv
                  →  analytics/python/reporting/export_for_powerbi.py        →  data/processed/powerbi_export/*.csv
                  →  analytics/sql/financial_statements/0[1-4]_*.sql (via insights/statements)  →  the four main financial statements
-                 →  analytics/sql/board_questions/0[1-5]_*.sql (via insights/notebooks)  →  board-question results
+                 →  analytics/sql/financial_performance/0[1-5]_*.sql (via notebooks in insights/)  →  financial performance results
 ```
 
-The analysis layer is **SQL-first**: `analytics/sql/board_questions/01_financial_pressure.sql` through `05_benchmarking.sql`
+The analysis layer is **SQL-first**: `analytics/sql/financial_performance/01_financial_pressure.sql` through `05_benchmarking.sql`
 hold the analysis, split into queries by `-- name:` marker lines. `analytics/python/reporting/build_notebooks.py` generates
 the notebooks from them (one "Question" per named query: comments become the objective and technique, the
 SQL goes into a code cell run by a one-cell `execute_query()` helper), so never hand-edit a notebook —
 change the `.sql` file and rebuild. Each notebook's "Key findings" section comes from
-`insights/written_findings/board_questions/<file>.md`, hand-written from the results — rewrite it whenever the results change. Keep the logic in the `.sql` files, not in pandas. Queries read `v_kpis` once each (not `v_trust_annual_scorecard`, which is several
+`insights/written_findings/financial_performance/<file>.md`, hand-written from the results — rewrite it whenever the results change. Keep the logic in the `.sql` files, not in pandas. Queries read `v_kpis` once each (not `v_trust_annual_scorecard`, which is several
 times slower) and never hardcode a year or ODS code. The notebooks are committed **with outputs** so the
 queries and results show on GitHub — re-execute them after any data change. Quote cost per
 WTE as a median: trusts that merged mid-year report part-year pay against average staff numbers.
@@ -116,7 +120,7 @@ copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone 
 - `v_kpis` — joins income/expenditure/workforce views and computes EBITDA margin, pay % of income, cost
   per WTE, net surplus margin, plus RAG flags
 - `v_trust_annual_scorecard` — wide view combining everything, built for DirectQuery and ad-hoc SQL; used
-  by `transform_tac_data.py` and `validate_tac_data.py` (the `analytics/sql/board_questions/` queries use the faster `v_kpis`). **Not** what
+  by `transform_tac_data.py` and `validate_tac_data.py` (the `analytics/sql/financial_performance/` queries use the faster `v_kpis`). **Not** what
   `export_for_powerbi.py` queries for its core exports — the CSV export reads the individual views
   (including `v_profit_and_loss`/`v_balance_sheet`) separately instead
 
@@ -213,7 +217,7 @@ python analytics/python/reporting/export_for_powerbi.py
 
 # 6. SQL analysis (optional) — see insights/README.md
 python analytics/python/reporting/build_notebooks.py                                              # notebooks from the .sql files
-jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/board_questions/*.ipynb   # run them, saving outputs
+jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/financial_performance/*.ipynb   # run them, saving outputs
 ```
 
 All database scripts read `DB_PASSWORD` from the environment (no default — they raise `RuntimeError` if

@@ -1,4 +1,4 @@
-# Key ratios
+# Key Ratios
 
 [Back to the analysis](../README.md)
 
@@ -7,22 +7,22 @@ that produces one row for each trust and year. The [Data Guide](../../data_guide
 
 ## Contents
 
-1. [Income statement ratios (TAC02)](#income-statement-ratios-tac02)
-2. [Balance sheet ratios (TAC03)](#balance-sheet-ratios-tac03)
-3. [Cash flow ratios (TAC05)](#cash-flow-ratios-tac05)
-4. [Patient care income ratios (TAC06)](#patient-care-income-ratios-tac06)
-5. [Other operating income ratios (TAC07)](#other-operating-income-ratios-tac07)
-6. [Operating cost ratios (TAC08)](#operating-cost-ratios-tac08)
-7. [Staff ratios (TAC09)](#staff-ratios-tac09)
+1. [Income Statement Ratios (TAC02)](#income-statement-ratios-tac02)
+2. [Balance Sheet Ratios (TAC03)](#balance-sheet-ratios-tac03)
+3. [Cash Flow Ratios (TAC05)](#cash-flow-ratios-tac05)
+4. [Patient Care Income Ratios (TAC06)](#patient-care-income-ratios-tac06)
+5. [Other Operating Income Ratios (TAC07)](#other-operating-income-ratios-tac07)
+6. [Operating Cost Ratios (TAC08)](#operating-cost-ratios-tac08)
+7. [Staff Ratios (TAC09)](#staff-ratios-tac09)
 
 **How the results are shown.** All results are for 2025/26. "All trusts" adds every trust together and then divides.
 "Middle trust" is the median trust. Amounts are read from `nhs_silver.fct_tac` in £000s.
 
-The four KPIs the project reports, with their red, amber and green bands, are on the [KPI definitions](kpi_definitions.md) page.
+The four KPIs the project reports, with their red, amber and green bands, are on the [KPI Definitions](kpi_definitions.md) page.
 
 ---
 
-## Income statement ratios (TAC02)
+## Income Statement Ratios (TAC02)
 
 Source: [Statement of Comprehensive Income](../../data_guide/financial_statements/1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci).
 
@@ -70,7 +70,7 @@ ORDER BY financial_year, org_code;
 
 ---
 
-## Balance sheet ratios (TAC03)
+## Balance Sheet Ratios (TAC03)
 
 Source: [Statement of Financial Position](../../data_guide/financial_statements/1_main_financial_statements.md#statement-of-financial-position-tac03-sofp).
 
@@ -115,7 +115,7 @@ ORDER BY financial_year, org_code;
 
 ---
 
-## Cash flow ratios (TAC05)
+## Cash Flow Ratios (TAC05)
 
 Source: [Statement of Cash Flows](../../data_guide/financial_statements/1_main_financial_statements.md#statement-of-cash-flows-tac05-socf).
 
@@ -163,7 +163,7 @@ ORDER BY financial_year, org_code;
 
 ---
 
-## Patient care income ratios (TAC06)
+## Patient Care Income Ratios (TAC06)
 
 Source: [Operating income from patient care](../../data_guide/financial_statements/2_income.md#operating-income-from-patient-care-tac06-op-inc-1).
 
@@ -208,7 +208,7 @@ ORDER BY financial_year, org_code;
 
 ---
 
-## Other operating income ratios (TAC07)
+## Other Operating Income Ratios (TAC07)
 
 Source: [Other operating income](../../data_guide/financial_statements/2_income.md#other-operating-income-tac07-op-inc-2).
 
@@ -250,7 +250,7 @@ ORDER BY financial_year, org_code;
 
 ---
 
-## Operating cost ratios (TAC08)
+## Operating Cost Ratios (TAC08)
 
 Source: [Operating expenditure](../../data_guide/financial_statements/3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp).
 
@@ -300,7 +300,7 @@ ORDER BY financial_year, org_code;
 
 ---
 
-## Staff ratios (TAC09)
+## Staff Ratios (TAC09)
 
 Source: [Staff costs and numbers](../../data_guide/financial_statements/3_expenditure_and_staff.md#staff-costs-and-numbers-tac09-staff).
 

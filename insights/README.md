@@ -1,23 +1,34 @@
-# Insights: what the accounts show
+# Insights: What the Accounts Show
 
-Everything the project found is in this folder.
+## Purpose of This Page
 
-| Folder | What it holds |
-| --- | --- |
-| [financial_statements](financial_statements/) | Four notebooks, one for each main financial statement |
-| [board_questions](board_questions/) | Five notebooks that answer questions a trust board would ask |
-| [reports](reports/) | The [2025/26 financial review](reports/nhs_sector_financial_review_2526.md) and the [reconciliation to the official accounts](reports/nhs_financial_reconciliation.md) |
-| [measures](measures/) | [Key ratios](measures/key_ratios.md) and [KPI definitions](measures/kpi_definitions.md) |
-| [written_findings](written_findings/) | The written conclusions shown inside the notebooks |
+Everything the project found is in this folder. Start with the financial statements to see the accounts themselves, then
+move to financial performance to see what they mean. Each notebook shows the SQL and its result together, so nothing needs to
+be installed to read it.
 
-## The financial statements
+## Contents
 
-| Statement | SQL file | Notebook |
-| --- | --- | --- |
-| Comprehensive Income | [01_statement_of_comprehensive_income.sql](../analytics/sql/financial_statements/01_statement_of_comprehensive_income.sql) | [Open](financial_statements/01_statement_of_comprehensive_income.ipynb) |
-| Financial Position | [02_statement_of_financial_position.sql](../analytics/sql/financial_statements/02_statement_of_financial_position.sql) | [Open](financial_statements/02_statement_of_financial_position.ipynb) |
-| Changes in Equity | [03_statement_of_changes_in_equity.sql](../analytics/sql/financial_statements/03_statement_of_changes_in_equity.sql) | [Open](financial_statements/03_statement_of_changes_in_equity.ipynb) |
-| Cash Flows | [04_statement_of_cash_flows.sql](../analytics/sql/financial_statements/04_statement_of_cash_flows.sql) | [Open](financial_statements/04_statement_of_cash_flows.ipynb) |
+1. [The Financial Statements](#the-financial-statements)
+2. [Financial Performance](#financial-performance)
+3. [Ratios](#ratios)
+4. [Reports](#reports)
+5. [Key Findings](#key-findings)
+6. [SQL Techniques Shown](#sql-techniques-shown)
+7. [How the Queries Are Organised](#how-the-queries-are-organised)
+8. [Run the Notebooks](#run-the-notebooks)
+9. [Reading the Results](#reading-the-results)
+
+---
+
+## The Financial Statements
+
+Four notebooks extract the main statements from the NHS data. Each gives the full statement, five years of its totals, the
+statement for one trust and checks on the totals.
+
+- **[Statement of Comprehensive Income](financial_statements/01_soci_comprehensive_income.ipynb):** income, costs and the surplus or deficit. [SQL](../analytics/sql/financial_statements/01_soci_comprehensive_income.sql)
+- **[Statement of Financial Position](financial_statements/02_sofp_financial_position.ipynb):** what trusts own, what they owe and how it is financed. [SQL](../analytics/sql/financial_statements/02_sofp_financial_position.sql)
+- **[Statement of Changes in Equity](financial_statements/03_socie_changes_in_equity.ipynb):** why the reserves moved during the year. [SQL](../analytics/sql/financial_statements/03_socie_changes_in_equity.sql)
+- **[Statement of Cash Flows](financial_statements/04_socf_cash_flows.ipynb):** where cash came from and where it went. [SQL](../analytics/sql/financial_statements/04_socf_cash_flows.sql)
 
 All four read one view, `nhs_gold.v_financial_statements`. It joins the TAC data to a small table,
 `nhs_silver.dim_statement_line`, that holds the print order, the heading and the total each line feeds. The TAC
@@ -27,65 +38,66 @@ files contain none of these. To change a line's name or position, edit
 When using the view elsewhere, filter on one `statement`, and never add a line with `is_total = 1` to the lines
 above it.
 
-## The board questions
+## Financial Performance
 
-The second set of notebooks answers the questions a trust board or finance director asks of the accounts, and the
-answers are written in **SQL**. Each question has one query file in [`analytics/sql/board_questions/`](../analytics/sql/board_questions/)
-and one notebook here that runs those queries against the MySQL warehouse and shows each query next to
-its result. Python does no analysis: it only connects to MySQL and runs the SQL.
+Five notebooks answer the questions a trust board or finance director asks of the accounts. The answers are written in
+**SQL**. Python does no analysis here: it only connects to the database and runs the queries.
 
-| Question | SQL file | Notebook |
-| --- | --- | --- |
-| Where does the financial pressure sit, and is it getting worse? | [01_financial_pressure.sql](../analytics/sql/board_questions/01_financial_pressure.sql) | [01 Financial pressure](board_questions/01_financial_pressure.ipynb) |
-| Has income kept up with costs, and which cost lines grew fastest? | [02_cost_drivers.sql](../analytics/sql/board_questions/02_cost_drivers.sql) | [02 Cost drivers](board_questions/02_cost_drivers.ipynb) |
-| How does one trust compare with its peers? | [03_peer_benchmarking.sql](../analytics/sql/board_questions/03_peer_benchmarking.sql) | [03 Peer benchmarking](board_questions/03_peer_benchmarking.ipynb) |
-| How have finances moved, nationally, by sector and by region? | [04_sector_trends.sql](../analytics/sql/board_questions/04_sector_trends.sql) | [04 Sector trends](board_questions/04_sector_trends.ipynb) |
-| Which kinds of trust do better, and which stand out from peers? | [05_benchmarking.sql](../analytics/sql/board_questions/05_benchmarking.sql) | [05 Benchmarking](board_questions/05_benchmarking.ipynb) |
+- **[Financial Pressure](financial_performance/01_financial_pressure.ipynb):** where the pressure sits and whether it is getting worse. [SQL](../analytics/sql/financial_performance/01_financial_pressure.sql)
+- **[Cost Drivers](financial_performance/02_cost_drivers.ipynb):** whether income has kept up with costs, and which costs grew fastest. [SQL](../analytics/sql/financial_performance/02_cost_drivers.sql)
+- **[Peer Benchmarking](financial_performance/03_peer_benchmarking.ipynb):** how one trust compares with similar trusts. [SQL](../analytics/sql/financial_performance/03_peer_benchmarking.sql)
+- **[Sector Trends](financial_performance/04_sector_trends.ipynb):** how finances have moved nationally, by sector and by region. [SQL](../analytics/sql/financial_performance/04_sector_trends.sql)
+- **[Benchmarking](financial_performance/05_benchmarking.ipynb):** which kinds of trust do better, and which stand out. [SQL](../analytics/sql/financial_performance/05_benchmarking.sql)
 
 ## Ratios
 
-- [Key ratios](measures/key_ratios.md): ratios from each financial statement, such as the current ratio, days of cash held and
+- [Key Ratios](measures/key_ratios.md): ratios from each financial statement, such as the current ratio, days of cash held and
   agency share of staff cost, with the SQL that calculates them.
-- [KPI definitions](measures/kpi_definitions.md): the four KPIs the project reports, their formulas and red, amber and green bands.
+- [KPI Definitions](measures/kpi_definitions.md): the four KPIs the project reports, their formulas and red, amber and green bands.
 
 The accounts behind them are explained in the [Data Guide](../data_guide/README.md).
 
-## Key findings
+## Reports
+
+- [2025/26 Financial Review](reports/nhs_sector_financial_review_2526.md): the year in summary, written for a finance reader.
+- [Financial Reconciliation](reports/nhs_financial_reconciliation.md): the project's figures compared with NHS England's official accounts.
+
+## Key Findings
 
 From the 2021/22 to 2025/26 TAC returns. Each notebook ends with its full findings, kept in
-[`written_findings/`](written_findings/board_questions/); these are the headlines. Deficits here are the TAC operating result (`SCI0140A`),
+[`written_findings/`](written_findings/financial_performance/); these are the headlines. Deficits here are the TAC operating result (`SCI0140A`),
 not NHS England's before-impairments-and-transfers balance, so the counts differ from the official ones.
 
-**[01 Financial pressure](board_questions/01_financial_pressure.ipynb)**
+**[01 Financial pressure](financial_performance/01_financial_pressure.ipynb)**
 
 - Trusts in operating deficit peaked at 124 of 206 (60.2%) in 2023/24 and eased to 103 of 200 (51.5%) in
   2025/26. Acute trusts have not recovered: 63.5% were in deficit, losing £1,271m between them.
 - Before non-cash impairments, trusts in deficit fell from 72 in 2023/24 to 42 in 2025/26.
 
-**[02 Cost drivers](board_questions/02_cost_drivers.ipynb)**
+**[02 Cost drivers](financial_performance/02_cost_drivers.ipynb)**
 
 - Income rose £30.2bn over four years and staff costs rose £22.9bn, 69% of the total cost increase. The bridge
   from a £1,690m surplus to a £1,308m deficit reconciles exactly.
 - The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k.
 
-**[03 Peer benchmarking](board_questions/03_peer_benchmarking.ipynb)** (default trust: Airedale)
+**[03 Peer benchmarking](financial_performance/03_peer_benchmarking.ipynb)** (default trust: Airedale)
 
 - The lowest operating margin of 115 acute trusts (−15.5%, against a median of −0.9%). Impairments explain
   about two thirds of it, but its EBITDA margin is also negative and pay takes 74.2% of income.
 
-**[04 Sector trends](board_questions/04_sector_trends.ipynb)**
+**[04 Sector trends](financial_performance/04_sector_trends.ipynb)**
 
 - The operating deficit held at £1.3bn in 2025/26. The EBITDA margin has recovered just under half of what it lost
   (4.70% to 3.71%, now 4.15%).
 - Like for like, across the 197 trusts present in all five years, income and costs both grew 5.5% in 2025/26.
 - Acute trusts account for 88% of the money lost by trusts in deficit.
 
-**[05 Benchmarking](board_questions/05_benchmarking.ipynb)**
+**[05 Benchmarking](financial_performance/05_benchmarking.ipynb)**
 
 - NHS trusts out-performed foundation trusts in all five years on EBITDA margin and share in deficit.
 - The North West is under the most strain (66.7% in deficit); London is the only region in surplus.
 
-## SQL techniques shown
+## SQL Techniques Shown
 
 | Technique | Where |
 | --- | --- |
@@ -111,31 +123,31 @@ not NHS England's before-impairments-and-transfers balance, so the counts differ
 No query names a year or a trust. Years come from `MIN`/`MAX(financial_year)` in the data, and the trust is
 the `@org_code` parameter, so the files keep working when a new year is loaded.
 
-## How the queries are organised
+## How the Queries Are Organised
 
 Each query in a file starts with a `-- name:` line, followed by comments saying what it answers and which
 technique it uses. That gives two ways to run them:
 
 ```bash
 # Whole file, top to bottom, in any MySQL client
-mysql -u root -p nhs_gold < analytics/sql/board_questions/01_financial_pressure.sql
+mysql -u root -p nhs_gold < analytics/sql/financial_performance/01_financial_pressure.sql
 
 # One trust for the benchmarking file
-mysql --commands -u root -p nhs_gold -e "SET @org_code = 'RGR'; SOURCE analytics/sql/board_questions/03_peer_benchmarking.sql;"
+mysql --commands -u root -p nhs_gold -e "SET @org_code = 'RGR'; SOURCE analytics/sql/financial_performance/03_peer_benchmarking.sql;"
 ```
 
 The notebooks are generated from these files by [`build_notebooks.py`](../analytics/python/reporting/build_notebooks.py): each named
 query becomes one question, with its comments as the objective and technique and its SQL in a code cell.
 The only Python is one setup cell that connects to MySQL and defines `execute_query()`, so the SQL is what
 you read. Never edit a notebook by hand; change the `.sql` file and rebuild. The statement notebooks are built the same way.
-Each notebook ends with **Key findings**, written from the results in [`written_findings/`](written_findings/board_questions/). The
+Each notebook ends with **Key findings**, written from the results in [`written_findings/`](written_findings/financial_performance/). The
 findings quote figures from the loaded years, so rewrite them after loading a new year.
 
 Each query reads `v_kpis` at most once, and takes the year range from the indexed `nhs_silver.fct_tac`.
 `v_trust_annual_scorecard` gives the same rows but rebuilds a join over the whole fact table every time it
 is referenced, which made the queries several times slower.
 
-## Run the notebooks
+## Run the Notebooks
 
 From the repository root, after the pipeline has loaded the warehouse:
 
@@ -143,7 +155,7 @@ From the repository root, after the pipeline has loaded the warehouse:
 pip install -r requirements.txt
 export DB_PASSWORD='...'
 python analytics/python/reporting/build_notebooks.py
-jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/board_questions/*.ipynb
+jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/financial_performance/*.ipynb
 ```
 
 Notebook 03 benchmarks the trust with the lowest operating margin in the latest year. To benchmark
@@ -152,7 +164,7 @@ another, run `execute_query("SET @org_code = 'XXX'")` with its ODS code before t
 The notebooks are committed with their outputs so the queries and results show on GitHub. Re-run them
 after every data load so the results never go stale.
 
-## Reading the results
+## Reading the Results
 
 - **Annual, actuals only.** TAC is an annual return, so there is no monthly, budget or forecast analysis.
 - **Operating surplus** is the SoCI line `SCI0140A` as each trust reported it. It includes impairments,

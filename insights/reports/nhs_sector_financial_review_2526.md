@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Executive summary
+## 1. Executive Summary
 
 The sector has stabilised but has not returned to balance. Trusts reported a combined **operating deficit of £1,302m** in 2025/26, level with 2024/25 (£1,301m) and better than the £1,634m deficit of 2023/24.
 
@@ -18,7 +18,7 @@ The sector has stabilised but has not returned to balance. Trusts reported a com
 
 ---
 
-## 2. Five-year trend
+## 2. Five-Year Trend
 
 | | 2021/22 | 2022/23 | 2023/24 | 2024/25 | 2025/26 |
 |---|---:|---:|---:|---:|---:|
@@ -39,7 +39,7 @@ The sector has stabilised but has not returned to balance. Trusts reported a com
 
 ---
 
-## 3. Costs and workforce
+## 3. Costs and Workforce
 
 Income rose £30.2bn between 2021/22 and 2025/26. Costs rose by more:
 
@@ -57,7 +57,7 @@ Income rose £30.2bn between 2021/22 and 2025/26. Costs rose by more:
 
 ---
 
-## 4. Sector comparison, 2025/26
+## 4. Sector Comparison, 2025/26
 
 | Sector | Trusts | In deficit | Operating result (£m) | EBITDA margin | Pay % of income |
 |---|---:|---:|---:|---:|---:|
@@ -71,10 +71,10 @@ By region, the North West is under the most strain: 20 of its 30 trusts were in 
 
 ---
 
-## 5. Limits of this review
+## 5. Limits of This Review
 
 - **Five providers are missing from the 2025/26 data** because their audits were not finished: Birmingham Women's and Children's, Croydon Health Services, Humber Teaching, Northern Care Alliance and University Hospitals Birmingham.
 - The figures show where pressure sits, not why.
 - The operating result used here is not NHS England's official measure. The [reconciliation workpaper](nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts) links the two and agrees with the official balance to within £22 million in every year.
 
-**Sources:** [NHS England TAC publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/), [consolidated provider accounts 2024/25](https://www.england.nhs.uk/long-read/consolidated-nhs-provider-accounts-2024-25/) and [2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026) ([project copy](../../data_guide/official_accounts/README.md)). Every project figure comes from the queries in [`analytics/sql/board_questions/`](../../analytics/sql/board_questions/) or the `nhs_gold` views.
+**Sources:** [NHS England TAC publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/), [consolidated provider accounts 2024/25](https://www.england.nhs.uk/long-read/consolidated-nhs-provider-accounts-2024-25/) and [2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026) ([project copy](../../data_guide/official_accounts/README.md)). Every project figure comes from the queries in [`analytics/sql/financial_performance/`](../../analytics/sql/financial_performance/) or the `nhs_gold` views.

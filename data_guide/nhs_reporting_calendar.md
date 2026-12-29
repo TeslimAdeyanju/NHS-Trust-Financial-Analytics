@@ -98,7 +98,7 @@ The 2025/26 TAC data is already published and loaded in this project.
 
 ---
 
-## Key NHS England Publication Dates (historical reference)
+## Key NHS England Publication Dates (Historical Reference)
 
 | Dataset                         | FY       | Published     |
 |---------------------------------|----------|---------------|

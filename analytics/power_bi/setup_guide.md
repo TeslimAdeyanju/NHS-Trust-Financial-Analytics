@@ -32,7 +32,7 @@ import is done (see the [model diagram](../../project_guide/stages/06_data_visua
 | `statement_reconciliation.csv` | `fact_statement_reconciliation` | Statement coverage and reconciliation residuals |
 | `sector_benchmarks.csv` | `fact_sector_benchmarks` | Aggregated sector totals |
 
-### Import steps
+### Import Steps
 1. **Get Data → Text/CSV** → select each file → Load
 2. Rename each table in the **Fields** pane to the `fact_`/`dim_` name in the table above
 3. On the **Home** tab, use **Transform Data** to verify column types:
@@ -100,7 +100,7 @@ The measures are not repeated here:
 
 ## 4. Report Pages
 
-### What the report should show
+### What the Report Should Show
 
 The SQL analysis layer ([`insights/`](../../insights/README.md)) reads the same Gold views these CSVs are
 exported from, so its results are the figures the finished report should reproduce. Use them as checks
@@ -112,15 +112,15 @@ balance, so they won't match the official deficit counts until the
 
 | Page | Check | Expected (from the SQL analysis) | Source |
 |------|-------|----------------------------------|--------|
-| Executive Summary | Trusts in operating deficit | 38 of 215 (2021/22), 87 of 212 (2022/23), 124 of 206 (2023/24), 113 of 207 (2024/25), 103 of 200 (2025/26) | [01](../../insights/board_questions/01_financial_pressure.ipynb) |
-| Executive Summary | Total income | £115.6bn, £124.4bn, £129.2bn, £141.1bn, £145.8bn | [04](../../insights/board_questions/04_sector_trends.ipynb) |
-| Executive Summary | Operating surplus | £1,690m, £211m, −£1,634m, −£1,301m, −£1,302m | [04](../../insights/board_questions/04_sector_trends.ipynb) |
-| Executive Summary | EBITDA margin (income-weighted) | 4.70%, 4.31%, 3.71%, 4.20%, 4.15% | [04](../../insights/board_questions/04_sector_trends.ipynb) |
-| Income & Expenditure | Waterfall, 2021/22 to 2025/26 | Income +£30.2bn, staff costs −£22.9bn, drugs −£2.3bn, impairments −£2.0bn, depreciation and amortisation −£1.6bn, other −£4.4bn; reconciles from £1,690m to −£1,308m | [02](../../insights/board_questions/02_cost_drivers.ipynb) |
-| Expenditure Detail | Median pay % of income, 2025/26 | Acute 65.8%, Ambulance 75.8%, Community 73.0%, Mental Health 74.4%, Specialist 56.0% | [02](../../insights/board_questions/02_cost_drivers.ipynb) |
+| Executive Summary | Trusts in operating deficit | 38 of 215 (2021/22), 87 of 212 (2022/23), 124 of 206 (2023/24), 113 of 207 (2024/25), 103 of 200 (2025/26) | [01](../../insights/financial_performance/01_financial_pressure.ipynb) |
+| Executive Summary | Total income | £115.6bn, £124.4bn, £129.2bn, £141.1bn, £145.8bn | [04](../../insights/financial_performance/04_sector_trends.ipynb) |
+| Executive Summary | Operating surplus | £1,690m, £211m, −£1,634m, −£1,301m, −£1,302m | [04](../../insights/financial_performance/04_sector_trends.ipynb) |
+| Executive Summary | EBITDA margin (income-weighted) | 4.70%, 4.31%, 3.71%, 4.20%, 4.15% | [04](../../insights/financial_performance/04_sector_trends.ipynb) |
+| Income & Expenditure | Waterfall, 2021/22 to 2025/26 | Income +£30.2bn, staff costs −£22.9bn, drugs −£2.3bn, impairments −£2.0bn, depreciation and amortisation −£1.6bn, other −£4.4bn; reconciles from £1,690m to −£1,308m | [02](../../insights/financial_performance/02_cost_drivers.ipynb) |
+| Expenditure Detail | Median pay % of income, 2025/26 | Acute 65.8%, Ambulance 75.8%, Community 73.0%, Mental Health 74.4%, Specialist 56.0% | [02](../../insights/financial_performance/02_cost_drivers.ipynb) |
 | Workforce | Total staff cost and WTE, 2025/26 | £95.2bn and 1,427,913 WTE | `v_workforce` |
-| Benchmarking | Trusts in deficit by type, 2025/26 | Foundation trusts 54.7%, NHS trusts 44.3% | [05](../../insights/board_questions/05_benchmarking.ipynb) |
-| Benchmarking | Worst net surplus margin, 2025/26 | Airedale and East Cheshire (both −15.8%) | [04](../../insights/board_questions/04_sector_trends.ipynb) |
+| Benchmarking | Trusts in deficit by type, 2025/26 | Foundation trusts 54.7%, NHS trusts 44.3% | [05](../../insights/financial_performance/05_benchmarking.ipynb) |
+| Benchmarking | Worst net surplus margin, 2025/26 | Airedale and East Cheshire (both −15.8%) | [04](../../insights/financial_performance/04_sector_trends.ipynb) |
 
 Two findings change the page design below:
 
@@ -244,7 +244,7 @@ NHS Orange:        #ED8B00
 
 ---
 
-## 6. Slicers (add to all pages)
+## 6. Slicers (Add to All Pages)
 
 As built, these are on the Executive Summary only. Adding them to the other pages is
 [still to do](../../project_guide/stages/06_data_visualisation_and_insights/README.md#641-to-fix-before-publishing).

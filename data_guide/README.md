@@ -1,6 +1,6 @@
-# Data Guide: how to read the NHS accounts data
+# Data Guide: How to Read the NHS Accounts Data
 
-## Purpose of this page
+## Purpose of This Page
 
 NHS England publishes the accounts of every NHS trust as very large Excel files. The files hold codes rather than
 descriptions: a row says `EXP0170`, not "drugs costs". This guide explains what the files contain and what every
@@ -10,39 +10,39 @@ project back to a line in a trust's accounts.
 Read it in order the first time. Sections 1 to 3 explain the Excel files. Section 4 introduces the worksheets as
 books of account. Section 5 is the chart of accounts, which links each code to the page that explains it.
 
-**To look up a code:** open [Account codes](account_codes.md) and search for it with Ctrl+F (Command+F on a Mac).
+**To look up a code:** open [Account Codes](account_codes.md) and search for it with Ctrl+F (Command+F on a Mac).
 
 ## Contents
 
-1. [The source files](#1-the-source-files)
-2. [The List of providers sheet: who the trusts are](#2-the-list-of-providers-sheet-who-the-trusts-are)
-3. [The All data sheet: the figures](#3-the-all-data-sheet-the-figures)
-4. [WorkSheetName: the books of account](#4-worksheetname-the-books-of-account)
-   - [The main financial statements](financial_statements/1_main_financial_statements.md)
-   - [Notes on income](financial_statements/2_income.md)
-   - [Notes on expenditure and staff](financial_statements/3_expenditure_and_staff.md)
-   - [Notes on finance costs, gains and impairments](financial_statements/4_finance_costs_gains_and_impairments.md)
-   - [Notes on what the trust owns](financial_statements/5_what_the_trust_owns.md)
-   - [Notes on what the trust owes](financial_statements/6_what_the_trust_owes.md)
-   - [Notes on private finance, pensions and financial instruments](financial_statements/7_private_finance_pensions_and_financial_instruments.md)
-   - [Other disclosures](financial_statements/8_other_disclosures.md)
-5. [Chart of accounts](#5-chart-of-accounts)
-6. [Points to watch](#6-points-to-watch)
+1. [The Source Files](#1-the-source-files)
+2. [The List of Providers Sheet: Who the Trusts Are](#2-the-list-of-providers-sheet-who-the-trusts-are)
+3. [The All Data Sheet: The Figures](#3-the-all-data-sheet-the-figures)
+4. [WorkSheetName: The Books of Account](#4-worksheetname-the-books-of-account)
+   - [The Main Financial Statements](financial_statements/1_main_financial_statements.md)
+   - [Notes on Income](financial_statements/2_income.md)
+   - [Notes on Expenditure and Staff](financial_statements/3_expenditure_and_staff.md)
+   - [Notes on Finance Costs, Gains and Impairments](financial_statements/4_finance_costs_gains_and_impairments.md)
+   - [Notes on What the Trust Owns](financial_statements/5_what_the_trust_owns.md)
+   - [Notes on What the Trust Owes](financial_statements/6_what_the_trust_owes.md)
+   - [Notes on Private Finance, Pensions and Financial Instruments](financial_statements/7_private_finance_pensions_and_financial_instruments.md)
+   - [Other Disclosures](financial_statements/8_other_disclosures.md)
+5. [Chart of Accounts](#5-chart-of-accounts)
+6. [Points to Watch](#6-points-to-watch)
 7. [Abbreviations](#7-abbreviations)
 
-**Other pages in this guide:** [Account codes](account_codes.md), every code on one page, and the
+**Other pages in this guide:** [Account Codes](account_codes.md), every code on one page, and the
 [NHS reporting calendar](nhs_reporting_calendar.md), for background.
 
-**The official accounts:** the [consolidated NHS provider accounts 2025/26](official_accounts/README.md) are
+**The official accounts:** the [Consolidated NHS Provider Accounts 2025/26](official_accounts/README.md) are
 NHS England's published totals built from these files, with a list showing where each book appears in the report.
 
 **The rest of the project:** [Project documentation](../project_guide/project_documentation.md) explains how the data is loaded, checked and
 analysed. The ratios calculated from the accounts are in the insights folder, on the
-[Key ratios](../insights/measures/key_ratios.md) and [KPI definitions](../insights/measures/kpi_definitions.md) pages.
+[Key Ratios](../insights/measures/key_ratios.md) and [KPI Definitions](../insights/measures/kpi_definitions.md) pages.
 
 ---
 
-## 1. The source files
+## 1. The Source Files
 
 The data is called **Trust Accounts Consolidation**, shortened to **TAC**. At the end of each financial year every
 trust fills in the same standard set of accounts forms and sends them to NHS England, which uses them to prepare
@@ -78,7 +78,7 @@ does not use.
 
 ---
 
-## 2. The List of providers sheet: who the trusts are
+## 2. The List of Providers Sheet: Who the Trusts Are
 
 Think of this sheet as the **customer master file** in an accounting system. It holds no money. It has one row for each trust
 in the file and gives the fixed details about it.
@@ -119,7 +119,7 @@ this column before concluding that a trust has disappeared.
 
 ---
 
-## 3. The All data sheet: the figures
+## 3. The All Data Sheet: The Figures
 
 This sheet holds every figure from every trust's forms in one long list. Think of it as a **general ledger export**:
 one row for each amount, with codes that say which trust, which form, which column and which line it came from.
@@ -132,7 +132,7 @@ replaced with codes. A single file therefore has hundreds of thousands of rows b
 
 *The first rows of the 2021/22 foundation trusts file, all from Airedale NHS Foundation Trust.*
 
-### The seven columns, one by one
+### The Seven Columns, One by One
 
 **OrganisationName: whose figure is it?** The trust's name, exactly as in the List of providers. The 2021/22 files
 call this column `Organisation Name`, with a space.
@@ -147,18 +147,18 @@ because NHS England retires tables without renumbering the rest.
 
 **MainCode: which column of the table?** It says whether the figure is for the current or the prior year and, where a table
 has several columns, which one. In `TAC14 PPE`, for example, land, buildings and equipment are separate columns. See
-[MainCode explained](#maincode-explained).
+[MainCode Explained](#maincode-explained).
 
 **RowNumber: which row of the form?** The position of the line on the original form. It helps to put lines back in
 their printed order. It can change from year to year, so never use it to identify a line.
 
 **SubCode: which line is it?** This is the **account code**, the most important column. `SCI0100A` always
 means operating income from patient care, for every trust. The
-[chart of accounts](#5-chart-of-accounts) links to an explanation of every one.
+[Chart of Accounts](#5-chart-of-accounts) links to an explanation of every one.
 
 **Total: how much?** The amount, normally in thousands of pounds. The 2021/22 files call this column `Value number`.
 
-### How to read one row
+### How to Read One Row
 
 Take the first row in the picture:
 
@@ -177,7 +177,7 @@ The next three rows complete the operating result, and they add up as you would 
 To identify one figure you need the trust, the year, the **MainCode** and the **SubCode** together. The SubCode gives the line and
 the MainCode gives the column, in the same way that a cell in Excel needs both a row and a column.
 
-### MainCode explained
+### MainCode Explained
 
 A MainCode such as `A02CY01` has three parts:
 
@@ -193,13 +193,13 @@ these files. In the 2025/26 file `CY` is 2025/26 and `PY` is 2024/25. The 2024/2
 twice: as `CY` in their own file and as `PY` in the next one. The project keeps only the `CY` rows in its reporting
 tables, so nothing is counted twice. In the picture above, the `A02PY01` rows are the 2020/21 comparatives.
 
-### Units and signs
+### Units and Signs
 
 **Units.** Money is in thousands of pounds, so 218,758 is £218.758 million. A few ledgers hold something else: staff
 numbers, numbers of cases or years of asset life. The detail pages say so where that applies.
 
 **Signs.** The sign depends on the form, so check it before adding anything up. The Sign column on
-the [Account codes](account_codes.md) page shows what NHS England expects: `+`, `-`, or `+/-` where it can go either way.
+the [Account Codes](account_codes.md) page shows what NHS England expects: `+`, `-`, or `+/-` where it can go either way.
 
 - On the income statement (`TAC02`), income is positive and expenses are negative.
 - On the balance sheet (`TAC03`), assets are positive and liabilities are negative.
@@ -210,7 +210,7 @@ A zero is a real answer from the trust. An empty cell means nothing was entered.
 
 ---
 
-## 4. WorkSheetName: the books of account
+## 4. WorkSheetName: The Books of Account
 
 Imagine a trust's annual accounts as a shelf of books. Each worksheet is one book, and each book covers one subject.
 The first four books are the main financial statements. All the others are the notes that explain a line in
@@ -222,29 +222,29 @@ form and what the figures show. Books whose form has not been added yet list the
 `TAC` is short for Trust Accounts Consolidation, the number is the form number, and the rest is an abbreviated title.
 The numbers have gaps where forms have been withdrawn.
 
-**[The main financial statements](financial_statements/1_main_financial_statements.md)**
+**[The Main Financial Statements](financial_statements/1_main_financial_statements.md)**
 
 - [`TAC02 SoCI`](financial_statements/1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci) **Statement of Comprehensive Income:** the income statement, the NHS version of a profit and loss account.
 - [`TAC03 SoFP`](financial_statements/1_main_financial_statements.md#statement-of-financial-position-tac03-sofp) **Statement of Financial Position:** the balance sheet at 31 March.
 - [`TAC04 SOCIE`](financial_statements/1_main_financial_statements.md#statement-of-changes-in-equity-tac04-socie) **Statement of Changes in Equity:** how each reserve moved between the start and the end of the year.
 - [`TAC05 SoCF`](financial_statements/1_main_financial_statements.md#statement-of-cash-flows-tac05-socf) **Statement of Cash Flows:** where cash came from and where it went.
 
-**[Notes on income](financial_statements/2_income.md)**
+**[Notes on Income](financial_statements/2_income.md)**
 
 - [`TAC06 Op Inc 1`](financial_statements/2_income.md#operating-income-from-patient-care-tac06-op-inc-1) **Operating income from patient care:** what the trust earned from treating patients.
 - [`TAC07 Op Inc 2`](financial_statements/2_income.md#other-operating-income-tac07-op-inc-2) **Other operating income:** income from everything other than patient care.
 
-**[Notes on expenditure and staff](financial_statements/3_expenditure_and_staff.md)**
+**[Notes on Expenditure and Staff](financial_statements/3_expenditure_and_staff.md)**
 
 - [`TAC08 Op Exp`](financial_statements/3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp) **Operating expenditure:** what the trust spent, line by line.
 - [`TAC09 Staff`](financial_statements/3_expenditure_and_staff.md#staff-costs-and-numbers-tac09-staff) **Staff costs and numbers:** the pay bill, staff numbers, sickness and exit packages.
 
-**[Notes on finance costs, gains and impairments](financial_statements/4_finance_costs_gains_and_impairments.md)**
+**[Notes on Finance Costs, Gains and Impairments](financial_statements/4_finance_costs_gains_and_impairments.md)**
 
 - [`TAC11 Finance & other`](financial_statements/4_finance_costs_gains_and_impairments.md#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other) **Finance income, finance costs, other gains and losses:** interest, disposal gains and discontinued operations.
 - [`TAC12 Impairment`](financial_statements/4_finance_costs_gains_and_impairments.md#impairments-tac12-impairment) **Impairments:** reductions in the value of assets.
 
-**[Notes on what the trust owns](financial_statements/5_what_the_trust_owns.md)**
+**[Notes on What the Trust Owns](financial_statements/5_what_the_trust_owns.md)**
 
 - [`TAC13 Intangibles`](financial_statements/5_what_the_trust_owns.md#intangible-assets-tac13-intangibles) **Intangible assets:** software, licences and similar assets.
 - [`TAC14 PPE`](financial_statements/5_what_the_trust_owns.md#property-plant-and-equipment-tac14-ppe) **Property, plant and equipment:** hospitals, land, equipment and vehicles.
@@ -256,27 +256,27 @@ The numbers have gaps where forms have been withdrawn.
 - [`TAC18 Receivables`](financial_statements/5_what_the_trust_owns.md#receivables-tac18-receivables) **Receivables:** money owed to the trust.
 - [`TAC19 CCE`](financial_statements/5_what_the_trust_owns.md#cash-and-cash-equivalents-tac19-cce) **Cash and cash equivalents:** bank balances and short-term deposits.
 
-**[Notes on what the trust owes](financial_statements/6_what_the_trust_owes.md)**
+**[Notes on What the Trust Owes](financial_statements/6_what_the_trust_owes.md)**
 
 - [`TAC20 Payables`](financial_statements/6_what_the_trust_owes.md#payables-and-other-liabilities-tac20-payables) **Payables and other liabilities:** money the trust owes to suppliers, staff and the taxman.
 - [`TAC21 Borrowings`](financial_statements/6_what_the_trust_owes.md#borrowings-tac21-borrowings) **Borrowings:** loans, leases and private finance debt.
 - [`TAC22 Provisions`](financial_statements/6_what_the_trust_owes.md#provisions-and-contingent-liabilities-tac22-provisions) **Provisions and contingent liabilities:** costs that are likely, but uncertain in amount or timing.
 
-**[Notes on private finance, pensions and financial instruments](financial_statements/7_private_finance_pensions_and_financial_instruments.md)**
+**[Notes on Private Finance, Pensions and Financial Instruments](financial_statements/7_private_finance_pensions_and_financial_instruments.md)**
 
 - [`TAC24 On-SoFP PFI`](financial_statements/7_private_finance_pensions_and_financial_instruments.md#private-finance-schemes-on-the-balance-sheet-tac24-on-sofp-pfi) **Private finance schemes on the balance sheet:** hospitals built and maintained by private companies.
 - [`TAC25 Off-SoFP PFI`](financial_statements/7_private_finance_pensions_and_financial_instruments.md#private-finance-schemes-off-the-balance-sheet-tac25-off-sofp-pfi) **Private finance schemes off the balance sheet:** the few schemes not treated as the trust's asset.
 - [`TAC26 Pension`](financial_statements/7_private_finance_pensions_and_financial_instruments.md#defined-benefit-pension-schemes-tac26-pension) **Defined benefit pension schemes:** local pension schemes on the trust's balance sheet.
 - [`TAC27 Fin Inst`](financial_statements/7_private_finance_pensions_and_financial_instruments.md#financial-instruments-tac27-fin-inst) **Financial instruments:** how financial assets and liabilities are measured.
 
-**[Other disclosures](financial_statements/8_other_disclosures.md)**
+**[Other Disclosures](financial_statements/8_other_disclosures.md)**
 
 - [`TAC28 Disclosures`](financial_statements/8_other_disclosures.md#commitments-related-parties-and-breakeven-duty-tac28-disclosures) **Commitments, related parties and breakeven duty:** future commitments and tests of financial duties.
 - [`TAC29 Losses+SP`](financial_statements/8_other_disclosures.md#losses-and-special-payments-tac29-lossessp) **Losses and special payments:** money lost, written off or paid out exceptionally.
 
 ---
 
-## 5. Chart of accounts
+## 5. Chart of Accounts
 
 SubCodes form the chart of accounts for the NHS data. Each code is one ledger account, and its first letters show the type of
 account. The book column links to the page that explains every ledger and code.
@@ -323,7 +323,7 @@ Ledger totals feed the main statements. For example, the running costs in `TAC08
 
 ---
 
-## 6. Points to watch
+## 6. Points to Watch
 
 - **Use only current year rows.** Each file repeats last year's figures as `PY`. Including them counts every year twice.
 - **Totals will not match the national accounts.** The files are taken before NHS England removes trading between trusts, and some

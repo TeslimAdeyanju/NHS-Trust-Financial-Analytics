@@ -110,7 +110,7 @@ The pipeline has two separate halves:
 - **How the SQL side works** (the build command, every table definition and the Gold views) is explained in
   the **[SQL Guide](../sql_database_guide/README.md)**.
 
-### 3.6.1 The tables this stage writes to
+### 3.6.1 The Tables This Stage Writes To
 
 This stage writes only to `nhs_bronze`, into the three tables the schema script created there:
 
@@ -130,7 +130,7 @@ Two things connect the Python code to those definitions:
   they identify which of the ten workbooks a row came from, so every `DELETE` the loader runs is filtered
   on them and a reload only ever touches its own file's rows.
 
-### 3.6.2 How Python connects to MySQL
+### 3.6.2 How Python Connects to MySQL
 
 The database is not in this repository. MySQL runs as a separate server with its own storage, and the
 repository holds only the instructions for building it (`create_tables_mysql.sql`). Everything that uses the
@@ -170,7 +170,7 @@ write runs inside `with engine.begin() as conn:`, which opens a **transaction**.
 block succeeds, it is committed. If any one fails, all of them are rolled back, so the database is never
 left half-updated.
 
-### 3.6.3 The full flow for one workbook
+### 3.6.3 The Full Flow for One Workbook
 
 `main()` finds every `tac_nhs_*.xlsx` file in `data/raw/` with `find_tac_files()` (skipping the illustrative workbook), sorts them
 by name, and passes each one to `process_file()`. For each file, these functions run in this order. The
@@ -293,7 +293,7 @@ The table above lists every step. This section shows the code behind steps 4 to 
 from disk into Bronze. Steps 11 and 12 move it on into Silver and are covered in
 [stage ④](../04_data_modelling_and_analytics/README.md#42-how-python-fills-silver-once-per-workbook).
 
-### 3.7.1 Log the file before reading it
+### 3.7.1 Log the File Before Reading It
 
 `record_import_batch("STARTED")` writes the file name, size, financial year, trust type and a SHA-256
 fingerprint of the file's exact bytes to `nhs_bronze.import_batch`. The same row is updated as the file
@@ -301,7 +301,7 @@ moves through the steps (`VALIDATED` at step 9, `LOADED` at step 13), or marked 
 message. The fingerprint from step 3 is also stamped on every row the file produces, so any figure can be
 tied to the exact version of the workbook it came from.
 
-### 3.7.2 Read and standardise both sheets
+### 3.7.2 Read and Standardise Both Sheets
 
 Each workbook is read entirely in memory. Apart from the audit log entry, nothing is written to the
 database until step 10.
@@ -441,7 +441,7 @@ def normalise_provider_name(value: str) -> str:
 | `King’s College Hospital NHS Foundation Trust` | `king s college hospital nhs foundation trust` |
 | `South Warwickshire University NHS Foundation Trust` | `south warwickshire nhs foundation trust` (via the alias list) |
 
-### 3.7.3 The quality gate
+### 3.7.3 The Quality Gate
 
 The gate is two functions. `source_validation_counts()` (step 7) counts each kind of problem, and
 `validate()` (step 8) stops the load if any count is above zero. They are separate so the same counts can

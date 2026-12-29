@@ -1,5 +1,5 @@
 -- =============================================================================
--- 02_statement_of_financial_position.sql
+-- 02_sofp_financial_position.sql
 -- Statement: Statement of Financial Position (TAC03 SoFP)
 --
 -- The balance sheet at 31 March: what trusts own, less what they owe, gives total
@@ -12,7 +12,7 @@
 --
 -- Each "-- name:" block becomes one section of the matching notebook
 -- (analytics/python/reporting/build_notebooks.py). The file also runs top to bottom in any MySQL client:
---     mysql -u root -p nhs_gold < analytics/sql/financial_statements/02_statement_of_financial_position.sql
+--     mysql -u root -p nhs_gold < analytics/sql/financial_statements/02_sofp_financial_position.sql
 -- =============================================================================
 
 USE nhs_gold;

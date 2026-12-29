@@ -1,35 +1,35 @@
-# Notes on finance costs, gains and impairments
+# Notes on Finance Costs, Gains and Impairments
 
 The two books that explain what happens between the operating result and the final result: interest and other finance items, and falls in the value of assets.
 
 ## Contents
 
-1. [Finance income, finance costs, other gains and losses (TAC11 Finance & other)](#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other)
+1. [Finance Income, Finance Costs, Other Gains and Losses (TAC11 Finance & Other)](#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other)
 2. [Impairments (TAC12 Impairment)](#impairments-tac12-impairment)
 
 Each book is explained in the same order: what it is, what it contains, what the figures show and its account codes.
 
 ---
 
-# Finance income, finance costs, other gains and losses (TAC11 Finance & other)
+# Finance Income, Finance Costs, Other Gains and Losses (TAC11 Finance & Other)
 
-## What TAC11 Finance & other is
+## What TAC11 Finance & Other Is
 
 This explains the lines on the income statement between the operating surplus and the surplus for the year. The largest costs usually come from private finance schemes: the interest on them and the yearly remeasurement of what is owed. Interest on leases is smaller. Note that many codes here begin with `SCI`, like the income statement, although they belong to this book.
 
-## What TAC11 Finance & other contains
+## What TAC11 Finance & Other Contains
 
 Five ledgers, 65 accounts.
 
 | Ledger | What it shows | Accounts | Codes begin with |
 |---|---|:---:|---|
-| [Ledger 1: Finance revenue](#ledger-1-finance-revenue) | Interest earned on bank balances and investments. | 6 | `FIN` |
-| [Ledger 2: Finance expenditure](#ledger-2-finance-expenditure) | Interest on loans, leases and private finance schemes, and other costs of funding the trust. | 15 | `SCI`, `FIN` |
-| [Ledger 3: The late payment of commercial debts (interest) Act 1998](#ledger-3-the-late-payment-of-commercial-debts-interest-act-1998) | What the trust owed or paid under the law that lets suppliers charge interest on late payment. | 3 | `FIN` |
-| [Ledger 4: Other gains and (losses)](#ledger-4-other-gains-and-losses) | Profits and losses on selling assets, and changes in the value of investments. | 35 | `SCI`, `FIN` |
-| [Ledger 5: Discontinued operations](#ledger-5-discontinued-operations) | Income, costs and gains for activities the trust has stopped. | 6 | `FIN` |
+| [Ledger 1: Finance Revenue](#ledger-1-finance-revenue) | Interest earned on bank balances and investments. | 6 | `FIN` |
+| [Ledger 2: Finance Expenditure](#ledger-2-finance-expenditure) | Interest on loans, leases and private finance schemes, and other costs of funding the trust. | 15 | `SCI`, `FIN` |
+| [Ledger 3: The Late Payment of Commercial Debts (Interest) Act 1998](#ledger-3-the-late-payment-of-commercial-debts-interest-act-1998) | What the trust owed or paid under the law that lets suppliers charge interest on late payment. | 3 | `FIN` |
+| [Ledger 4: Other Gains and (Losses)](#ledger-4-other-gains-and-losses) | Profits and losses on selling assets, and changes in the value of investments. | 35 | `SCI`, `FIN` |
+| [Ledger 5: Discontinued Operations](#ledger-5-discontinued-operations) | Income, costs and gains for activities the trust has stopped. | 6 | `FIN` |
 
-## What the TAC11 Finance & other figures show
+## What the TAC11 Finance & Other Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -58,9 +58,9 @@ The total (`SCI1205`) is `SCI0190A` on the income statement. The amounts are sma
 
 **Discontinued operations.** Ledger 5 shows the income, costs and gains of activities the trust has stopped. Its total (`FIN0190`) is `SCI0240B` on the income statement. Only two trusts used it in 2025/26.
 
-## TAC11 Finance & other account codes
+## TAC11 Finance & Other Account Codes
 
-### Ledger 1: Finance revenue
+### Ledger 1: Finance Revenue
 
 Interest earned on bank balances and investments.
 
@@ -75,7 +75,7 @@ Interest earned on bank balances and investments.
 | `FIN0060` | Other | + |
 | `FIN0070` | Total finance revenue | + |
 
-### Ledger 2: Finance expenditure
+### Ledger 2: Finance Expenditure
 
 Interest on loans, leases and private finance schemes, and other costs of funding the trust.
 
@@ -103,7 +103,7 @@ Interest on loans, leases and private finance schemes, and other costs of fundin
 | `SCI1330` | Other finance costs | + |
 | `SCI1340` | Total finance expenditure | + |
 
-### Ledger 3: The late payment of commercial debts (interest) Act 1998
+### Ledger 3: The Late Payment of Commercial Debts (Interest) Act 1998
 
 What the trust owed or paid under the law that lets suppliers charge interest on late payment.
 
@@ -115,7 +115,7 @@ What the trust owed or paid under the law that lets suppliers charge interest on
 | `FIN0090` | Amounts actually paid and included within other interest arising from claims made under this legislation | + |
 | `FIN0100` | Compensation paid to cover debt recovery costs under this legislation | + |
 
-### Ledger 4: Other gains and (losses)
+### Ledger 4: Other Gains and (Losses)
 
 Profits and losses on selling assets, and changes in the value of investments.
 
@@ -159,7 +159,7 @@ Profits and losses on selling assets, and changes in the value of investments.
 | `SCI1203` | Other gains/(losses) | +/- |
 | `SCI1205` | Total other gains/(losses) | +/- |
 
-### Ledger 5: Discontinued operations
+### Ledger 5: Discontinued Operations
 
 Income, costs and gains for activities the trust has stopped. Very few trusts use it.
 
@@ -180,19 +180,19 @@ Income, costs and gains for activities the trust has stopped. Very few trusts us
 
 # Impairments (TAC12 Impairment)
 
-## What TAC12 Impairment is
+## What TAC12 Impairment Is
 
 An impairment is recorded when an asset is worth less than its book value. For trusts this is often the result of revaluing buildings, not of physical damage: a new hospital wing may be valued at less than it cost to build. It is a non-cash charge, but it can turn a small operating surplus into a large reported deficit, so this project shows results before and after impairments.
 
-## What TAC12 Impairment contains
+## What TAC12 Impairment Contains
 
 One ledger, 11 accounts.
 
 | Ledger | What it shows | Accounts | Codes begin with |
 |---|---|:---:|---|
-| [Ledger 1: Impairments of assets](#ledger-1-impairments-of-assets) | Shows why assets lost value, such as damage, obsolescence or a change in market price, and whether the loss went to the income statement or to the revaluation reserve. | 11 | `IMP` |
+| [Ledger 1: Impairments of Assets](#ledger-1-impairments-of-assets) | Shows why assets lost value, such as damage, obsolescence or a change in market price, and whether the loss went to the income statement or to the revaluation reserve. | 11 | `IMP` |
 
-## What the TAC12 Impairment figures show
+## What the TAC12 Impairment Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -212,9 +212,9 @@ The total (`IMP0045`) is the impairments line in [TAC08](3_expenditure_and_staff
 
 **Impairments and reversals.** The first column (`A12CY01`) is the net figure. The other two separate new impairments (`A12CY02`) from reversals of earlier ones (`A12CY03`).
 
-## TAC12 Impairment account codes
+## TAC12 Impairment Account Codes
 
-### Ledger 1: Impairments of assets
+### Ledger 1: Impairments of Assets
 
 Shows why assets lost value, such as damage, obsolescence or a change in market price, and whether the loss went to the income statement or to the revaluation reserve.
 
@@ -248,4 +248,4 @@ Shows why assets lost value, such as damage, obsolescence or a change in market 
 
 ---
 
-Previous: [Notes on expenditure and staff](3_expenditure_and_staff.md) | [Data guide](../README.md) | [Account codes](../account_codes.md) | Next: [Notes on what the trust owns](5_what_the_trust_owns.md)
+Previous: [Notes on Expenditure and Staff](3_expenditure_and_staff.md) | [Data guide](../README.md) | [Account Codes](../account_codes.md) | Next: [Notes on What the Trust Owns](5_what_the_trust_owns.md)
