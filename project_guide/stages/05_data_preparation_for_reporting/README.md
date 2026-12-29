@@ -8,7 +8,7 @@ markmap:
 
 **Implementation:** Export of curated Gold analytical views as CSVs for Power BI.
 
-> `data/processed/powerbi_export/` — populated by `analytics/python/reporting/export_for_powerbi.py`, which
+> `data/processed/powerbi_export/` — populated by `data_pipeline/python/reporting/export_for_powerbi.py`, which
 > queries the views and tables from [stage ④](../04_data_modelling_and_analytics/README.md) — connecting to `nhs_gold`,
 > fully-qualifying `nhs_silver.dim_trust`/`nhs_silver.dim_subcode` for the joins that need them — and
 > writes thirteen CSVs. This stage's only job is portability: turn a live database
@@ -195,7 +195,7 @@ the canonical Power BI export process.
 
 | File | What to Read |
 |------|-------------|
-| [analytics/python/reporting/export_for_powerbi.py](../../../analytics/python/reporting/export_for_powerbi.py) | Full script — `export_query()` plus all twelve `export_*()` functions |
+| [data_pipeline/python/reporting/export_for_powerbi.py](../../../data_pipeline/python/reporting/export_for_powerbi.py) | Full script — `export_query()` plus all twelve `export_*()` functions |
 | [Stage ⑥, section 6.2](../06_data_visualisation_and_insights/README.md#62-model-relationships) | How the files relate once imported, with the Power BI model diagram |
 | [Project documentation, section 2.6](../../project_documentation.md#26-data-preparation-for-reporting-stage-5) | The purpose of this stage |
 

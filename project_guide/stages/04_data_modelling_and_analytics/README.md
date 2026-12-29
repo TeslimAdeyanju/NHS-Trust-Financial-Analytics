@@ -14,7 +14,7 @@ analysis queries that measure financial performance from them.
 > star schema, and where KPI-ready output actually gets computed. Silver and Gold are separate databases
 > (see [stage ③](../03_data_cleaning_and_transformation/README.md)), so every Gold view fully-qualifies its Silver source tables:
 > `FROM nhs_silver.fct_tac`, `JOIN nhs_silver.dim_trust`, etc. On top of Gold, five analysis files in
-> `analytics/sql/financial_performance/` turn the KPIs into answers about financial performance.
+> `data_pipeline/sql/financial_performance/` turn the KPIs into answers about financial performance.
 
 ---
 
@@ -39,10 +39,10 @@ through Python (as a pandas DataFrame) on its way between the two databases:
 
 | # | Python file → function | Reads (SQL on Bronze) | Writes (SQL on Silver) | Why |
 |---|----------|-----------------------|------------------------|-----|
-| 1 | [`load_tac_data.py`](../../../analytics/python/ingestion/load_tac_data.py) → `populate_dim_trust()` | `SELECT DISTINCT org_code, organisation_name, sector, region, trust_type FROM stg_provider_list` for this file only | `INSERT INTO dim_trust ... ON DUPLICATE KEY UPDATE` | `fct_tac.org_code` has a foreign key to `dim_trust`, so every trust must exist before its facts |
-| 2 | [`load_tac_data.py`](../../../analytics/python/ingestion/load_tac_data.py) → `promote_to_fact()` | `SELECT DISTINCT worksheet_name FROM stg_tac_raw` for this file | `INSERT IGNORE INTO dim_worksheet` | `fct_tac.worksheet_name` has a foreign key to `dim_worksheet`, so every schedule must exist first |
-| 3 | [`load_tac_data.py`](../../../analytics/python/ingestion/load_tac_data.py) → `promote_to_fact()` | `stg_tac_raw JOIN stg_provider_list` on the name key, current year and non-blank amounts only | — | Attaches the ODS code to every figure |
-| 4 | [`load_tac_data.py`](../../../analytics/python/ingestion/load_tac_data.py) → `promote_to_fact()` | — | One transaction: `DELETE FROM fct_tac` for this file's year and type, then `INSERT ... ON DUPLICATE KEY UPDATE` in chunks of 1,000 | Replaces this file's slice of the fact table, and only that slice |
+| 1 | [`load_tac_data.py`](../../../data_pipeline/python/ingestion/load_tac_data.py) → `populate_dim_trust()` | `SELECT DISTINCT org_code, organisation_name, sector, region, trust_type FROM stg_provider_list` for this file only | `INSERT INTO dim_trust ... ON DUPLICATE KEY UPDATE` | `fct_tac.org_code` has a foreign key to `dim_trust`, so every trust must exist before its facts |
+| 2 | [`load_tac_data.py`](../../../data_pipeline/python/ingestion/load_tac_data.py) → `promote_to_fact()` | `SELECT DISTINCT worksheet_name FROM stg_tac_raw` for this file | `INSERT IGNORE INTO dim_worksheet` | `fct_tac.worksheet_name` has a foreign key to `dim_worksheet`, so every schedule must exist first |
+| 3 | [`load_tac_data.py`](../../../data_pipeline/python/ingestion/load_tac_data.py) → `promote_to_fact()` | `stg_tac_raw JOIN stg_provider_list` on the name key, current year and non-blank amounts only | — | Attaches the ODS code to every figure |
+| 4 | [`load_tac_data.py`](../../../data_pipeline/python/ingestion/load_tac_data.py) → `promote_to_fact()` | — | One transaction: `DELETE FROM fct_tac` for this file's year and type, then `INSERT ... ON DUPLICATE KEY UPDATE` in chunks of 1,000 | Replaces this file's slice of the fact table, and only that slice |
 
 Three SQL patterns do most of the work here:
 
@@ -67,15 +67,15 @@ The analytical model now explicitly distinguishes the three NHS financial statem
 
 | Statement | Source worksheet | Gold view | Key measures |
 | --- | --- | --- | --- |
-| SoCI | `TAC02 SoCI` | [`v_profit_and_loss.sql`](../../../analytics/sql/views/v_profit_and_loss.sql) | Operating surplus, net surplus, finance and comprehensive income |
-| SoFP | `TAC03 SoFP` | [`v_balance_sheet.sql`](../../../analytics/sql/views/v_balance_sheet.sql) | Assets, liabilities, cash, reserves and equity |
-| SoCF | `TAC05 SoCF` | [`v_cash_flow.sql`](../../../analytics/sql/views/v_cash_flow.sql) | Net operating (`SCF0180`), investing (`SCF0240`), financing (`SCF0315`) cash flows and closing cash (`SCF0355`) |
+| SoCI | `TAC02 SoCI` | [`v_profit_and_loss.sql`](../../../data_pipeline/sql/views/v_profit_and_loss.sql) | Operating surplus, net surplus, finance and comprehensive income |
+| SoFP | `TAC03 SoFP` | [`v_balance_sheet.sql`](../../../data_pipeline/sql/views/v_balance_sheet.sql) | Assets, liabilities, cash, reserves and equity |
+| SoCF | `TAC05 SoCF` | [`v_cash_flow.sql`](../../../data_pipeline/sql/views/v_cash_flow.sql) | Net operating (`SCF0180`), investing (`SCF0240`), financing (`SCF0315`) cash flows and closing cash (`SCF0355`) |
 
 The Silver `fct_tac` remains long-form and source-code traceable. In the Gold layer, individual accounting statement views pivot the selected statement lines to one trust/year row. This is a pragmatic extension of the existing schema, not a claim that all proposed future dimension tables are implemented.
 
 ### 4.3.1 Accounting Reconciliation
 
-[`v_statement_reconciliation.sql`](../../../analytics/sql/views/v_statement_reconciliation.sql) exposes diagnostic residuals for:
+[`v_statement_reconciliation.sql`](../../../data_pipeline/sql/views/v_statement_reconciliation.sql) exposes diagnostic residuals for:
 
 - **SoCI:** Patient-care income + other operating income + signed operating expenses − operating surplus.
 - **SoFP:** Total assets employed − total equity.
@@ -86,8 +86,8 @@ A zero residual supports internal agreement **only if all required inputs and re
 
 ### 4.3.2 Deployment Order and Review
 
-Run [`analytics/sql/schema/deploy_gold_views.sql`](../../../analytics/sql/schema/deploy_gold_views.sql) from the repository root
-with `mysql --commands -u root -p < analytics/sql/schema/deploy_gold_views.sql`. MySQL 9 disables client commands
+Run [`data_pipeline/sql/schema/deploy_gold_views.sql`](../../../data_pipeline/sql/schema/deploy_gold_views.sql) from the repository root
+with `mysql --commands -u root -p < data_pipeline/sql/schema/deploy_gold_views.sql`. MySQL 9 disables client commands
 such as `SOURCE` in batch mode unless `--commands` is supplied. The script applies every canonical view
 in dependency order, then builds the statement layout and `v_financial_statements`. Check trust/year uniqueness and statement coverage before analysing
 residuals. Cross-year comparisons and ratios require consistent denominators and confirmed sign
@@ -112,7 +112,7 @@ overdraft, and each residual equalled the trust's overdraft (`CCE0140`) to withi
 | Royal Cornwall Hospitals NHS Trust — 2025/26 | 8.00000 | −8 |
 
 Full analysis, including a trap in the cash note's two value columns:
-[financial reconciliation workpaper, section 4.1](../../../insights/reports/nhs_financial_reconciliation.md#41-closing-cash-exceptions-explained-by-bank-overdrafts).
+[financial reconciliation workpaper, section 4.1](../../../financial_insights/reports/nhs_financial_reconciliation.md#41-closing-cash-exceptions-explained-by-bank-overdrafts).
 
 ---
 
@@ -196,7 +196,7 @@ for ws_name in stg_sheets["worksheet_name"]:
 
 The DDL seeds **28** worksheets with proper titles and categories (the original seeded 19). Four more in
 the source files, `TAC00 - IFRS 16 Transition`, `TAC10 Op leases`, `TAC10X IAS 17 comparatives` and `TAC23 Reval Res`,
-get their titles from [`add_subcode_labels.sql`](../../../analytics/sql/schema/add_subcode_labels.sql). `TAC10X IAS 17
+get their titles from [`add_subcode_labels.sql`](../../../data_pipeline/sql/schema/add_subcode_labels.sql). `TAC10X IAS 17
 comparatives` and `TAC14X RoU Assets PY` are comparative-only schedules with no CY rows. Rather than let the `worksheet_name → dim_worksheet` foreign
 key on `fct_tac` reject a row the DDL author didn't happen to seed, `promote_to_fact()` self-heals the
 dimension first, via `INSERT IGNORE` so it's a no-op if the row already exists. This is a defensive
@@ -257,9 +257,9 @@ to `dim_worksheet`.
 `sub_code` has no foreign key, on purpose. `dim_subcode` labels every SubCode in the files loaded so far, but NHS
 England can add more each year. A foreign key would reject those figures and stop the load. Without one, every
 figure is loaded and the missing label can be added later, in
-[`add_subcode_labels.sql`](../../../analytics/sql/schema/add_subcode_labels.sql). The label matters: a code without one drops out
+[`add_subcode_labels.sql`](../../../data_pipeline/sql/schema/add_subcode_labels.sql). The label matters: a code without one drops out
 of any query that joins to `dim_subcode`, like a ledger account missing from the chart of accounts.
-[`validate_tac_data.py`](../../../analytics/python/transformation/validate_tac_data.py) therefore fails if any code has no label, and
+[`validate_tac_data.py`](../../../data_pipeline/python/transformation/validate_tac_data.py) therefore fails if any code has no label, and
 casts the income and expenditure notes to check that the lines add up to the total each trust reported. The schedule is still enforced, because both
 `fct_tac` and `dim_subcode` have a foreign key to `dim_worksheet`.
 
@@ -395,15 +395,15 @@ narrower views (including `v_profit_and_loss`/`v_balance_sheet`) separately inst
 
 The views produce the numbers. The analysis layer uses them to answer the questions a trust board or finance
 director asks: it is plain SQL over Gold, so it builds and stores nothing. Each file in
-[`analytics/sql/financial_performance/`](../../../analytics/sql/financial_performance/) takes one question and holds several named queries:
+[`data_pipeline/sql/financial_performance/`](../../../data_pipeline/sql/financial_performance/) takes one question and holds several named queries:
 
 | File | Question | Main sources |
 |------|----------------|--------------|
-| [`01_financial_pressure.sql`](../../../analytics/sql/financial_performance/01_financial_pressure.sql) | Where does the financial pressure sit, and is it getting worse? | `v_kpis`, plus impairments (`EXP0260`) from `fct_tac` |
-| [`02_cost_drivers.sql`](../../../analytics/sql/financial_performance/02_cost_drivers.sql) | Which cost lines drive the deficits? | `v_kpis`, `fct_tac` (`TAC02`, `TAC08`) + `dim_subcode` labels |
-| [`03_peer_benchmarking.sql`](../../../analytics/sql/financial_performance/03_peer_benchmarking.sql) | How does one trust compare with its peers? | `v_kpis`, `dim_trust`, `fct_tac` |
-| [`04_sector_trends.sql`](../../../analytics/sql/financial_performance/04_sector_trends.sql) | How have finances moved nationally, by sector and by region? | `v_kpis`, finance costs (`SCI0150`–`SCI0170`) from `fct_tac` |
-| [`05_benchmarking.sql`](../../../analytics/sql/financial_performance/05_benchmarking.sql) | Which kinds of trust do better, and which stand out? | `v_kpis`, income lines (`INC0330`, `INC1230A`, `INC1240A`) from `fct_tac` |
+| [`01_financial_pressure.sql`](../../../data_pipeline/sql/financial_performance/01_financial_pressure.sql) | Where does the financial pressure sit, and is it getting worse? | `v_kpis`, plus impairments (`EXP0260`) from `fct_tac` |
+| [`02_cost_drivers.sql`](../../../data_pipeline/sql/financial_performance/02_cost_drivers.sql) | Which cost lines drive the deficits? | `v_kpis`, `fct_tac` (`TAC02`, `TAC08`) + `dim_subcode` labels |
+| [`03_peer_benchmarking.sql`](../../../data_pipeline/sql/financial_performance/03_peer_benchmarking.sql) | How does one trust compare with its peers? | `v_kpis`, `dim_trust`, `fct_tac` |
+| [`04_sector_trends.sql`](../../../data_pipeline/sql/financial_performance/04_sector_trends.sql) | How have finances moved nationally, by sector and by region? | `v_kpis`, finance costs (`SCI0150`–`SCI0170`) from `fct_tac` |
+| [`05_benchmarking.sql`](../../../data_pipeline/sql/financial_performance/05_benchmarking.sql) | Which kinds of trust do better, and which stand out? | `v_kpis`, income lines (`INC0330`, `INC1230A`, `INC1240A`) from `fct_tac` |
 
 ### 4.8.1 Why Some Queries Go Back to the Fact Table
 
@@ -443,12 +443,12 @@ ORDER BY f.financial_year;
 
 ### 4.8.3 Where to Read the Results
 
-Each file is published as a notebook in [`insights/financial_performance/`](../../../insights/financial_performance/), generated
-from the `.sql` file by [`analytics/python/reporting/build_notebooks.py`](../../../analytics/python/reporting/build_notebooks.py). Each query
+Each file is published as a notebook in [`financial_insights/financial_performance/`](../../../financial_insights/financial_performance/), generated
+from the `.sql` file by [`data_pipeline/python/reporting/build_notebooks.py`](../../../data_pipeline/python/reporting/build_notebooks.py). Each query
 appears as a question with its objective, technique, SQL and result, and each notebook ends with key
 findings. How the files are organised and run is in the
 [SQL Guide, section 7.0](../sql_database_guide/README.md#70-analysis-querying-gold); the techniques per
-question are in the [analysis README](../../../insights/README.md).
+question are in the [analysis README](../../../financial_insights/README.md).
 
 ---
 
@@ -473,16 +473,16 @@ question are in the [analysis README](../../../insights/README.md).
 
 | File | What to Read |
 |------|-------------|
-| [analytics/python/ingestion/load_tac_data.py](../../../analytics/python/ingestion/load_tac_data.py) | `populate_dim_trust()`, `promote_to_fact()` |
+| [data_pipeline/python/ingestion/load_tac_data.py](../../../data_pipeline/python/ingestion/load_tac_data.py) | `populate_dim_trust()`, `promote_to_fact()` |
 | [SQL Guide](../sql_database_guide/README.md) | How the schema script builds Silver and Gold, the view deploy order, how a view runs |
-| [analytics/sql/schema/create_tables_mysql.sql](../../../analytics/sql/schema/create_tables_mysql.sql) | Full dimension + fact DDL |
-| [analytics/sql/views/](../../../analytics/sql/views/) | Standalone, canonical version of every `v_*` view |
-| [analytics/sql/financial_performance/](../../../analytics/sql/financial_performance/) | The five financial performance files and their named queries |
-| [insights/financial_performance/](../../../insights/financial_performance/) | Each analysis query with its result and key findings |
-| [insights/measures/kpi_definitions.md](../../../insights/measures/kpi_definitions.md) | The formula behind each KPI |
-| [insights/measures/key_ratios.md](../../../insights/measures/key_ratios.md) | Ratios from each financial statement, with their SQL |
+| [data_pipeline/sql/schema/create_tables_mysql.sql](../../../data_pipeline/sql/schema/create_tables_mysql.sql) | Full dimension + fact DDL |
+| [data_pipeline/sql/views/](../../../data_pipeline/sql/views/) | Standalone, canonical version of every `v_*` view |
+| [data_pipeline/sql/financial_performance/](../../../data_pipeline/sql/financial_performance/) | The five financial performance files and their named queries |
+| [financial_insights/financial_performance/](../../../financial_insights/financial_performance/) | Each analysis query with its result and key findings |
+| [financial_insights/measures/kpi_definitions.md](../../../financial_insights/measures/kpi_definitions.md) | The formula behind each KPI |
+| [financial_insights/measures/key_ratios.md](../../../financial_insights/measures/key_ratios.md) | Ratios from each financial statement, with their SQL |
 | [data_guide/account_codes.md](../../../data_guide/account_codes.md) | Every SubCode the views use, with its sign |
-| [analytics/sql/CLAUDE.md](../../../analytics/sql/CLAUDE.md) | Naming conventions, view standards, query style |
+| [data_pipeline/sql/CLAUDE.md](../../../data_pipeline/sql/CLAUDE.md) | Naming conventions, view standards, query style |
 | [Data Guide, section 4](../../../data_guide/README.md#4-worksheetname-the-books-of-account) | Each book of account in accounting terms |
 | [Project documentation, section 2.5](../../project_documentation.md#25-data-modelling--analytics-stage-4) | The purpose of this stage |
 | [Project documentation, section 3.2](../../project_documentation.md#32-financial-findings-and-reconciliation) | The financial findings and the reconciliation to the published balances |

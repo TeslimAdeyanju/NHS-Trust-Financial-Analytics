@@ -40,7 +40,7 @@ for every trust, with the prior-year comparison as well as the current year.
 SubCode and its description, not real trust data. The pipeline explicitly skips it:
 
 ```python
-# analytics/python/ingestion/load_tac_data.py
+# data_pipeline/python/ingestion/load_tac_data.py
 def find_tac_files(raw_dir: Path) -> list[Path]:
     return sorted(
         (
@@ -202,7 +202,7 @@ else happens. Rename a file and the pipeline mis-tags every row inside it — th
 | `data/raw/` (git-ignored, local only) | Open any TAC `.xlsx` in Excel — examine both sheets directly |
 | [Data Guide, sections 1 to 3](../../../data_guide/README.md#1-the-source-files) | What the two sheets hold, column by column, with the MainCode format, units and signs |
 | [Project documentation, section 2.3](../../project_documentation.md#23-data-ingestion-stage-2) | The purpose of this stage |
-| [analytics/python/ingestion/load_tac_data.py](../../../analytics/python/ingestion/load_tac_data.py) | `filename_to_financial_year()`, `filename_to_trust_type()`, `read_provider_list()`, `read_all_data()` |
+| [data_pipeline/python/ingestion/load_tac_data.py](../../../data_pipeline/python/ingestion/load_tac_data.py) | `filename_to_financial_year()`, `filename_to_trust_type()`, `read_provider_list()`, `read_all_data()` |
 
 ---
 

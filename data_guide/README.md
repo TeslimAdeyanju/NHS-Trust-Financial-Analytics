@@ -37,8 +37,8 @@ books of account. Section 5 is the chart of accounts, which links each code to t
 NHS England's published totals built from these files, with a list showing where each book appears in the report.
 
 **The rest of the project:** [Project documentation](../project_guide/project_documentation.md) explains how the data is loaded, checked and
-analysed. The ratios calculated from the accounts are in the insights folder, on the
-[Key Ratios](../insights/measures/key_ratios.md) and [KPI Definitions](../insights/measures/kpi_definitions.md) pages.
+analysed. The ratios calculated from the accounts are in the Financial Insights folder, on the
+[Key Ratios](../financial_insights/measures/key_ratios.md) and [KPI Definitions](../financial_insights/measures/kpi_definitions.md) pages.
 
 ---
 

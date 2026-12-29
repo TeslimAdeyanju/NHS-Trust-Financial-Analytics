@@ -18,12 +18,12 @@ markmap:
 ## 6.1 The Project and Its Data
 
 To see the report, open
-[`nhs_financial_analytics.pbip`](../../../analytics/power_bi/nhs_financial_analytics.pbip) in Power BI Desktop. It has two parts:
+[`nhs_financial_analytics.pbip`](../../../data_pipeline/power_bi/nhs_financial_analytics.pbip) in Power BI Desktop. It has two parts:
 
 - **`nhs_financial_analytics.SemanticModel/`**: the tables, relationships and measures.
 - **`nhs_financial_analytics.Report/`**: the pages and visuals.
 
-**Refreshing the data takes one manual step.** The model reads `analytics/power_bi/data/`, but the export script writes to
+**Refreshing the data takes one manual step.** The model reads `data_pipeline/power_bi/data/`, but the export script writes to
 `data/processed/powerbi_export/`. After each export, copy the thirteen files across and rename the fact files as
 shown below, then refresh in Power BI Desktop. The model stores the full path of each file, so on another
 computer the paths must be changed first, in **Transform data → Data source settings**.
@@ -134,10 +134,10 @@ SWITCH([EBITDA RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "
 ```
 
 **Where to read them.** The report loads
-[`_Measures.tmdl`](../../../analytics/power_bi/nhs_financial_analytics.SemanticModel/definition/tables/_Measures.tmdl) in the
+[`_Measures.tmdl`](../../../data_pipeline/power_bi/nhs_financial_analytics.SemanticModel/definition/tables/_Measures.tmdl) in the
 semantic model folder, so that file is the correct version if any two disagree.
-[`dax_measures.md`](../../../analytics/power_bi/dax_measures.md) lists the same measures by family in a readable layout.
-`analytics/power_bi/dax/_Measures.tmdl` is an older export and is not kept up to date.
+[`dax_measures.md`](../../../data_pipeline/power_bi/dax_measures.md) lists the same measures by family in a readable layout.
+`data_pipeline/power_bi/dax/_Measures.tmdl` is an older export and is not kept up to date.
 
 ---
 
@@ -153,7 +153,7 @@ semantic model folder, so that file is the correct version if any two disagree.
 | Workforce | Total staff cost and its trend; pay as a share of income; whole-time equivalents by sector |
 
 The specification for each visual, and the figures each page should reproduce, are in the
-[setup guide](../../../analytics/power_bi/setup_guide.md#4-report-pages).
+[setup guide](../../../data_pipeline/power_bi/setup_guide.md#4-report-pages).
 
 ### 6.4.1 To Fix Before Publishing
 
@@ -190,18 +190,18 @@ deficit, results by region and by trust type, and the median cost per whole-time
 
 Deficits here are the TAC operating result (`SCI0140A`), not NHS England's before-impairments-and-transfers
 balance, so the counts differ from the official ones until the
-[reconciliation](../../../insights/reports/nhs_financial_reconciliation.md) is complete.
+[reconciliation](../../../financial_insights/reports/nhs_financial_reconciliation.md) is complete.
 
 | Finding | Report page | Source |
 |---------|-------------|--------|
-| Trusts in operating deficit peaked at 124 of 206 (60.2%) in 2023/24 and eased to 103 of 200 (51.5%) in 2025/26 | Executive Summary | [01](../../../insights/financial_performance/01_financial_pressure.ipynb) |
-| The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and has recovered to 4.15% | Executive Summary | [04](../../../insights/financial_performance/04_sector_trends.ipynb) |
-| Acute trusts account for 88% of the money lost by trusts in deficit | Executive Summary | [04](../../../insights/financial_performance/04_sector_trends.ipynb) |
-| Income rose £30.2bn over four years and staff costs £22.9bn; the bridge from a £1,690m surplus to a £1,308m deficit reconciles exactly | Income & Expenditure (waterfall) | [02](../../../insights/financial_performance/02_cost_drivers.ipynb) |
-| Pay is 69% of the cost increase; drugs add £2.3bn and impairments £2.0bn | Expenditure Detail | [02](../../../insights/financial_performance/02_cost_drivers.ipynb) |
-| Before non-cash impairments, trusts in deficit fell from 72 to 42 in two years | Benchmarking | [01](../../../insights/financial_performance/01_financial_pressure.ipynb) |
-| NHS trusts out-performed foundation trusts every year; the North West had the highest share in deficit (66.7%) | Benchmarking | [05](../../../insights/financial_performance/05_benchmarking.ipynb) |
-| The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k | Workforce | [02](../../../insights/financial_performance/02_cost_drivers.ipynb) |
+| Trusts in operating deficit peaked at 124 of 206 (60.2%) in 2023/24 and eased to 103 of 200 (51.5%) in 2025/26 | Executive Summary | [01](../../../financial_insights/financial_performance/01_financial_pressure.ipynb) |
+| The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and has recovered to 4.15% | Executive Summary | [04](../../../financial_insights/financial_performance/04_sector_trends.ipynb) |
+| Acute trusts account for 88% of the money lost by trusts in deficit | Executive Summary | [04](../../../financial_insights/financial_performance/04_sector_trends.ipynb) |
+| Income rose £30.2bn over four years and staff costs £22.9bn; the bridge from a £1,690m surplus to a £1,308m deficit reconciles exactly | Income & Expenditure (waterfall) | [02](../../../financial_insights/financial_performance/02_cost_drivers.ipynb) |
+| Pay is 69% of the cost increase; drugs add £2.3bn and impairments £2.0bn | Expenditure Detail | [02](../../../financial_insights/financial_performance/02_cost_drivers.ipynb) |
+| Before non-cash impairments, trusts in deficit fell from 72 to 42 in two years | Benchmarking | [01](../../../financial_insights/financial_performance/01_financial_pressure.ipynb) |
+| NHS trusts out-performed foundation trusts every year; the North West had the highest share in deficit (66.7%) | Benchmarking | [05](../../../financial_insights/financial_performance/05_benchmarking.ipynb) |
+| The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k | Workforce | [02](../../../financial_insights/financial_performance/02_cost_drivers.ipynb) |
 
 Two findings affect the report design itself:
 
@@ -211,8 +211,8 @@ Two findings affect the report design itself:
   bill against average staff numbers. The report shows pay as a share of income instead, and any future cost per
   WTE visual should use the sector median.
 
-The full findings for each question are at the end of each [notebook](../../../insights/financial_performance/), and
-summarised in the [analysis README](../../../insights/README.md#key-findings).
+The full findings for each question are at the end of each [notebook](../../../financial_insights/financial_performance/), and
+summarised in the [analysis README](../../../financial_insights/README.md#key-findings).
 
 ---
 
@@ -233,13 +233,13 @@ summarised in the [analysis README](../../../insights/README.md#key-findings).
 
 | File | What to Read |
 |------|-------------|
-| [analytics/power_bi/setup_guide.md](../../../analytics/power_bi/setup_guide.md) | Full import steps, relationship list, page-by-page visual specs |
-| [analytics/power_bi/dax_measures.md](../../../analytics/power_bi/dax_measures.md) | Every measure, grouped by family |
-| [_Measures.tmdl](../../../analytics/power_bi/nhs_financial_analytics.SemanticModel/definition/tables/_Measures.tmdl) | The measures the report loads |
-| [relationships.tmdl](../../../analytics/power_bi/nhs_financial_analytics.SemanticModel/definition/relationships.tmdl) | The model relationships |
-| [analytics/power_bi/CLAUDE.md](../../../analytics/power_bi/CLAUDE.md) | Naming conventions, standard measure patterns, visual standards |
-| [insights/measures/kpi_definitions.md](../../../insights/measures/kpi_definitions.md) | What each KPI on the report means |
-| [insights/financial_performance/](../../../insights/financial_performance/) | The SQL analysis behind the key findings, with each query's result |
+| [data_pipeline/power_bi/setup_guide.md](../../../data_pipeline/power_bi/setup_guide.md) | Full import steps, relationship list, page-by-page visual specs |
+| [data_pipeline/power_bi/dax_measures.md](../../../data_pipeline/power_bi/dax_measures.md) | Every measure, grouped by family |
+| [_Measures.tmdl](../../../data_pipeline/power_bi/nhs_financial_analytics.SemanticModel/definition/tables/_Measures.tmdl) | The measures the report loads |
+| [relationships.tmdl](../../../data_pipeline/power_bi/nhs_financial_analytics.SemanticModel/definition/relationships.tmdl) | The model relationships |
+| [data_pipeline/power_bi/CLAUDE.md](../../../data_pipeline/power_bi/CLAUDE.md) | Naming conventions, standard measure patterns, visual standards |
+| [financial_insights/measures/kpi_definitions.md](../../../financial_insights/measures/kpi_definitions.md) | What each KPI on the report means |
+| [financial_insights/financial_performance/](../../../financial_insights/financial_performance/) | The SQL analysis behind the key findings, with each query's result |
 | [Project documentation, section 2.7](../../project_documentation.md#27-data-visualisation--insights-stage-6) | The purpose of this stage |
 
 ---
