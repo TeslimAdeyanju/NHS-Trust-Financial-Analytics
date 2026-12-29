@@ -36,7 +36,7 @@ pre-pivoted income-statement table. Getting a trust's income/expenditure require
 (e.g. `SCI0100A` = patient care income, `SCI0140A` = operating surplus, `EXP0130` = staff costs, `BAL1500`
 = total equity) — this is exactly what the SQL views do. `promote_to_fact()` in `load_tac_data.py` loads
 **every** worksheet indiscriminately (no worksheet filter), so all 30 TAC worksheets present in the source
-files — not just the handful with a dedicated view — already flow into `fct_tac` (`dim_worksheet` seeds 28). See `reference/data_dictionary.md` for the
+files — not just the handful with a dedicated view — already flow into `fct_tac` (`dim_worksheet` seeds 28). See `data_guide/account_codes.md` for the
 SubCode reference and `project_documentation.md`, stage ④, for the full star-schema diagram.
 
 **Pipeline flow** (each stage reads what the last stage wrote — run them in order):
@@ -128,18 +128,19 @@ these files directly; Power BI Desktop must be reopened to see the changes.
 - Visuals reference measures and columns by name, so renaming a measure or column means updating every
   `visual.json` that uses it (grep the `.Report` folder).
 
-### The `reference/` folder
+### The `data_guide/` folder
 
-`reference/` (formerly `agent_docs/`) holds lookup pages:
+`data_guide/` (formerly `reference/`, before that `agent_docs/`) explains the source data:
 
-- `data_dictionary.md`: a descriptive guide for readers new to the NHS. It explains the two source sheets, then
+- `README.md`: a descriptive guide for readers new to the NHS. It explains the two source sheets, then
   WorkSheetName as books of account, TableID as ledgers and SubCode as account lines, worded as in NHS England's
-  2025/26 illustrative workbook. The codes themselves are on eight pages in `reference/books/`, one
+  2025/26 illustrative workbook. The codes themselves are on eight pages in `data_guide/financial_statements/`, one
   for each heading in its section 4 (every book in the same order: what it is, what it contains, the form, what the
-  figures show, account codes; keep each page's Contents in step with its headings), and `reference/all_codes.md` lists every code on one page. Some codes listed there have no label in `dim_subcode` yet.
+  figures show, key ratios with their SQL; books with no form image yet list their codes instead; keep each page's
+  Contents in step with its headings), and `data_guide/account_codes.md` lists every code on one page. Some codes listed there have no label in `dim_subcode` yet.
 - `kpi_definitions.md`: the four KPIs implemented in `v_kpis` (EBITDA margin, pay % of income, cost per WTE, net
   surplus margin). Change it whenever the view changes; if they disagree, trust the view.
-- `report_calendar.md`: a generic NHS monthly and quarterly reporting calendar. **Background only.** This
+- `nhs_reporting_calendar.md`: a generic NHS monthly and quarterly reporting calendar. **Background only.** This
   pipeline is annual and actuals-only, and the scripts it names (`load_workforce.py`, `load_eric.py`) do not exist.
 
 Points that are easy to get wrong:

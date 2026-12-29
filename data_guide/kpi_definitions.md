@@ -1,5 +1,7 @@
 # KPI Definitions
 
+[Back to the data guide](README.md)
+
 The four KPIs this project calculates, as implemented in [`sql/views/v_kpis.sql`](../sql/views/v_kpis.sql):
 one row per trust per financial year. If this page and the view ever disagree, the view is right.
 
@@ -15,6 +17,11 @@ Amounts are in £000s and ratios are rounded to one decimal place. The RAG (red,
 
 Total income is patient care income (`SCI0100A`) plus other operating income (`SCI0110A`). Trusts with no
 positive income are left out of the view.
+
+---
+
+More ratios, such as the current ratio and days of cash held, are on the [financial statement pages](README.md#4-worksheetname-the-books-of-account), each with
+its SQL.
 
 ---
 

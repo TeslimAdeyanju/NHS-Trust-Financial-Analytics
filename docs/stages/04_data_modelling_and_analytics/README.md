@@ -469,6 +469,8 @@ question are in the [analysis README](../../../analysis/README.md).
 | [sql/views/](../../../sql/views/) | Standalone, canonical version of every `v_*` view |
 | [sql/analysis/](../../../sql/analysis/) | The five board-question files and their named queries |
 | [analysis/notebooks/](../../../analysis/notebooks/) | Each analysis query with its result and key findings |
+| [data_guide/kpi_definitions.md](../../../data_guide/kpi_definitions.md) | The formula behind each KPI |
+| [data_guide/account_codes.md](../../../data_guide/account_codes.md) | Every SubCode the views use, with its sign |
 | [sql/CLAUDE.md](../../../sql/CLAUDE.md) | Naming conventions, view standards, query style |
 | [project_documentation.md](../../../project_documentation.md), stage ④ | The narrative version, the FK-fix story, the KPI write-ups, and the key findings |
 

@@ -206,7 +206,7 @@ else happens. Rename a file and the pipeline mis-tags every row inside it — th
 | File | What to Read |
 |------|-------------|
 | `data/raw/` (git-ignored, local only) | Open any TAC `.xlsx` in Excel — examine both sheets directly |
-| [reference/data_dictionary.md](../../../reference/data_dictionary.md) | Full SubCode reference, MainCode format, data-quality notes |
+| [data_guide/README.md](../../../data_guide/README.md) | What the two sheets hold, the MainCode format, units and signs |
 | [project_documentation.md](../../../project_documentation.md), stage ② | The narrative version, plus the "how I sourced the data" story |
 | [python/ingestion/load_tac_data.py](../../../python/ingestion/load_tac_data.py) | `filename_to_financial_year()`, `filename_to_trust_type()`, `read_provider_list()`, `read_all_data()` |
 

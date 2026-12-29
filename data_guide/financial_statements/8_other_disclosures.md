@@ -4,7 +4,7 @@ The two books that report commitments, related parties, financial duties and los
 
 ## Contents
 
-1. [TAC28 Disclosures](#tac28-disclosures): **Commitments, related parties and breakeven duty**
+1. **[Commitments, related parties and breakeven duty (TAC28 Disclosures)](#commitments-related-parties-and-breakeven-duty-tac28-disclosures)**
    - [What it is](#what-tac28-disclosures-is) | [What it contains](#what-tac28-disclosures-contains)
    - [Account codes](#tac28-disclosures-account-codes)
      - [Ledger 1: Contractual capital commitments](#ledger-1-contractual-capital-commitments)
@@ -15,7 +15,7 @@ The two books that report commitments, related parties, financial duties and los
      - [Ledger 7: Breakeven duty financial performance](#ledger-7-breakeven-duty-financial-performance)
      - [Ledger 8: Breakeven duty rolling assessment](#ledger-8-breakeven-duty-rolling-assessment)
      - [Ledger 9: Capital Resource Limit](#ledger-9-capital-resource-limit)
-2. [TAC29 Losses+SP](#tac29-lossessp): **Losses and special payments**
+2. **[Losses and special payments (TAC29 Losses+SP)](#losses-and-special-payments-tac29-lossessp)**
    - [What it is](#what-tac29-lossessp-is) | [What it contains](#what-tac29-lossessp-contains)
    - [Account codes](#tac29-lossessp-account-codes)
      - [Ledger 1: Losses and special payments](#ledger-1-losses-and-special-payments)
@@ -23,15 +23,13 @@ The two books that report commitments, related parties, financial duties and los
 
 ---
 
-## TAC28 Disclosures
+# Commitments, related parties and breakeven duty (TAC28 Disclosures)
 
-**Commitments, related parties and breakeven duty**
-
-### What TAC28 Disclosures is
+## What TAC28 Disclosures is
 
 This gathers several smaller notes. The most interesting are the last three ledgers, which are completed **only by NHS trusts**, not foundation trusts. They test two financial duties: the **breakeven duty**, that income should cover spending over a period of years, and the **capital resource limit**, the ceiling on capital spending.
 
-### What TAC28 Disclosures contains
+## What TAC28 Disclosures contains
 
 Eight ledgers, 53 accounts.
 
@@ -46,9 +44,9 @@ Eight ledgers, 53 accounts.
 | [Ledger 8: Breakeven duty rolling assessment](#ledger-8-breakeven-duty-rolling-assessment) | The result for each year since 1997/98 and the running total. | 4 | `OTD` |
 | [Ledger 9: Capital Resource Limit](#ledger-9-capital-resource-limit) | Compares capital spending with the ceiling the trust was given. | 16 | `OTD` |
 
-### TAC28 Disclosures account codes
+## TAC28 Disclosures account codes
 
-#### Ledger 1: Contractual capital commitments
+### Ledger 1: Contractual capital commitments
 
 Building and equipment contracts signed but not yet paid for or recorded.
 
@@ -60,7 +58,7 @@ Building and equipment contracts signed but not yet paid for or recorded.
 | `OTD0020` | Intangible assets | + |
 | `OTD0030` | Total | + |
 
-#### Ledger 2: Leases: exposure to future cash outflows not included in lease liabilities
+### Ledger 2: Leases: exposure to future cash outflows not included in lease liabilities
 
 Possible lease costs left out of the lease liability, such as variable rent or leases not yet started.
 
@@ -76,7 +74,7 @@ Possible lease costs left out of the lease liability, such as variable rent or l
 | `OTD0035` | Other | + |
 | `OTD0039` | Total | + |
 
-#### Ledger 3: Other financial commitments
+### Ledger 3: Other financial commitments
 
 Other contracts the trust is committed to, by when they fall due.
 
@@ -89,7 +87,7 @@ Other contracts the trust is committed to, by when they fall due.
 | `OTD0060` | Paid thereafter | + |
 | `OTD0070` | Total | + |
 
-#### Ledger 4: Related party transactions
+### Ledger 4: Related party transactions
 
 Income from, and spending with, people and organisations closely connected to the trust.
 
@@ -112,7 +110,7 @@ Income from, and spending with, people and organisations closely connected to th
 | `OTD0120` | Other bodies or persons outside of the whole of government accounting boundary | + |
 | `OTD0130` | Total value of transactions with related parties | + |
 
-#### Ledger 5: Related party balances
+### Ledger 5: Related party balances
 
 What those same parties owed the trust, or were owed, at the year end.
 
@@ -138,7 +136,7 @@ What those same parties owed the trust, or were owed, at the year end.
 | | **Other lines** | |
 | `OTD0200` | Value of balances with related parties written off in year (excludes salaries) | - |
 
-#### Ledger 7: Breakeven duty financial performance
+### Ledger 7: Breakeven duty financial performance
 
 Adjusts the year's result to the measure used for the breakeven test. NHS trusts only.
 
@@ -153,7 +151,7 @@ Adjusts the year's result to the measure used for the breakeven test. NHS trusts
 | `OTD0260` | IFRIC 12 breakeven adjustment | + |
 | `OTD0270` | Breakeven duty financial performance surplus/(deficit) | +/- |
 
-#### Ledger 8: Breakeven duty rolling assessment
+### Ledger 8: Breakeven duty rolling assessment
 
 The result for each year since 1997/98 and the running total. NHS trusts only.
 
@@ -168,7 +166,7 @@ One column for each year back to 1997/98, so this ledger holds a long history. T
 | `OTD0300` | Operating income (excluding consolidated charitable funds) | + |
 | `OTD0310` | Cumulative breakeven position as a percentage of operating income |  |
 
-#### Ledger 9: Capital Resource Limit
+### Ledger 9: Capital Resource Limit
 
 Compares capital spending with the ceiling the trust was given. NHS trusts only.
 
@@ -200,15 +198,13 @@ Compares capital spending with the ceiling the trust was given. NHS trusts only.
 
 ---
 
-## TAC29 Losses+SP
+# Losses and special payments (TAC29 Losses+SP)
 
-**Losses and special payments**
-
-### What TAC29 Losses+SP is
+## What TAC29 Losses+SP is
 
 Public bodies must report losses such as theft, bad debts and wasted spending, and **special payments** such as compensation, which fall outside normal business. Each line has two columns, one for the number of cases and one for their value.
 
-### What TAC29 Losses+SP contains
+## What TAC29 Losses+SP contains
 
 Two ledgers, 40 accounts.
 
@@ -217,9 +213,9 @@ Two ledgers, 40 accounts.
 | [Ledger 1: Losses and special payments](#ledger-1-losses-and-special-payments) | The number and value of cases of theft, bad debts, wasted spending and compensation, with large cases shown separately. | 34 | `LSP` |
 | [Ledger 2: Gifts](#ledger-2-gifts) | Gifts made by the trust, with the largest listed one by one. | 6 | `LSP` |
 
-### TAC29 Losses+SP account codes
+## TAC29 Losses+SP account codes
 
-#### Ledger 1: Losses and special payments
+### Ledger 1: Losses and special payments
 
 The number and value of cases of theft, bad debts, wasted spending and compensation, with large cases shown separately.
 
@@ -278,7 +274,7 @@ The number and value of cases of theft, bad debts, wasted spending and compensat
 | `LSP0331` | 8. Special severance payments | + |
 | `LSP0341` | 9. Extra statutory and regulatory | + |
 
-#### Ledger 2: Gifts
+### Ledger 2: Gifts
 
 Gifts made by the trust, with the largest listed one by one.
 
@@ -305,4 +301,4 @@ Gifts made by the trust, with the largest listed one by one.
 
 ---
 
-Previous: [Notes on private finance, pensions and financial instruments](7_private_finance_pensions_and_financial_instruments.md) | [Main data dictionary](../data_dictionary.md) | [All codes](../all_codes.md)
+Previous: [Notes on private finance, pensions and financial instruments](7_private_finance_pensions_and_financial_instruments.md) | [Data guide](../README.md) | [Account codes](../account_codes.md)

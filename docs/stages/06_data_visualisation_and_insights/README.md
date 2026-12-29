@@ -220,6 +220,7 @@ summarised in the [analysis README](../../../analysis/README.md#key-findings).
 | [power_bi/dax_measures.md](../../../power_bi/dax_measures.md) | All 53 measures, grouped by family, human-readable |
 | [power_bi/dax/_Measures.tmdl](../../../power_bi/dax/_Measures.tmdl) | The authoritative, machine-exported measure definitions |
 | [power_bi/CLAUDE.md](../../../power_bi/CLAUDE.md) | Naming conventions, standard measure patterns, visual standards |
+| [data_guide/kpi_definitions.md](../../../data_guide/kpi_definitions.md) | What each KPI on the report means |
 | [analysis/notebooks/](../../../analysis/notebooks/) | The SQL analysis behind the key findings, with each query's result |
 | [project_documentation.md](../../../project_documentation.md), stage ⑥ | The narrative version |
 

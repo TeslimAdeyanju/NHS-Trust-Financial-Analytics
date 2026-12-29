@@ -7,7 +7,7 @@
 -- (liabilities are negative, e.g. a real trust's BAL1260 "Trade and other payables" = -38490).
 -- No sign-flipping needed here -- every column is summed exactly as stored.
 --
--- Sub-codes used (see reference/data_dictionary.md / dim_subcode for the full reference):
+-- Sub-codes used (see data_guide/README.md / dim_subcode for the full reference):
 --   BAL1100-BAL1180   Non-current assets, down to the subtotal
 --   BAL1190-BAL1250   Current assets, down to the subtotal
 --   BAL1260-BAL1320   Current liabilities, down to the subtotal
