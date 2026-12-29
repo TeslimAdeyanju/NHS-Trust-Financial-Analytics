@@ -188,6 +188,10 @@ A MainCode such as `A02CY01` has three parts:
 A few have a letter on the end. On the staff form, `A09CY01` is the total, `A09CY01P` is permanent staff
 and `A09CY01O` is other staff.
 
+**A code can change meaning.** On the losses form, column `A29CY01` of ledger 2 held the value of recovered losses in 2021/22.
+From 2022/23 it holds the number of gifts. The database therefore names each column by year, form, ledger and code, in the
+table `dim_maincode`, using the headings printed on NHS England's own forms.
+
 **Current and prior year depend on the file.** Published accounts always show last year's figures beside this year's, and so do
 these files. In the 2025/26 file `CY` is 2025/26 and `PY` is 2024/25. The 2024/25 figures are therefore published
 twice: as `CY` in their own file and as `PY` in the next one. The project keeps only the `CY` rows in its reporting

@@ -332,6 +332,27 @@ def check_account_labels(conn) -> None:
     )
 
 
+def check_column_names(conn) -> None:
+    """Every form column in the fact table needs a name for its own year and ledger.
+
+    NHS England changes the columns from year to year, so a new year fails here until
+    build_column_reference.py has been run on that year's form.
+    """
+    unnamed = conn.execute(text("""
+        SELECT COUNT(*) FROM (
+            SELECT DISTINCT financial_year, worksheet_name, table_id, main_code FROM fct_tac
+        ) f
+        LEFT JOIN dim_maincode m USING (financial_year, worksheet_name, table_id, main_code)
+        WHERE m.main_code IS NULL
+    """)).scalar() or 0
+    record(
+        "every column code has a name",
+        "CRITICAL",
+        unnamed == 0,
+        f"{unnamed} columns in fct_tac have no row in dim_maincode",
+    )
+
+
 def check_note_lines_cast_to_totals(conn) -> None:
     """Cast the notes: the lines marked is_subtotal = 0 must add up to the total each trust reported."""
     # (note, SubCodes to add, reported total). Patient income is listed twice on TAC06,
@@ -424,6 +445,7 @@ def run_all_checks(conn) -> None:
         check_no_duplicate_keys,
         check_orphan_fact_rows,
         check_account_labels,
+        check_column_names,
         check_note_lines_cast_to_totals,
         check_income_totals,
         check_deficit_count,

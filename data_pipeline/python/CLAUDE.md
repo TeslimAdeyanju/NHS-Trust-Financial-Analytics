@@ -18,10 +18,11 @@ that `load_tac_data.py` imports and `data_pipeline/python/tests/` exercises with
 data_pipeline/python/
 ├── ingestion/
 │   ├── load_tac_data.py            # Excel → nhs_bronze → nhs_silver (dim_trust, fct_tac) — stages ③④
-│   └── build_subcode_reference.py  # NHS illustrative TAC workbook → dim_subcode label seed (one-off, not in the pipeline)
+│   ├── build_subcode_reference.py  # NHS illustrative TAC workbook → dim_subcode label seed (one-off, not in the pipeline)
+│   └── build_column_reference.py   # NHS illustrative TAC workbooks (all years) → create_column_names.sql (rerun for each new year)
 ├── transformation/
 │   ├── transform_tac_data.py    # Enrichment: sector flags, YoY, income mix, sector benchmarks — stage ④
-│   └── validate_tac_data.py     # 13 check functions (23 result rows) → data/processed/validation_report.csv — stage ④
+│   └── validate_tac_data.py     # Named control checks → data/processed/validation_report.csv — stage ④
 ├── reporting/
 │   ├── export_for_powerbi.py    # nhs_gold views + nhs_silver dims → 13 CSVs in data/processed/powerbi_export/ — stage ⑤
 │   └── build_notebooks.py       # .sql files + financial_insights/written_findings/ → the notebooks in financial_insights/

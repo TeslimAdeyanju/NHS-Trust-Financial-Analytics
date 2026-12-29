@@ -28,6 +28,9 @@ match is guessed.
 **[build_subcode_reference.py](ingestion/build_subcode_reference.py)** takes the wording of each account code from NHS England's
 blank forms. It is run once to build the chart of accounts, not with every load.
 
+**[build_column_reference.py](ingestion/build_column_reference.py)** does the same for the columns. It reads the heading printed
+under each column code on all five years of forms. It is run again only when a new year is added.
+
 ---
 
 ## 2. Checking the Figures
