@@ -252,7 +252,7 @@ Validated information is organised in the Silver layer, where providers and acco
 
 **Purpose.** Transform accounting records into meaningful financial indicators and comparisons.
 
-The model separates provider information from detailed TAC financial records. Ten Gold views organise the long-form accounting lines into income, expenditure, workforce, profit-and-loss, balance-sheet, cash-flow, KPI, scorecard and reconciliation outputs. This supports year-on-year comparisons, provider benchmarking and analysis of financial pressure without losing the link to the original accounting SubCodes, which are all listed in the [Account Codes](../data_guide/account_codes.md).
+The model separates provider information from detailed TAC financial records. Eleven Gold views organise the long-form accounting lines into income, expenditure, workforce, profit-and-loss, balance-sheet, cash-flow, KPI, scorecard and reconciliation outputs. This supports year-on-year comparisons, provider benchmarking and analysis of financial pressure without losing the link to the original accounting SubCodes, which are all listed in the [Account Codes](../data_guide/account_codes.md).
 
 I treat **operating surplus**, **net surplus** and NHS England's published **surplus/deficit before impairments and transfers** as distinct measures. That distinction became especially important when the initial portfolio figures did not align with the official published financial balances. EBITDA and other RAG labels are analytical aids, not automatic NHS regulatory ratings.
 
@@ -323,7 +323,7 @@ The SQL analysis runs after the load. The notebooks are rebuilt from the `.sql` 
 ```bash
 pip install -r requirements.txt
 python data_pipeline/python/reporting/build_notebooks.py
-jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/financial_performance/*.ipynb
+jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb
 ```
 
 Load counts, audit results and validation outcomes are recorded by each run in `nhs_bronze.import_batch` and

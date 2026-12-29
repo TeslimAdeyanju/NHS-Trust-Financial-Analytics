@@ -10,7 +10,7 @@ markmap:
 analysis queries that measure financial performance from them.
 
 > `nhs_silver` — populated by the same script's `promote_to_fact()` and `populate_dim_trust()`. `nhs_gold`
-> — ten SQL views built on top of it. This is where raw, EAV-shaped staging data becomes a conformed
+> — eleven SQL views built on top of it. This is where raw, EAV-shaped staging data becomes a conformed
 > star schema, and where KPI-ready output actually gets computed. Silver and Gold are separate databases
 > (see [stage ③](../03_data_cleaning_and_transformation/README.md)), so every Gold view fully-qualifies its Silver source tables:
 > `FROM nhs_silver.fct_tac`, `JOIN nhs_silver.dim_trust`, etc. On top of Gold, five analysis files in
@@ -89,7 +89,7 @@ A zero residual supports internal agreement **only if all required inputs and re
 Run [`data_pipeline/sql/schema/deploy_gold_views.sql`](../../../data_pipeline/sql/schema/deploy_gold_views.sql) from the repository root
 with `mysql --commands -u root -p < data_pipeline/sql/schema/deploy_gold_views.sql`. MySQL 9 disables client commands
 such as `SOURCE` in batch mode unless `--commands` is supplied. The script applies every canonical view
-in dependency order, then builds the statement layout and `v_financial_statements`. Check trust/year uniqueness and statement coverage before analysing
+in dependency order, then builds the statement and note layouts and the two views that read them, `v_financial_statements` and `v_notes_to_the_accounts`. Check trust/year uniqueness and statement coverage before analysing
 residuals. Cross-year comparisons and ratios require consistent denominators and confirmed sign
 conventions.
 

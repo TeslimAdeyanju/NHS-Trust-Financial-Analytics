@@ -7,7 +7,8 @@ The two books behind the income lines on the income statement: money earned from
 1. [Operating Income from Patient Care (TAC06 Op Inc 1)](#operating-income-from-patient-care-tac06-op-inc-1)
 2. [Other Operating Income (TAC07 Op Inc 2)](#other-operating-income-tac07-op-inc-2)
 
-Each book is explained in the same order: what it is, what it contains, the NHS England form and what the figures show.
+Each book is explained in the same order: what it is, what it contains, the NHS England form and what the figures show. The
+[Operating Income](../../financial_insights/notes_to_the_accounts/01_op_inc_operating_income.ipynb) notebook extracts both with SQL.
 
 ---
 

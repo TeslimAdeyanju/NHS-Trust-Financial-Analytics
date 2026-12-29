@@ -12,6 +12,8 @@ SOURCE data_pipeline/sql/views/v_kpis.sql;
 SOURCE data_pipeline/sql/views/v_trust_annual_scorecard.sql;
 SOURCE data_pipeline/sql/views/v_statement_reconciliation.sql;
 
--- The statement layout is a small reference table; rebuilding it touches no financial data.
+-- The layouts are small reference tables; rebuilding them touches no financial data.
 SOURCE data_pipeline/sql/schema/create_statement_lines.sql;
 SOURCE data_pipeline/sql/views/v_financial_statements.sql;
+SOURCE data_pipeline/sql/schema/create_note_lines.sql;
+SOURCE data_pipeline/sql/views/v_notes_to_the_accounts.sql;

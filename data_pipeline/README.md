@@ -43,7 +43,7 @@ Python does not calculate the findings. It prepares the data, exports it for Pow
 
 This is where the accounting work happens. SQL stores the figures in three layers: the raw records as published, the clean
 ledger, and the finished reporting views. The queries then read those views to lay out the four main financial
-statements and to measure how trusts are performing.
+statements and the notes behind them, and to measure how trusts are performing.
 
 No query names a year or a trust, so the same files work when a new year of accounts is loaded.
 
@@ -80,5 +80,6 @@ The commands, in order, are in the
 ## 5. Where to See the Results
 
 - [The Financial Statements](../financial_insights/README.md#the-financial-statements): the four main statements, with the SQL beside each result.
+- [Notes to the Accounts](../financial_insights/README.md#notes-to-the-accounts): the detail behind income, costs and staff.
 - [Financial Performance](../financial_insights/README.md#financial-performance): financial pressure, cost drivers, peers and trends.
 - [Data Guide](../data_guide/README.md): what the codes and figures mean.

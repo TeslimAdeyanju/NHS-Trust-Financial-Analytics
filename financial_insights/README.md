@@ -2,21 +2,22 @@
 
 ## Purpose of This Page
 
-Everything the project found is in this folder. Start with the financial statements to see the accounts themselves, then
-move to financial performance to see what they mean. Each notebook shows the SQL and its result together, so nothing needs to
+Everything the project found is in this folder. Start with the financial statements to see the accounts themselves, open the
+notes for the detail behind income, costs and staff, then move to financial performance to see what it all means. Each notebook shows the SQL and its result together, so nothing needs to
 be installed to read it.
 
 ## Contents
 
 1. [The Financial Statements](#the-financial-statements)
-2. [Financial Performance](#financial-performance)
-3. [Ratios](#ratios)
-4. [Reports](#reports)
-5. [Key Findings](#key-findings)
-6. [SQL Techniques Shown](#sql-techniques-shown)
-7. [How the Queries Are Organised](#how-the-queries-are-organised)
-8. [Run the Notebooks](#run-the-notebooks)
-9. [Reading the Results](#reading-the-results)
+2. [Notes to the Accounts](#notes-to-the-accounts)
+3. [Financial Performance](#financial-performance)
+4. [Ratios](#ratios)
+5. [Reports](#reports)
+6. [Key Findings](#key-findings)
+7. [SQL Techniques Shown](#sql-techniques-shown)
+8. [How the Queries Are Organised](#how-the-queries-are-organised)
+9. [Run the Notebooks](#run-the-notebooks)
+10. [Reading the Results](#reading-the-results)
 
 ---
 
@@ -37,6 +38,20 @@ files contain none of these. To change a line's name or position, edit
 
 When using the view elsewhere, filter on one `statement`, and never add a line with `is_total = 1` to the lines
 above it.
+
+## Notes to the Accounts
+
+The income statement shows income in two lines and running costs in one. Three notebooks open those lines up. Each gives the full note for
+all trusts, five years of its headings, the same note for one trust, and checks that it agrees with the income statement.
+
+- **[Operating Income](notes_to_the_accounts/01_op_inc_operating_income.ipynb):** what services trusts are paid for, who pays and what else they earn. [SQL](../data_pipeline/sql/notes_to_the_accounts/01_op_inc_operating_income.sql)
+- **[Operating Expenditure](notes_to_the_accounts/02_op_exp_operating_expenditure.ipynb):** where the money goes, what drove the increase and how one trust compares with its peers. [SQL](../data_pipeline/sql/notes_to_the_accounts/02_op_exp_operating_expenditure.sql)
+- **[Staff Costs and Numbers](notes_to_the_accounts/03_staff_costs_and_numbers.ipynb):** the pay bill, staff numbers, agency spending and exit packages. [SQL](../data_pipeline/sql/notes_to_the_accounts/03_staff_costs_and_numbers.sql)
+
+All three read `nhs_gold.v_notes_to_the_accounts`, which takes its headings, line names and print order from
+[`create_note_lines.sql`](../data_pipeline/sql/schema/create_note_lines.sql). When using the view elsewhere, filter on one
+`note`, and never add a line with `is_total = 1` to the lines above it. Costs are positive here, as they are in the notes, and
+negative in the financial statements.
 
 ## Financial Performance
 
@@ -139,7 +154,7 @@ mysql --commands -u root -p nhs_gold -e "SET @org_code = 'RGR'; SOURCE data_pipe
 The notebooks are generated from these files by [`build_notebooks.py`](../data_pipeline/python/reporting/build_notebooks.py): each named
 query becomes one question, with its comments as the objective and technique and its SQL in a code cell.
 The only Python is one setup cell that connects to MySQL and defines `execute_query()`, so the SQL is what
-you read. Never edit a notebook by hand; change the `.sql` file and rebuild. The statement notebooks are built the same way.
+you read. Never edit a notebook by hand; change the `.sql` file and rebuild. The statement and notes notebooks are built the same way.
 Each notebook ends with **Key findings**, written from the results in [`written_findings/`](written_findings/financial_performance/). The
 findings quote figures from the loaded years, so rewrite them after loading a new year.
 
@@ -155,7 +170,7 @@ From the repository root, after the pipeline has loaded the warehouse:
 pip install -r requirements.txt
 export DB_PASSWORD='...'
 python data_pipeline/python/reporting/build_notebooks.py
-jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/financial_performance/*.ipynb
+jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb
 ```
 
 Notebook 03 benchmarks the trust with the lowest operating margin in the latest year. To benchmark

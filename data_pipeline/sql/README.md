@@ -11,7 +11,8 @@ arranged and which file produces each result. The full technical explanation is 
 1. [The Database](#1-the-database)
 2. [The Reporting Views](#2-the-reporting-views)
 3. [The Financial Statements](#3-the-financial-statements)
-4. [Financial Performance](#4-financial-performance)
+4. [Notes to the Accounts](#4-notes-to-the-accounts)
+5. [Financial Performance](#5-financial-performance)
 
 ---
 
@@ -26,7 +27,8 @@ The data passes through three layers, each cleaner than the one before:
 **[create_tables_mysql.sql](schema/create_tables_mysql.sql)** builds all three.
 **[add_subcode_labels.sql](schema/add_subcode_labels.sql)** completes the names in the chart of accounts, and
 **[create_statement_lines.sql](schema/create_statement_lines.sql)** holds the layout of the four main statements: the order of
-the lines, their headings and the total each one adds into.
+the lines, their headings and the total each one adds into. **[create_note_lines.sql](schema/create_note_lines.sql)** does the same for the
+income, expenditure and staff notes.
 
 ---
 
@@ -37,6 +39,7 @@ A view is a saved query that works like a standing report.
 **The financial statements**
 
 - [v_financial_statements](views/v_financial_statements.sql): every line of all four main statements, in printed order.
+- [v_notes_to_the_accounts](views/v_notes_to_the_accounts.sql): every line of the income, expenditure and staff notes.
 - [v_profit_and_loss](views/v_profit_and_loss.sql): the full Statement of Comprehensive Income, one row for each trust and year.
 - [v_balance_sheet](views/v_balance_sheet.sql): the full Statement of Financial Position.
 - [v_cash_flow](views/v_cash_flow.sql): operating, investing and financing cash flows.
@@ -67,7 +70,18 @@ Each file extracts one statement, summarises five years, shows a single trust an
 
 ---
 
-## 4. Financial Performance
+## 4. Notes to the Accounts
+
+Each file opens up one part of the income statement, summarises five years, shows a single trust and agrees the note back to the
+statement.
+
+- **Operating Income:** [SQL](notes_to_the_accounts/01_op_inc_operating_income.sql) | [Notebook with results](../../financial_insights/notes_to_the_accounts/01_op_inc_operating_income.ipynb)
+- **Operating Expenditure:** [SQL](notes_to_the_accounts/02_op_exp_operating_expenditure.sql) | [Notebook with results](../../financial_insights/notes_to_the_accounts/02_op_exp_operating_expenditure.ipynb)
+- **Staff Costs and Numbers:** [SQL](notes_to_the_accounts/03_staff_costs_and_numbers.sql) | [Notebook with results](../../financial_insights/notes_to_the_accounts/03_staff_costs_and_numbers.ipynb)
+
+---
+
+## 5. Financial Performance
 
 Each file takes one subject and answers it with several queries.
 

@@ -7,7 +7,9 @@ The two books behind the operating expenses line on the income statement: what t
 1. [Operating Expenditure (TAC08 Op Exp)](#operating-expenditure-tac08-op-exp)
 2. [Staff Costs and Numbers (TAC09 Staff)](#staff-costs-and-numbers-tac09-staff)
 
-Each book is explained in the same order: what it is, what it contains, the NHS England form and what the figures show.
+Each book is explained in the same order: what it is, what it contains, the NHS England form and what the figures show. The
+[Operating Expenditure](../../financial_insights/notes_to_the_accounts/02_op_exp_operating_expenditure.ipynb) and
+[Staff Costs and Numbers](../../financial_insights/notes_to_the_accounts/03_staff_costs_and_numbers.ipynb) notebooks extract them with SQL.
 
 ---
 
