@@ -193,8 +193,8 @@ tables, so nothing is counted twice. In the picture above, the `A02PY01` rows ar
 **Units.** Money is in thousands of pounds, so 218,758 is £218.758 million. A few ledgers hold something else: staff
 numbers, numbers of cases or years of asset life. The detail pages say so where that applies.
 
-**Signs.** The sign depends on the form, so check it before adding anything up. The detail pages show the sign NHS England
-expects in brackets after each line: `(+)`, `(-)`, or `(+/-)` where it can go either way.
+**Signs.** The sign depends on the form, so check it before adding anything up. The Sign column on the
+detail pages shows what NHS England expects: `+`, `-`, or `+/-` where it can go either way.
 
 - On the income statement (`TAC02`), income is positive and expenses are negative.
 - On the balance sheet (`TAC03`), assets are positive and liabilities are negative.
@@ -210,6 +210,9 @@ A zero is a real answer from the trust. An empty cell means nothing was entered.
 Imagine a trust's annual accounts as a shelf of books. Each worksheet is one book, and each book covers one subject.
 The first four books are the main financial statements. All the others are the notes that explain a line in
 those statements. If the balance sheet says borrowings are £50 million, the borrowings book shows what is owed to whom.
+
+Each page below opens with a table of contents and covers every book in the same order: what it is, what it contains, the
+form and what the figures show where these have been added, and then the account codes, ledger by ledger.
 
 `TAC` is short for Trust Accounts Consolidation, the number is the form number, and the rest is an abbreviated title.
 The numbers have gaps where forms have been withdrawn.
