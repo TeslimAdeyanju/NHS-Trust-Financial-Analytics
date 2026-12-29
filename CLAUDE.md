@@ -33,7 +33,7 @@ written findings. Headlines use proper case; `proper_case()` in `build_notebooks
   Reloaded per file with scoped DELETE+INSERT.
 - `nhs_silver` — conformed: dims `dim_trust`, `dim_financial_year`, `dim_worksheet`, `dim_subcode`; one
   fact table `fct_tac`.
-- `nhs_gold` — curated: ten `v_*` analytical views (see below), each referencing `nhs_silver.*` tables
+- `nhs_gold` — curated: eleven `v_*` analytical views (see below), each referencing `nhs_silver.*` tables
   via fully-qualified cross-database names (MySQL views can query another database on the same server
   without qualification tricks — `FROM nhs_silver.fct_tac`, etc.).
 
@@ -61,6 +61,7 @@ data/raw/*.xlsx  →  data_pipeline/python/ingestion/load_tac_data.py       → 
                  →  data_pipeline/python/transformation/validate_tac_data.py    →  data/processed/validation_report.csv
                  →  data_pipeline/python/reporting/export_for_powerbi.py        →  data/processed/powerbi_export/*.csv
                  →  data_pipeline/sql/financial_statements/0[1-4]_*.sql (via notebooks in financial_insights/)  →  the four main financial statements
+                 →  data_pipeline/sql/notes_to_the_accounts/0[1-3]_*.sql (via notebooks in financial_insights/)  →  the income, expenditure and staff notes
                  →  data_pipeline/sql/financial_performance/0[1-5]_*.sql (via notebooks in financial_insights/)  →  financial performance results
 ```
 
@@ -93,7 +94,7 @@ Things that span several files and are easy to break:
 
 **View layer** (`nhs_gold.v_*`). The standalone files under `data_pipeline/sql/views/` are canonical.
 `create_tables_mysql.sql` still embeds older copies of seven of them, but its last line `SOURCE`s
-`data_pipeline/sql/schema/deploy_gold_views.sql`, which recreates all ten in dependency order and overwrites those
+`data_pipeline/sql/schema/deploy_gold_views.sql`, which recreates all eleven in dependency order and overwrites those
 copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone files:
 
 - `v_income_expenditure` — pivots the 5 core TAC02 SoCI SubCodes into I&E summary per trust/year; feeds
@@ -117,6 +118,10 @@ copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone 
   `data_pipeline/sql/schema/create_statement_lines.sql`. Always filter on `statement` and never sum `is_total = 1` rows with their
   lines. Relies on the covering index `idx_fct_statement`; without it a statement takes about 9 seconds, not 0.1.
   A new SubCode in TAC02 to TAC05 needs a row in that seed, or the "check the totals" query stops agreeing
+- `v_notes_to_the_accounts` — the same long format for the income, expenditure and staff notes (TAC06 to TAC09), with its layout in
+  `nhs_silver.dim_note_line` (`create_note_lines.sql`). Filter on `note`. Costs are positive here. The 'Staff' section of
+  Operating Expenditure equals the pay bill `STA0366`; `v_expenditure_breakdown` defines pay more narrowly. Sickness
+  days (`STA0530` to `STA0550`) are left out because some trusts return impossible figures
 - `v_kpis` — joins income/expenditure/workforce views and computes EBITDA margin, pay % of income, cost
   per WTE, net surplus margin, plus RAG flags
 - `v_trust_annual_scorecard` — wide view combining everything, built for DirectQuery and ad-hoc SQL; used
@@ -191,7 +196,7 @@ python -m unittest discover -s data_pipeline/python/tests -v
 # 1. Build schema (databases, tables, seed dimensions, views). DROPs and recreates every table.
 #    --commands is required on MySQL 9+, otherwise the trailing SOURCE of the Gold views is skipped.
 mysql --commands -u root -p < data_pipeline/sql/schema/create_tables_mysql.sql
-# Redeploy only the ten Gold views (safe; touches no data):
+# Redeploy only the eleven Gold views (safe; touches no data):
 mysql --commands -u root -p < data_pipeline/sql/schema/deploy_gold_views.sql
 
 # 2. Ingest all 10 TAC files found in data/raw/ (~15-20 min)
@@ -217,7 +222,7 @@ python data_pipeline/python/reporting/export_for_powerbi.py
 
 # 6. SQL analysis (optional) — see financial_insights/README.md
 python data_pipeline/python/reporting/build_notebooks.py                                              # notebooks from the .sql files
-jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/financial_performance/*.ipynb   # run them, saving outputs
+jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb   # run them, saving outputs
 ```
 
 All database scripts read `DB_PASSWORD` from the environment (no default — they raise `RuntimeError` if

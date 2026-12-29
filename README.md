@@ -1,5 +1,7 @@
 # NHS Trust Financial Analytics
 
+### Five Years of Trust Accounts, Rebuilt and Reconciled
+
 **I rebuilt the financial statements of England's NHS trusts from published data, covering five years and at least 200 trusts a year, and reconciled the result to NHS England's official accounts.**
 
 The question behind the project is simple: **how healthy are the finances of NHS trusts, and where is the pressure greatest?**    
@@ -26,6 +28,16 @@ All four main statements were rebuilt from the published account codes. Read tog
 
 **[Statement of Cash Flows](financial_insights/financial_statements/04_socf_cash_flows.ipynb): services generate cash, but not enough to fund investment.** Operations brought in £5.4bn. Trusts spent £8.1bn on property, equipment and intangible assets, and government capital covered the gap.
 
+### What the Notes Explain
+
+The income statement gives running costs in a single line. The notes behind it show what trusts are paid for, what they spend and who they employ.
+
+**[Operating Income](financial_insights/notes_to_the_accounts/01_op_inc_operating_income.ipynb): more of the money is decided locally.** Integrated care boards now pay 82.3% of patient care income, up from 74.2% a year earlier, as they took over buying specialised services from NHS England.
+
+**[Operating Expenditure](financial_insights/notes_to_the_accounts/02_op_exp_operating_expenditure.ipynb): staff cost almost two pounds in every three.** The pay bill was £95.2bn of £147.1bn. The cost of depreciation and impairments almost doubled in four years, to £7.4bn.
+
+**[Staff Costs and Numbers](financial_insights/notes_to_the_accounts/03_staff_costs_and_numbers.ipynb): the pay bill grew through cost per person, not headcount.** It rose by 32% in four years while staff numbers rose by 6%. Agency spending fell by two thirds from its peak, to £1.2bn.
+
 ### Where the Pressure Sits
 
 Five studies take the analysis below the national total, to sectors, regions and individual trusts. They use the operating result each trust reported.
@@ -48,6 +60,7 @@ I tested the figures the way an auditor would expect:
 
 - **They agree to the official accounts.** Rebuilt on NHS England's own basis, the sector result is within £22 million of the published figure in every year. The number of trusts in deficit matches exactly in two years and is no more than two apart in the others.
 - **Every total re-adds.** Each total in the four main statements was recalculated from its lines, for every trust and every year, with no difference.
+- **The notes agree with the statements.** Income and expenditure in the notes match the income statement, and the staff note matches the expenditure note, for every trust and year.
 - **The statements agree with each other.** The only cash differences, in six cases, are bank overdrafts, which the balance sheet and the cash flow statement show differently by design.
 - **Every load is controlled.** The load stops if a trust cannot be matched or a figure is duplicated, and each amount can be traced to its source file.
 
@@ -55,7 +68,7 @@ The working paper is the [Financial Reconciliation](financial_insights/reports/n
 
 ## Explore the Project
 
-- **[Financial Insights](financial_insights/README.md):** what I found. The four financial statements, five performance studies, the ratios and the reports.
+- **[Financial Insights](financial_insights/README.md):** what I found. The four financial statements, the notes behind them, five performance studies, the ratios and the reports.
 - **[Data Guide](data_guide/README.md):** what the data means. It explains the NHS accounts in plain English, so any code can be followed to a line in a trust's accounts.
 - **[Data Pipeline](data_pipeline/README.md):** how I built it. The Python, SQL and Power BI, with a page for each.
 - **[Project Guide](project_guide/README.md):** how the project was run. The full documentation and the six stages.

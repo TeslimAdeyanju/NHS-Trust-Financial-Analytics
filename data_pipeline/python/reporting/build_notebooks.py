@@ -4,6 +4,7 @@ build_notebooks.py
 Build the notebooks from the .sql files:
 
     data_pipeline/sql/financial_statements/0[1-4]_*.sql  ->  financial_insights/financial_statements/*.ipynb   one financial statement each
+    data_pipeline/sql/notes_to_the_accounts/0[1-3]_*.sql ->  financial_insights/notes_to_the_accounts/*.ipynb  the notes behind the income statement
     data_pipeline/sql/financial_performance/0[1-5]_*.sql    ->  financial_insights/financial_performance/*.ipynb    one question each
 
 The .sql files are the single source: every "-- name:" block becomes one question in its
@@ -12,7 +13,7 @@ and the SQL itself goes into a code cell. financial_insights/written_findings/, 
 becomes the notebook's "Key findings" section. Edit the .sql file, then rebuild and re-run:
 
     python data_pipeline/python/reporting/build_notebooks.py
-    jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/financial_performance/*.ipynb
+    jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb
 """
 
 import re
@@ -27,6 +28,9 @@ FINDINGS_DIR = ROOT / "financial_insights" / "written_findings"
 
 STATEMENT_SQL_DIR = ROOT / "data_pipeline" / "sql" / "financial_statements"
 STATEMENT_OUT_DIR = ROOT / "financial_insights" / "financial_statements"
+
+NOTE_SQL_DIR = ROOT / "data_pipeline" / "sql" / "notes_to_the_accounts"
+NOTE_OUT_DIR = ROOT / "financial_insights" / "notes_to_the_accounts"
 
 TITLES = {
     "01_financial_pressure": "Financial Pressure Across NHS Trusts",
@@ -210,49 +214,105 @@ STATEMENT_PARAMETER_NOTE = """To see a different trust, run `execute_query("SET 
 this cell. Left unset, the query picks the trust with the largest income."""
 
 
-def build_statement(sql_file: Path) -> None:
-    """One notebook per financial statement: each named query is a section with its output below."""
-    stem = sql_file.stem
-    statement, queries = parse(sql_file, "Statement")
-    # The paragraph under the "Statement:" line in the file header says what the statement is
-    header = sql_file.read_text(encoding="utf-8").split("-- Statement:")[1]
+# The notes also show percentages, staff numbers and counts, so each kind gets its own format
+NOTE_HELPER = '''# Show an amount as it appears in accounts: 1,234.5, or (1,234.5) for a negative
+def accounts_style(value, places=1):
+    if pd.isna(value):
+        return "–"
+    text = f"{abs(value):,.{places}f}"
+    return f"({text})" if round(value, places) < 0 else text
+
+
+# Run one SQL statement and show the result as a table
+def execute_query(query):
+    with connection.cursor() as cursor:
+        cursor.execute(query)
+        if cursor.description is None:  # e.g. SET: there is nothing to show
+            return None
+        columns = [col[0] for col in cursor.description]
+        table = pd.DataFrame(cursor.fetchall(), columns=columns)
+    amounts = [c for c in columns if c.endswith(("_m", "_000s", "_pct", "_points"))]
+    counts = [c for c in columns if c.endswith(("_wte", "_number"))]
+    words = [c for c in columns if c in ("note", "section", "line_name", "total", "agreement", "organisation_name")]
+    return (
+        table.style.hide(axis="index")
+        .format(accounts_style, subset=amounts)
+        .format(lambda value: accounts_style(value, 0), subset=counts)
+        .set_properties(subset=words, **{"text-align": "left"})
+    )'''
+
+# What differs between the statement notebooks and the notes notebooks
+STATEMENT_KIND = {
+    "label": "Statement",
+    "folder": "financial_statements",
+    "helper": STATEMENT_HELPER,
+    "source": "`nhs_gold.v_financial_statements`, which holds every line of the statement in print order for each "
+              "trust and year.",
+    "reading": "columns ending `_m` are £ million. Costs, liabilities and payments are negative "
+               "and shown in brackets.",
+    "guide": {},
+    "findings_title": "What the Statement Shows",
+    "parameter_note": STATEMENT_PARAMETER_NOTE,
+}
+NOTE_KIND = {
+    "label": "Note",
+    "folder": "notes_to_the_accounts",
+    "helper": NOTE_HELPER,
+    "source": "`nhs_gold.v_notes_to_the_accounts`, which holds every line of the note in print order for each "
+              "trust and year.",
+    "reading": "columns ending `_m` are £ million, `_pct` are percentages and `_wte` are whole-time equivalent "
+               "staff. Costs are positive, as they are in the notes, and brackets show a negative.",
+    "guide": {"01": "2_income.md", "02": "3_expenditure_and_staff.md", "03": "3_expenditure_and_staff.md"},
+    "findings_title": "What the Note Shows",
+    "parameter_note": STATEMENT_PARAMETER_NOTE.replace("the largest income", "the largest total in the note"),
+}
+
+
+def build_statement(sql_file: Path, kind: dict = STATEMENT_KIND) -> None:
+    """One notebook per statement or note: each named query is a section with its output below."""
+    stem, folder = sql_file.stem, kind["folder"]
+    out_dir = NOTE_OUT_DIR if kind is NOTE_KIND else STATEMENT_OUT_DIR
+    guide = kind["guide"].get(stem[:2], "1_main_financial_statements.md")
+    title, queries = parse(sql_file, kind["label"])
+    # The paragraph under the "Statement:" or "Note:" line in the file header says what it is
+    header = sql_file.read_text(encoding="utf-8").split(f"-- {kind['label']}:")[1]
     about = " ".join(line.lstrip("- ").strip() for line in header.split("\n--\n")[1].splitlines())
     contents = "\n".join(f"{i}. {proper_case(name.replace('_', ' '))}" for i, (name, *_) in enumerate(queries, 1))
 
     cells = [md(
-        f"# {statement}\n\n{about}\n\n"
-        f"The queries come from [`data_pipeline/sql/financial_statements/{stem}.sql`](../../data_pipeline/sql/financial_statements/{stem}.sql). They read "
-        "`nhs_gold.v_financial_statements`, which holds every line of the statement in print order for each "
-        "trust and year. Every table below is the result of the SQL above it.\n\n"
-        "**Reading the tables:** columns ending `_m` are £ million. Costs, liabilities and payments are negative "
-        "and shown in brackets. The totals add up the trusts in the data and still include trading between "
-        "trusts, so they are not NHS England's published sector totals.\n\n"
-        "The [Data Guide](../../data_guide/financial_statements/1_main_financial_statements.md) explains what "
+        f"# {title}\n\n{about}\n\n"
+        f"The queries come from [`data_pipeline/sql/{folder}/{stem}.sql`](../../data_pipeline/sql/{folder}/{stem}.sql). They read "
+        f"{kind['source']} Every table below is the result of the SQL above it.\n\n"
+        f"**Reading the tables:** {kind['reading']} The totals add up the trusts in the data and still include "
+        "trading between trusts, so they are not NHS England's published sector totals.\n\n"
+        f"The [Data Guide](../../data_guide/financial_statements/{guide}) explains what "
         f"each line means.\n\n## Contents\n\n{contents}"
     )]
-    findings = FINDINGS_DIR / "financial_statements" / f"{stem}.md"
+    findings = FINDINGS_DIR / folder / f"{stem}.md"
     if findings.exists():
-        cells.append(md("## What the Statement Shows\n\n" + findings.read_text(encoding="utf-8")))
-    cells += [md("## Connect to the Database"), code(STATEMENT_CONNECT), code(STATEMENT_HELPER)]
+        cells.append(md(f"## {kind['findings_title']}\n\n" + findings.read_text(encoding="utf-8")))
+    cells += [md("## Connect to the Database"), code(STATEMENT_CONNECT), code(kind["helper"])]
 
     for i, (name, objective, technique, statements) in enumerate(queries, 1):
         text = (f"## {i}. {proper_case(name.replace('_', ' '))}\n\n{objective}\n\n"
                 f"**How the SQL works:** {technique[0].upper() + technique[1:]}")
         if name == "choose_trust":
-            text += f"\n\n{STATEMENT_PARAMETER_NOTE}"
+            text += f"\n\n{kind['parameter_note']}"
         cells.append(md(text))
         cells += [code(f'execute_query("""\n{sql}\n""")') for sql in statements]
 
     nb = nbf.v4.new_notebook()
     nb["cells"] = cells
     nb["metadata"]["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
-    STATEMENT_OUT_DIR.mkdir(exist_ok=True)
-    nbf.write(nb, STATEMENT_OUT_DIR / f"{stem}.ipynb")
-    print(f"wrote statements/{stem}.ipynb ({len(queries)} sections)")
+    out_dir.mkdir(exist_ok=True)
+    nbf.write(nb, out_dir / f"{stem}.ipynb")
+    print(f"wrote {folder}/{stem}.ipynb ({len(queries)} sections)")
 
 
 if __name__ == "__main__":
     for path in sorted(STATEMENT_SQL_DIR.glob("0[1-4]_*.sql")):
         build_statement(path)
+    for path in sorted(NOTE_SQL_DIR.glob("0[1-3]_*.sql")):
+        build_statement(path, NOTE_KIND)
     for path in sorted(SQL_DIR.glob("0[1-5]_*.sql")):
         build(path)

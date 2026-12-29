@@ -1,0 +1,5 @@
+- **Patient care brings in more than nine pounds in every ten.** It earned £133.4bn of the £145.8bn total in 2025/26. Acute services alone made up £94.1bn. *(Patient income by service)*
+- **More of the money is now decided locally.** Integrated care boards paid 82.3% of patient income, up from 74.2% a year earlier, while NHS England's share fell from 21.3% to 13.3%. The official accounts explain this as a transfer of responsibility for buying specialised services, so it is a change of payer and not extra money. *(Who pays)*
+- **Half of other income pays for education, training and research.** It came to £6.2bn of £12.4bn. This money comes with work attached, so it is not free to cover a shortfall in patient care. *(Income by type of trust)*
+- **Most community care is delivered outside community trusts.** Community trusts earned £3.3bn of the £10.7bn paid for community services. Acute and mental health trusts earned £7.4bn. *(Income by type of trust)*
+- **Billing overseas patients is not the same as being paid.** Trusts billed £156.6m, more than double the 2021/22 figure, but received £46.7m in cash and wrote off £53.9m. *(Overseas patients)*
