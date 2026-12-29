@@ -1,64 +1,4 @@
-# Main statements: what every SubCode means
-
-[Back to the main data dictionary](../data_dictionary.md)
-
-The four main financial statements: the income statement, the balance sheet, changes in equity and cash flow.
-
-## The books on this page and their ledgers
-
-Each book holds one or more ledgers. The ledger number is the `TableID` in the Excel file. Click a ledger to see its codes.
-
-**[TAC02 SoCI](#tac02-soci): Statement of Comprehensive Income**
-
-- **[Ledger 1](#ledger-1-statement-of-comprehensive-income), the income statement.** Runs from income, through costs and the surplus or deficit for the year, down to total comprehensive income. This is where most analysis starts.
-- **[Ledger 2](#ledger-2-allocation-of-surplus-deficit-for-the-period), who the result belongs to.** Splits the same surplus or deficit between the trust and any outside owners of its subsidiaries. It adds no new income or cost.
-
-**[TAC03 SoFP](#tac03-sofp): Statement of Financial Position**
-
-- **[Ledger 1](#ledger-1-statement-of-financial-position), the balance sheet.** Lists assets, liabilities and equity at 31 March. It is the only ledger in this book.
-
-**[TAC04 SOCIE](#tac04-socie): Statement of Changes in Equity**
-
-- **[Ledger 1](#ledger-1-statement-of-changes-in-equity), movements in equity.** Shows what changed each reserve during the year, with one column for each reserve. The prior year is in ledger 2.
-
-**[TAC05 SoCF](#tac05-socf): Statement of Cash Flows**
-
-- **[Ledger 1](#ledger-1-statement-of-cash-flows), the cash flow statement.** Shows cash from operations, investing and financing, and agrees opening cash to closing cash.
-
-## How to read this page
-
-Each book opens with a short explanation, followed by its ledgers and the codes inside them. The wording after each code is
-NHS England's own, from the 2025/26 guide, so dates in it refer to that year. The sign in brackets is the one NHS England
-expects.
-
-Where a ledger has more than one column, the columns are listed first, because you need the MainCode as well as the SubCode.
-If these terms are new to you, read [the All data sheet](../data_dictionary.md#3-the-all-data-sheet-the-figures) first.
-
-## How to read the form images
-
-The images come from NHS England's 2025/26 guide. They are blank forms, so the figures are zero or empty.
-
-- **Table ID**, top right of each block, is the ledger number: `TableID` in the data.
-- **Maincode**, across the top, is the column. `CY` is this year and `PY` is last year.
-- **Subcode**, down the right, is the account line.
-- **Expected sign** is the sign shown in brackets in the lists of codes.
-
-For example, this year's patient care income is where column `A02CY01` meets line `SCI0100A`.
-
-The guide has no colour key, but the colours follow a pattern:
-
-- **Yellow** cells are typed in by the trust for this year, and **green** cells for last year.
-- **White** cells showing 0 are worked out by the form or brought in from another book.
-- **Hatched** cells cannot be used.
-- **Orange** cells are for trusts that become foundation trusts during the year.
-- **Pale blue** descriptions relate to NHS charities.
-- **A grey *i*** marks a line with a help note in the Excel file.
-
-**The example figures.** The explanations beside the images use real 2025/26 figures: all trusts in this project's database
-added together, in £ million. They are rounded, so a total can differ by £1 million from its parts. They are taken before NHS
-England removes trading between trusts, so they will not match the national accounts.
-
----
+# The main financial statements
 
 ## TAC02 SoCI
 
@@ -74,12 +14,14 @@ Two lines are peculiar to the NHS. The **PDC dividend** (`SCI0170`) is a charge 
 
 *The TAC02 SoCI sheet in NHS England's 2025/26 guide. It is a blank form, so the figures are zero.*
 
-### Reading TAC02 SoCI, block by block
+### What the TAC02 SoCI figures show
+
+*The figures are 2025/26 totals for all trusts in this project, in £ million and rounded.*
 
 **Top block: the operating result.** Three lines and a total. In 2025/26 trusts together earned £133,381 million from patient
 care (`SCI0100A`) and £12,406 million from other sources (`SCI0110A`), and spent £147,089 million (`SCI0125A`). That left an
-operating deficit of £1,302 million (`SCI0140A`). Notice the minus in the Expected sign column beside operating expenses: the
-cost is stored as a negative, so you **add** the three lines and do not subtract.
+operating deficit of £1,302 million (`SCI0140A`). Operating expenses are stored as a negative, so the
+three lines add up to the result.
 
 **Finance costs block.** This is the cost of funding the trust. Interest received (`SCI0150`) was £511 million, interest and
 similar costs (`SCI0160`) were £1,328 million, and the dividend to the government (`SCI0170`) was £1,096 million. The net cost
@@ -93,15 +35,16 @@ items such as impairments, so the two will not match.
 (`SOC0100`) took off £1,358 million and upward revaluations (`SOC0110`) added £1,056 million. The final line, `SOC0190`, was a
 loss of £3,484 million.
 
-**Ledger 2, the small block at the bottom.** It earns nothing new. It splits the same results between the trust and any outside
-owners of its subsidiaries. Do not add it to ledger 1.
+**Ownership of the result.** Ledger 2 is not extra income. It splits the same results between the trust and any outside owners of
+its subsidiaries.
 
-**Where the lines come from.** The white cells showing 0 are filled from other books. Patient income comes from
-[TAC06](2_income_and_costs.md#tac06-op-inc-1), other income from [TAC07](2_income_and_costs.md#tac07-op-inc-2), expenses from
-[TAC08](2_income_and_costs.md#tac08-op-exp) and finance costs from [TAC11](2_income_and_costs.md#tac11-finance--other). If a
-figure here surprises you, open that book next.
+**Where the lines come from.** Most lines are totals carried from other books. Patient income comes from
+[TAC06](2_income.md#tac06-op-inc-1), other income from [TAC07](2_income.md#tac07-op-inc-2), expenses from
+[TAC08](3_expenditure_and_staff.md#tac08-op-exp) and finance costs from [TAC11](4_finance_costs_gains_and_impairments.md#tac11-finance--other).
 
 ### Ledger 1: Statement of comprehensive income
+
+Runs from income, through costs and the surplus or deficit for the year, down to total comprehensive income. This is where most analysis starts.
 
 - `SCI0100A` Operating income from patient care activities (+)
 - `SCI0110A` Other operating income (+)
@@ -144,6 +87,8 @@ figure here surprises you, open that book next.
 
 ### Ledger 2: Allocation of surplus/ (deficit) for the period
 
+Splits the same surplus or deficit between the trust and any outside owners of its subsidiaries. It adds no new income or cost.
+
 *(a) Surplus/ (deficit) for the period attributable to*
 
 - `SOC0200` (i) non-controlling interest, and (+/-)
@@ -172,9 +117,11 @@ Liabilities are stored as negative figures here, so the sections can simply be a
 
 *The TAC03 SoFP sheet in NHS England's 2025/26 guide. The liability lines have a minus sign in the Expected sign column.*
 
-### Reading TAC03 SoFP, block by block
+### What the TAC03 SoFP figures show
 
-**The columns are dates, not years.** The heading says 31 Mar 2026, because a balance sheet is a picture of one day.
+*The figures are 2025/26 totals for all trusts in this project, in £ million and rounded.*
+
+**The date.** A balance sheet is a picture of one day, which is 31 March 2026 for this year.
 
 **Non-current assets.** Property, plant and equipment (`BAL1110`) dominates: £60,679 million of the £70,283 million total
 (`BAL1180`) in 2025/26. Leased assets sit on their own line, right of use assets (`BAL1115`), at £5,594 million.
@@ -182,8 +129,8 @@ Liabilities are stored as negative figures here, so the sections can simply be a
 **Current assets.** The two lines that matter are cash (`BAL1240`), £9,987 million, and receivables (`BAL1200`), £7,076 million.
 The total was £18,736 million (`BAL1250`).
 
-**Current liabilities.** Payables (`BAL1260`) were £16,653 million of the £20,701 million total (`BAL1320`). Compare that total
-with current assets: trusts together owed £1,965 million more in the short term than they held.
+**Current liabilities.** Payables (`BAL1260`) were £16,653 million of the £20,701 million total (`BAL1320`). Trusts
+together owed £1,965 million more in the short term than they held.
 
 **Non-current liabilities.** Nearly all of it is borrowings (`BAL1350`), £18,859 million, which includes leases and private
 finance schemes as well as loans.
@@ -194,12 +141,14 @@ finance schemes as well as loans.
 the revaluation reserve (`BAL1420`) £10,658 million. The income and expenditure reserve (`BAL1460`) was **minus** £26,853
 million: over the years, more has been charged to it than credited. The block totals £48,545 million (`BAL1500`).
 
-**The check to make.** `BAL1400` must equal `BAL1500`. If it does not, the balance sheet does not balance.
+**Agreement.** `BAL1400` equals `BAL1500`: what the trust employs is always equal to how it is financed.
 
-**Watch the repeated names.** Receivables, payables, borrowings and provisions each appear twice, once as current and once as
-non-current, under different codes. For total borrowings, add `BAL1270` and `BAL1350`.
+**Current and non-current.** Receivables, payables, borrowings and provisions each appear twice, once as current and once as
+non-current, under different codes. Total borrowings are `BAL1270` plus `BAL1350`.
 
 ### Ledger 1: Statement of financial position
+
+Lists assets, liabilities and equity at 31 March. It is the only ledger in this book.
 
 *Non-current assets*
 
@@ -271,15 +220,17 @@ non-current, under different codes. For total borrowings, add `BAL1270` and `BAL
 
 **Statement of Changes in Equity**
 
-This book explains why taxpayers' equity changed during the year. The rows are the reasons, such as the surplus for the year, revaluations and new public dividend capital. The columns are the reserves, so every line can appear up to nine times, once for each reserve and once for the total. Read the MainCode carefully here.
+This book explains why taxpayers' equity changed during the year. The rows are the reasons, such as the surplus for the year, revaluations and new public dividend capital. The columns are the reserves, so every line can appear up to nine times, once for each reserve and once for the total.
 
 ![Ledger 1 of the TAC04 SOCIE sheet in NHS England's 2025/26 guide, with one column for the total and one for each reserve.](../../docs/images/tac04_socie_guide.png)
 
 *Ledger 1 of the TAC04 SOCIE sheet in NHS England's 2025/26 guide.*
 
-### Reading TAC04 SOCIE, block by block
+### What the TAC04 SOCIE figures show
 
-**Read it as a grid.** Go down for the reason and across for the reserve. The first column, `A04CY01`, is the total of the eight
+*The figures are 2025/26 totals for all trusts in this project, in £ million and rounded.*
+
+**The layout.** The rows are the reasons equity changed and the columns are the reserves. The first column, `A04CY01`, is the total of the eight
 reserves to its right. The hatched cells are combinations that cannot happen. New public dividend capital, for example, can
 only go in the Public Dividend Capital column.
 
@@ -298,10 +249,12 @@ rose even though trusts made a deficit, because the government put in new capita
 **Lines marked `NIL`.** These move money from one reserve to another, so the total should be zero. Public dividend capital
 written off is one of them: it leaves one reserve and is charged to another.
 
-**The trap.** The same amount appears more than once. The £5,810 million of new capital is in `A04CY01` **and** in `A04CY04`.
-Adding up every row for `SCE0200` gives twice the real figure. For the total movement, read `A04CY01` only.
+**The same amount appears more than once.** The £5,810 million of new capital is in `A04CY01` **and** in `A04CY04`.
+Adding up every row for `SCE0200` gives twice the real figure. The total movement is in `A04CY01` only.
 
 ### Ledger 1: Statement of changes in equity
+
+Shows what changed each reserve during the year, with one column for each reserve.
 
 Columns: `A04CY01` Total, `A04CY02` Charitable fund reserves, `A04CY03` Non-controlling interest, `A04CY04` Public Dividend Capital, `A04CY05` Revaluation reserve, `A04CY06` Financial assets at FV through OCI reserve, `A04CY07` Other reserves, `A04CY08` Merger reserve, `A04CY09` Income and expenditure reserve.
 
@@ -363,7 +316,9 @@ Closing cash here is shown **after** bank overdrafts, while the balance sheet sh
 
 *The TAC05 SoCF sheet in NHS England's 2025/26 guide. The three totals to look for are `SCF0180` for operations, `SCF0240` for investing and `SCF0315` for financing.*
 
-### Reading TAC05 SoCF, block by block
+### What the TAC05 SoCF figures show
+
+*The figures are 2025/26 totals for all trusts in this project, in £ million and rounded.*
 
 **Operating activities.** The form starts from the operating deficit, minus £1,305 million in 2025/26 (`SCF0100`), and turns it
 into cash. Depreciation and amortisation (`SCF0105`, £4,667 million) and impairments (`SCF0110`, £2,685 million) are added back,
@@ -380,13 +335,15 @@ were lease and private finance repayments (`SCF0280` and `SCF0285`), interest, a
 **The bottom block.** Cash rose by £446 million (`SCF0320`), from £9,541 million at the start of the year (`SCF0325`) to £9,987
 million at the end (`SCF0355`).
 
-**What the three blocks tell you together.** Cash from operations did not cover the building and equipment programme. New
+**The overall picture.** Cash from operations did not cover the building and equipment programme. New
 government capital filled the gap.
 
 **The signs.** Money in is positive and money out is negative. For working capital, a rise in receivables is negative because
 the cash has not arrived yet, which is why the form writes it as (Increase)/decrease.
 
 ### Ledger 1: Statement of cash flows
+
+Shows cash from operations, investing and financing, and agrees opening cash to closing cash.
 
 *Cash flows from operating activities*
 
@@ -469,4 +426,4 @@ the cash has not arrived yet, which is why the form writes it as (Increase)/decr
 
 ---
 
-[Main data dictionary](../data_dictionary.md) | Next: [Income and costs](2_income_and_costs.md)
+[Main data dictionary](../data_dictionary.md) | [All codes](../all_codes.md) | Next: [Notes on income](2_income.md)
