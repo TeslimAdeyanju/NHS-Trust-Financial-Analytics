@@ -12,12 +12,35 @@ The sector moved from a £562 million surplus in 2021/22 to a £2.3 billion defi
 
 <img src="project_guide/images/nhs_provider_deficit_chart.svg" alt="Column chart of the official NHS provider result. 2021/22: surplus of £562 million, 74 of 215 providers in deficit. 2022/23: deficit of £457 million, 105 of 212. 2023/24: deficit of £2,312 million, 136 of 211. 2024/25: deficit of £553 million, 112 of 210. 2025/26: deficit of £501 million, 72 of 205." width="100%" />
 
-- **Pay took most of the new money.** Income rose by £30.2bn over four years, and staff costs alone rose by £22.9bn. [Cost Drivers](financial_insights/financial_performance/02_cost_drivers.ipynb)
-- **Most of the reported loss is not cash.** Trusts reported a £3.2bn deficit for 2025/26, but £2.7bn of it was a fall in the value of buildings and equipment. [Statement of Comprehensive Income](financial_insights/financial_statements/01_soci_comprehensive_income.ipynb)
-- **General hospitals carry the problem.** Acute trusts account for 92% of that £3.2bn deficit, while ambulance and specialist trusts made small surpluses. [Statement of Comprehensive Income](financial_insights/financial_statements/01_soci_comprehensive_income.ipynb)
-- **Location matters more than size.** Two in three North West trusts made an operating loss, against fewer than one in four in London. The smallest and largest trusts had the same margin. [Benchmarking](financial_insights/financial_performance/05_benchmarking.ipynb)
+**Overall conclusion:** the sector has stabilised but has not recovered. The deficit is well below its 2023/24 peak, yet trusts still spend more than they earn, and they depend on new government capital to pay for buildings and equipment.
 
-The full story is in the [2025/26 Financial Review](financial_insights/reports/nhs_sector_financial_review_2526.md).
+### What the Financial Statements Show
+
+All four main statements were rebuilt from the published account codes. Read together, they explain how a sector in deficit continues to operate and invest. Figures are for 2025/26 unless stated.
+
+**[Statement of Comprehensive Income](financial_insights/financial_statements/01_soci_comprehensive_income.ipynb): the loss is mostly an accounting one.** Income of £145.8bn did not cover operating costs of £147.1bn. Finance costs took the deficit for the year to £3.2bn. Of that, £2.7bn was impairment, a fall in the value of buildings and equipment that uses no cash. Without it, the deficit was £489m.
+
+**[Statement of Financial Position](financial_insights/financial_statements/02_sofp_financial_position.ipynb): short-term finances have weakened.** Trusts held net assets of £48.5bn, but current liabilities of £20.7bn now exceed current assets of £18.7bn. In 2021/22 the position was the other way round. Cash fell from £15.6bn to £10.0bn over the same period.
+
+**[Statement of Changes in Equity](financial_insights/financial_statements/03_socie_changes_in_equity.ipynb): government funding is holding up the reserves.** Equity rose by £2.2bn despite the deficit, because trusts received £5.8bn of new public dividend capital. Over four years, the accumulated deficit in the income and expenditure reserve grew from £11.5bn to £26.9bn, partly because of a change in the accounting rules for private finance schemes.
+
+**[Statement of Cash Flows](financial_insights/financial_statements/04_socf_cash_flows.ipynb): services generate cash, but not enough to fund investment.** Operations brought in £5.4bn. Trusts spent £8.1bn on property, equipment and intangible assets, and government capital covered the gap.
+
+### Where the Pressure Sits
+
+Five studies take the analysis below the national total, to sectors, regions and individual trusts. They use the operating result each trust reported.
+
+**[Financial Pressure](financial_insights/financial_performance/01_financial_pressure.ipynb): the recovery has not reached acute hospitals.** Of 115 acute trusts, 73 made an operating loss, with a combined deficit of £1.27bn. Ambulance, community and specialist trusts were in surplus as groups.
+
+**[Cost Drivers](financial_insights/financial_performance/02_cost_drivers.ipynb): pay absorbed most of the new funding.** Income rose by £30.2bn over four years and staff costs by £22.9bn, which is 69% of the whole cost increase. The cost of each full time equivalent member of staff at the median acute trust rose from £52.6k to £65.5k.
+
+**[Peer Benchmarking](financial_insights/financial_performance/03_peer_benchmarking.ipynb): a weak result needs explaining, not just ranking.** The acute trust with the lowest margin, Airedale, reported −15.5%. Impairments explain about two thirds of its deficit. The rest is a shortfall in running costs, with pay taking 74.2% of income.
+
+**[Sector Trends](financial_insights/financial_performance/04_sector_trends.ipynb): margins have recovered less than half of what they lost.** The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and is now 4.15%. For the 197 trusts present in all five years, income and costs both grew by 5.5% in the latest year.
+
+**[Benchmarking](financial_insights/financial_performance/05_benchmarking.ipynb): location matters more than size.** Two in three North West trusts made an operating loss, against fewer than one in four in London, the only region in surplus. The smallest and largest trusts had the same margin.
+
+The [2025/26 Financial Review](financial_insights/reports/nhs_sector_financial_review_2526.md) brings these findings together in one report.
 
 ## Can the Figures Be Trusted?
 
@@ -49,7 +72,7 @@ The working paper is the [Financial Reconciliation](financial_insights/reports/n
 
 ## Skills Shown
 
-- **Financial reporting:** all four main statements rebuilt from account codes, including [Changes in Equity](financial_insights/financial_statements/03_socie_changes_in_equity.ipynb) and [Cash Flows](financial_insights/financial_statements/04_socf_cash_flows.ipynb).
+- **Financial reporting:** all four main statements rebuilt from account codes: [Comprehensive Income](financial_insights/financial_statements/01_soci_comprehensive_income.ipynb), [Financial Position](financial_insights/financial_statements/02_sofp_financial_position.ipynb), [Changes in Equity](financial_insights/financial_statements/03_socie_changes_in_equity.ipynb) and [Cash Flows](financial_insights/financial_statements/04_socf_cash_flows.ipynb).
 - **Reconciliation:** project figures [agreed to the published accounts](financial_insights/reports/nhs_financial_reconciliation.md), with every remaining difference explained or reported.
 - **Financial analysis:** a [profit bridge](financial_insights/financial_performance/02_cost_drivers.ipynb), [peer benchmarking](financial_insights/financial_performance/03_peer_benchmarking.ipynb), [trend analysis](financial_insights/financial_performance/04_sector_trends.ipynb) and [key ratios](financial_insights/measures/key_ratios.md).
 - **SQL:** window functions, medians, rollups and reusable views. The [techniques are listed](financial_insights/README.md#sql-techniques-shown) with the query that uses each one.
