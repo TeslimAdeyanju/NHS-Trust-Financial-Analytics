@@ -5,7 +5,7 @@ views, and the analysis queries that measure financial performance from them.
 
 > The stage pages explain what Python does with the data. This page explains the SQL: what
 > `create_tables_mysql.sql` builds, in what order and why, what each table is for, how the Gold views
-> work, and how the analysis queries in `analytics/sql/financial_performance/` use them. It's a reference for the database itself,
+> work, and how the analysis queries in `data_pipeline/sql/financial_performance/` use them. It's a reference for the database itself,
 > so it isn't tied to a single stage.
 
 ---
@@ -16,8 +16,8 @@ The pipeline has two halves, and they run at different times:
 
 | Half | File | What it does | When it runs |
 |------|------|--------------|--------------|
-| **SQL builds the structure** | [`analytics/sql/schema/create_tables_mysql.sql`](../../../analytics/sql/schema/create_tables_mysql.sql) | Creates the three databases, every table (empty, or seeded with reference rows) and every view | Once, before the first load, or whenever the schema changes |
-| **Python fills it** | [`analytics/python/ingestion/load_tac_data.py`](../../../analytics/python/ingestion/load_tac_data.py) | Reads each workbook, cleans and checks it, then writes rows into the tables SQL created | Every time the data is loaded or reloaded |
+| **SQL builds the structure** | [`data_pipeline/sql/schema/create_tables_mysql.sql`](../../../data_pipeline/sql/schema/create_tables_mysql.sql) | Creates the three databases, every table (empty, or seeded with reference rows) and every view | Once, before the first load, or whenever the schema changes |
+| **Python fills it** | [`data_pipeline/python/ingestion/load_tac_data.py`](../../../data_pipeline/python/ingestion/load_tac_data.py) | Reads each workbook, cleans and checks it, then writes rows into the tables SQL created | Every time the data is loaded or reloaded |
 
 Python never creates a table. If the schema hasn't been built, the loader fails on its first write. A simple
 way to explain it is that SQL builds the empty filing cabinet and labels the drawers, and Python files the
@@ -29,21 +29,21 @@ papers into those drawers. How Python connects and what it writes is covered in
 
 | File | What it is | How it's used |
 |------|------------|---------------|
-| [`analytics/sql/schema/create_tables_mysql.sql`](../../../analytics/sql/schema/create_tables_mysql.sql) | The full schema: databases, every table, the seeded reference rows | Run once to build everything |
-| [`analytics/sql/schema/add_subcode_labels.sql`](../../../analytics/sql/schema/add_subcode_labels.sql) | Labels every account code the schema script does not | Called near the end of the schema script, or run alone on a loaded warehouse |
-| [`analytics/sql/schema/deploy_gold_views.sql`](../../../analytics/sql/schema/deploy_gold_views.sql) | Runs the ten view files in the right order | Called at the end of the schema script, or run alone to rebuild the views |
-| [`analytics/sql/schema/create_statement_lines.sql`](../../../analytics/sql/schema/create_statement_lines.sql) | The layout of the four main statements: print order, headings and totals | Run by `deploy_gold_views.sql` |
-| [`analytics/sql/views/v_*.sql`](../../../analytics/sql/views/) | One file per Gold view: the canonical definitions | Run by `deploy_gold_views.sql` |
-| [`analytics/sql/views/v_validation_checks.sql`](../../../analytics/sql/views/v_validation_checks.sql) | Ad-hoc data checks, despite its `v_` name. It creates no view | Run by hand after a load |
-| [`analytics/sql/financial_statements/0[1-4]_*.sql`](../../../analytics/sql/financial_statements/) | One file per financial statement, split into named queries | Run in any MySQL client, or through the [statement notebooks](../../../insights/README.md#the-financial-statements) |
-| [`analytics/sql/financial_performance/0[1-5]_*.sql`](../../../analytics/sql/financial_performance/) | Five analysis files, one question each, split into named queries | Run in any MySQL client, or through the notebooks ([section 7.0](#70-analysis-querying-gold)) |
+| [`data_pipeline/sql/schema/create_tables_mysql.sql`](../../../data_pipeline/sql/schema/create_tables_mysql.sql) | The full schema: databases, every table, the seeded reference rows | Run once to build everything |
+| [`data_pipeline/sql/schema/add_subcode_labels.sql`](../../../data_pipeline/sql/schema/add_subcode_labels.sql) | Labels every account code the schema script does not | Called near the end of the schema script, or run alone on a loaded warehouse |
+| [`data_pipeline/sql/schema/deploy_gold_views.sql`](../../../data_pipeline/sql/schema/deploy_gold_views.sql) | Runs the ten view files in the right order | Called at the end of the schema script, or run alone to rebuild the views |
+| [`data_pipeline/sql/schema/create_statement_lines.sql`](../../../data_pipeline/sql/schema/create_statement_lines.sql) | The layout of the four main statements: print order, headings and totals | Run by `deploy_gold_views.sql` |
+| [`data_pipeline/sql/views/v_*.sql`](../../../data_pipeline/sql/views/) | One file per Gold view: the canonical definitions | Run by `deploy_gold_views.sql` |
+| [`data_pipeline/sql/views/v_validation_checks.sql`](../../../data_pipeline/sql/views/v_validation_checks.sql) | Ad-hoc data checks, despite its `v_` name. It creates no view | Run by hand after a load |
+| [`data_pipeline/sql/financial_statements/0[1-4]_*.sql`](../../../data_pipeline/sql/financial_statements/) | One file per financial statement, split into named queries | Run in any MySQL client, or through the [statement notebooks](../../../financial_insights/README.md#the-financial-statements) |
+| [`data_pipeline/sql/financial_performance/0[1-5]_*.sql`](../../../data_pipeline/sql/financial_performance/) | Five analysis files, one question each, split into named queries | Run in any MySQL client, or through the notebooks ([section 7.0](#70-analysis-querying-gold)) |
 
 ## 3.0 Building the Schema
 
 The schema is built with one command, run from the repository root:
 
 ```bash
-mysql --commands -u root -p < analytics/sql/schema/create_tables_mysql.sql
+mysql --commands -u root -p < data_pipeline/sql/schema/create_tables_mysql.sql
 ```
 
 `mysql` is MySQL's command-line client. `<` feeds it the file, and it runs every statement from top to
@@ -59,7 +59,7 @@ The script runs in this order:
 | 2 | `USE nhs_bronze;` then `CREATE TABLE` ×3 | `import_batch`, `stg_tac_raw`, `stg_provider_list`, all empty | [Bronze](#40-bronze-the-landing-tables) |
 | 3 | `USE nhs_silver;` then the four dimension tables | `dim_trust` (empty) and `dim_financial_year`, `dim_worksheet`, `dim_subcode` (seeded by `INSERT`) | [Silver](#50-silver-the-star-schema) |
 | 4 | `CREATE TABLE fct_tac` | The fact table, empty, with its foreign keys to the dimensions | [Silver](#50-silver-the-star-schema) |
-| 5 | `USE nhs_gold;` then `CREATE VIEW ...`, ending with `SOURCE analytics/sql/schema/deploy_gold_views.sql;` | `dim_statement_line` and the ten analytical views | [Gold](#60-gold-the-views) |
+| 5 | `USE nhs_gold;` then `CREATE VIEW ...`, ending with `SOURCE data_pipeline/sql/schema/deploy_gold_views.sql;` | `dim_statement_line` and the ten analytical views | [Gold](#60-gold-the-views) |
 
 `DROP TABLE IF EXISTS` before each `CREATE TABLE` makes the script safe to re-run on a database that
 already has the tables, at the cost of the data in them.
@@ -72,9 +72,9 @@ Each Bronze table has one job:
 
 | SQL table | One row per | Written by (Python file → function) | Purpose |
 |-------|-------------|-------------------------------------|---------|
-| `import_batch` | Source file (by name and fingerprint) | [`load_tac_data.py`](../../../analytics/python/ingestion/load_tac_data.py) → `record_import_batch()` | The audit log: which file was loaded, when, its row counts and gate results, and whether it succeeded |
-| `stg_provider_list` | Trust in a workbook's "List of Providers" sheet | [`load_tac_data.py`](../../../analytics/python/ingestion/load_tac_data.py) → `load_staging()` | The lookup that turns a trust name into its ODS code |
-| `stg_tac_raw` | Line in a workbook's "All data" sheet | [`load_tac_data.py`](../../../analytics/python/ingestion/load_tac_data.py) → `load_staging()` | The near-verbatim copy of every published figure, current and prior year |
+| `import_batch` | Source file (by name and fingerprint) | [`load_tac_data.py`](../../../data_pipeline/python/ingestion/load_tac_data.py) → `record_import_batch()` | The audit log: which file was loaded, when, its row counts and gate results, and whether it succeeded |
+| `stg_provider_list` | Trust in a workbook's "List of Providers" sheet | [`load_tac_data.py`](../../../data_pipeline/python/ingestion/load_tac_data.py) → `load_staging()` | The lookup that turns a trust name into its ODS code |
+| `stg_tac_raw` | Line in a workbook's "All data" sheet | [`load_tac_data.py`](../../../data_pipeline/python/ingestion/load_tac_data.py) → `load_staging()` | The near-verbatim copy of every published figure, current and prior year |
 
 **`import_batch`**, the audit log:
 
@@ -248,11 +248,11 @@ is covered in [stage ④, The Star Schema](../04_data_modelling_and_analytics/RE
 After Silver, the script runs `USE nhs_gold;` and creates the views. Its last line is:
 
 ```sql
-SOURCE analytics/sql/schema/deploy_gold_views.sql;
+SOURCE data_pipeline/sql/schema/deploy_gold_views.sql;
 ```
 
 `SOURCE` tells the `mysql` client to run another file. `deploy_gold_views.sql` runs the ten standalone
-files in [`analytics/sql/views/`](../../../analytics/sql/views/), which are the canonical definitions, so they replace the older
+files in [`data_pipeline/sql/views/`](../../../data_pipeline/sql/views/), which are the canonical definitions, so they replace the older
 copies embedded earlier in the schema file. Each view file follows the same pattern:
 
 ```sql
@@ -285,7 +285,7 @@ refreshed `fct_tac`, every view reflects it immediately. It is also why the view
 without touching data:
 
 ```bash
-mysql --commands -u root -p < analytics/sql/schema/deploy_gold_views.sql
+mysql --commands -u root -p < data_pipeline/sql/schema/deploy_gold_views.sql
 ```
 
 The deploy order matters because some views read other views, and a view must exist before another view
@@ -331,15 +331,15 @@ Nothing is stored along the way, so the KPIs always match the facts currently in
 The views answer "what are the numbers?". The analysis layer answers the questions a trust board or finance
 director asks of them. It is plain SQL that reads Gold (and, where a view doesn't carry a line, the Silver
 fact table), so nothing new is built or stored. Each of the five files in
-[`analytics/sql/financial_performance/`](../../../analytics/sql/financial_performance/) takes one question:
+[`data_pipeline/sql/financial_performance/`](../../../data_pipeline/sql/financial_performance/) takes one question:
 
 | File | Question | Queries |
 |------|----------------|--------:|
-| [`01_financial_pressure.sql`](../../../analytics/sql/financial_performance/01_financial_pressure.sql) | Where does the financial pressure sit, and is it getting worse? | 5 |
-| [`02_cost_drivers.sql`](../../../analytics/sql/financial_performance/02_cost_drivers.sql) | Which cost lines drive the deficits? | 5 |
-| [`03_peer_benchmarking.sql`](../../../analytics/sql/financial_performance/03_peer_benchmarking.sql) | How does one trust compare with its peers? | 5 |
-| [`04_sector_trends.sql`](../../../analytics/sql/financial_performance/04_sector_trends.sql) | How have finances moved nationally, by sector and by region? | 8 |
-| [`05_benchmarking.sql`](../../../analytics/sql/financial_performance/05_benchmarking.sql) | Which kinds of trust do better, and which stand out from their peers? | 7 |
+| [`01_financial_pressure.sql`](../../../data_pipeline/sql/financial_performance/01_financial_pressure.sql) | Where does the financial pressure sit, and is it getting worse? | 5 |
+| [`02_cost_drivers.sql`](../../../data_pipeline/sql/financial_performance/02_cost_drivers.sql) | Which cost lines drive the deficits? | 5 |
+| [`03_peer_benchmarking.sql`](../../../data_pipeline/sql/financial_performance/03_peer_benchmarking.sql) | How does one trust compare with its peers? | 5 |
+| [`04_sector_trends.sql`](../../../data_pipeline/sql/financial_performance/04_sector_trends.sql) | How have finances moved nationally, by sector and by region? | 8 |
+| [`05_benchmarking.sql`](../../../data_pipeline/sql/financial_performance/05_benchmarking.sql) | Which kinds of trust do better, and which stand out from their peers? | 7 |
 
 ### 7.1 How a File Is Organised
 
@@ -358,9 +358,9 @@ WITH status AS (
 That gives two ways to run the same SQL:
 
 - **Top to bottom in any MySQL client**, as an ordinary script:
-  `mysql -u root -p nhs_gold < analytics/sql/financial_performance/01_financial_pressure.sql`.
+  `mysql -u root -p nhs_gold < data_pipeline/sql/financial_performance/01_financial_pressure.sql`.
 - **One question at a time in a notebook.**
-  [`analytics/python/reporting/build_notebooks.py`](../../../analytics/python/reporting/build_notebooks.py) splits each file on its
+  [`data_pipeline/python/reporting/build_notebooks.py`](../../../data_pipeline/python/reporting/build_notebooks.py) splits each file on its
   `-- name:` lines and writes one notebook per file. Each named query becomes a "Question": its comments
   become the objective and technique, and its SQL becomes a solution block and a code cell. The `.sql`
   file stays the single source, so a change there reaches the notebook the next time it is rebuilt.
@@ -402,7 +402,7 @@ AVG(CASE WHEN rn IN (FLOOR((n + 1) / 2), CEIL((n + 1) / 2)) THEN value END)
 
 The other techniques (`LAG`, `RANK`/`DENSE_RANK`, `NTILE`, `PERCENT_RANK`, running `SUM() OVER`,
 `GROUP BY ... WITH ROLLUP` with `GROUPING()`, `UNION ALL` unpivots and a self-joined CTE) are named in the
-comment above each query, and listed per file in the [analysis README](../../../insights/README.md).
+comment above each query, and listed per file in the [analysis README](../../../financial_insights/README.md).
 
 ### 7.3 Why the Queries Read `v_kpis`
 
@@ -417,13 +417,13 @@ From the repository root, after the warehouse is loaded:
 
 ```bash
 export DB_PASSWORD='...'
-python analytics/python/reporting/build_notebooks.py                                              # rebuild from the .sql files
-jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/financial_performance/*.ipynb   # run every query, save results
+python data_pipeline/python/reporting/build_notebooks.py                                              # rebuild from the .sql files
+jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/financial_performance/*.ipynb   # run every query, save results
 ```
 
 The notebooks are committed with their results, so the SQL and its output can be read on GitHub without a
 database. Each ends with **Key findings**, written by hand from the results in
-[`insights/written_findings/financial_performance/`](../../../insights/written_findings/financial_performance/), so those need rewriting after a new year is loaded.
+[`financial_insights/written_findings/financial_performance/`](../../../financial_insights/written_findings/financial_performance/), so those need rewriting after a new year is loaded.
 
 ---
 
@@ -440,7 +440,7 @@ database. Each ends with **Key findings**, written by hand from the results in
 | `nhs_silver` | `dim_statement_line` | `create_statement_lines.sql` (seeded) | — | `v_financial_statements` |
 | `nhs_silver` | `dim_trust` | Schema script (empty) | `populate_dim_trust()` | The Gold views, `export_for_powerbi.py` |
 | `nhs_silver` | `fct_tac` | Schema script (empty) | `promote_to_fact()` | The Gold views, `export_for_powerbi.py`, `validate_tac_data.py` |
-| `nhs_gold` | `v_*` (ten views) | `deploy_gold_views.sql` | — (views hold no data) | `transform_tac_data.py`, `validate_tac_data.py`, `export_for_powerbi.py`, `analytics/sql/financial_performance/` (`v_kpis`) |
+| `nhs_gold` | `v_*` (ten views) | `deploy_gold_views.sql` | — (views hold no data) | `transform_tac_data.py`, `validate_tac_data.py`, `export_for_powerbi.py`, `data_pipeline/sql/financial_performance/` (`v_kpis`) |
 
 ---
 
@@ -448,13 +448,13 @@ database. Each ends with **Key findings**, written by hand from the results in
 
 | File | What to Read |
 |------|-------------|
-| [analytics/sql/schema/create_tables_mysql.sql](../../../analytics/sql/schema/create_tables_mysql.sql) | Every `CREATE DATABASE`, `CREATE TABLE` and seed `INSERT` |
-| [analytics/sql/schema/deploy_gold_views.sql](../../../analytics/sql/schema/deploy_gold_views.sql) | The view deploy order |
-| [analytics/sql/views/](../../../analytics/sql/views/) | One canonical file per Gold view |
-| [analytics/sql/financial_performance/](../../../analytics/sql/financial_performance/) | The five analysis files and their named queries |
-| [insights/README.md](../../../insights/README.md) | The statements, financial performance, techniques and how to run the notebooks |
-| [insights/financial_performance/](../../../insights/financial_performance/) | Each query with its result and key findings, readable on GitHub |
-| [analytics/sql/CLAUDE.md](../../../analytics/sql/CLAUDE.md) | Naming conventions, view standards, query style |
+| [data_pipeline/sql/schema/create_tables_mysql.sql](../../../data_pipeline/sql/schema/create_tables_mysql.sql) | Every `CREATE DATABASE`, `CREATE TABLE` and seed `INSERT` |
+| [data_pipeline/sql/schema/deploy_gold_views.sql](../../../data_pipeline/sql/schema/deploy_gold_views.sql) | The view deploy order |
+| [data_pipeline/sql/views/](../../../data_pipeline/sql/views/) | One canonical file per Gold view |
+| [data_pipeline/sql/financial_performance/](../../../data_pipeline/sql/financial_performance/) | The five analysis files and their named queries |
+| [financial_insights/README.md](../../../financial_insights/README.md) | The statements, financial performance, techniques and how to run the notebooks |
+| [financial_insights/financial_performance/](../../../financial_insights/financial_performance/) | Each query with its result and key findings, readable on GitHub |
+| [data_pipeline/sql/CLAUDE.md](../../../data_pipeline/sql/CLAUDE.md) | Naming conventions, view standards, query style |
 
 ---
 

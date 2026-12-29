@@ -37,4 +37,4 @@ build/
 **/.pbi/cache.abf
 
 # Power BI project's CSV import source — re-exported from data/processed/, not source controlled
-analytics/power_bi/data/
+data_pipeline/power_bi/data/

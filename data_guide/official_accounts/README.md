@@ -10,7 +10,7 @@ builds it from the same Trust Accounts Consolidation (TAC) forms that this proje
 trust; this report shows all 205 together, after trading between trusts has been removed. It is the reference for
 checking the project's figures and definitions.
 
-The comparison is in the [reconciliation workpaper](../../insights/reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts).
+The comparison is in the [reconciliation workpaper](../../financial_insights/reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts).
 
 ## Where to Find Each Book in the Report
 
