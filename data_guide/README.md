@@ -17,10 +17,6 @@ books of account. Section 5 is the chart of accounts, which links each code to t
 1. [The source files](#1-the-source-files)
 2. [The List of providers sheet: who the trusts are](#2-the-list-of-providers-sheet-who-the-trusts-are)
 3. [The All data sheet: the figures](#3-the-all-data-sheet-the-figures)
-   - [The seven columns, one by one](#the-seven-columns-one-by-one)
-   - [How to read one row](#how-to-read-one-row)
-   - [MainCode explained](#maincode-explained)
-   - [Units and signs](#units-and-signs)
 4. [WorkSheetName: the books of account](#4-worksheetname-the-books-of-account)
    - [The main financial statements](financial_statements/1_main_financial_statements.md)
    - [Notes on income](financial_statements/2_income.md)
@@ -31,15 +27,15 @@ books of account. Section 5 is the chart of accounts, which links each code to t
    - [Notes on private finance, pensions and financial instruments](financial_statements/7_private_finance_pensions_and_financial_instruments.md)
    - [Other disclosures](financial_statements/8_other_disclosures.md)
 5. [Chart of accounts](#5-chart-of-accounts)
-   - [Every account code on one page](account_codes.md)
 6. [Points to watch](#6-points-to-watch)
 7. [Abbreviations](#7-abbreviations)
 
-**Other pages in this guide:** [KPI definitions](kpi_definitions.md), the four measures the project reports, and the
+**Other pages in this guide:** [Account codes](account_codes.md), every code on one page, and the
 [NHS reporting calendar](nhs_reporting_calendar.md), for background.
 
 **The rest of the project:** [Project documentation](../project_documentation.md) explains how the data is loaded, checked and
-analysed.
+analysed. The ratios calculated from the accounts are in the analysis folder, on the
+[Key ratios](../analysis/key_ratios.md) and [KPI definitions](../analysis/kpi_definitions.md) pages.
 
 ---
 
@@ -218,8 +214,7 @@ The first four books are the main financial statements. All the others are the n
 those statements. If the balance sheet says borrowings are £50 million, the borrowings book shows what is owed to whom.
 
 Each page below opens with a table of contents and covers every book in the same order: what it is, what it contains, the
-form, what the figures show, and the key ratios with the SQL that calculates them. Not every book needs ratios. Books whose form
-has not been added yet list their account codes instead.
+form and what the figures show. Books whose form has not been added yet list their account codes instead.
 
 `TAC` is short for Trust Accounts Consolidation, the number is the form number, and the rest is an abbreviated title.
 The numbers have gaps where forms have been withdrawn.
@@ -332,8 +327,16 @@ Ledger totals feed the main statements. For example, the running costs in `TAC08
   trusts may be missing.
 - **Figures cover the whole group.** They include the subsidiaries and charities a trust consolidates.
 - **Sickness figures cover the calendar year,** not the April to March financial year.
-- **Codes can change between years.** This guide follows 2025/26. Some older codes and books have been withdrawn, and `SCE0032` and
-  `SCI1150A` now mean something different, so do not compare those two across years.
+- **Patient income is listed twice** on `TAC06`: by type of service (codes starting `INC0`) and by who paid (codes starting `INC1`).
+  Each list adds up to the same total, so use one or the other.
+- **Codes can change between years.** This guide follows 2025/26. Some older codes and books have been withdrawn, such as the lease
+  notes `TAC10` and `TAC23`. These codes changed meaning, so do not compare them across the years shown:
+  - `SCE0032`: the move to the IFRS 16 lease standard on 1 April 2022, then from 2025/26 the end of the revaluation model for
+    intangible assets.
+  - `SCI1150A`: the loss on returning donated COVID assets, then from 2024/25 capital grants in kind issued.
+  - `BOR0465`: the move to IFRS 16 for leases in 2022/23, then for private finance schemes in 2023/24.
+  - `INC0198`, `INC0231` and `INC0302`: block contract income in 2021/22, then the aligned payment and incentive contract. Only
+    from 2023/24 is the acute contract split into fixed (`INC0198`) and variable (`INC0197`).
 
 ---
 

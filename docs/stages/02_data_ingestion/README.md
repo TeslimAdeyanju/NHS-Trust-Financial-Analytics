@@ -18,25 +18,23 @@ markmap:
 
 ```text
 data/raw/
-  tac_nhs_trusts_2021_22.xlsx             16MB  —  70 provider-list rows
-  tac_nhs_foundation_trusts_2021_22.xlsx  33MB  — 145 provider-list rows
-  tac_nhs_trusts_2022_23.xlsx             20MB  —  69 provider-list rows
-  tac_nhs_foundation_trusts_2022_23.xlsx  36MB  — 144 provider-list rows
-  tac_nhs_trusts_2023_24.xlsx             18MB  —  68 provider-list rows
-  tac_nhs_foundation_trusts_2023_24.xlsx  38MB  — 143 provider-list rows
-  tac_nhs_trusts_2024_25.xlsx             18MB  —  67 provider-list rows
-  tac_nhs_foundation_trusts_2024_25.xlsx  37MB  — 143 provider-list rows
-  tac_nhs_trusts_2025_26.xlsx             19MB  —  62 provider-list rows
-  tac_nhs_foundation_trusts_2025_26.xlsx  40MB  — 143 provider-list rows
+  tac_nhs_trusts_2021_22.xlsx    tac_nhs_foundation_trusts_2021_22.xlsx
+  tac_nhs_trusts_2022_23.xlsx    tac_nhs_foundation_trusts_2022_23.xlsx
+  tac_nhs_trusts_2023_24.xlsx    tac_nhs_foundation_trusts_2023_24.xlsx
+  tac_nhs_trusts_2024_25.xlsx    tac_nhs_foundation_trusts_2024_25.xlsx
+  tac_nhs_trusts_2025_26.xlsx    tac_nhs_foundation_trusts_2025_26.xlsx
 ```
+
+NHS England has no API for this data, so I downloaded each workbook by hand and saved it under the name the
+pipeline expects. The folder is git-ignored because the files are large and can be downloaded again. The size,
+row count and SHA-256 of every file loaded are recorded in `nhs_bronze.import_batch`.
 
 **Why 2 files per year?** NHS Trusts and Foundation Trusts are published separately. Same column
 structure, different populations. The pipeline treats them identically — the filename tells the code
 which type it is.
 
-**Why are they large?** Long/narrow format — roughly 7,000 rows per listed provider, covering both the
-current year and the prior-year comparison. The 2025/26 NHS Trusts file alone has 444,019 rows for 62
-listed providers.
+**Why are they large?** The data is long and narrow: one row for every figure, in every column of every form,
+for every trust, with the prior-year comparison as well as the current year.
 
 **The illustrative file** (one a year, such as `tac_illustrative_2025_26.xlsx`) is a reference schema file showing every
 SubCode and its description, not real trust data. The pipeline explicitly skips it:
@@ -60,8 +58,8 @@ def find_tac_files(raw_dir: Path) -> list[Path]:
 
 ### 2.2.1 Sheet 1 — "List of Providers"
 
-Small annual lookup table, one row per listed provider (68–70 NHS Trust rows or 143–145 Foundation Trust
-rows in the verified files). Not every listed provider necessarily has populated CY fact rows.
+A small lookup table with one row per listed provider. A listed provider does not always have figures for the
+current year.
 
 | Column | Example |
 | ------ | ------- |
@@ -88,8 +86,7 @@ df = df[
 
 ### 2.2.2 Sheet 2 — "All data"
 
-The main data sheet: about 433,000–481,000 rows per NHS Trusts file and 884,000–1,006,000 per Foundation
-Trusts file (the rows preserved in Bronze in the verified run), long/narrow, exactly 7 columns. Each row is one reported amount: the trust and TAC schedule identify the context,
+The main data sheet, with exactly 7 columns. Each row is one reported amount: the trust and TAC schedule identify the context,
 `TableID` and `MainCode` locate the source table and column, and `RowNumber` and `SubCode` identify the
 line item.
 
@@ -102,9 +99,6 @@ line item.
 | `RowNumber` | Line position on the original form | `12` |
 | `SubCode` | Financial line item | `SCI0100A` |
 | `Value number` | Amount, in £000s | `218,758.00` |
-
-Each row is one reported amount. The schedule and table show where it came from; `MainCode` identifies its
-column; `RowNumber` and `SubCode` identify the line item. The value is in £000s.
 
 ![2021/22 All data rows for Airedale NHS Foundation Trust. The visible fields are Organisation Name, WorkSheetName, TableID, MainCode, RowNumber, SubCode, and Value number.](../../images/data_sample.png)
 
@@ -206,8 +200,8 @@ else happens. Rename a file and the pipeline mis-tags every row inside it — th
 | File | What to Read |
 |------|-------------|
 | `data/raw/` (git-ignored, local only) | Open any TAC `.xlsx` in Excel — examine both sheets directly |
-| [data_guide/README.md](../../../data_guide/README.md) | What the two sheets hold, the MainCode format, units and signs |
-| [project_documentation.md](../../../project_documentation.md), stage ② | The narrative version, plus the "how I sourced the data" story |
+| [Data Guide, sections 1 to 3](../../../data_guide/README.md#1-the-source-files) | What the two sheets hold, column by column, with the MainCode format, units and signs |
+| [Project documentation, section 2.3](../../../project_documentation.md#23-data-ingestion-stage-2) | The purpose of this stage |
 | [python/ingestion/load_tac_data.py](../../../python/ingestion/load_tac_data.py) | `filename_to_financial_year()`, `filename_to_trust_type()`, `read_provider_list()`, `read_all_data()` |
 
 ---

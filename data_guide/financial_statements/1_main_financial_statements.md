@@ -4,14 +4,12 @@ The four statements at the front of every set of accounts: the income statement,
 
 ## Contents
 
-1. **[Statement of Comprehensive Income (TAC02 SoCI)](#statement-of-comprehensive-income-tac02-soci)**
-   - [What it is](#what-tac02-soci-is) | [What it contains](#what-tac02-soci-contains) | [The form](#the-tac02-soci-form) | [What the figures show](#what-the-tac02-soci-figures-show) | [Key ratios](#tac02-soci-key-ratios) | [Account codes](../account_codes.md#tac02-soci-statement-of-comprehensive-income)
-2. **[Statement of Financial Position (TAC03 SoFP)](#statement-of-financial-position-tac03-sofp)**
-   - [What it is](#what-tac03-sofp-is) | [What it contains](#what-tac03-sofp-contains) | [The form](#the-tac03-sofp-form) | [What the figures show](#what-the-tac03-sofp-figures-show) | [Key ratios](#tac03-sofp-key-ratios) | [Account codes](../account_codes.md#tac03-sofp-statement-of-financial-position)
-3. **[Statement of Changes in Equity (TAC04 SOCIE)](#statement-of-changes-in-equity-tac04-socie)**
-   - [What it is](#what-tac04-socie-is) | [What it contains](#what-tac04-socie-contains) | [The form](#the-tac04-socie-form) | [What the figures show](#what-the-tac04-socie-figures-show) | [Account codes](../account_codes.md#tac04-socie-statement-of-changes-in-equity)
-4. **[Statement of Cash Flows (TAC05 SoCF)](#statement-of-cash-flows-tac05-socf)**
-   - [What it is](#what-tac05-socf-is) | [What it contains](#what-tac05-socf-contains) | [The form](#the-tac05-socf-form) | [What the figures show](#what-the-tac05-socf-figures-show) | [Key ratios](#tac05-socf-key-ratios) | [Account codes](../account_codes.md#tac05-socf-statement-of-cash-flows)
+1. [Statement of Comprehensive Income (TAC02 SoCI)](#statement-of-comprehensive-income-tac02-soci)
+2. [Statement of Financial Position (TAC03 SoFP)](#statement-of-financial-position-tac03-sofp)
+3. [Statement of Changes in Equity (TAC04 SOCIE)](#statement-of-changes-in-equity-tac04-socie)
+4. [Statement of Cash Flows (TAC05 SoCF)](#statement-of-cash-flows-tac05-socf)
+
+Each statement is explained in the same order: what it is, what it contains, the NHS England form and what the figures show.
 
 ---
 
@@ -67,50 +65,6 @@ its subsidiaries.
 **Where the lines come from.** Most lines are totals carried from other books. Patient income comes from
 [TAC06](2_income.md#operating-income-from-patient-care-tac06-op-inc-1), other income from [TAC07](2_income.md#other-operating-income-tac07-op-inc-2), expenses from
 [TAC08](3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp) and finance costs from [TAC11](4_finance_costs_gains_and_impairments.md#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other).
-
-## TAC02 SoCI key ratios
-
-| Ratio | Formula | All trusts | Middle trust |
-|---|---|:---:|:---:|
-| **Operating margin** | `SCI0140A` ÷ income | -0.9% | -0.1% |
-| **EBITDA margin** | (`SCI0140A` + `EXP0240` + `EXP0250` + `EXP0260`) ÷ income | 4.2% | 4.4% |
-| **Net finance cost share** | -`SCI0180` ÷ income | 1.3% | 0.9% |
-| **Net surplus margin** | `SCI0240` ÷ income | -2.2% | -1.2% |
-
-- **Operating margin:** What is left from each £100 of income after running costs. Below zero means running costs were higher than income.
-- **EBITDA margin:** The same result before depreciation, amortisation and impairments. It is a fairer comparison between trusts with old and new buildings.
-- **Net finance cost share:** How much income goes on interest and the dividend to the government. Trusts with private finance hospitals run higher.
-- **Net surplus margin:** The final result as a share of income, after everything.
-
-The results are for 2025/26. "All trusts" adds every trust together and then divides. "Middle trust" is the median. Income is `SCI0100A` + `SCI0110A`. The three `EXP` codes come from [TAC08](3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp). EBITDA margin and net surplus margin are already calculated in `v_kpis`.
-
-**SQL.** One row for each trust and year:
-
-```sql
-WITH amounts AS (
-    -- turn the code rows into one column per amount, in £000s
-    SELECT
-        org_code,
-        financial_year,
-        SUM(CASE WHEN sub_code IN ('SCI0100A', 'SCI0110A') THEN total_000s END) AS income,
-        SUM(CASE WHEN sub_code = 'SCI0140A' THEN total_000s END) AS operating_surplus,
-        SUM(CASE WHEN sub_code IN ('EXP0240', 'EXP0250', 'EXP0260') THEN total_000s END) AS non_cash_charges,
-        SUM(CASE WHEN sub_code = 'SCI0180' THEN total_000s END) AS net_finance_costs,
-        SUM(CASE WHEN sub_code = 'SCI0240' THEN total_000s END) AS net_surplus
-    FROM nhs_silver.fct_tac
-    WHERE main_code IN ('A02CY01', 'A08CY01')
-    GROUP BY org_code, financial_year
-)
-SELECT
-    org_code,
-    financial_year,
-    ROUND(100 * operating_surplus / NULLIF(income, 0), 1) AS operating_margin_pct,
-    ROUND(100 * (operating_surplus + non_cash_charges) / NULLIF(income, 0), 1) AS ebitda_margin_pct,
-    ROUND(-100 * net_finance_costs / NULLIF(income, 0), 1) AS finance_cost_pct,
-    ROUND(100 * net_surplus / NULLIF(income, 0), 1) AS net_surplus_margin_pct
-FROM amounts
-ORDER BY financial_year, org_code;
-```
 
 **Account codes:** [TAC02 SoCI in the account codes list](../account_codes.md#tac02-soci-statement-of-comprehensive-income)
 
@@ -170,47 +124,6 @@ million: over the years, more has been charged to it than credited. The block to
 
 **Current and non-current.** Receivables, payables, borrowings and provisions each appear twice, once as current and once as
 non-current, under different codes. Total borrowings are `BAL1270` plus `BAL1350`.
-
-## TAC03 SoFP key ratios
-
-| Ratio | Formula | All trusts | Middle trust |
-|---|---|:---:|:---:|
-| **Current ratio** | `BAL1250` ÷ -`BAL1320` | 0.91 | 0.90 |
-| **Quick ratio** | (`BAL1250` - `BAL1190`) ÷ -`BAL1320` | 0.83 | 0.82 |
-| **Debt to total assets** | -(`BAL1270` + `BAL1350`) ÷ (`BAL1180` + `BAL1250`) | 23.1% | 12.5% |
-
-- **Current ratio:** Whether assets due within a year cover debts due within a year. Below 1 means they do not.
-- **Quick ratio:** The same test without inventories, which cannot be turned into cash quickly.
-- **Debt to total assets:** How much of what the trust owns is financed by loans, leases and private finance.
-
-The results are for 2025/26. "All trusts" adds every trust together and then divides. "Middle trust" is the median. Liabilities are stored as negatives on this book, so the formulas turn them positive.
-
-**SQL.** One row for each trust and year:
-
-```sql
-WITH amounts AS (
-    -- turn the code rows into one column per amount, in £000s
-    SELECT
-        org_code,
-        financial_year,
-        SUM(CASE WHEN sub_code = 'BAL1180' THEN total_000s END) AS non_current_assets,
-        SUM(CASE WHEN sub_code = 'BAL1250' THEN total_000s END) AS current_assets,
-        SUM(CASE WHEN sub_code = 'BAL1190' THEN total_000s END) AS inventories,
-        SUM(CASE WHEN sub_code = 'BAL1320' THEN total_000s END) AS current_liabilities,
-        SUM(CASE WHEN sub_code IN ('BAL1270', 'BAL1350') THEN total_000s END) AS borrowings
-    FROM nhs_silver.fct_tac
-    WHERE main_code = 'A03CY01'
-    GROUP BY org_code, financial_year
-)
-SELECT
-    org_code,
-    financial_year,
-    ROUND(current_assets / NULLIF(-current_liabilities, 0), 2) AS current_ratio,
-    ROUND((current_assets - inventories) / NULLIF(-current_liabilities, 0), 2) AS quick_ratio,
-    ROUND(-100 * borrowings / NULLIF(non_current_assets + current_assets, 0), 1) AS debt_to_assets_pct
-FROM amounts
-ORDER BY financial_year, org_code;
-```
 
 **Account codes:** [TAC03 SoFP in the account codes list](../account_codes.md#tac03-sofp-statement-of-financial-position)
 
@@ -322,50 +235,6 @@ government capital filled the gap.
 
 **The signs.** Money in is positive and money out is negative. For working capital, a rise in receivables is negative because
 the cash has not arrived yet, which is why the form writes it as (Increase)/decrease.
-
-## TAC05 SoCF key ratios
-
-| Ratio | Formula | All trusts | Middle trust |
-|---|---|:---:|:---:|
-| **Days of cash held** | `SCF0355` ÷ ((`EXP0390` - `EXP0240` - `EXP0250` - `EXP0260`) ÷ 365) | 26 days | 26 days |
-| **Cash conversion** | `SCF0180` ÷ (`SCF0100` + `SCF0105` + `SCF0110`) | 88.6% | 88.5% |
-| **Capital spending to depreciation** | -(`SCF0200` + `SCF0210`) ÷ `SCF0105` | 1.74 | 1.57 |
-
-- **Days of cash held:** How many days the trust could pay its running costs from the cash it holds, with nothing coming in.
-- **Cash conversion:** How much of EBITDA arrived as cash. It is unreliable for a trust whose EBITDA is close to zero or negative.
-- **Capital spending to depreciation:** Above 1 means the trust is investing faster than its assets are wearing out.
-
-The results are for 2025/26. "All trusts" adds every trust together and then divides. "Middle trust" is the median. The `EXP` codes come from [TAC08](3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp). They are taken out of cost because they use no cash.
-
-**SQL.** One row for each trust and year:
-
-```sql
-WITH amounts AS (
-    -- turn the code rows into one column per amount, in £000s
-    SELECT
-        org_code,
-        financial_year,
-        SUM(CASE WHEN sub_code = 'SCF0355' THEN total_000s END) AS closing_cash,
-        SUM(CASE WHEN sub_code = 'SCF0180' THEN total_000s END) AS operating_cash,
-        SUM(CASE WHEN sub_code = 'SCF0100' THEN total_000s END) AS operating_surplus,
-        SUM(CASE WHEN sub_code = 'SCF0105' THEN total_000s END) AS depreciation,
-        SUM(CASE WHEN sub_code = 'SCF0110' THEN total_000s END) AS impairments,
-        SUM(CASE WHEN sub_code IN ('SCF0200', 'SCF0210') THEN total_000s END) AS capital_spend,
-        SUM(CASE WHEN sub_code = 'EXP0390' THEN total_000s END) AS operating_costs,
-        SUM(CASE WHEN sub_code IN ('EXP0240', 'EXP0250', 'EXP0260') THEN total_000s END) AS non_cash_charges
-    FROM nhs_silver.fct_tac
-    WHERE main_code IN ('A05CY01', 'A08CY01')
-    GROUP BY org_code, financial_year
-)
-SELECT
-    org_code,
-    financial_year,
-    ROUND(closing_cash / NULLIF((operating_costs - non_cash_charges) / 365, 0), 1) AS cash_days,
-    ROUND(100 * operating_cash / NULLIF(operating_surplus + depreciation + impairments, 0), 1) AS cash_conversion_pct,
-    ROUND(-capital_spend / NULLIF(depreciation, 0), 2) AS capital_to_depreciation
-FROM amounts
-ORDER BY financial_year, org_code;
-```
 
 **Account codes:** [TAC05 SoCF in the account codes list](../account_codes.md#tac05-socf-statement-of-cash-flows)
 

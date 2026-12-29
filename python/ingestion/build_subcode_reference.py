@@ -5,7 +5,8 @@ Purpose: dim_subcode is only seeded for 5 of the 28 real TAC worksheets (TAC02, 
 TAC08, TAC09) even though every worksheet has real rows in the raw data. This script parses
 data/raw/tac_illustrative_2023_24.xlsx -- NHS England's own schema reference file -- and
 generates the missing dim_subcode seed rows plus a markdown reference table, covering every
-worksheet NOT already hand-curated in sql/schema/create_tables_mysql.sql.
+worksheet NOT already hand-curated in sql/schema/create_tables_mysql.sql. Codes found only in
+other years' forms are labelled by hand in sql/schema/add_subcode_labels.sql.
 
 Usage: python python/ingestion/build_subcode_reference.py
 Output: data/processed/subcode_reference_seed.sql, data/processed/subcode_reference.md

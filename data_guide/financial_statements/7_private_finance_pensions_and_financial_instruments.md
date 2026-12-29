@@ -4,31 +4,12 @@ Four specialist books: hospitals paid for through private finance, local pension
 
 ## Contents
 
-1. **[Private finance schemes on the balance sheet (TAC24 On-SoFP PFI)](#private-finance-schemes-on-the-balance-sheet-tac24-on-sofp-pfi)**
-   - [What it is](#what-tac24-on-sofp-pfi-is) | [What it contains](#what-tac24-on-sofp-pfi-contains)
-   - [Account codes](#tac24-on-sofp-pfi-account-codes)
-     - [Ledger 1: On-SoFP PFI, LIFT or other service concession arrangement obligations](#ledger-1-on-sofp-pfi-lift-or-other-service-concession-arrangement-obligations)
-     - [Ledger 2: Total future payments committed in respect of PFI, LIFT or other service concession arrangements (includes but may not be limited to total future unitary payments)](#ledger-2-total-future-payments-committed-in-respect-of-pfi-lift-or-other-service-concession-arrangements-includes-but-may-not-be-limited-to-total-future-unitary-payments)
-     - [Ledger 4: Number of on-SoFP PFI and LIFT schemes and other service concession schemes](#ledger-4-number-of-on-sofp-pfi-and-lift-schemes-and-other-service-concession-schemes)
-     - [Ledger 5: Analysis of amounts payable to service concession operator](#ledger-5-analysis-of-amounts-payable-to-service-concession-operator)
-2. **[Private finance schemes off the balance sheet (TAC25 Off-SoFP PFI)](#private-finance-schemes-off-the-balance-sheet-tac25-off-sofp-pfi)**
-   - [What it is](#what-tac25-off-sofp-pfi-is) | [What it contains](#what-tac25-off-sofp-pfi-contains)
-   - [Account codes](#tac25-off-sofp-pfi-account-codes)
-     - [Ledger 1: Off-SoFP PFI and LIFT commitments](#ledger-1-off-sofp-pfi-and-lift-commitments)
-     - [Ledger 2: Number of off-SoFP PFI and LIFT schemes arrangements](#ledger-2-number-of-off-sofp-pfi-and-lift-schemes-arrangements)
-3. **[Defined benefit pension schemes (TAC26 Pension)](#defined-benefit-pension-schemes-tac26-pension)**
-   - [What it is](#what-tac26-pension-is) | [What it contains](#what-tac26-pension-contains)
-   - [Account codes](#tac26-pension-account-codes)
-     - [Ledger 1: Changes in the benefit obligation and fair value of plan assets during the year for the amounts recognised on the SoFP](#ledger-1-changes-in-the-benefit-obligation-and-fair-value-of-plan-assets-during-the-year-for-the-amounts-recognised-on-the-sofp)
-     - [Ledger 2: Reconciliation of the present value of the defined benefit obligation and the present value of the plan assets to the assets and liabilities recognised on the SoFP](#ledger-2-reconciliation-of-the-present-value-of-the-defined-benefit-obligation-and-the-present-value-of-the-plan-assets-to-the-assets-and-liabilities-recognised-on-the-sofp)
-     - [Ledger 3: Amounts recognised in the SoCI](#ledger-3-amounts-recognised-in-the-soci)
-4. **[Financial instruments (TAC27 Fin Inst)](#financial-instruments-tac27-fin-inst)**
-   - [What it is](#what-tac27-fin-inst-is) | [What it contains](#what-tac27-fin-inst-contains)
-   - [Account codes](#tac27-fin-inst-account-codes)
-     - [Ledger 1: Carrying value and fair value of financial assets](#ledger-1-carrying-value-and-fair-value-of-financial-assets)
-     - [Ledger 3: Carrying value and fair value of financial liabilities](#ledger-3-carrying-value-and-fair-value-of-financial-liabilities)
-     - [Ledger 5: Maturity of financial liabilities](#ledger-5-maturity-of-financial-liabilities)
-     - [Ledger 6: Fair value of financial assets and liabilities](#ledger-6-fair-value-of-financial-assets-and-liabilities)
+1. [Private finance schemes on the balance sheet (TAC24 On-SoFP PFI)](#private-finance-schemes-on-the-balance-sheet-tac24-on-sofp-pfi)
+2. [Private finance schemes off the balance sheet (TAC25 Off-SoFP PFI)](#private-finance-schemes-off-the-balance-sheet-tac25-off-sofp-pfi)
+3. [Defined benefit pension schemes (TAC26 Pension)](#defined-benefit-pension-schemes-tac26-pension)
+4. [Financial instruments (TAC27 Fin Inst)](#financial-instruments-tac27-fin-inst)
+
+Each book is explained in the same order: what it is, what it contains and its account codes.
 
 ---
 

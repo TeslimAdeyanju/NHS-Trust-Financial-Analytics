@@ -77,7 +77,7 @@ balance above, so the deficit counts differ from NHS England's.
   2025/26. Before them, only 42 trusts were in deficit, down from 72 in 2023/24.
   ([01](analysis/notebooks/01_financial_pressure.ipynb))
 - **Pay absorbed most of the extra income.** Income rose £30.2bn over four years, and staff costs alone rose
-  £22.9bn, 68% of the whole cost increase. The median acute trust now spends £65.5k per whole-time
+  £22.9bn, 69% of the whole cost increase. The median acute trust now spends £65.5k per whole-time
   equivalent, up from £52.6k. ([02](analysis/notebooks/02_cost_drivers.ipynb))
 - **The sector has stabilised, not recovered.** For the 197 trusts that reported in all five years, income and
   costs both grew 5.5% in 2025/26. The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and is now 4.15%.
@@ -114,13 +114,14 @@ The implementation uses MySQL Bronze, Silver and Gold layers. Detailed schemas, 
 | Resource                                                               | Contents                                                                    |
 | ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [Project Documentation](project_documentation.md)                       | Business case, source data, methodology, architecture and implementation    |
-| [Data Guide](data_guide/README.md) | The source files, each financial statement explained, key ratios with SQL, and every account code |
+| [Data Guide](data_guide/README.md) | The source files, each financial statement explained, and every account code |
 | [2025/26 Financial Review](reports/nhs_sector_financial_review_2526.md) | Detailed findings and financial interpretation                              |
 | [SQL Guide](docs/stages/sql_database_guide/README.md)                      | How the MySQL schema builds Bronze, Silver and Gold, the views, and the analysis queries |
 | [SQL Analysis](analysis/README.md)                                      | Board questions answered in SQL, with notebooks showing each query's result |
 | [Power BI Setup Guide](power_bi/setup_guide.md)                         | Relationships and proposed report pages                                     |
 | [DAX Measures](power_bi/dax_measures.md)                                | Financial reporting calculations                                            |
-| [KPI Definitions](data_guide/kpi_definitions.md) | The four implemented KPIs, their formulas and RAG bands |
+| [Key Ratios](analysis/key_ratios.md) | Ratios from each financial statement, with the SQL that calculates them |
+| [KPI Definitions](analysis/kpi_definitions.md) | The four implemented KPIs, their formulas and RAG bands |
 | [Development Notes](docs/stages/)                                          | Stage-by-stage implementation history                                       |
 
 **Source:** [NHS England Trust Accounts Consolidation publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/).

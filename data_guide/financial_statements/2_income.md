@@ -4,10 +4,10 @@ The two books behind the income lines on the income statement: money earned from
 
 ## Contents
 
-1. **[Operating income from patient care (TAC06 Op Inc 1)](#operating-income-from-patient-care-tac06-op-inc-1)**
-   - [What it is](#what-tac06-op-inc-1-is) | [What it contains](#what-tac06-op-inc-1-contains) | [The form](#the-tac06-op-inc-1-form) | [What the figures show](#what-the-tac06-op-inc-1-figures-show) | [Key ratios](#tac06-op-inc-1-key-ratios) | [Account codes](../account_codes.md#tac06-op-inc-1-operating-income-from-patient-care)
-2. **[Other operating income (TAC07 Op Inc 2)](#other-operating-income-tac07-op-inc-2)**
-   - [What it is](#what-tac07-op-inc-2-is) | [What it contains](#what-tac07-op-inc-2-contains) | [The form](#the-tac07-op-inc-2-form) | [What the figures show](#what-the-tac07-op-inc-2-figures-show) | [Key ratios](#tac07-op-inc-2-key-ratios) | [Account codes](../account_codes.md#tac07-op-inc-2-other-operating-income)
+1. [Operating income from patient care (TAC06 Op Inc 1)](#operating-income-from-patient-care-tac06-op-inc-1)
+2. [Other operating income (TAC07 Op Inc 2)](#other-operating-income-tac07-op-inc-2)
+
+Each book is explained in the same order: what it is, what it contains, the NHS England form and what the figures show.
 
 ---
 
@@ -69,47 +69,6 @@ million, or 82%, and NHS England (`INC1100`) paid £17,765 million, or 13%. Priv
 (`OPP0010`), collected £47 million in cash (`OPP0020`) and wrote off £54 million (`OPP0040`). The cash and write-offs also
 cover earlier years' invoices, so the three do not add up to one another.
 
-## TAC06 Op Inc 1 key ratios
-
-| Ratio | Formula | All trusts | Middle trust |
-|---|---|:---:|:---:|
-| **Fixed share of the acute contract** | `INC0198` ÷ (`INC0197` + `INC0198`) | 75.9% | 74.2% |
-| **Reliance on integrated care boards** | `INC1115` ÷ `INC1220` | 82.3% | 85.6% |
-| **Private patient share** | `INC1170` ÷ `INC1220` | 0.6% | 0.0% |
-
-- **Fixed share of the acute contract:** How much of the main acute contract is safe if activity falls. A lower figure means income depends more on patient numbers.
-- **Reliance on integrated care boards:** How far the trust depends on local commissioners. Specialist trusts rely less on them and more on NHS England.
-- **Private patient share:** How much patient income comes from people who pay privately.
-
-The results are for 2025/26. "All trusts" adds every trust together and then divides. "Middle trust" is the median. The acute contract ratio leaves out trusts with no acute contract, and its codes start in 2023/24. Integrated care boards replaced clinical commissioning groups in July 2022, so `INC1115` is empty for 2021/22 and covers only part of 2022/23.
-
-**SQL.** One row for each trust and year:
-
-```sql
-WITH amounts AS (
-    -- turn the code rows into one column per amount, in £000s
-    SELECT
-        org_code,
-        financial_year,
-        SUM(CASE WHEN sub_code = 'INC0197' THEN total_000s END) AS api_variable,
-        SUM(CASE WHEN sub_code = 'INC0198' THEN total_000s END) AS api_fixed,
-        SUM(CASE WHEN sub_code = 'INC1220' THEN total_000s END) AS patient_income,
-        SUM(CASE WHEN sub_code = 'INC1115' THEN total_000s END) AS icb_income,
-        SUM(CASE WHEN sub_code = 'INC1170' THEN total_000s END) AS private_income
-    FROM nhs_silver.fct_tac
-    WHERE main_code = 'A06CY01'
-    GROUP BY org_code, financial_year
-)
-SELECT
-    org_code,
-    financial_year,
-    ROUND(100 * api_fixed / NULLIF(api_fixed + api_variable, 0), 1) AS acute_fixed_pct,
-    ROUND(100 * icb_income / NULLIF(patient_income, 0), 1) AS icb_share_pct,
-    ROUND(100 * private_income / NULLIF(patient_income, 0), 1) AS private_share_pct
-FROM amounts
-ORDER BY financial_year, org_code;
-```
-
 **Account codes:** [TAC06 Op Inc 1 in the account codes list](../account_codes.md#tac06-op-inc-1-operating-income-from-patient-care)
 
 [Back to contents](#contents)
@@ -168,46 +127,6 @@ income (`OPO0110`) with their full cost (`OPO0120`).
 **Ledger 4: the trust as a landlord.** The top half repeats the rent received this year, £160 million (`OPO0320`), which is
 already inside ledger 1. The bottom half shows rent due in future years, £1,106 million (`OPO0410`). It is a promise of future
 income, not income for this year.
-
-## TAC07 Op Inc 2 key ratios
-
-| Ratio | Formula | All trusts | Middle trust |
-|---|---|:---:|:---:|
-| **Other income share** | `INC1360` ÷ `INC1365` | 8.5% | 6.7% |
-| **Education and training share** | (`INC1240A` + `INC1240B`) ÷ `INC1360` | 36.6% | 43.9% |
-| **Research share** | (`INC1230A` + `INC1230B`) ÷ `INC1360` | 13.3% | 5.2% |
-
-- **Other income share:** How much of total income does not come from treating patients.
-- **Education and training share:** How far other income depends on training contracts.
-- **Research share:** How much of other income is research funding.
-
-The results are for 2025/26. "All trusts" adds every trust together and then divides. "Middle trust" is the median.
-
-**SQL.** One row for each trust and year:
-
-```sql
-WITH amounts AS (
-    -- turn the code rows into one column per amount, in £000s
-    SELECT
-        org_code,
-        financial_year,
-        SUM(CASE WHEN sub_code = 'INC1360' THEN total_000s END) AS other_income,
-        SUM(CASE WHEN sub_code = 'INC1365' THEN total_000s END) AS total_income,
-        SUM(CASE WHEN sub_code IN ('INC1240A', 'INC1240B') THEN total_000s END) AS education_income,
-        SUM(CASE WHEN sub_code IN ('INC1230A', 'INC1230B') THEN total_000s END) AS research_income
-    FROM nhs_silver.fct_tac
-    WHERE main_code = 'A07CY01'
-    GROUP BY org_code, financial_year
-)
-SELECT
-    org_code,
-    financial_year,
-    ROUND(100 * other_income / NULLIF(total_income, 0), 1) AS other_income_pct,
-    ROUND(100 * education_income / NULLIF(other_income, 0), 1) AS education_share_pct,
-    ROUND(100 * research_income / NULLIF(other_income, 0), 1) AS research_share_pct
-FROM amounts
-ORDER BY financial_year, org_code;
-```
 
 **Account codes:** [TAC07 Op Inc 2 in the account codes list](../account_codes.md#tac07-op-inc-2-other-operating-income)
 

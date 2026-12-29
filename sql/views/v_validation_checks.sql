@@ -116,3 +116,13 @@ SELECT COUNT(*) AS total_rows,
        COUNT(DISTINCT CONCAT(org_code,'|',financial_year,'|',main_code,'|',sub_code)) AS unique_keys
 FROM fct_tac;
 -- total_rows should equal unique_keys (no duplicates)
+
+-- ── 11. Account codes with no label ───────────────────────────────────────────
+-- An unlabelled code drops out of every query that joins to dim_subcode.
+SELECT f.worksheet_name, f.sub_code, COUNT(*) AS fact_rows
+FROM fct_tac f
+LEFT JOIN dim_subcode d ON d.sub_code = f.sub_code
+WHERE d.sub_code IS NULL
+GROUP BY f.worksheet_name, f.sub_code
+ORDER BY f.worksheet_name, f.sub_code;
+-- Expected: no rows. If any appear, add them to sql/schema/add_subcode_labels.sql

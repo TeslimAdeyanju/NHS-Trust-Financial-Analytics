@@ -4,53 +4,17 @@ The nine books behind the asset side of the balance sheet, from software and bui
 
 ## Contents
 
-1. **[Intangible assets (TAC13 Intangibles)](#intangible-assets-tac13-intangibles)**
-   - [What it is](#what-tac13-intangibles-is) | [What it contains](#what-tac13-intangibles-contains)
-   - [Account codes](#tac13-intangibles-account-codes)
-     - [Ledger 1: Intangible assets](#ledger-1-intangible-assets)
-     - [Ledger 6: Range of lives of intangible assets](#ledger-6-range-of-lives-of-intangible-assets)
-2. **[Property, plant and equipment (TAC14 PPE)](#property-plant-and-equipment-tac14-ppe)**
-   - [What it is](#what-tac14-ppe-is) | [What it contains](#what-tac14-ppe-contains)
-   - [Account codes](#tac14-ppe-account-codes)
-     - [Ledger 1: Property, plant and equipment](#ledger-1-property-plant-and-equipment)
-     - [Ledger 4: Property, plant and equipment financing](#ledger-4-property-plant-and-equipment-financing)
-     - [Ledger 10: Range of lives of property, plant and equipment](#ledger-10-range-of-lives-of-property-plant-and-equipment)
-3. **[Right of use assets (TAC14A RoU Assets)](#right-of-use-assets-tac14a-rou-assets)**
-   - [What it is](#what-tac14a-rou-assets-is) | [What it contains](#what-tac14a-rou-assets-contains)
-   - [Account codes](#tac14a-rou-assets-account-codes)
-     - [Ledger 1: Right of use assets](#ledger-1-right-of-use-assets)
-4. **[Right of use assets, prior year (TAC14X RoU Assets PY)](#right-of-use-assets-prior-year-tac14x-rou-assets-py)**
-   - [What it is](#what-tac14x-rou-assets-py-is) | [What it contains](#what-tac14x-rou-assets-py-contains)
-5. **[Investments (TAC15 Investments & groups)](#investments-tac15-investments--groups)**
-   - [What it is](#what-tac15-investments--groups-is) | [What it contains](#what-tac15-investments--groups-contains)
-   - [Account codes](#tac15-investments--groups-account-codes)
-     - [Ledger 1: Investment property](#ledger-1-investment-property)
-     - [Ledger 2: Investments in joint ventures and associates (equity accounting)](#ledger-2-investments-in-joint-ventures-and-associates-equity-accounting)
-     - [Ledger 3: Other investments / financial assets (non-current)](#ledger-3-other-investments--financial-assets-non-current)
-     - [Ledger 4: Other investments / financial assets (current)](#ledger-4-other-investments--financial-assets-current)
-6. **[Assets held for sale (TAC16 AHFS)](#assets-held-for-sale-tac16-ahfs)**
-   - [What it is](#what-tac16-ahfs-is) | [What it contains](#what-tac16-ahfs-contains)
-   - [Account codes](#tac16-ahfs-account-codes)
-     - [Ledger 1: Non-current assets for sale and assets in disposal groups](#ledger-1-non-current-assets-for-sale-and-assets-in-disposal-groups)
-     - [Ledger 4: Liabilities in disposal groups](#ledger-4-liabilities-in-disposal-groups)
-7. **[Inventories (TAC17 Inventories)](#inventories-tac17-inventories)**
-   - [What it is](#what-tac17-inventories-is) | [What it contains](#what-tac17-inventories-contains)
-   - [Account codes](#tac17-inventories-account-codes)
-     - [Ledger 1: Inventory movements](#ledger-1-inventory-movements)
-8. **[Receivables (TAC18 Receivables)](#receivables-tac18-receivables)**
-   - [What it is](#what-tac18-receivables-is) | [What it contains](#what-tac18-receivables-contains)
-   - [Account codes](#tac18-receivables-account-codes)
-     - [Ledger 1: Receivables](#ledger-1-receivables)
-     - [Ledger 2: Allowances for credit losses (doubtful debts)](#ledger-2-allowances-for-credit-losses-doubtful-debts)
-     - [Ledger 3: Other assets](#ledger-3-other-assets)
-     - [Ledger 4: Finance lease receivables - maturity analysis](#ledger-4-finance-lease-receivables---maturity-analysis)
-     - [Ledger 6: Movements in the carrying value of finance lease receivables (net investment in the lease)](#ledger-6-movements-in-the-carrying-value-of-finance-lease-receivables-net-investment-in-the-lease)
-9. **[Cash and cash equivalents (TAC19 CCE)](#cash-and-cash-equivalents-tac19-cce)**
-   - [What it is](#what-tac19-cce-is) | [What it contains](#what-tac19-cce-contains)
-   - [Account codes](#tac19-cce-account-codes)
-     - [Ledger 1: Cash and cash equivalents movements](#ledger-1-cash-and-cash-equivalents-movements)
-     - [Ledger 2: Breakdown of cash and cash equivalents](#ledger-2-breakdown-of-cash-and-cash-equivalents)
-     - [Ledger 3: Third party assets held](#ledger-3-third-party-assets-held)
+1. [Intangible assets (TAC13 Intangibles)](#intangible-assets-tac13-intangibles)
+2. [Property, plant and equipment (TAC14 PPE)](#property-plant-and-equipment-tac14-ppe)
+3. [Right of use assets (TAC14A RoU Assets)](#right-of-use-assets-tac14a-rou-assets)
+4. [Right of use assets, prior year (TAC14X RoU Assets PY)](#right-of-use-assets-prior-year-tac14x-rou-assets-py)
+5. [Investments (TAC15 Investments & groups)](#investments-tac15-investments--groups)
+6. [Assets held for sale (TAC16 AHFS)](#assets-held-for-sale-tac16-ahfs)
+7. [Inventories (TAC17 Inventories)](#inventories-tac17-inventories)
+8. [Receivables (TAC18 Receivables)](#receivables-tac18-receivables)
+9. [Cash and cash equivalents (TAC19 CCE)](#cash-and-cash-equivalents-tac19-cce)
+
+Each book is explained in the same order: what it is, what it contains and its account codes.
 
 ---
 

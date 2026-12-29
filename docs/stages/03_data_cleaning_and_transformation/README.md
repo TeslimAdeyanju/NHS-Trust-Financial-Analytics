@@ -8,7 +8,7 @@ markmap:
 
 **Implementation:** Quality checks, source standardisation and conforming into Silver dimensions/facts.
 
-> This stage turns six NHS England workbooks into data I can trust. It explains the problems the raw files
+> This stage turns ten NHS England workbooks into data I can trust. It explains the problems the raw files
 > had, how I fixed each one, and why I keep an untouched copy of the source before cleaning anything. The
 > code for each step, and a real row before and after, follow further down.
 
@@ -64,7 +64,7 @@ as zero, would quietly change the analysis.
 
 **I can reload safely.** Each workbook owns its own slice of the data, one financial year for one type of
 trust. If NHS England corrects a file, I reload just that file. Its slice is replaced in a single step, the
-other five files are never touched, and if the reload fails the previous version stays in place.
+other files are never touched, and if the reload fails the previous version stays in place.
 
 ## 3.4 The Problems I Had to Solve
 
@@ -76,7 +76,7 @@ Loading several years of files without care would count most years twice. I tag 
 prior year, keep both in Bronze as evidence, and move only current-year figures into Silver.
 
 **Trust names don't always match.** The financial data identifies trusts by name, but the stable identifier
-is the three-character ODS code, which comes from a separate sheet. Names vary in capitals, punctuation and
+is the ODS code (such as `RCF`), which comes from a separate sheet. Names vary in capitals, punctuation and
 "&" versus "and", so I match on a normalised version of the name. For the two trusts whose name in the
 financial data differs from the provider list (for example "South Warwickshire *University* NHS Foundation
 Trust"), I added a small, reviewed list of aliases. I deliberately avoided "fuzzy" matching: a near-miss could
@@ -132,6 +132,15 @@ Two things connect the Python code to those definitions:
 
 ### 3.6.2 How Python connects to MySQL
 
+The database is not in this repository. MySQL runs as a separate server with its own storage, and the
+repository holds only the instructions for building it (`create_tables_mysql.sql`). Everything that uses the
+data, whether the Python scripts, a SQL client or the notebooks, connects to that server over the network, by
+default at `127.0.0.1:3306`:
+
+<p align="center">
+<img src="../../images/mysql_client_server.png" width="560" alt="A client, such as the mysql command line, DbVisualizer or the Python pipeline, connects over TCP port 3306 to mysqld, the MySQL server. The server is a background process that keeps its own files on disk, outside the project folder." />
+</p>
+
 Python talks to MySQL through **SQLAlchemy** (a Python database toolkit), using the **PyMySQL** driver.
 `get_engine()` builds the connection from environment variables, so no password is written in the code:
 
@@ -185,7 +194,7 @@ by name, and passes each one to `process_file()`. For each file, these functions
 
 | # | Function | Source | What it does | Writes to MySQL |
 |---|----------|--------|--------------|-----------------|
-| 5 | `read_provider_list()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Renames and trims the provider list, adds the name key with `provider_name_key()` (from `source_integrity.py`), keeps only 3-character ODS codes | — |
+| 5 | `read_provider_list()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Renames and trims the provider list, adds the name key with `provider_name_key()` (from `source_integrity.py`), keeps only valid ODS codes (3 or 5 characters) | — |
 | 6 | `read_all_data()` | [`load_tac_data.py`](../../../python/ingestion/load_tac_data.py) | Finds the sheet with `find_sheet_name()`, renames headers, drops unidentifiable rows, tags CY/PY with `infer_year_type()`, converts amounts to 5 dp, adds the name key with `provider_name_key()` (from `source_integrity.py`) and the source columns | — |
 
 **D. Quality gate** (in memory)
@@ -299,8 +308,8 @@ database until step 10.
 
 **The provider list** (`read_provider_list()`) is the lookup that turns trust names into ODS codes. Its
 columns are renamed to the warehouse's names, rows without a name or code are dropped, text is trimmed,
-and only rows whose code is exactly three letters or digits are kept. That removes blank rows and notes
-at the bottom of the sheet:
+and only rows with a valid ODS code are kept. A code has three letters or digits, or five for newer trusts such
+as North London NHS Foundation Trust (`G6V2S`). The check removes blank rows and notes at the bottom of the sheet:
 
 ```python
 # Rename the provider-list columns to the warehouse's names
@@ -314,8 +323,11 @@ df = df.rename(columns={
 # Drop rows with no name or no code
 df = df.dropna(subset=["org_code", "organisation_name"])
 
-# Keep only real ODS codes: exactly three letters or digits
-df = df[df["org_code"].str.fullmatch(r"[A-Za-z0-9]{3}", na=False)]
+# Keep only real ODS codes: three letters or digits, or five for newer codes such as G6V2S
+df = df[
+    df["org_code"].str.fullmatch(r"[A-Za-z0-9]{3}(?:[A-Za-z0-9]{2})?", na=False)
+    & df["organisation_name"].ne("")
+]
 ```
 
 **The financial data** (`read_all_data()`) goes through five transformations:
@@ -480,7 +492,7 @@ with engine.begin() as conn:
 ```
 
 The delete is limited to one financial year and one trust type, so reloading a file never touches the
-other five. Because both tables are in one transaction, a failed reload leaves the previous version in
+others. Because both tables are in one transaction, a failed reload leaves the previous version in
 place. `chunksize=2000` sends the rows in batches, because a single insert of up to a million rows would
 exceed MySQL's maximum packet size.
 
@@ -535,7 +547,8 @@ The full `stg_tac_raw` table definition, and why it has no unique key, is in the
 | [python/ingestion/source_integrity.py](../../../python/ingestion/source_integrity.py) | `provider_name_key()`, the alias list, the gate's counts |
 | [SQL Guide](../sql_database_guide/README.md) | How the schema is built; the `stg_tac_raw`, `stg_provider_list` and `import_batch` definitions |
 | [python/CLAUDE.md](../../../python/CLAUDE.md) | Pandas patterns, environment-based connection configuration, validation pattern |
-| [project_documentation.md](../../../project_documentation.md), stage ③ | The narrative version, plus the client/server MySQL diagram |
+| [Data Guide, section 6](../../../data_guide/README.md#6-points-to-watch) | The points to watch in the source data |
+| [Project documentation, section 2.4](../../../project_documentation.md#24-data-cleaning--transformation-stage-3) | The purpose of this stage |
 
 ---
 

@@ -310,6 +310,64 @@ def check_orphan_fact_rows(conn) -> None:
     )
 
 
+def check_account_labels(conn) -> None:
+    """Every account code in the fact table needs a label, or it vanishes from any joined query.
+
+    A code with no dim_subcode row is like a ledger account missing from the chart of accounts:
+    the total is right, but the lines listed under it no longer add up to it.
+    """
+    unlabelled = conn.execute(text("""
+        SELECT COUNT(*) FROM (
+            SELECT DISTINCT f.sub_code
+            FROM fct_tac f
+            LEFT JOIN dim_subcode d ON d.sub_code = f.sub_code
+            WHERE d.sub_code IS NULL
+        ) missing
+    """)).scalar() or 0
+    record(
+        "every account code has a label",
+        "CRITICAL",
+        unlabelled == 0,
+        f"{unlabelled} SubCodes in fct_tac have no row in dim_subcode",
+    )
+
+
+def check_note_lines_cast_to_totals(conn) -> None:
+    """Cast the notes: the lines marked is_subtotal = 0 must add up to the total each trust reported."""
+    # (note, SubCodes to add, reported total). Patient income is listed twice on TAC06,
+    # by nature (INC0...) and by source (INC1...), so each list is cast on its own.
+    casts = [
+        ("operating expenses", "TAC08 Op Exp", "%", "EXP0390"),
+        ("patient income by nature", "TAC06 Op Inc 1", "INC0%", "INC0350"),
+        ("patient income by source", "TAC06 Op Inc 1", "INC1%", "INC1220"),
+        ("other operating income", "TAC07 Op Inc 2", "%", "INC1360"),
+    ]
+    tolerance_000s = 1
+    for label, worksheet, pattern, total_code in casts:
+        row = conn.execute(text("""
+            SELECT COUNT(*) AS trust_years,
+                   SUM(reported IS NULL OR ABS(lines_total - reported) > :tolerance) AS exceptions
+            FROM (
+                SELECT f.org_code, f.financial_year,
+                       SUM(CASE WHEN d.is_subtotal = 0 AND f.sub_code LIKE :pattern
+                                THEN f.total_000s ELSE 0 END)                       AS lines_total,
+                       MAX(CASE WHEN f.sub_code = :total_code THEN f.total_000s END) AS reported
+                FROM fct_tac f
+                JOIN dim_subcode d ON d.sub_code = f.sub_code
+                WHERE f.worksheet_name = :worksheet
+                GROUP BY f.org_code, f.financial_year
+            ) cast_check
+        """), {"tolerance": tolerance_000s, "pattern": pattern,
+               "total_code": total_code, "worksheet": worksheet}).mappings().one()
+        exceptions = int(row["exceptions"] or 0)
+        record(
+            f"{label}: lines add up to {total_code}",
+            "CRITICAL",
+            row["trust_years"] > 0 and exceptions == 0,
+            f"{exceptions} of {row['trust_years']} trust-years differ by more than £{tolerance_000s}k",
+        )
+
+
 def check_statement_reconciliation(conn) -> None:
     """Check statement coverage and residuals without treating missing values as zero."""
     coverage = conn.execute(text("""
@@ -365,6 +423,8 @@ def run_all_checks(conn) -> None:
         check_no_null_org_codes,
         check_no_duplicate_keys,
         check_orphan_fact_rows,
+        check_account_labels,
+        check_note_lines_cast_to_totals,
         check_income_totals,
         check_deficit_count,
         check_ebitda_margin,

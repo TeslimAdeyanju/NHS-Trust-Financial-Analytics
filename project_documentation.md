@@ -100,7 +100,7 @@ The **Trust Accounts Consolidation (TAC)** data published by NHS England provide
 - **[Operating Expenditure](data_guide/financial_statements/3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp):** Staffing costs, supplies, services and other operating expenses.
 - **[Workforce Information](data_guide/financial_statements/3_expenditure_and_staff.md#staff-costs-and-numbers-tac09-staff):** Staff costs and whole-time equivalent (WTE) workforce measures.
 
-Each link opens the page of the [Data Guide](data_guide/README.md) that shows the NHS England form, explains what the figures mean and gives the key ratios with their SQL.
+Each link opens the page of the [Data Guide](data_guide/README.md) that shows the NHS England form, explains what the figures mean. The ratios calculated from them are in the analysis, on the [Key ratios](analysis/key_ratios.md) page.
 
 **These financial records are the primary data inputs for this project**, enabling analysis of provider financial performance across **2021/22 to 2025/26**.
 
@@ -129,7 +129,7 @@ The project evaluates complementary measures:
 | Pay as a percentage of income | Share of operating income used on workforce costs | Depends on consistent classification of staff and agency costs |
 | Cost per WTE | Staff costs divided by average whole-time equivalent employees | Highly sensitive to workforce composition and cost definition |
 
-For the ratios the project reports as KPIs, the formulas, account codes and RAG bands are in the [KPI definitions](data_guide/kpi_definitions.md).
+For the ratios the project reports as KPIs, the formulas, account codes and RAG bands are in the [KPI definitions](analysis/kpi_definitions.md).
 
 **Regulatory distinction:** There is no substantiated NHS-wide rule in this repository that an EBITDA margin of 2% establishes financial sustainability or that a negative EBITDA margin automatically triggers regulatory intervention. NHS England uses a wider [oversight framework](https://www.england.nhs.uk/nhs-oversight-framework/) covering financial performance and other domains. Any RAG thresholds in this project are **illustrative, project-defined analytical bands** unless a separately cited official rule applies.
 
@@ -262,7 +262,9 @@ On top of the Gold views, I built a SQL analysis layer that answers the question
 
 Each file is published as a notebook in [`analysis/notebooks/`](analysis/notebooks/), generated from the `.sql` file so that the SQL remains the single source. Each query appears with its objective, technique, solution and result, followed by key findings. This makes the analysis readable on GitHub without a database.
 
-**Understanding the data:** the [KPI definitions](data_guide/kpi_definitions.md) give the formula for each measure in `v_kpis`. The Data Guide pages add further ratios with ready-to-run SQL, for the [main statements](data_guide/financial_statements/1_main_financial_statements.md), [income](data_guide/financial_statements/2_income.md), and [expenditure and staff](data_guide/financial_statements/3_expenditure_and_staff.md).
+**Ratios:** the [KPI definitions](analysis/kpi_definitions.md) give the formula for each measure in `v_kpis`, and [Key ratios](analysis/key_ratios.md) adds further ratios with ready-to-run SQL.
+
+**Understanding the data:** the Data Guide explains the statements behind the figures: the [main statements](data_guide/financial_statements/1_main_financial_statements.md), [income](data_guide/financial_statements/2_income.md), and [expenditure and staff](data_guide/financial_statements/3_expenditure_and_staff.md).
 
 **Technical notes:** [Stage 4 — Data Modelling & Analytics](docs/stages/04_data_modelling_and_analytics/README.md), including the star schema, SQL view definitions, KPI logic and diagnostic queries; [SQL Guide, section 7.0](docs/stages/sql_database_guide/README.md#70-analysis-querying-gold) for how the analysis queries are organised and run; and the [analysis README](analysis/README.md) for the board questions and techniques.
 
@@ -286,13 +288,13 @@ Thirteen canonical files are written to `data/processed/powerbi_export/`. Nine e
 
 **Purpose.** Turn validated financial analysis into information that finance professionals and board members can understand and explore.
 
-The proposed Power BI report is designed to explain changes in provider financial position, income and expenditure, cost pressures, workforce costs and differences across trusts. A useful executive view should show clearly defined financial measures, reporting years and populations, with enough detail for a reader to investigate an unusual figure.
+The Power BI report is designed to explain changes in provider financial position, income and expenditure, cost pressures, workforce costs and differences across trusts. A useful executive view should show clearly defined financial measures, reporting years and populations, with enough detail for a reader to investigate an unusual figure.
 
 The dashboard is **not yet published**. Its final results should be produced only after resolving the financial reconciliation and validating the reporting data. The reporting design should distinguish official NHS England balances from the project's supplementary operating measures and avoid unsupported conclusions about the causes of financial pressure.
 
-**Output:** Power BI modelling and report specifications; interactive publication remains pending.
+**Output:** a Power BI Project with the data model, the DAX measures and six report pages; publication remains pending.
 
-**Technical notes:** [Stage 6 — Data Visualisation & Insights](docs/stages/06_data_visualisation_and_insights/README.md), including Power BI model guidance, proposed report pages and DAX references.
+**Technical notes:** [Stage 6 — Data Visualisation & Insights](docs/stages/06_data_visualisation_and_insights/README.md), including the data model, the report pages, the DAX measures and what remains to be done.
 
 ---
 
@@ -377,7 +379,7 @@ The SQL analysis layer measures each trust's **operating result** ([`SCI0140A`](
 | Spread of deficits | Trusts in operating deficit rose from 38 of 215 (17.7%) in 2021/22 to 124 of 206 (60.2%) in 2023/24, then eased to 113 of 207 (54.6%) and 103 of 200 (51.5%). Acute trusts have not recovered: a £1,271m deficit in 2025/26. | [01](analysis/notebooks/01_financial_pressure.ipynb) |
 | Non-cash items | Impairments reached £2,685m in 2025/26. Before them, trusts in deficit fell from 72 (2023/24) to 59 and then 42. | [01](analysis/notebooks/01_financial_pressure.ipynb) |
 | Persistence | Between 2024/25 and 2025/26, 34 trusts fell into deficit, 38 recovered and 69 stayed in deficit. | [01](analysis/notebooks/01_financial_pressure.ipynb) |
-| Cost drivers | Income rose £30.2bn over four years; staff costs rose £22.9bn, 68% of the total cost increase. | [02](analysis/notebooks/02_cost_drivers.ipynb) |
+| Cost drivers | Income rose £30.2bn over four years; staff costs rose £22.9bn, 69% of the total cost increase. | [02](analysis/notebooks/02_cost_drivers.ipynb) |
 | National trend | The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and recovered to 4.15%. For the 197 trusts present in all five years, income and costs both grew 5.5% in 2025/26. | [04](analysis/notebooks/04_sector_trends.ipynb) |
 | Comparisons | NHS trusts achieved higher EBITDA margins than foundation trusts in every year. The North West had the highest share of trusts in deficit (66.7%); London was the only region in surplus. | [05](analysis/notebooks/05_benchmarking.ipynb) |
 
@@ -525,9 +527,10 @@ The Data Guide has a [longer list of abbreviations](data_guide/README.md#7-abbre
 
 - [Financial reconciliation and accounting bridge](reports/nhs_financial_reconciliation.md)
 - [2025/26 financial review](reports/nhs_sector_financial_review_2526.md) (the [2023/24 review](reports/nhs_sector_financial_review_2324.md) is superseded)
-- [Data Guide](data_guide/README.md): the source files, the financial statements and the ratios
+- [Data Guide](data_guide/README.md): the source files and the financial statements
 - [Account codes](data_guide/account_codes.md): every SubCode, with its description, ledger and sign
-- [KPI definitions and project thresholds](data_guide/kpi_definitions.md)
+- [Key ratios](analysis/key_ratios.md): ratios from each financial statement, with their SQL
+- [KPI definitions and project thresholds](analysis/kpi_definitions.md)
 - [SQL views](sql/views/) and [analysis SQL](sql/analysis/)
 - [SQL analysis README](analysis/README.md) and [notebooks](analysis/notebooks/)
 - [Python ingestion, transformation and export](python/)

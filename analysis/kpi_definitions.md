@@ -1,6 +1,6 @@
 # KPI Definitions
 
-[Back to the data guide](README.md)
+[Back to the analysis](README.md)
 
 The four KPIs this project calculates, as implemented in [`sql/views/v_kpis.sql`](../sql/views/v_kpis.sql):
 one row per trust per financial year. If this page and the view ever disagree, the view is right.
@@ -20,8 +20,8 @@ positive income are left out of the view.
 
 ---
 
-More ratios, such as the current ratio and days of cash held, are on the [financial statement pages](README.md#4-worksheetname-the-books-of-account), each with
-its SQL.
+More ratios, such as the current ratio and days of cash held, are on the [Key ratios](key_ratios.md) page, each
+with its SQL.
 
 ---
 
@@ -48,8 +48,9 @@ EBITDA is not cash flow, and a negative margin is not the same as NHS England's 
 **What it shows:** how much of each pound of income goes on staff.
 
 Pay is the sum of the TAC08 lines tagged `PAY`: staff and executive directors `EXP0130`, non-executive
-directors `EXP0140`, research and development staff `EXP0300`, education and training staff `EXP0320`, and
-redundancy `EXP0350`.
+directors `EXP0140`, research and development staff `EXP0300`, education and training staff `EXP0320`,
+redundancy `EXP0350`, internal audit staff `EXP0380D`, early retirements `EXP0380H`, and the staff part of losses and
+special payments `EXP0380L`.
 
 The view sets no RAG band. The Power BI measure `Pay RAG` uses below 65% green, 65% to below 70% amber and 70%
 or more red. Mental health and community trusts naturally run higher than acute trusts, so compare within a sector.
