@@ -84,7 +84,7 @@ df = df[
 ]
 ```
 
-### 2.2.2 Sheet 2 — "All data"
+### 2.2.2 Sheet 2 — "All Data"
 
 The main data sheet, with exactly 7 columns. Each row is one reported amount: the trust and TAC schedule identify the context,
 `TableID` and `MainCode` locate the source table and column, and `RowNumber` and `SubCode` identify the

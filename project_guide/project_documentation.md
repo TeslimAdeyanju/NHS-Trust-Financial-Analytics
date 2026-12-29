@@ -49,25 +49,25 @@ Detailed implementations remain in the stage-specific technical notes linked fro
 
 ### 1.1 Research Question and Executive Summary
 
-#### 1.1.1 Why I undertook this project
+#### 1.1.1 Why I Undertook This Project
 
 NHS providers operate under persistent pressure to deliver safe and effective services while managing finite public resources. NHS England publishes Trust Accounts Consolidation (TAC) information that can help explain changes in provider income, operating expenditure, staffing costs and financial balances. However, the relevant information is spread across annual workbooks and accounting schedules, making systematic, cross-year exploration difficult without a repeatable analytical process.
 
 I developed this project to connect **financial reporting knowledge, data engineering and business intelligence**. The intention is to make published financial data easier to analyse while retaining the accounting definitions and audit trails needed for trustworthy reporting.
 
-#### 1.1.2 Research question
+#### 1.1.2 Research Question
 
 > **How is the financial health of NHS Trusts in England changing over time, and which parts of the health system are under the most pressure?**
 
 This question has two parts: the national movement in financial performance, and the distribution of that performance across trusts, provider types and regions. National totals cannot, by themselves, identify the pressures experienced by each organisation or establish the causes of differences.
 
-#### 1.1.3 What the external evidence currently shows
+#### 1.1.3 What the External Evidence Currently Shows
 
 NHS England's published consolidated provider accounts report a deficit of **£501 million** for 2025/26, the latest year, with **72 of 205** providers in deficit. The series runs from a surplus of **£562 million** in 2021/22 to a deficit of **£457 million** in 2022/23 and a deficit of **£2.312 billion** in 2023/24, using the **surplus/(deficit) before impairments and transfers** measure. The deficit narrowed to **£553 million** in 2024/25 before reaching the 2025/26 figure. The number of providers reporting a deficit rose from **74 of 215** to **105 of 212** and **136 of 211**, then fell to **112 of 210** and the current **72 of 205**.
 
 These are the **official published figures**. Rebuilt from the project's TAC data on the same basis, they agree to within £22 million in every year. The project also calculates an **operating** surplus/(deficit), which is a different measure and must not be compared directly with the official series. See the [financial reconciliation workpaper](../insights/reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts).
 
-**Primary sources:** [NHS England, NHS providers TAC data publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/) and the [consolidated NHS provider accounts 2025/26](../data_guide/official_accounts/README.md).
+**Primary sources:** [NHS England, NHS providers TAC data publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/) and the [Consolidated NHS Provider Accounts 2025/26](../data_guide/official_accounts/README.md).
 
 ---
 
@@ -100,7 +100,7 @@ The **Trust Accounts Consolidation (TAC)** data published by NHS England provide
 - **[Operating Expenditure](../data_guide/financial_statements/3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp):** Staffing costs, supplies, services and other operating expenses.
 - **[Workforce Information](../data_guide/financial_statements/3_expenditure_and_staff.md#staff-costs-and-numbers-tac09-staff):** Staff costs and whole-time equivalent (WTE) workforce measures.
 
-Each link opens the page of the [Data Guide](../data_guide/README.md) that shows the NHS England form, explains what the figures mean. The ratios calculated from them are in the analysis, on the [Key ratios](../insights/measures/key_ratios.md) page.
+Each link opens the page of the [Data Guide](../data_guide/README.md) that shows the NHS England form, explains what the figures mean. The ratios calculated from them are in the analysis, on the [Key Ratios](../insights/measures/key_ratios.md) page.
 
 **These financial records are the primary data inputs for this project**, enabling analysis of provider financial performance across **2021/22 to 2025/26**.
 
@@ -108,7 +108,7 @@ However, **financial accounts alone cannot establish the overall quality or effe
 
 **Primary data source:** [NHS England — NHS Providers TAC Data Publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/).
 
-#### 1.2.2 What financial sustainability means
+#### 1.2.2 What Financial Sustainability Means
 
 For this project, financial sustainability means the capacity to meet obligations, manage resources and maintain safe healthcare delivery over time. **Covering annual costs is important but not sufficient**: liquidity, financial plans, cost pressures, productivity, capital commitments and continuity of patient services also matter.
 
@@ -129,11 +129,11 @@ The project evaluates complementary measures:
 | Pay as a percentage of income | Share of operating income used on workforce costs | Depends on consistent classification of staff and agency costs |
 | Cost per WTE | Staff costs divided by average whole-time equivalent employees | Highly sensitive to workforce composition and cost definition |
 
-For the ratios the project reports as KPIs, the formulas, account codes and RAG bands are in the [KPI definitions](../insights/measures/kpi_definitions.md).
+For the ratios the project reports as KPIs, the formulas, account codes and RAG bands are in the [KPI Definitions](../insights/measures/kpi_definitions.md).
 
 **Regulatory distinction:** There is no substantiated NHS-wide rule in this repository that an EBITDA margin of 2% establishes financial sustainability or that a negative EBITDA margin automatically triggers regulatory intervention. NHS England uses a wider [oversight framework](https://www.england.nhs.uk/nhs-oversight-framework/) covering financial performance and other domains. Any RAG thresholds in this project are **illustrative, project-defined analytical bands** unless a separately cited official rule applies.
 
-#### 1.2.3 Accounting comparability across years
+#### 1.2.3 Accounting Comparability Across Years
 
 Account balances can change because of service pressures **and** accounting policies. For example, NHS England reports that 2023/24 treatment of PFI and other service-concession liabilities under IFRS 16 increased the reported deficit by approximately **£1.094 billion**. The impact should be explained when discussing trends; it must not be applied automatically to an individual trust's unrelated operating measure.
 
@@ -170,7 +170,7 @@ The warehouse may contain more organisational identifiers than a year-specific a
 
 ### 2.1 Methodology: Six-Stage Data Analytics Lifecycle
 
-#### 2.1.1 Methodology roadmap
+#### 2.1.1 Methodology Roadmap
 
 The methodology is organised as six consecutive stages. Select a stage to go directly to its technical explanation:
 
@@ -242,7 +242,7 @@ I standardise reporting fields, normalise organisation identifiers and distingui
 Validated information is organised in the Silver layer, where providers and accounting transactions can be analysed across years. Outstanding issues must remain visible in validation results rather than be silently corrected.
 
 
-**Understanding the data:** the Data Guide explains [how the MainCode separates current-year from prior-year amounts](../data_guide/README.md#maincode-explained), the [units and signs](../data_guide/README.md#units-and-signs) and the [points to watch](../data_guide/README.md#6-points-to-watch).
+**Understanding the data:** the Data Guide explains [how the MainCode separates current-year from prior-year amounts](../data_guide/README.md#maincode-explained), the [Units and Signs](../data_guide/README.md#units-and-signs) and the [Points to Watch](../data_guide/README.md#6-points-to-watch).
 
 **Technical notes:** [Stage 3 — Data Cleaning & Transformation](stages/03_data_cleaning_and_transformation/README.md), including cleaning routines, Silver promotion and validation checks.
 
@@ -252,7 +252,7 @@ Validated information is organised in the Silver layer, where providers and acco
 
 **Purpose.** Transform accounting records into meaningful financial indicators and comparisons.
 
-The model separates provider information from detailed TAC financial records. Ten Gold views organise the long-form accounting lines into income, expenditure, workforce, profit-and-loss, balance-sheet, cash-flow, KPI, scorecard and reconciliation outputs. This supports year-on-year comparisons, provider benchmarking and analysis of financial pressure without losing the link to the original accounting SubCodes, which are all listed in the [account codes](../data_guide/account_codes.md).
+The model separates provider information from detailed TAC financial records. Ten Gold views organise the long-form accounting lines into income, expenditure, workforce, profit-and-loss, balance-sheet, cash-flow, KPI, scorecard and reconciliation outputs. This supports year-on-year comparisons, provider benchmarking and analysis of financial pressure without losing the link to the original accounting SubCodes, which are all listed in the [Account Codes](../data_guide/account_codes.md).
 
 I treat **operating surplus**, **net surplus** and NHS England's published **surplus/deficit before impairments and transfers** as distinct measures. That distinction became especially important when the initial portfolio figures did not align with the official published financial balances. EBITDA and other RAG labels are analytical aids, not automatic NHS regulatory ratings.
 
@@ -260,15 +260,15 @@ The SoFP-to-SoCF closing-cash exceptions above £1k are explained by bank overdr
 
 The four main financial statements are extracted line by line in [`analytics/sql/financial_statements/`](../analytics/sql/financial_statements/) and shown in the [statement notebooks](../insights/README.md#the-financial-statements).
 
-On top of the Gold views, I built a SQL analysis layer that answers the questions a trust board or finance director would ask of the accounts. Five query files in [`analytics/sql/board_questions/`](../analytics/sql/board_questions/) each take one question: where the financial pressure sits, which cost lines drive the deficits, how one trust compares with its peers, how finances have moved nationally and by region, and which kinds of trust do better. The queries read `v_kpis` and, where a view does not carry a line (impairments, private patient income, research and education income), pivot it directly from the Silver fact table. They rely on window functions (`LAG`, `RANK`, `NTILE`, `PERCENT_RANK`, running totals), `WITH ROLLUP` subtotals and medians built from `ROW_NUMBER()`. No query names a year or a trust: the latest year comes from the data and the trust is a session parameter, so the analysis keeps working when a new year is loaded.
+On top of the Gold views, I built a SQL analysis layer that answers the questions a trust board or finance director would ask of the accounts. Five query files in [`analytics/sql/financial_performance/`](../analytics/sql/financial_performance/) each take one question: where the financial pressure sits, which cost lines drive the deficits, how one trust compares with its peers, how finances have moved nationally and by region, and which kinds of trust do better. The queries read `v_kpis` and, where a view does not carry a line (impairments, private patient income, research and education income), pivot it directly from the Silver fact table. They rely on window functions (`LAG`, `RANK`, `NTILE`, `PERCENT_RANK`, running totals), `WITH ROLLUP` subtotals and medians built from `ROW_NUMBER()`. No query names a year or a trust: the latest year comes from the data and the trust is a session parameter, so the analysis keeps working when a new year is loaded.
 
-Each file is published as a notebook in [`insights/board_questions/`](../insights/board_questions/), generated from the `.sql` file so that the SQL remains the single source. Each query appears with its objective, technique, solution and result, followed by key findings. This makes the analysis readable on GitHub without a database.
+Each file is published as a notebook in [`insights/financial_performance/`](../insights/financial_performance/), generated from the `.sql` file so that the SQL remains the single source. Each query appears with its objective, technique, solution and result, followed by key findings. This makes the analysis readable on GitHub without a database.
 
-**Ratios:** the [KPI definitions](../insights/measures/kpi_definitions.md) give the formula for each measure in `v_kpis`, and [Key ratios](../insights/measures/key_ratios.md) adds further ratios with ready-to-run SQL.
+**Ratios:** the [KPI Definitions](../insights/measures/kpi_definitions.md) give the formula for each measure in `v_kpis`, and [Key Ratios](../insights/measures/key_ratios.md) adds further ratios with ready-to-run SQL.
 
 **Understanding the data:** the Data Guide explains the statements behind the figures: the [main statements](../data_guide/financial_statements/1_main_financial_statements.md), [income](../data_guide/financial_statements/2_income.md), and [expenditure and staff](../data_guide/financial_statements/3_expenditure_and_staff.md).
 
-**Technical notes:** [Stage 4 — Data Modelling & Analytics](stages/04_data_modelling_and_analytics/README.md), including the star schema, SQL view definitions, KPI logic and diagnostic queries; [SQL Guide, section 7.0](stages/sql_database_guide/README.md#70-analysis-querying-gold) for how the analysis queries are organised and run; and the [analysis README](../insights/README.md) for the board questions and techniques.
+**Technical notes:** [Stage 4 — Data Modelling & Analytics](stages/04_data_modelling_and_analytics/README.md), including the star schema, SQL view definitions, KPI logic and diagnostic queries; [SQL Guide, section 7.0](stages/sql_database_guide/README.md#70-analysis-querying-gold) for how the analysis queries are organised and run; and the [analysis README](../insights/README.md) for the financial performance questions and techniques.
 
 ---
 
@@ -323,7 +323,7 @@ The SQL analysis runs after the load. The notebooks are rebuilt from the `.sql` 
 ```bash
 pip install -r requirements.txt
 python analytics/python/reporting/build_notebooks.py
-jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/board_questions/*.ipynb
+jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/financial_performance/*.ipynb
 ```
 
 Load counts, audit results and validation outcomes are recorded by each run in `nhs_bronze.import_batch` and
@@ -338,7 +338,7 @@ The bridge to NHS England's published before-impairments-and-transfers balance i
 
 ### 3.2 Financial Findings and Reconciliation
 
-#### 3.2.1 Published national benchmarks
+#### 3.2.1 Published National Benchmarks
 
 The authoritative external benchmarks for this period, based on the NHS England definition **before impairments and transfers**, are:
 
@@ -352,13 +352,13 @@ The authoritative external benchmarks for this period, based on the NHS England 
 
 These are NHS England's published figures. The project reproduces the balance to within £22 million every year, and the deficit counts to within two trusts ([workpaper, section 5](../insights/reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts)). The trend shows a deterioration to 2023/24 and a partial recovery since, but the accounting-policy changes and below-operating items require care in attributing its causes.
 
-#### 3.2.2 Why the old project headline does not reconcile
+#### 3.2.2 Why the Old Project Headline Does Not Reconcile
 
 Previous versions of the project reported operating results of approximately **+£1.6bn**, **+£148m** and **−£1.6bn** over the same period and counted 37, 85 and 124 trusts in operating deficit. Those figures were not independently reproduced during this documentation review. They reflect a **different measure and potentially a different population** from the published series. Section 5 of the workpaper puts the two on the same basis.
 
 The [financial reconciliation workpaper](../insights/reports/nhs_financial_reconciliation.md) records the published accounting bridges, the official measure rebuilt from TAC data, a line by line comparison for 2025/26 and the SQL behind it.
 
-#### 3.2.3 What remains on the reconciliation
+#### 3.2.3 What Remains on the Reconciliation
 
 - Add the official-basis result and deficit flag to the Gold views, beside the operating measure.
 - Obtain the published consolidation adjustments for 2021/22 and 2023/24.
@@ -366,26 +366,26 @@ The [financial reconciliation workpaper](../insights/reports/nhs_financial_recon
 
 No number should be changed solely to match an external benchmark. Unresolved differences should remain visible until their accounting or data cause is known.
 
-#### 3.2.4 Findings from the SQL analysis
+#### 3.2.4 Findings from the SQL Analysis
 
 The SQL analysis layer measures each trust's **operating result** ([`SCI0140A`](../data_guide/financial_statements/1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci)) from the TAC returns. That is not NHS England's before-impairments-and-transfers balance in section 3.2.1, so its deficit counts are not comparable with the official ones. On this operating measure, the queries show:
 
 | Area | Finding | Notebook |
 | --- | --- | --- |
-| Spread of deficits | Trusts in operating deficit rose from 38 of 215 (17.7%) in 2021/22 to 124 of 206 (60.2%) in 2023/24, then eased to 113 of 207 (54.6%) and 103 of 200 (51.5%). Acute trusts have not recovered: a £1,271m deficit in 2025/26. | [01](../insights/board_questions/01_financial_pressure.ipynb) |
-| Non-cash items | Impairments reached £2,685m in 2025/26. Before them, trusts in deficit fell from 72 (2023/24) to 59 and then 42. | [01](../insights/board_questions/01_financial_pressure.ipynb) |
-| Persistence | Between 2024/25 and 2025/26, 34 trusts fell into deficit, 38 recovered and 69 stayed in deficit. | [01](../insights/board_questions/01_financial_pressure.ipynb) |
-| Cost drivers | Income rose £30.2bn over four years; staff costs rose £22.9bn, 69% of the total cost increase. | [02](../insights/board_questions/02_cost_drivers.ipynb) |
-| National trend | The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and recovered to 4.15%. For the 197 trusts present in all five years, income and costs both grew 5.5% in 2025/26. | [04](../insights/board_questions/04_sector_trends.ipynb) |
-| Comparisons | NHS trusts achieved higher EBITDA margins than foundation trusts in every year. The North West had the highest share of trusts in deficit (66.7%); London was the only region in surplus. | [05](../insights/board_questions/05_benchmarking.ipynb) |
+| Spread of deficits | Trusts in operating deficit rose from 38 of 215 (17.7%) in 2021/22 to 124 of 206 (60.2%) in 2023/24, then eased to 113 of 207 (54.6%) and 103 of 200 (51.5%). Acute trusts have not recovered: a £1,271m deficit in 2025/26. | [01](../insights/financial_performance/01_financial_pressure.ipynb) |
+| Non-cash items | Impairments reached £2,685m in 2025/26. Before them, trusts in deficit fell from 72 (2023/24) to 59 and then 42. | [01](../insights/financial_performance/01_financial_pressure.ipynb) |
+| Persistence | Between 2024/25 and 2025/26, 34 trusts fell into deficit, 38 recovered and 69 stayed in deficit. | [01](../insights/financial_performance/01_financial_pressure.ipynb) |
+| Cost drivers | Income rose £30.2bn over four years; staff costs rose £22.9bn, 69% of the total cost increase. | [02](../insights/financial_performance/02_cost_drivers.ipynb) |
+| National trend | The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and recovered to 4.15%. For the 197 trusts present in all five years, income and costs both grew 5.5% in 2025/26. | [04](../insights/financial_performance/04_sector_trends.ipynb) |
+| Comparisons | NHS trusts achieved higher EBITDA margins than foundation trusts in every year. The North West had the highest share of trusts in deficit (66.7%); London was the only region in surplus. | [05](../insights/financial_performance/05_benchmarking.ipynb) |
 
-The 2023/24 counts from this layer (124 trusts in deficit) match the earlier project figure in section 3.2.2, and the 2021/22 and 2022/23 counts (38 and 87) are within two of it, which suggests the earlier headline used the same operating measure. The findings are descriptive: they show where pressure sits, not why, and the impairment and IFRS 16 effects still apply. The full findings for each question are at the end of each notebook, written from the results in [`insights/written_findings/board_questions/`](../insights/written_findings/board_questions/).
+The 2023/24 counts from this layer (124 trusts in deficit) match the earlier project figure in section 3.2.2, and the 2021/22 and 2022/23 counts (38 and 87) are within two of it, which suggests the earlier headline used the same operating measure. The findings are descriptive: they show where pressure sits, not why, and the impairment and IFRS 16 effects still apply. The full findings for each question are at the end of each notebook, written from the results in [`insights/written_findings/financial_performance/`](../insights/written_findings/financial_performance/).
 
 ---
 
 ### 3.3 Data Quality, Auditability and Limitations
 
-#### 3.3.1 Controls that make the project credible
+#### 3.3.1 Controls That Make the Project Credible
 
 **Source traceability:** The chain should retain source filename → provider/ODS code → year → worksheet → SubCode → raw amount → transformation → analytical KPI. Store an import identifier, checksum and exceptions alongside the actual results where available.
 
@@ -397,7 +397,7 @@ The 2023/24 counts from this layer (124 trusts in deficit) match the earlier pro
 
 **Statistical interpretation:** A higher spending percentage or a negative margin can identify areas for investigation but is not proof of inefficiency, poor management or reduced service quality.
 
-#### 3.3.2 Implementation and security issues requiring follow-up
+#### 3.3.2 Implementation and Security Issues Requiring Follow-Up
 
 | Observation | Impact | Status |
 | --- | --- | --- |
@@ -412,7 +412,7 @@ The 2023/24 counts from this layer (124 trusts in deficit) match the earlier pro
 
 **Credential guidance:** all database scripts require an environment-supplied `DB_PASSWORD`; user, host and port also support environment overrides. Never commit real passwords, and rotate any password previously exposed in Git history.
 
-#### 3.3.3 Meaning of validation in this project
+#### 3.3.3 Meaning of Validation in This Project
 
 A *passed automated check* means its specified rule passed during that run. It does **not** independently establish that every accounting field is correct. Agreement with the published accounts is tested separately, in the [reconciliation workpaper](../insights/reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts).
 
@@ -428,7 +428,7 @@ A *passed automated check* means its specified rule passed during that run. It d
 - Appropriate environment-based database credentials.
 - Power BI Desktop for the downstream reporting model, if using the planned dashboard workflow.
 
-#### 3.4.2 Intended sequence
+#### 3.4.2 Intended Sequence
 
 ```text
 1. Obtain and register source workbooks (Stage 1).
@@ -456,7 +456,7 @@ Reproduction still requires the ten local source workbooks, MySQL and environmen
 
 The SQL views under `analytics/sql/views/` and schema scripts under `analytics/sql/schema/` must be applied in dependency order. The extensive `create_tables_mysql.sql` includes database objects and must be reviewed for destructive `DROP` operations before running against any valued database. The project should eventually offer a versioned setup script and automated integration test that confirm schema, ingestion, uniqueness, financial mapping, export consistency and replay behaviour.
 
-#### 3.4.3 Outputs to retain for an auditable run
+#### 3.4.3 Outputs to Retain for an Auditable Run
 
 A reproducible run should archive checksums of ten TAC inputs, schema/script revision, Python environment metadata, row counts, provider/year coverage, validation report, exported reporting tables and a signed-off financial reconciliation summary.
 
@@ -469,14 +469,14 @@ A reproducible run should archive checksums of ten TAC inputs, schema/script rev
 | Source discovery and file conventions | Stage 1–2 notes, ingestion script | Documented; source snapshot not bundled |
 | Python data ingestion and transformation | `analytics/python/ingestion/`, `analytics/python/transformation/` | Ten files loaded (2021/22 to 2025/26) and nine enriched outputs generated |
 | Bronze/Silver/Gold MySQL architecture | `analytics/sql/schema/`, `analytics/sql/views/` | End-to-end database validation completed; all 23 checks pass |
-| Financial analytical SQL and KPIs | `analytics/sql/board_questions/`, `v_kpis.sql` | Five board-question files run against the loaded warehouse; accounting sign-off pending |
-| SQL analysis notebooks | [`insights/board_questions/`](../insights/board_questions/), [`analytics/python/reporting/build_notebooks.py`](../analytics/python/reporting/build_notebooks.py) | Generated from the SQL and committed with results and key findings |
+| Financial analytical SQL and KPIs | `analytics/sql/financial_performance/`, `v_kpis.sql` | Five financial performance files run against the loaded warehouse; accounting sign-off pending |
+| SQL analysis notebooks | [`insights/financial_performance/`](../insights/financial_performance/), [`analytics/python/reporting/build_notebooks.py`](../analytics/python/reporting/build_notebooks.py) | Generated from the SQL and committed with results and key findings |
 | Financial reconciliation workpaper | [Reconciliation report](../insights/reports/nhs_financial_reconciliation.md) | Official measure rebuilt for all five years; residual of £9 million to £22 million a year |
 | Curated export process | [Power BI export script](../analytics/python/reporting/export_for_powerbi.py) | Thirteen canonical exports, including cash flow and statement reconciliation |
 | Power BI modelling and DAX design | `analytics/power_bi/` | Design assets provided; published dashboard pending |
 | Full reproducible validated case study | Source-to-report run, reconciled results, verified dashboard | Technical source-to-report run complete; published dashboard outstanding |
 
-#### 3.5.1 Recommended order of completion
+#### 3.5.1 Recommended Order of Completion
 
 1. ~~Investigate and explain the six SoFP-to-SoCF closing-cash exceptions.~~ Explained as bank overdrafts; `v_statement_reconciliation` now applies the overdraft bridge.
 2. ~~Complete the bridge from TAC measures to NHS England's official before-impairments-and-transfers balances.~~ Completed in the [workpaper](../insights/reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts). Next, add the official-basis result to the Gold views.
@@ -484,9 +484,9 @@ A reproducible run should archive checksums of ten TAC inputs, schema/script rev
 4. Produce and test a genuine Power BI report with reconciled values, then add screenshots and publication details.
 5. Update the concise [README](../README.md) with the final independently validated findings.
 
-#### 3.5.2 What the project demonstrates
+#### 3.5.2 What the Project Demonstrates
 
-Even in its current state, the repository demonstrates a coherent approach to handling public-sector financial datasets: source identification, repeatable ingestion, dimensional modelling, accounting-coded SQL, analytical SQL that answers board questions, data validation, KPI specification and reporting design. The unfinished reconciliation and reporting work is explicitly disclosed rather than presented as completed impact.
+Even in its current state, the repository demonstrates a coherent approach to handling public-sector financial datasets: source identification, repeatable ingestion, dimensional modelling, accounting-coded SQL, analytical SQL that answers financial performance questions, data validation, KPI specification and reporting design. The unfinished reconciliation and reporting work is explicitly disclosed rather than presented as completed impact.
 
 ---
 
@@ -509,7 +509,7 @@ The Data Guide has a [longer list of abbreviations](../data_guide/README.md#7-ab
 | Bronze / Silver / Gold | Raw landing / conformed data / curated analytical presentation layers |
 | Reconciliation | Explaining the bridge between defined accounting measures and published statements |
 
-#### 3.6.1 Primary references
+#### 3.6.1 Primary References
 
 - [NHS England TAC publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/)
 - [NHS provider consolidated accounts 2021/22](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2021-to-2022)
@@ -519,16 +519,16 @@ The Data Guide has a [longer list of abbreviations](../data_guide/README.md#7-ab
 - [NHS provider consolidated accounts 2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026) ([project copy and page finder](../data_guide/official_accounts/README.md))
 - [NHS England Oversight Framework](https://www.england.nhs.uk/nhs-oversight-framework/)
 
-#### 3.6.2 Repository technical references
+#### 3.6.2 Repository Technical References
 
 - [Financial reconciliation and accounting bridge](../insights/reports/nhs_financial_reconciliation.md)
 - [2025/26 financial review](../insights/reports/nhs_sector_financial_review_2526.md)
 - [Data Guide](../data_guide/README.md): the source files and the financial statements
-- [Account codes](../data_guide/account_codes.md): every SubCode, with its description, ledger and sign
-- [Key ratios](../insights/measures/key_ratios.md): ratios from each financial statement, with their SQL
+- [Account Codes](../data_guide/account_codes.md): every SubCode, with its description, ledger and sign
+- [Key Ratios](../insights/measures/key_ratios.md): ratios from each financial statement, with their SQL
 - [KPI definitions and project thresholds](../insights/measures/kpi_definitions.md)
-- [SQL views](../analytics/sql/views/) and [analysis SQL](../analytics/sql/board_questions/)
-- [SQL analysis README](../insights/README.md) and [notebooks](../insights/board_questions/)
+- [SQL views](../analytics/sql/views/) and [analysis SQL](../analytics/sql/financial_performance/)
+- [SQL analysis README](../insights/README.md) and [notebooks](../insights/financial_performance/)
 - [Python ingestion, transformation and export](../analytics/python/)
 - [Power BI model guide](../analytics/power_bi/setup_guide.md) and [DAX](../analytics/power_bi/dax_measures.md)
 

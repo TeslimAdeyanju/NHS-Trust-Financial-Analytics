@@ -1,6 +1,6 @@
 -- =============================================================================
 -- 05_benchmarking.sql
--- Board question: which kinds of trust do better, and which trusts stand out
+-- Question: which kinds of trust do better, and which trusts stand out
 -- from comparable peers?
 --
 -- Replaces the older benchmarking_analysis.sql. No query names a year, and no

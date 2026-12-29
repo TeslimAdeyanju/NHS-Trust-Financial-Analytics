@@ -1,5 +1,5 @@
 -- =============================================================================
--- 01_statement_of_comprehensive_income.sql
+-- 01_soci_comprehensive_income.sql
 -- Statement: Statement of Comprehensive Income (TAC02 SoCI)
 --
 -- The income statement: income, less operating costs, less finance costs, gives the
@@ -13,7 +13,7 @@
 --
 -- Each "-- name:" block becomes one section of the matching notebook
 -- (analytics/python/reporting/build_notebooks.py). The file also runs top to bottom in any MySQL client:
---     mysql -u root -p nhs_gold < analytics/sql/financial_statements/01_statement_of_comprehensive_income.sql
+--     mysql -u root -p nhs_gold < analytics/sql/financial_statements/01_soci_comprehensive_income.sql
 -- =============================================================================
 
 USE nhs_gold;

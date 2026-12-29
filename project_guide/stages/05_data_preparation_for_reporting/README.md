@@ -130,7 +130,7 @@ sector-level sums in £000s run to eight figures and stop being readable on a be
 | `statement_reconciliation.csv` | `v_statement_reconciliation` | One row per trust per year — statement coverage and reconciliation residuals |
 | `sector_benchmarks.csv` | `v_kpis`, aggregated | One row per financial year per sector per trust type |
 
-### 5.5.1 The columns in each file
+### 5.5.1 The Columns in Each File
 
 Seven files start with the same six columns: `org_code`, `organisation_name`, `sector`, `region`, `trust_type`, `financial_year`. The table lists what five of them add, and the two dimension
 files in full. The other two, the full statements, are listed below it.

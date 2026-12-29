@@ -7,14 +7,14 @@ markmap:
 # Stage 4: Data Modelling & Analytics
 
 **Implementation:** MySQL Silver star schema, Gold SQL reporting views / KPI calculations, and the SQL
-analysis queries that answer board questions from them.
+analysis queries that measure financial performance from them.
 
 > `nhs_silver` — populated by the same script's `promote_to_fact()` and `populate_dim_trust()`. `nhs_gold`
 > — ten SQL views built on top of it. This is where raw, EAV-shaped staging data becomes a conformed
 > star schema, and where KPI-ready output actually gets computed. Silver and Gold are separate databases
 > (see [stage ③](../03_data_cleaning_and_transformation/README.md)), so every Gold view fully-qualifies its Silver source tables:
 > `FROM nhs_silver.fct_tac`, `JOIN nhs_silver.dim_trust`, etc. On top of Gold, five analysis files in
-> `analytics/sql/board_questions/` turn the KPIs into answers to board questions.
+> `analytics/sql/financial_performance/` turn the KPIs into answers about financial performance.
 
 ---
 
@@ -61,7 +61,7 @@ and [`promote_to_fact()`](#45-promote_to_fact--the-critical-join).
 
 ---
 
-## 4.3 Three-statement financial model
+## 4.3 Three-Statement Financial Model
 
 The analytical model now explicitly distinguishes the three NHS financial statements instead of treating income and expenditure as a complete sustainability assessment.
 
@@ -73,7 +73,7 @@ The analytical model now explicitly distinguishes the three NHS financial statem
 
 The Silver `fct_tac` remains long-form and source-code traceable. In the Gold layer, individual accounting statement views pivot the selected statement lines to one trust/year row. This is a pragmatic extension of the existing schema, not a claim that all proposed future dimension tables are implemented.
 
-### 4.3.1 Accounting reconciliation
+### 4.3.1 Accounting Reconciliation
 
 [`v_statement_reconciliation.sql`](../../../analytics/sql/views/v_statement_reconciliation.sql) exposes diagnostic residuals for:
 
@@ -84,7 +84,7 @@ The Silver `fct_tac` remains long-form and source-code traceable. In the Gold la
 
 A zero residual supports internal agreement **only if all required inputs and reporting definitions are correct**; null means unavailable and must not be silently treated as passing. Additional template-specific movements and accounting adjustments may have to be reconciled for opening/closing cash. These checks do **not** establish reconciliation to NHS England's national before-impairments-and-transfers performance measure.
 
-### 4.3.2 Deployment order and review
+### 4.3.2 Deployment Order and Review
 
 Run [`analytics/sql/schema/deploy_gold_views.sql`](../../../analytics/sql/schema/deploy_gold_views.sql) from the repository root
 with `mysql --commands -u root -p < analytics/sql/schema/deploy_gold_views.sql`. MySQL 9 disables client commands
@@ -303,7 +303,7 @@ ALTER TABLE fct_tac
 A schema script shows what should exist. Only the database shows what does, so it is worth checking after any
 change to the schema.
 
-### 4.6.1 `dim_subcode` — the dimension that drives every view
+### 4.6.1 `dim_subcode` — The Dimension That Drives Every View
 
 ```sql
 CREATE TABLE dim_subcode (
@@ -391,21 +391,21 @@ narrower views (including `v_profit_and_loss`/`v_balance_sheet`) separately inst
 
 ---
 
-## 4.8 Analysis Layer — Board Questions in SQL
+## 4.8 Analysis Layer — Financial Performance in SQL
 
 The views produce the numbers. The analysis layer uses them to answer the questions a trust board or finance
 director asks: it is plain SQL over Gold, so it builds and stores nothing. Each file in
-[`analytics/sql/board_questions/`](../../../analytics/sql/board_questions/) takes one question and holds several named queries:
+[`analytics/sql/financial_performance/`](../../../analytics/sql/financial_performance/) takes one question and holds several named queries:
 
-| File | Board question | Main sources |
+| File | Question | Main sources |
 |------|----------------|--------------|
-| [`01_financial_pressure.sql`](../../../analytics/sql/board_questions/01_financial_pressure.sql) | Where does the financial pressure sit, and is it getting worse? | `v_kpis`, plus impairments (`EXP0260`) from `fct_tac` |
-| [`02_cost_drivers.sql`](../../../analytics/sql/board_questions/02_cost_drivers.sql) | Which cost lines drive the deficits? | `v_kpis`, `fct_tac` (`TAC02`, `TAC08`) + `dim_subcode` labels |
-| [`03_peer_benchmarking.sql`](../../../analytics/sql/board_questions/03_peer_benchmarking.sql) | How does one trust compare with its peers? | `v_kpis`, `dim_trust`, `fct_tac` |
-| [`04_sector_trends.sql`](../../../analytics/sql/board_questions/04_sector_trends.sql) | How have finances moved nationally, by sector and by region? | `v_kpis`, finance costs (`SCI0150`–`SCI0170`) from `fct_tac` |
-| [`05_benchmarking.sql`](../../../analytics/sql/board_questions/05_benchmarking.sql) | Which kinds of trust do better, and which stand out? | `v_kpis`, income lines (`INC0330`, `INC1230A`, `INC1240A`) from `fct_tac` |
+| [`01_financial_pressure.sql`](../../../analytics/sql/financial_performance/01_financial_pressure.sql) | Where does the financial pressure sit, and is it getting worse? | `v_kpis`, plus impairments (`EXP0260`) from `fct_tac` |
+| [`02_cost_drivers.sql`](../../../analytics/sql/financial_performance/02_cost_drivers.sql) | Which cost lines drive the deficits? | `v_kpis`, `fct_tac` (`TAC02`, `TAC08`) + `dim_subcode` labels |
+| [`03_peer_benchmarking.sql`](../../../analytics/sql/financial_performance/03_peer_benchmarking.sql) | How does one trust compare with its peers? | `v_kpis`, `dim_trust`, `fct_tac` |
+| [`04_sector_trends.sql`](../../../analytics/sql/financial_performance/04_sector_trends.sql) | How have finances moved nationally, by sector and by region? | `v_kpis`, finance costs (`SCI0150`–`SCI0170`) from `fct_tac` |
+| [`05_benchmarking.sql`](../../../analytics/sql/financial_performance/05_benchmarking.sql) | Which kinds of trust do better, and which stand out? | `v_kpis`, income lines (`INC0330`, `INC1230A`, `INC1240A`) from `fct_tac` |
 
-### 4.8.1 Why some queries go back to the fact table
+### 4.8.1 Why Some Queries Go Back to the Fact Table
 
 `v_kpis` carries only the summary lines its KPIs need. When a question needs a line it doesn't carry, the
 query pivots it straight out of `fct_tac` with the same `CASE WHEN sub_code = ...` idiom the views use
@@ -430,7 +430,7 @@ ORDER BY f.financial_year;
 `SCI0140A` already has impairments deducted, so adding `EXP0260` back gives the result before them. In
 2025/26, impairments made up more than half of the deficit at eight of the ten trusts with the largest ones.
 
-### 4.8.2 Design rules
+### 4.8.2 Design Rules
 
 - **No year or trust is typed in.** The latest year is `(SELECT MAX(financial_year) FROM nhs_silver.fct_tac)`
   and the trust is the `@org_code` session variable, so the files keep working when a new year is loaded.
@@ -441,9 +441,9 @@ ORDER BY f.financial_year;
 - **Cost per WTE is a median.** Trusts that merged part-way through a year report part-year pay against
   average staff numbers, so `cost_per_wte_by_sector` compares sector medians.
 
-### 4.8.3 Where to read the results
+### 4.8.3 Where to Read the Results
 
-Each file is published as a notebook in [`insights/board_questions/`](../../../insights/board_questions/), generated
+Each file is published as a notebook in [`insights/financial_performance/`](../../../insights/financial_performance/), generated
 from the `.sql` file by [`analytics/python/reporting/build_notebooks.py`](../../../analytics/python/reporting/build_notebooks.py). Each query
 appears as a question with its objective, technique, SQL and result, and each notebook ends with key
 findings. How the files are organised and run is in the
@@ -477,8 +477,8 @@ question are in the [analysis README](../../../insights/README.md).
 | [SQL Guide](../sql_database_guide/README.md) | How the schema script builds Silver and Gold, the view deploy order, how a view runs |
 | [analytics/sql/schema/create_tables_mysql.sql](../../../analytics/sql/schema/create_tables_mysql.sql) | Full dimension + fact DDL |
 | [analytics/sql/views/](../../../analytics/sql/views/) | Standalone, canonical version of every `v_*` view |
-| [analytics/sql/board_questions/](../../../analytics/sql/board_questions/) | The five board-question files and their named queries |
-| [insights/board_questions/](../../../insights/board_questions/) | Each analysis query with its result and key findings |
+| [analytics/sql/financial_performance/](../../../analytics/sql/financial_performance/) | The five financial performance files and their named queries |
+| [insights/financial_performance/](../../../insights/financial_performance/) | Each analysis query with its result and key findings |
 | [insights/measures/kpi_definitions.md](../../../insights/measures/kpi_definitions.md) | The formula behind each KPI |
 | [insights/measures/key_ratios.md](../../../insights/measures/key_ratios.md) | Ratios from each financial statement, with their SQL |
 | [data_guide/account_codes.md](../../../data_guide/account_codes.md) | Every SubCode the views use, with its sign |

@@ -2,7 +2,7 @@
 
 This project was motivated by a need to understand the growing financial pressures facing NHS Trusts in England and identify what the published accounts reveal about their sustainability. I used NHS England's Trust Accounts Consolidation data, alongside Python, MySQL and financial analytics techniques, to investigate how financial performance changed across five reporting years.
 
-## The research question
+## The Research Question
 
 > **How is the financial health of NHS Trusts in England changing over time, and which parts of the health system are under the most pressure?**
 
@@ -12,7 +12,7 @@ This project was motivated by a need to understand the growing financial pressur
 
 [Explore the full project methodology and documentation](project_guide/project_documentation.md) | [Understand the data: the Data Guide](data_guide/README.md) | [Read the official 2025/26 accounts (PDF)](data_guide/official_accounts/consolidated_nhs_provider_accounts_2025_26.pdf)
 
-## Key findings
+## Key Findings
 
 <img src="project_guide/images/nhs_official_findings_table.svg" alt="Official NHS provider measures for each year from 2021/22 to 2025/26: surplus or deficit, number of deficit providers and share in deficit." width="100%" />
 
@@ -44,16 +44,14 @@ See [Project Documentation](project_guide/project_documentation.md) and the [202
 
 [Financial reconciliation workpaper](insights/reports/nhs_financial_reconciliation.md) compares the project's figures with the official accounts, line by line and year by year.
 
-## What is in this repository
+## What Is in This Repository
 
-| Folder | What it holds |
-| --- | --- |
-| [insights](insights/README.md) | What I found: the financial statements, the board questions, the reports and the ratios |
-| [data_guide](data_guide/README.md) | What the data means: each financial statement explained, every account code and the official accounts |
-| [analytics](analytics/README.md) | How I built it: the SQL, Python and Power BI |
-| [project_guide](project_guide/README.md) | How the project was run: the full documentation and the six stages |
+- **[Insights](insights/README.md):** what I found. The financial statements, financial performance, the ratios and the reports.
+- **[Data Guide](data_guide/README.md):** what the data means. Each financial statement explained, every account code and the official accounts.
+- **[Analytics](analytics/README.md):** how I built it. Python loads and checks the data, SQL analyses it and Power BI presents it.
+- **[Project Guide](project_guide/README.md):** how the project was run. The full documentation and the six stages.
 
-## Power BI dashboard
+## Power BI Dashboard
 
 **Dashboard publication pending.** The repository includes the full Power BI project ([`nhs_financial_analytics.pbip`](analytics/power_bi/nhs_financial_analytics.pbip)) with six report pages, its data model and DAX measures, but no published report or report-page screenshot is available to link here yet.
 
@@ -61,23 +59,23 @@ The report design covers an executive summary, income and expenditure, cost pres
 
 [Power BI setup guide](analytics/power_bi/setup_guide.md) | [DAX measures](analytics/power_bi/dax_measures.md)
 
-## The financial statements in SQL
+## The Financial Statements in SQL
 
 Each of the four main statements is extracted from the TAC data with SQL and shown in a notebook, with the query
 and its result side by side:
 
-- [Statement of Comprehensive Income](insights/financial_statements/01_statement_of_comprehensive_income.ipynb): income, costs and the surplus or deficit
-- [Statement of Financial Position](insights/financial_statements/02_statement_of_financial_position.ipynb): assets, liabilities and reserves
-- [Statement of Changes in Equity](insights/financial_statements/03_statement_of_changes_in_equity.ipynb): why the reserves moved
-- [Statement of Cash Flows](insights/financial_statements/04_statement_of_cash_flows.ipynb): where cash came from and where it went
+- [Statement of Comprehensive Income](insights/financial_statements/01_soci_comprehensive_income.ipynb): income, costs and the surplus or deficit
+- [Statement of Financial Position](insights/financial_statements/02_sofp_financial_position.ipynb): assets, liabilities and reserves
+- [Statement of Changes in Equity](insights/financial_statements/03_socie_changes_in_equity.ipynb): why the reserves moved
+- [Statement of Cash Flows](insights/financial_statements/04_socf_cash_flows.ipynb): where cash came from and where it went
 
 Every notebook gives the full statement, five years of its main totals and the statement for one trust. It ends by
 re-adding every total and checking that the statements agree with each other.
 
-## SQL insights: board questions
+## Financial Performance in SQL
 
 The [insights folder](insights/README.md) answers the questions a trust board or finance director asks of
-the accounts, in SQL. Five query files in [`analytics/sql/board_questions/`](analytics/sql/board_questions/) each take one question: where the
+the accounts, in SQL. Five query files in [`analytics/sql/financial_performance/`](analytics/sql/financial_performance/) each take one question: where the
 financial pressure sits by sector, which cost lines drive the deficits, how one trust compares with its
 peers, how finances have moved nationally and by region, and which kinds of trust do better. The queries use
 window functions (`LAG`, `RANK`, `NTILE`, `PERCENT_RANK`, running totals), `WITH ROLLUP`, medians built from
@@ -87,32 +85,32 @@ exactly to the change in the result. No query names a year or a trust.
 A notebook per question shows each query next to its result, so the SQL can be read on GitHub without a
 database.
 
-### What the SQL analysis found
+### What the SQL Analysis Found
 
 These findings use the TAC operating result (`SCI0140A`), not the official before-impairments-and-transfers
 balance above, so the deficit counts differ from NHS England's.
 
 - **Reported deficits peaked in 2023/24.** Trusts in operating deficit rose from 38 of 215 (17.7%) in 2021/22
   to 124 of 206 (60.2%) in 2023/24, then eased to 103 of 200 (51.5%) in 2025/26. Acute trusts have not
-  recovered: their combined deficit was £1,271m. ([01](insights/board_questions/01_financial_pressure.ipynb))
+  recovered: their combined deficit was £1,271m. ([01](insights/financial_performance/01_financial_pressure.ipynb))
 - **The underlying position is better than it looks.** Impairments, which are non-cash, reached £2.7bn in
   2025/26. Before them, only 42 trusts were in deficit, down from 72 in 2023/24.
-  ([01](insights/board_questions/01_financial_pressure.ipynb))
+  ([01](insights/financial_performance/01_financial_pressure.ipynb))
 - **Pay absorbed most of the extra income.** Income rose £30.2bn over four years, and staff costs alone rose
   £22.9bn, 69% of the whole cost increase. The median acute trust now spends £65.5k per whole-time
-  equivalent, up from £52.6k. ([02](insights/board_questions/02_cost_drivers.ipynb))
+  equivalent, up from £52.6k. ([02](insights/financial_performance/02_cost_drivers.ipynb))
 - **The sector has stabilised, not recovered.** For the 197 trusts that reported in all five years, income and
   costs both grew 5.5% in 2025/26. The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and is now 4.15%.
-  ([04](insights/board_questions/04_sector_trends.ipynb))
+  ([04](insights/financial_performance/04_sector_trends.ipynb))
 - **Region and status matter more than size.** Two thirds of North West trusts were in deficit, against 23% in
   London, the only region in surplus. NHS trusts out-performed foundation trusts in all five years.
-  ([05](insights/board_questions/05_benchmarking.ipynb))
+  ([05](insights/financial_performance/05_benchmarking.ipynb))
 
-[Insights README](insights/README.md) | [01 Financial pressure](insights/board_questions/01_financial_pressure.ipynb) | [02 Cost drivers](insights/board_questions/02_cost_drivers.ipynb) | [03 Peer benchmarking](insights/board_questions/03_peer_benchmarking.ipynb) | [04 Sector trends](insights/board_questions/04_sector_trends.ipynb) | [05 Benchmarking](insights/board_questions/05_benchmarking.ipynb)
+[Insights README](insights/README.md) | [01 Financial pressure](insights/financial_performance/01_financial_pressure.ipynb) | [02 Cost drivers](insights/financial_performance/02_cost_drivers.ipynb) | [03 Peer benchmarking](insights/financial_performance/03_peer_benchmarking.ipynb) | [04 Sector trends](insights/financial_performance/04_sector_trends.ipynb) | [05 Benchmarking](insights/financial_performance/05_benchmarking.ipynb)
 
-## Data architecture
+## Data Architecture
 
-### Six-stage data analytics lifecycle
+### Six-Stage Data Analytics Lifecycle
 
 ![Six-stage NHS Trust financial analytics lifecycle showing sourcing, ingestion, cleaning, modelling, reporting preparation and visualisation](project_guide/images/nhs_trust_financial_analytics_lifecycle.png)
 
@@ -131,7 +129,7 @@ Alongside the stages, the **[SQL Guide](project_guide/stages/sql_database_guide/
 
 The implementation uses MySQL Bronze, Silver and Gold layers. Detailed schemas, data checks, source mappings and design decisions are documented in [Project Documentation](project_guide/project_documentation.md).
 
-## Documentation and reproducibility
+## Documentation and Reproducibility
 
 | Resource                                                               | Contents                                                                    |
 | ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -139,7 +137,7 @@ The implementation uses MySQL Bronze, Silver and Gold layers. Detailed schemas, 
 | [Data Guide](data_guide/README.md) | The source files, each financial statement explained, and every account code |
 | [2025/26 Financial Review](insights/reports/nhs_sector_financial_review_2526.md) | Detailed findings and financial interpretation                              |
 | [SQL Guide](project_guide/stages/sql_database_guide/README.md)                      | How the MySQL schema builds Bronze, Silver and Gold, the views, and the analysis queries |
-| [Insights](insights/README.md)                                      | Board questions answered in SQL, with notebooks showing each query's result |
+| [Insights](insights/README.md)                                      | The financial statements and financial performance in SQL, with notebooks showing each query's result |
 | [Power BI Setup Guide](analytics/power_bi/setup_guide.md)                         | Relationships and proposed report pages                                     |
 | [DAX Measures](analytics/power_bi/dax_measures.md)                                | Financial reporting calculations                                            |
 | [Key Ratios](insights/measures/key_ratios.md) | Ratios from each financial statement, with the SQL that calculates them |

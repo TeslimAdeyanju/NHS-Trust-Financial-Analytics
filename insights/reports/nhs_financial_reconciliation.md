@@ -1,4 +1,4 @@
-# NHS provider financial reconciliation: 2021/22 to 2025/26
+# NHS Provider Financial Reconciliation: 2021/22 to 2025/26
 
 **Status:** Source audit and three-statement validation completed. The official measure has been rebuilt from the TAC data and agrees with the published balance to within £22 million in every year (section 5).
 
@@ -6,7 +6,7 @@
 
 **Scope:** NHS trusts and NHS foundation trusts. All monetary amounts below are £ million unless noted.
 
-## 1. Purpose and conclusion
+## 1. Purpose and Conclusion
 
 The portfolio's previous headline of an operating surplus of £1.6bn in 2021/22 and operating deficit of £1.6bn in 2023/24 was based on project-generated measures and cannot be compared directly with NHS England's consolidated **surplus / (deficit) before impairments and transfers**. These are different measures and may also differ in reporting population, consolidations and adjustments.
 
@@ -22,7 +22,7 @@ The official benchmark is:
 
 **Source:** NHS England, consolidated provider accounts for [2021/22](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2021-to-2022), [2022/23](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2022-to-2023), [2023/24](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2023-to-2024), [2024/25](https://www.england.nhs.uk/long-read/consolidated-nhs-provider-accounts-2024-25/) and [2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026). The counts use the specific official definition *before impairments, transfers and consolidation of charitable funds*, which is not interchangeable with negative operating surplus.
 
-## 2. Diagnostic comparison with historical project figures
+## 2. Diagnostic Comparison with Historical Project Figures
 
 The values in this first table come from the previous project README and accompanying financial review. **They are not freshly reproduced from TAC data.**
 
@@ -44,7 +44,7 @@ The current pipeline reproduces the operating result from TAC data for all five 
 
 **Do not interpret these differences as unexplained accounting errors or recognised reconciling items.** They subtract different accounting measures. The project result is after impairments but before finance costs; the official balance is before impairments but after finance costs. Section 5 puts both on the same basis.
 
-## 3. NHS England's own bridge
+## 3. NHS England's Own Bridge
 
 The consolidated accounts reconcile the results by type of trust (the segmental analysis) to the published balance.
 The 2025/26 and 2024/25 columns are from [page 71 of the 2025/26 accounts](../../data_guide/official_accounts/consolidated_nhs_provider_accounts_2025_26.pdf) (£m):
@@ -68,7 +68,7 @@ The 2023/24 NHS England accounts report that application of IFRS 16 liability me
 
 Primary official documents: [2022/23 accounts](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2022-to-2023), [2023/24 accounts](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2023-to-2024) and [2025/26 accounts](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026).
 
-## 4. What the code audit found
+## 4. What the Code Audit Found
 
 1. `analytics/sql/views/v_income_expenditure.sql` extracts `SCI0140A` into `operating_surplus_000s`, and separately extracts `SCI0240` into `net_surplus_000s`. It also constructs income from `SCI0100A + SCI0110A` and expenditure using `ABS(SCI0125A)`.
 2. `analytics/sql/views/v_kpis.sql` defines `is_deficit = 1` whenever **operating** surplus is negative. That is *not* NHS England's official deficit-before-impairments-and-transfers classification.
@@ -81,7 +81,7 @@ Primary official documents: [2022/23 accounts](https://www.gov.uk/government/pub
 
 These observations originated from repository review. Re-run the pipeline and validation after any change to confirm they still hold.
 
-### 4.1 Closing-cash exceptions: explained by bank overdrafts
+### 4.1 Closing-Cash Exceptions: Explained by Bank Overdrafts
 
 **Conclusion:** the six SoFP-to-SoCF closing-cash exceptions (four in the first three years, two since) are not data or pipeline errors. In every
 case the difference is the trust's bank overdraft, which the two statements treat differently by
@@ -173,9 +173,9 @@ WHERE ABS(sofp_cash - socf_cash) > 1 OR ABS(sofp_cash + overdrafts - socf_cash) 
 ORDER BY ABS(sofp_cash - socf_cash) DESC;
 ```
 
-## 5. Project figures against the official accounts
+## 5. Project Figures against the Official Accounts
 
-### 5.1 The official measure rebuilt from the TAC data
+### 5.1 The Official Measure Rebuilt from the TAC Data
 
 NHS England's measure can be rebuilt for each trust. Start with the operating result, add back impairments, then
 include finance costs and other items (query D in section 6). All amounts are £m and may not add exactly because of rounding.
@@ -203,7 +203,7 @@ entries, so the remaining amount is reported, not split further.
 By type of trust, the 2025/26 deficit counts are 61 acute trusts (official 62), 6 mental health, 2 specialist,
 2 community and no ambulance trusts (all the same as the official count).
 
-### 5.2 The main lines, 2025/26
+### 5.2 The Main Lines, 2025/26
 
 The accounts give totals for the five trusts missing from the project data on page 102. Adding them back closes the gap:
 
@@ -236,7 +236,7 @@ figure, and it is:
 | Clinical negligence premium | 2,844 | 2,985 | Page 75 |
 | Average staff numbers (whole-time equivalent) | 1,427,914 | 1,488,840 | Page 76 |
 
-### 5.3 The missing trusts
+### 5.3 The Missing Trusts
 
 The project trusts plus the missing ones equal the official number of providers in every year: 206 plus 5 is 211 in 2023/24,
 207 plus 3 is 210 in 2024/25, and 200 plus 5 is 205 in 2025/26.
@@ -250,7 +250,7 @@ The project trusts plus the missing ones equal the official number of providers 
 The five 2025/26 trusts are the same five that NHS England consolidated on unaudited figures, because their audits were not
 finished (pages 22 and 23).
 
-## 6. Reproducible diagnostic SQL (read-only)
+## 6. Reproducible Diagnostic SQL (Read-Only)
 
 Run the queries below against your populated MySQL environment. Queries A to C are TAC summaries, **not** the official consolidated benchmark. Query D rebuilds the official measure.
 
@@ -310,7 +310,7 @@ GROUP BY financial_year ORDER BY financial_year;
 
 Query C intentionally surfaces duplicates for review: do not automatically delete them without distinguishing legitimate data dimensions.
 
-## 7. Required completion criteria
+## 7. Required Completion Criteria
 
 - [x] Load and checksum the ten annual TAC spreadsheets for the five financial years; source URLs and publication metadata remain documented separately.
 - [x] Confirm the exact NHS provider population per year (section 5.3).
@@ -326,7 +326,7 @@ Query C intentionally surfaces duplicates for review: do not automatically delet
 - [ ] Add the official-basis result and deficit flag to the Gold views, beside the operating-based `is_deficit`.
 - [ ] Then update the Power BI dashboard to show both measures.
 
-## 8. Evidence classification
+## 8. Evidence Classification
 
 **Verified:** Official NHS England benchmark figures and the published bridges in section 3; the official measure and deficit counts rebuilt from TAC data (section 5); the code-level mapping and classification logic described above; the cause of all six SoFP-to-SoCF closing-cash exceptions (bank overdrafts), tested across all 1,040 trust-years; the project operating results in the second table of section 2, reproduced from TAC data.
 

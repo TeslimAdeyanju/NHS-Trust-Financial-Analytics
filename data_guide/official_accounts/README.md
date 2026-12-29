@@ -1,6 +1,6 @@
-# Official accounts
+# Official Accounts
 
-## Consolidated NHS provider accounts 2025/26
+## Consolidated NHS Provider Accounts 2025/26
 
 [Open the report (PDF, 109 pages)](consolidated_nhs_provider_accounts_2025_26.pdf) |
 [GOV.UK publication page](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026)
@@ -12,7 +12,7 @@ checking the project's figures and definitions.
 
 The comparison is in the [reconciliation workpaper](../../insights/reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts).
 
-## Where to find each book in the report
+## Where to Find Each Book in the Report
 
 Page numbers are the ones printed at the foot of the page. Add four to get the page in the PDF viewer.
 

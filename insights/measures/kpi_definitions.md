@@ -20,12 +20,12 @@ positive income are left out of the view.
 
 ---
 
-More ratios, such as the current ratio and days of cash held, are on the [Key ratios](key_ratios.md) page, each
+More ratios, such as the current ratio and days of cash held, are on the [Key Ratios](key_ratios.md) page, each
 with its SQL.
 
 ---
 
-## 1. EBITDA margin %
+## 1. EBITDA Margin %
 
 **What it shows:** the operating result before non-cash charges, as a share of income.
 
@@ -43,7 +43,7 @@ The column that holds the add-back is called `depreciation_amort_000s`, but it *
 
 EBITDA is not cash flow, and a negative margin is not the same as NHS England's official deficit measure.
 
-## 2. Pay as % of income
+## 2. Pay as % of Income
 
 **What it shows:** how much of each pound of income goes on staff.
 
@@ -66,7 +66,7 @@ or more red. Mental health and community trusts naturally run higher than acute 
 Quote it as a **median** across trusts. A trust that merged during the year reports part-year pay against
 average staff numbers, which distorts a mean. There is no RAG band.
 
-## 4. Net surplus margin %
+## 4. Net Surplus Margin %
 
 **What it shows:** the bottom line after finance costs and impairments, as a share of income. The numerator is
 `SCI0240`.
@@ -79,13 +79,13 @@ average staff numbers, which distorts a mean. There is no RAG band.
 
 ---
 
-## Deficit flag
+## Deficit Flag
 
 `is_deficit` is 1 when the **operating** result (`SCI0140A`) is negative. It is not NHS England's official
 measure, which is taken before impairments and after finance costs, so the counts differ. See the
 [financial reconciliation](../reports/nhs_financial_reconciliation.md).
 
-## Not calculated
+## Not Calculated
 
 These common NHS measures need data that the annual TAC return does not provide in this project:
 

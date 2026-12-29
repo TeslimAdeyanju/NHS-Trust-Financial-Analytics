@@ -1,6 +1,6 @@
 -- =============================================================================
 -- 03_peer_benchmarking.sql
--- Board question: how does one trust compare with its peers?
+-- Question: how does one trust compare with its peers?
 --
 -- The trust is a parameter, never typed into a query. Set it before running:
 --     SET @org_code = 'RXX';      -- any ODS code

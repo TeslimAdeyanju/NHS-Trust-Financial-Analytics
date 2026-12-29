@@ -1,19 +1,19 @@
-# Notes on expenditure and staff
+# Notes on Expenditure and Staff
 
 The two books behind the operating expenses line on the income statement: what the trust spent, and the staff who make up most of that spending.
 
 ## Contents
 
-1. [Operating expenditure (TAC08 Op Exp)](#operating-expenditure-tac08-op-exp)
-2. [Staff costs and numbers (TAC09 Staff)](#staff-costs-and-numbers-tac09-staff)
+1. [Operating Expenditure (TAC08 Op Exp)](#operating-expenditure-tac08-op-exp)
+2. [Staff Costs and Numbers (TAC09 Staff)](#staff-costs-and-numbers-tac09-staff)
 
 Each book is explained in the same order: what it is, what it contains, the NHS England form and what the figures show.
 
 ---
 
-# Operating expenditure (TAC08 Op Exp)
+# Operating Expenditure (TAC08 Op Exp)
 
-## What TAC08 Op Exp is
+## What TAC08 Op Exp Is
 
 This is the most useful book for cost analysis. It breaks the single operating expenses figure on the income statement into its parts. Staff are by far the largest line (`EXP0130`), followed by drugs and clinical supplies.
 
@@ -21,7 +21,7 @@ Several costs are peculiar to the NHS. The **clinical negligence premium** (`EXP
 
 **In this project:** the source of `v_expenditure_breakdown`. It adds the staff lines (`EXP0130`, `EXP0140`, `EXP0300`, `EXP0320`, `EXP0350`, `EXP0380D`, `EXP0380H` and `EXP0380L`) to give pay, and treats depreciation, amortisation and impairments (`EXP0240`, `EXP0250`, `EXP0260`) as the charges to add back for EBITDA.
 
-## What TAC08 Op Exp contains
+## What TAC08 Op Exp Contains
 
 Three ledgers, 74 accounts.
 
@@ -31,7 +31,7 @@ Three ledgers, 74 accounts.
 | Ledger 2: Other auditor remuneration | Shows what the auditor was paid for work other than the audit itself, because too much of it could affect their independence. | 9 | `OPX` |
 | Ledger 3: Limitation on auditor's liability | A single figure: the most the auditor would have to pay if it were found at fault. | 1 | `OPX` |
 
-## The TAC08 Op Exp form
+## The TAC08 Op Exp Form
 
 ![TAC08 Op Exp in the NHS England guide](../../project_guide/images/tac08_op_exp_guide.png)
 
@@ -41,7 +41,7 @@ Three ledgers, 74 accounts.
 
 *Ledgers 2 and 3 of the TAC08 Op Exp sheet in NHS England's 2025/26 guide.*
 
-## What the TAC08 Op Exp figures show
+## What the TAC08 Op Exp Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -91,9 +91,9 @@ Most of this money went outside the NHS in 2025/26.
 
 ---
 
-# Staff costs and numbers (TAC09 Staff)
+# Staff Costs and Numbers (TAC09 Staff)
 
-## What TAC09 Staff is
+## What TAC09 Staff Is
 
 This book explains the largest cost in the NHS. Ledger 2 analyses the pay bill and ledger 3 counts the staff. Numbers are given as **whole-time equivalents**, so two people each working half a week count as one.
 
@@ -103,7 +103,7 @@ Each line appears for the total, permanent staff and other staff. The 2025/26 fi
 
 **In this project:** the source of `v_workforce`: total staff `STA0490` and pay bill `STA0366`.
 
-## What TAC09 Staff contains
+## What TAC09 Staff Contains
 
 Six ledgers, 51 accounts.
 
@@ -116,7 +116,7 @@ Six ledgers, 51 accounts.
 | Ledger 7: Reporting of other compensation schemes - exit packages | Counts redundancy and other departure payments in bands, from under £10,000 to over £200,000. | 8 | `STA` |
 | Ledger 9: Exit packages: other (non-compulsory) departure payment | Explains the departures that were not compulsory, such as voluntary redundancy and agreed resignations. | 8 | `STA` |
 
-## The TAC09 Staff form
+## The TAC09 Staff Form
 
 ![Ledgers 2 and 3 of the TAC09 Staff sheet in NHS England's 2025/26 guide, showing the pay bill and staff numbers.](../../project_guide/images/tac09_staff_guide.png)
 
@@ -130,7 +130,7 @@ Six ledgers, 51 accounts.
 
 *Ledger 9 of the TAC09 Staff sheet in NHS England's 2025/26 guide.*
 
-## What the TAC09 Staff figures show
+## What the TAC09 Staff Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -173,4 +173,4 @@ Dividing the pay bill by total staff numbers gives the cost of one whole-time eq
 
 ---
 
-Previous: [Notes on income](2_income.md) | [Data guide](../README.md) | [Account codes](../account_codes.md) | Next: [Notes on finance costs, gains and impairments](4_finance_costs_gains_and_impairments.md)
+Previous: [Notes on Income](2_income.md) | [Data guide](../README.md) | [Account Codes](../account_codes.md) | Next: [Notes on Finance Costs, Gains and Impairments](4_finance_costs_gains_and_impairments.md)

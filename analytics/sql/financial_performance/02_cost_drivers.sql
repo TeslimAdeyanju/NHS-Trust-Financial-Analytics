@@ -1,6 +1,6 @@
 -- =============================================================================
 -- 02_cost_drivers.sql
--- Board question: which cost lines drive the deficits?
+-- Question: which cost lines drive the deficits?
 --
 -- Compares the first and latest year in the data (derived, never typed in), works
 -- straight off the long fact table where a view does not carry the line needed,

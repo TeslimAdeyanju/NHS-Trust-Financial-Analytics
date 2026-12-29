@@ -1,25 +1,25 @@
-# Notes on income
+# Notes on Income
 
 The two books behind the income lines on the income statement: money earned from treating patients, and money earned from everything else.
 
 ## Contents
 
-1. [Operating income from patient care (TAC06 Op Inc 1)](#operating-income-from-patient-care-tac06-op-inc-1)
-2. [Other operating income (TAC07 Op Inc 2)](#other-operating-income-tac07-op-inc-2)
+1. [Operating Income from Patient Care (TAC06 Op Inc 1)](#operating-income-from-patient-care-tac06-op-inc-1)
+2. [Other Operating Income (TAC07 Op Inc 2)](#other-operating-income-tac07-op-inc-2)
 
 Each book is explained in the same order: what it is, what it contains, the NHS England form and what the figures show.
 
 ---
 
-# Operating income from patient care (TAC06 Op Inc 1)
+# Operating Income from Patient Care (TAC06 Op Inc 1)
 
-## What TAC06 Op Inc 1 is
+## What TAC06 Op Inc 1 Is
 
 This is the main income book: everything the trust earns from treating patients.
 
 Most of the money comes from **integrated care boards**, the local NHS bodies that plan and pay for care, and from **NHS England**, which pays for specialised services. The words **aligned payment and incentive** describe the main NHS contract: a fixed amount agreed in advance, plus a variable amount that depends on how many patients are treated.
 
-## What TAC06 Op Inc 1 contains
+## What TAC06 Op Inc 1 Contains
 
 Three ledgers, 38 accounts.
 
@@ -29,13 +29,13 @@ Three ledgers, 38 accounts.
 | Ledger 2: Income from patient care (by source) | Splits the same total between integrated care boards, NHS England, local authorities, private patients and others. Never add it to ledger 1. | 14 | `INC`, `OPP` |
 | Ledger 3: Overseas visitors (relating to patients charged directly by the provider) | For patients who must pay for their own care: how much was charged, collected and written off. | 4 | `OPP` |
 
-## The TAC06 Op Inc 1 form
+## The TAC06 Op Inc 1 Form
 
 ![The TAC06 Op Inc 1 sheet in NHS England's 2025/26 guide, showing patient care income by nature, by source, and from overseas visitors.](../../project_guide/images/tac06_op_inc_1_guide.png)
 
 *The TAC06 Op Inc 1 sheet in NHS England's 2025/26 guide. The total by nature is `INC0350` and the same total by source is `INC1220`.*
 
-## What the TAC06 Op Inc 1 figures show
+## What the TAC06 Op Inc 1 Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -79,15 +79,15 @@ The cash and write-offs also cover earlier years' bills, so the lines do not add
 
 ---
 
-# Other operating income (TAC07 Op Inc 2)
+# Other Operating Income (TAC07 Op Inc 2)
 
-## What TAC07 Op Inc 2 is
+## What TAC07 Op Inc 2 Is
 
 This covers income that does not come from treating patients: training doctors and nurses, research, donations, and services sold to other organisations. The split between the first two groups is an accounting one. The first group is income from contracts with customers (IFRS 15). The second falls under other standards, such as grants, donations and leases.
 
 The line to know is `INC1365`, **total operating income**, which adds patient care and other income together.
 
-## What TAC07 Op Inc 2 contains
+## What TAC07 Op Inc 2 Contains
 
 Three ledgers, 44 accounts.
 
@@ -97,13 +97,13 @@ Three ledgers, 44 accounts.
 | Ledger 3: Fees and charges - aggregate of all schemes that, individually, have a cost exceeding £1m | For large charging schemes only, compares the income with the full cost of running them. | 3 | `OPO` |
 | Ledger 4: Operating lease income and future receipts (trust as a lessor) | Shows rent earned this year and rent due in future years, where the trust is the landlord. | 12 | `OPO` |
 
-## The TAC07 Op Inc 2 form
+## The TAC07 Op Inc 2 Form
 
 ![The TAC07 Op Inc 2 sheet in NHS England's 2025/26 guide, showing other operating income, fees and charges, and operating lease income.](../../project_guide/images/tac07_op_inc_2_guide.png)
 
 *The TAC07 Op Inc 2 sheet in NHS England's 2025/26 guide. The ledger numbers go 1, 3, 4: there is no ledger 2.*
 
-## What the TAC07 Op Inc 2 figures show
+## What the TAC07 Op Inc 2 Figures Show
 
 *Comparisons use the 2025/26 totals for all trusts in this project.*
 
@@ -137,4 +137,4 @@ Research and education also have a second code in this group (`INC1230B` and `IN
 
 ---
 
-Previous: [The main financial statements](1_main_financial_statements.md) | [Data guide](../README.md) | [Account codes](../account_codes.md) | Next: [Notes on expenditure and staff](3_expenditure_and_staff.md)
+Previous: [The Main Financial Statements](1_main_financial_statements.md) | [Data guide](../README.md) | [Account Codes](../account_codes.md) | Next: [Notes on Expenditure and Staff](3_expenditure_and_staff.md)

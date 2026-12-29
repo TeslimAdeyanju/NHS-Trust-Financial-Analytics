@@ -1,4 +1,4 @@
-# Project guide: how the project was run
+# Project Guide: How the Project Was Run
 
 Start with the [project documentation](project_documentation.md). It covers the business case, the source data, the method and
 the design.

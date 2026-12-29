@@ -1,11 +1,11 @@
 # SQL Guide: How the Database Is Built
 
 **Implementation:** The MySQL schema script, the Bronze, Silver and Gold structures it creates, the Gold
-views, and the analysis queries that answer board questions from them.
+views, and the analysis queries that measure financial performance from them.
 
 > The stage pages explain what Python does with the data. This page explains the SQL: what
 > `create_tables_mysql.sql` builds, in what order and why, what each table is for, how the Gold views
-> work, and how the analysis queries in `analytics/sql/board_questions/` use them. It's a reference for the database itself,
+> work, and how the analysis queries in `analytics/sql/financial_performance/` use them. It's a reference for the database itself,
 > so it isn't tied to a single stage.
 
 ---
@@ -36,7 +36,7 @@ papers into those drawers. How Python connects and what it writes is covered in
 | [`analytics/sql/views/v_*.sql`](../../../analytics/sql/views/) | One file per Gold view: the canonical definitions | Run by `deploy_gold_views.sql` |
 | [`analytics/sql/views/v_validation_checks.sql`](../../../analytics/sql/views/v_validation_checks.sql) | Ad-hoc data checks, despite its `v_` name. It creates no view | Run by hand after a load |
 | [`analytics/sql/financial_statements/0[1-4]_*.sql`](../../../analytics/sql/financial_statements/) | One file per financial statement, split into named queries | Run in any MySQL client, or through the [statement notebooks](../../../insights/README.md#the-financial-statements) |
-| [`analytics/sql/board_questions/0[1-5]_*.sql`](../../../analytics/sql/board_questions/) | Five analysis files, one board question each, split into named queries | Run in any MySQL client, or through the notebooks ([section 7.0](#70-analysis-querying-gold)) |
+| [`analytics/sql/financial_performance/0[1-5]_*.sql`](../../../analytics/sql/financial_performance/) | Five analysis files, one question each, split into named queries | Run in any MySQL client, or through the notebooks ([section 7.0](#70-analysis-querying-gold)) |
 
 ## 3.0 Building the Schema
 
@@ -66,7 +66,7 @@ already has the tables, at the cost of the data in them.
 
 ---
 
-## 4.0 Bronze: the Landing Tables
+## 4.0 Bronze: The Landing Tables
 
 Each Bronze table has one job:
 
@@ -184,7 +184,7 @@ Two details apply to every Bronze table:
 
 ---
 
-## 5.0 Silver: the Star Schema
+## 5.0 Silver: The Star Schema
 
 The script switches to Silver with `USE nhs_silver;` and runs these steps in order:
 
@@ -243,7 +243,7 @@ is covered in [stage ④, The Star Schema](../04_data_modelling_and_analytics/RE
 
 ---
 
-## 6.0 Gold: the Views
+## 6.0 Gold: The Views
 
 After Silver, the script runs `USE nhs_gold;` and creates the views. Its last line is:
 
@@ -309,7 +309,7 @@ can read it:
 What each view calculates, and the accounting behind it, is covered in
 [stage ④, Analytics Layer](../04_data_modelling_and_analytics/README.md#47-analytics-layer--the-ten-sql-views).
 
-### 6.1 What happens when a view is read
+### 6.1 What Happens When a View Is Read
 
 For example, when `export_for_powerbi.py` connects to `nhs_gold` and runs `SELECT ... FROM v_kpis`:
 
@@ -331,17 +331,17 @@ Nothing is stored along the way, so the KPIs always match the facts currently in
 The views answer "what are the numbers?". The analysis layer answers the questions a trust board or finance
 director asks of them. It is plain SQL that reads Gold (and, where a view doesn't carry a line, the Silver
 fact table), so nothing new is built or stored. Each of the five files in
-[`analytics/sql/board_questions/`](../../../analytics/sql/board_questions/) takes one board question:
+[`analytics/sql/financial_performance/`](../../../analytics/sql/financial_performance/) takes one question:
 
-| File | Board question | Queries |
+| File | Question | Queries |
 |------|----------------|--------:|
-| [`01_financial_pressure.sql`](../../../analytics/sql/board_questions/01_financial_pressure.sql) | Where does the financial pressure sit, and is it getting worse? | 5 |
-| [`02_cost_drivers.sql`](../../../analytics/sql/board_questions/02_cost_drivers.sql) | Which cost lines drive the deficits? | 5 |
-| [`03_peer_benchmarking.sql`](../../../analytics/sql/board_questions/03_peer_benchmarking.sql) | How does one trust compare with its peers? | 5 |
-| [`04_sector_trends.sql`](../../../analytics/sql/board_questions/04_sector_trends.sql) | How have finances moved nationally, by sector and by region? | 8 |
-| [`05_benchmarking.sql`](../../../analytics/sql/board_questions/05_benchmarking.sql) | Which kinds of trust do better, and which stand out from their peers? | 7 |
+| [`01_financial_pressure.sql`](../../../analytics/sql/financial_performance/01_financial_pressure.sql) | Where does the financial pressure sit, and is it getting worse? | 5 |
+| [`02_cost_drivers.sql`](../../../analytics/sql/financial_performance/02_cost_drivers.sql) | Which cost lines drive the deficits? | 5 |
+| [`03_peer_benchmarking.sql`](../../../analytics/sql/financial_performance/03_peer_benchmarking.sql) | How does one trust compare with its peers? | 5 |
+| [`04_sector_trends.sql`](../../../analytics/sql/financial_performance/04_sector_trends.sql) | How have finances moved nationally, by sector and by region? | 8 |
+| [`05_benchmarking.sql`](../../../analytics/sql/financial_performance/05_benchmarking.sql) | Which kinds of trust do better, and which stand out from their peers? | 7 |
 
-### 7.1 How a file is organised
+### 7.1 How a File Is Organised
 
 Each query starts with a `-- name:` line, then comments saying what it answers and which technique it uses:
 
@@ -358,14 +358,14 @@ WITH status AS (
 That gives two ways to run the same SQL:
 
 - **Top to bottom in any MySQL client**, as an ordinary script:
-  `mysql -u root -p nhs_gold < analytics/sql/board_questions/01_financial_pressure.sql`.
+  `mysql -u root -p nhs_gold < analytics/sql/financial_performance/01_financial_pressure.sql`.
 - **One question at a time in a notebook.**
   [`analytics/python/reporting/build_notebooks.py`](../../../analytics/python/reporting/build_notebooks.py) splits each file on its
   `-- name:` lines and writes one notebook per file. Each named query becomes a "Question": its comments
   become the objective and technique, and its SQL becomes a solution block and a code cell. The `.sql`
   file stays the single source, so a change there reaches the notebook the next time it is rebuilt.
 
-### 7.2 Patterns the queries rely on
+### 7.2 Patterns the Queries Rely On
 
 **The latest year comes from the data, never from the query text.** Every "latest year" filter is a
 subquery on the indexed fact table, so the files keep working when a new year is loaded:
@@ -404,26 +404,26 @@ The other techniques (`LAG`, `RANK`/`DENSE_RANK`, `NTILE`, `PERCENT_RANK`, runni
 `GROUP BY ... WITH ROLLUP` with `GROUPING()`, `UNION ALL` unpivots and a self-joined CTE) are named in the
 comment above each query, and listed per file in the [analysis README](../../../insights/README.md).
 
-### 7.3 Why the queries read `v_kpis`
+### 7.3 Why the Queries Read `v_kpis`
 
 `v_kpis` and `v_trust_annual_scorecard` return the same trust-year rows, but the scorecard rebuilds a join
 over the whole fact table every time it is referenced. The
 analysis queries therefore read `v_kpis`, at most once per query, and take years and sectors from the
 indexed Silver tables, which made them several times faster.
 
-### 7.4 Running the notebooks
+### 7.4 Running the Notebooks
 
 From the repository root, after the warehouse is loaded:
 
 ```bash
 export DB_PASSWORD='...'
 python analytics/python/reporting/build_notebooks.py                                              # rebuild from the .sql files
-jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/board_questions/*.ipynb   # run every query, save results
+jupyter nbconvert --to notebook --execute --inplace insights/financial_statements/*.ipynb insights/financial_performance/*.ipynb   # run every query, save results
 ```
 
 The notebooks are committed with their results, so the SQL and its output can be read on GitHub without a
 database. Each ends with **Key findings**, written by hand from the results in
-[`insights/written_findings/board_questions/`](../../../insights/written_findings/board_questions/), so those need rewriting after a new year is loaded.
+[`insights/written_findings/financial_performance/`](../../../insights/written_findings/financial_performance/), so those need rewriting after a new year is loaded.
 
 ---
 
@@ -440,7 +440,7 @@ database. Each ends with **Key findings**, written by hand from the results in
 | `nhs_silver` | `dim_statement_line` | `create_statement_lines.sql` (seeded) | — | `v_financial_statements` |
 | `nhs_silver` | `dim_trust` | Schema script (empty) | `populate_dim_trust()` | The Gold views, `export_for_powerbi.py` |
 | `nhs_silver` | `fct_tac` | Schema script (empty) | `promote_to_fact()` | The Gold views, `export_for_powerbi.py`, `validate_tac_data.py` |
-| `nhs_gold` | `v_*` (ten views) | `deploy_gold_views.sql` | — (views hold no data) | `transform_tac_data.py`, `validate_tac_data.py`, `export_for_powerbi.py`, `analytics/sql/board_questions/` (`v_kpis`) |
+| `nhs_gold` | `v_*` (ten views) | `deploy_gold_views.sql` | — (views hold no data) | `transform_tac_data.py`, `validate_tac_data.py`, `export_for_powerbi.py`, `analytics/sql/financial_performance/` (`v_kpis`) |
 
 ---
 
@@ -451,9 +451,9 @@ database. Each ends with **Key findings**, written by hand from the results in
 | [analytics/sql/schema/create_tables_mysql.sql](../../../analytics/sql/schema/create_tables_mysql.sql) | Every `CREATE DATABASE`, `CREATE TABLE` and seed `INSERT` |
 | [analytics/sql/schema/deploy_gold_views.sql](../../../analytics/sql/schema/deploy_gold_views.sql) | The view deploy order |
 | [analytics/sql/views/](../../../analytics/sql/views/) | One canonical file per Gold view |
-| [analytics/sql/board_questions/](../../../analytics/sql/board_questions/) | The five analysis files and their named queries |
-| [insights/README.md](../../../insights/README.md) | The board questions, techniques and how to run the notebooks |
-| [insights/board_questions/](../../../insights/board_questions/) | Each query with its result and key findings, readable on GitHub |
+| [analytics/sql/financial_performance/](../../../analytics/sql/financial_performance/) | The five analysis files and their named queries |
+| [insights/README.md](../../../insights/README.md) | The statements, financial performance, techniques and how to run the notebooks |
+| [insights/financial_performance/](../../../insights/financial_performance/) | Each query with its result and key findings, readable on GitHub |
 | [analytics/sql/CLAUDE.md](../../../analytics/sql/CLAUDE.md) | Naming conventions, view standards, query style |
 
 ---
