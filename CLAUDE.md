@@ -60,7 +60,7 @@ data/raw/*.xlsx  →  data_pipeline/python/ingestion/load_tac_data.py       → 
                  →  data_pipeline/python/transformation/transform_tac_data.py   →  data/processed/transformed/*.csv
                  →  data_pipeline/python/transformation/validate_tac_data.py    →  data/processed/validation_report.csv
                  →  data_pipeline/python/reporting/export_for_powerbi.py        →  data/processed/powerbi_export/*.csv
-                 →  data_pipeline/sql/financial_statements/0[1-4]_*.sql (via financial_insights/statements)  →  the four main financial statements
+                 →  data_pipeline/sql/financial_statements/0[1-4]_*.sql (via notebooks in financial_insights/)  →  the four main financial statements
                  →  data_pipeline/sql/financial_performance/0[1-5]_*.sql (via notebooks in financial_insights/)  →  financial performance results
 ```
 
