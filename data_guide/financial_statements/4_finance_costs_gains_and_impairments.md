@@ -7,7 +7,7 @@ The two books that explain what happens between the operating result and the fin
 1. [Finance income, finance costs, other gains and losses (TAC11 Finance & other)](#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other)
 2. [Impairments (TAC12 Impairment)](#impairments-tac12-impairment)
 
-Each book is explained in the same order: what it is, what it contains and its account codes.
+Each book is explained in the same order: what it is, what it contains, what the figures show and its account codes.
 
 ---
 
@@ -28,6 +28,35 @@ Five ledgers, 65 accounts.
 | [Ledger 3: The late payment of commercial debts (interest) Act 1998](#ledger-3-the-late-payment-of-commercial-debts-interest-act-1998) | What the trust owed or paid under the law that lets suppliers charge interest on late payment. | 3 | `FIN` |
 | [Ledger 4: Other gains and (losses)](#ledger-4-other-gains-and-losses) | Profits and losses on selling assets, and changes in the value of investments. | 35 | `SCI`, `FIN` |
 | [Ledger 5: Discontinued operations](#ledger-5-discontinued-operations) | Income, costs and gains for activities the trust has stopped. | 6 | `FIN` |
+
+## What the TAC11 Finance & other figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The book explains the lines between the operating result and the surplus/(deficit) for the year: **finance income**, **finance costs** and **other gains/(losses)**.
+
+**Finance income.** Almost all of it is interest on bank accounts (`FIN0010`). The total (`FIN0070`) is finance income on the income statement (`SCI0150`).
+
+**Finance costs.** This block shows what the trust pays on its debt:
+
+- Main finance costs on PFI and LIFT schemes (`SCI1280`) are the interest on private finance hospitals, and the largest line.
+- Remeasurement of the PFI liability (`SCI1295`) is the extra debt recorded when yearly payments rise with inflation. It is a cost, but no cash is paid for it this year.
+- Interest on lease obligations (`SCI1260`) is the cost of financing leased buildings and equipment.
+- Interest on capital loans (`SCI1210`) is paid to the Department of Health and Social Care.
+
+The total (`SCI1340`) is finance expense on the income statement (`SCI0160`), where it is negative. In 2025/26 private finance made up more than four fifths of it, although fewer than half of trusts have a scheme.
+
+**Late payment of suppliers.** Ledger 3 shows the interest the trust became liable for because it paid late (`FIN0089`) and what it actually paid (`FIN0090`). It is a disclosure, not an extra cost.
+
+**Other gains/(losses).** This ledger lists the results of selling or revaluing assets:
+
+- Gains on selling property (`SCI1100A`) and losses on disposing of it (`SCI1150B`) are shown on separate lines.
+- Total gains/(losses) on disposal (`SCI1200`) brings all the disposals together.
+- Fair value gains/(losses) on investment property (`SCI0220A`) are changes in market value.
+
+The total (`SCI1205`) is `SCI0190A` on the income statement. The amounts are small beside finance costs.
+
+**Discontinued operations.** Ledger 5 shows the income, costs and gains of activities the trust has stopped. Its total (`FIN0190`) is `SCI0240B` on the income statement. Only two trusts used it in 2025/26.
 
 ## TAC11 Finance & other account codes
 
@@ -162,6 +191,26 @@ One ledger, 11 accounts.
 | Ledger | What it shows | Accounts | Codes begin with |
 |---|---|:---:|---|
 | [Ledger 1: Impairments of assets](#ledger-1-impairments-of-assets) | Shows why assets lost value, such as damage, obsolescence or a change in market price, and whether the loss went to the income statement or to the revaluation reserve. | 11 | `IMP` |
+
+## What the TAC12 Impairment figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The book answers two questions: **why** assets lost value, and **where** the loss was charged. Losses are positive here and reversals are negative.
+
+**Charged to the operating result.** These losses reduce the surplus. Each line is a reason:
+
+- Changes in market price (`IMP0040`) is by far the largest. A building is revalued and found to be worth less than its book value.
+- Other (`IMP0035`) is second.
+- Unforeseen obsolescence (`IMP0025`), abandoned construction (`IMP0020`) and loss or damage (`IMP0010`) are much smaller.
+
+The total (`IMP0045`) is the impairments line in [TAC08](3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp) (`EXP0260`).
+
+**Charged to the revaluation reserve.** When an asset was revalued upwards in the past, a later fall is first set against that gain. This part (`IMP0050`) bypasses the surplus and appears in other comprehensive income (`SOC0100`).
+
+**Total impairments.** Adding the two gives `IMP0055`. In 2025/26 about two thirds was charged to the operating result, so impairments explain a large part of the reported deficit without using any cash.
+
+**Impairments and reversals.** The first column (`A12CY01`) is the net figure. The other two separate new impairments (`A12CY02`) from reversals of earlier ones (`A12CY03`).
 
 ## TAC12 Impairment account codes
 

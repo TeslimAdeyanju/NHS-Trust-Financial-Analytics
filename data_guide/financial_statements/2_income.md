@@ -15,7 +15,7 @@ Each book is explained in the same order: what it is, what it contains, the NHS 
 
 ## What TAC06 Op Inc 1 is
 
-This is the main income book, and it shows the same total twice. Ledger 1 analyses it **by nature**, meaning the kind of service provided. Ledger 2 analyses it **by source**, meaning who paid. Both end on the same figure, so **never add the two together**.
+This is the main income book: everything the trust earns from treating patients.
 
 Most of the money comes from **integrated care boards**, the local NHS bodies that plan and pay for care, and from **NHS England**, which pays for specialised services. The words **aligned payment and incentive** describe the main NHS contract: a fixed amount agreed in advance, plus a variable amount that depends on how many patients are treated.
 
@@ -37,37 +37,41 @@ Three ledgers, 38 accounts.
 
 ## What the TAC06 Op Inc 1 figures show
 
-*The figures are 2025/26 totals for all trusts in this project, in £ million and rounded.*
+*Comparisons use the 2025/26 totals for all trusts in this project.*
 
-**Ledger 1: what the money was for.** The bold headings are kinds of service. In 2025/26 the £133,382 million (`INC0350`) was
-made up of:
+The book shows the same total twice, then adds a note. Ledger 1 shows income **by nature**: what the money was for. Ledger 2 shows it **by source**: who paid. Never add the two together.
 
-- acute services, about £94,135 million, or 71%
-- mental health services, about £16,780 million, or 13%
-- community services, about £10,704 million, or 8%
-- ambulance services, about £4,289 million, or 3%
-- lines that apply to all trusts, about £7,476 million, or 6%
+**Income by nature.** The form groups the lines by type of service and gives no subtotals, so each group is the sum of its codes:
 
-The form has no subtotals for these headings, so the figures above are the sum of the codes under each one.
+- **Acute services** (`INC0197` to `INC0210`) are by far the largest group.
+- **Mental health services** (`INC0231` to `INC0260`) are second.
+- **Ambulance services** (`INC0270` to `INC0290`) are earned by a small number of trusts.
+- **Community services** (`INC0302` and `INC0310`) include work paid for by local authorities.
+- **All services** (`INC0330` to `INC0340`) holds private patients, pension funding and other clinical income.
 
-**Fixed against variable income.** For acute services, `INC0198` is the fixed part of the main contract, £62,544 million, and
-`INC0197` is the part that moves with activity, £19,858 million. Roughly three quarters of that contract income is therefore
-fixed, whatever number of patients is treated.
+The total is income from patient care activities (`INC0350`).
 
-**The pension line.** `INC0333`, £5,293 million, is not cash the trust can spend. NHS England pays part of the employer pension
-contribution on the trust's behalf, so the trust shows the same amount as income here and as a cost in
-[TAC09](3_expenditure_and_staff.md#staff-costs-and-numbers-tac09-staff), line `STA0250A`.
+**Fixed and variable income.** The main acute contract has a fixed part (`INC0198`) and a part that moves with the number of patients treated (`INC0197`). In 2025/26 about three quarters of it was fixed.
 
-**Pay award funding.** Pay award central funding (`INC0332`) is blocked out for 2025/26 but open for 2024/25. The code still
-exists only so that last year can be shown.
+**Pension funding.** Additional pension contribution central funding (`INC0333`) is not cash the trust can spend. NHS England pays part of the employer pension contribution on the trust's behalf. The trust shows the same amount here as income and in [TAC09](3_expenditure_and_staff.md#staff-costs-and-numbers-tac09-staff) as a cost (`STA0250A`), so the result does not change.
 
-**Ledger 2: who paid.** The same £133,382 million (`INC1220`), split by payer. Integrated care boards (`INC1115`) paid £109,757
-million, or 82%, and NHS England (`INC1100`) paid £17,765 million, or 13%. Private patients (`INC1170`) were £829 million, under
-1%.
+**Income by source.** The same total is split by payer:
 
-**Ledger 3: overseas visitors.** This follows the money for patients who are charged directly. Trusts recognised £157 million
-(`OPP0010`), collected £47 million in cash (`OPP0020`) and wrote off £54 million (`OPP0040`). The cash and write-offs also
-cover earlier years' invoices, so the three do not add up to one another.
+- Integrated care boards (`INC1115`) paid more than four fifths of it in 2025/26.
+- NHS England (`INC1100`) was the second largest payer, mainly for specialised services.
+- Local authorities (`INC1140`) pay for services such as public health.
+- Private patients (`INC1170`) were under 1%.
+
+The total (`INC1220`) equals `INC0350`.
+
+**Overseas visitors.** This ledger follows patients who are charged directly:
+
+- Income recognised this year (`OPP0010`) is what was billed.
+- Cash payments received (`OPP0020`) were less than a third of that in 2025/26.
+- Amounts added to the allowance for impairment (`OPP0030`) are bills the trust doubts it will collect.
+- Amounts written off (`OPP0040`) are debts it has given up on.
+
+The cash and write-offs also cover earlier years' bills, so the lines do not add up to one another.
 
 **Account codes:** [TAC06 Op Inc 1 in the account codes list](../account_codes.md#tac06-op-inc-1-operating-income-from-patient-care)
 
@@ -101,32 +105,31 @@ Three ledgers, 44 accounts.
 
 ## What the TAC07 Op Inc 2 figures show
 
-*The figures are 2025/26 totals for all trusts in this project, in £ million and rounded.*
+*Comparisons use the 2025/26 totals for all trusts in this project.*
 
-**Ledger 1, first block: contracts.** Four lines here make up most of other operating income in 2025/26:
+The book builds up to **total operating income**. It starts with other operating income in two groups, contracts and everything else, then brings in patient care income.
 
-- education and training (`INC1240A`), £4,359 million, mainly funding to train doctors, nurses and other staff
-- other contract income (`INC1350`), £2,692 million
-- services to other bodies that are not patient care (`INC1280A`), £2,243 million
-- research and development (`INC1230A`), £1,533 million
+**Income from contracts.** These lines are earned by providing a service (IFRS 15), and make up most of the total:
 
-**Ledger 1, second block: everything else.** These are grants, donations, leases and charity income. They are small in total,
-but the capital donations matter. A grant for a new building counts as income in full when it is recognised, which can make one
-year look better than it was.
+- Education and training (`INC1240A`) is the largest. It mainly funds the training of doctors, nurses and other staff.
+- Other contract income (`INC1350`) collects everything with no line of its own.
+- Non-patient care services to other bodies (`INC1280A`) are services such as pathology or payroll sold to other organisations.
+- Research and development (`INC1230A`) is funding for studies and trials.
 
-**Paired codes.** Several subjects have two codes, one in each block. Research is `INC1230A` and `INC1230B`, and education is
-`INC1240A` and `INC1240B`. The full amount is the two added together.
+**Other income.** These are grants, donations, leases and charity income, which fall under other accounting standards:
 
-**The totals.** Other operating income came to £12,408 million (`INC1360`). The form then brings in patient care income
-(`INC1364`) and gives total operating income of £145,790 million (`INC1365`). `INC1364` is not extra income: it is the
-total carried from TAC06.
+- Cash donations and grants for capital assets (`INC1260A`, `INC1260B` and `INC1260C`) pay for buildings and equipment. They count as income in full when recognised, which can make one year look better than it was.
+- Contributions to expenditure (`INC1270A` and `INC1270B`) help with running costs.
+- Operating lease income (`INC1340A` and `INC1340B`) is rent.
+- Charitable fund income (`OPO0010`) belongs to the charities a trust consolidates.
 
-**Ledger 3: fees and charges.** This covers only charging schemes that each cost more than £1 million to run, and compares their
-income (`OPO0110`) with their full cost (`OPO0120`).
+Research and education also have a second code in this group (`INC1230B` and `INC1240B`). Add both codes to get the full amount.
 
-**Ledger 4: the trust as a landlord.** The top half repeats the rent received this year, £160 million (`OPO0320`), which is
-already inside ledger 1. The bottom half shows rent due in future years, £1,106 million (`OPO0410`). It is a promise of future
-income, not income for this year.
+**The totals.** Total other operating income is `INC1360`. The form then brings in patient care income (`INC1364`) and gives total operating income (`INC1365`). `INC1364` is not extra income: it is the total carried from [TAC06](#operating-income-from-patient-care-tac06-op-inc-1).
+
+**Fees and charges.** Ledger 3 covers only charging schemes that each cost more than £1 million to run. It compares their income (`OPO0110`) with their full cost (`OPO0120`). In 2025/26 the two were almost equal.
+
+**The trust as a landlord.** Ledger 4 has two parts. The first repeats the rent received this year (`OPO0320`), which is already inside ledger 1. The second shows rent due in future years (`OPO0410`), most of it after more than five years. It is a promise of future income, not income for this year.
 
 **Account codes:** [TAC07 Op Inc 2 in the account codes list](../account_codes.md#tac07-op-inc-2-other-operating-income)
 

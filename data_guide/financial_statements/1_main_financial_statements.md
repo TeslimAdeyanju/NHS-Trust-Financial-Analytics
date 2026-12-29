@@ -17,9 +17,7 @@ Each statement is explained in the same order: what it is, what it contains, the
 
 ## What TAC02 SoCI is
 
-This is the profit and loss account. NHS bodies do not aim to make a profit, so it speaks of a **surplus** or a **deficit** instead. It has three levels, and it matters which one you quote. The **operating surplus** (`SCI0140A`) is income less running costs. The **surplus for the year** (`SCI0240`) also takes off finance costs and the dividend paid to the government. **Total comprehensive income** (`SOC0190`) then adds changes in asset values that bypass the income statement.
-
-Two lines are peculiar to the NHS. The **PDC dividend** (`SCI0170`) is a charge trusts pay the Department of Health and Social Care for the capital it has invested in them. **Transfers by absorption** (`SCI0210`) are the assets and liabilities that move when NHS bodies merge or hand over services: they can produce a large one-off gain or loss that says nothing about performance.
+This is the profit and loss account. It sets the trust's income against its costs for the year, then adds the changes in asset values that bypass the result. NHS bodies do not aim to make a profit, so it speaks of a **surplus** or a **deficit** instead.
 
 **In this project:** the source of the income, operating result and net result, through `v_income_expenditure` and `v_profit_and_loss`.
 
@@ -40,31 +38,40 @@ Two ledgers, 32 accounts.
 
 ## What the TAC02 SoCI figures show
 
-*The figures are 2025/26 totals for all trusts in this project, in £ million and rounded.*
+*Comparisons use the 2025/26 totals for all trusts in this project.*
 
-**Top block: the operating result.** Three lines and a total. In 2025/26 trusts together earned £133,381 million from patient
-care (`SCI0100A`) and £12,406 million from other sources (`SCI0110A`), and spent £147,089 million (`SCI0125A`). That left an
-operating deficit of £1,302 million (`SCI0140A`). Operating expenses are stored as a negative, so the
-three lines add up to the result.
+The statement runs in three levels, and it matters which one you quote. The first is the **operating surplus/(deficit)**. The second is the **surplus/(deficit) for the year**. The third is **total comprehensive income/(expense)**.
 
-**Finance costs block.** This is the cost of funding the trust. Interest received (`SCI0150`) was £511 million, interest and
-similar costs (`SCI0160`) were £1,328 million, and the dividend to the government (`SCI0170`) was £1,096 million. The net cost
-was £1,913 million (`SCI0180`), which is larger than the operating deficit itself.
+**Operating surplus/(deficit).** Operating income from patient care activities (`SCI0100A`) and other operating income (`SCI0110A`) are set against operating expenses (`SCI0125A`). Expenses are stored as negatives, so the lines add up to the operating surplus/(deficit) (`SCI0140A`). In 2025/26 this was a deficit: operating expenses were higher than total operating income.
 
-**Down to the surplus or deficit for the year.** A few smaller lines follow, then the result most people quote: `SCI0240`, a
-deficit of £3,174 million. This is the accounting result. NHS England judges trusts on an **adjusted** figure, which removes
-items such as impairments, so the two will not match.
+**Finance costs.** This block shows what it costs trusts to fund their capital:
 
-**Other comprehensive income.** These are changes in value that skip the income statement, mostly on buildings. Impairments
-(`SOC0100`) took off £1,358 million and upward revaluations (`SOC0110`) added £1,056 million. The final line, `SOC0190`, was a
-loss of £3,484 million.
+- Finance income (`SCI0150`) is interest received.
+- Finance expense (`SCI0160`) is interest and similar charges on loans, leases and private finance initiative (PFI) schemes.
+- The PDC dividend (`SCI0170`) is the charge trusts pay the Department of Health and Social Care for the public dividend capital invested in them.
+- Net finance costs (`SCI0180`) are the three lines together.
 
-**Ownership of the result.** Ledger 2 is not extra income. It splits the same results between the trust and any outside owners of
-its subsidiaries.
+In 2025/26 the net finance cost was larger than the operating deficit. Funding costs therefore did more damage to the result than the operating shortfall did.
 
-**Where the lines come from.** Most lines are totals carried from other books. Patient income comes from
-[TAC06](2_income.md#operating-income-from-patient-care-tac06-op-inc-1), other income from [TAC07](2_income.md#other-operating-income-tac07-op-inc-2), expenses from
-[TAC08](3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp) and finance costs from [TAC11](4_finance_costs_gains_and_impairments.md#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other).
+**Surplus/(deficit) for the year.** A few smaller lines come after finance costs:
+
+- Other gains/(losses) (`SCI0190A`) come mainly from selling assets and from changes in the value of investments.
+- The share of profit/(loss) of associates and joint ventures (`SCI0200`) is the trust's part of the result of organisations it partly owns.
+- Gains/(losses) from transfers by absorption (`SCI0210`) arise when NHS bodies merge or hand over services. They can be large in one year and say nothing about performance.
+- Corporation tax (`SCI0230`) is paid mainly by the companies that some trusts own.
+
+Together they give the surplus/(deficit) for the year (`SCI0240`), the result most people quote. NHS England judges trusts on an **adjusted** figure that removes items such as impairments, so the two will not match.
+
+**Other comprehensive income.** These are changes in value that go straight to reserves:
+
+- Impairments (`SOC0100`) are falls in value set against earlier upward revaluations.
+- Revaluations (`SOC0110`) are increases in value, mostly on buildings.
+
+The last line is total comprehensive income/(expense) (`SOC0190`). In 2025/26 it was a larger loss than the deficit for the year, because impairments were higher than revaluations.
+
+**Allocation of the result.** Ledger 2 splits the same results between the trust (`SOC0210`) and any outside owners of its subsidiaries (`SOC0200`). It adds no new income or cost.
+
+**Where the lines come from.** Patient care income comes from [TAC06](2_income.md#operating-income-from-patient-care-tac06-op-inc-1), other operating income from [TAC07](2_income.md#other-operating-income-tac07-op-inc-2), operating expenses from [TAC08](3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp) and finance costs from [TAC11](4_finance_costs_gains_and_impairments.md#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other).
 
 **Account codes:** [TAC02 SoCI in the account codes list](../account_codes.md#tac02-soci-statement-of-comprehensive-income)
 
@@ -98,32 +105,47 @@ One ledger, 40 accounts.
 
 ## What the TAC03 SoFP figures show
 
-*The figures are 2025/26 totals for all trusts in this project, in £ million and rounded.*
+*Comparisons use the 2025/26 totals for all trusts in this project.*
 
-**The date.** A balance sheet is a picture of one day, which is 31 March 2026 for this year.
+The statement has two halves that must agree. The top half is **total assets employed**: what the trust owns, less what it owes. The bottom half is **total taxpayers' equity**: who financed it. It is a picture of one day, 31 March.
 
-**Non-current assets.** Property, plant and equipment (`BAL1110`) dominates: £60,679 million of the £70,283 million total
-(`BAL1180`) in 2025/26. Leased assets sit on their own line, right of use assets (`BAL1115`), at £5,594 million.
+**Non-current assets.** These are held for more than a year:
 
-**Current assets.** The two lines that matter are cash (`BAL1240`), £9,987 million, and receivables (`BAL1200`), £7,076 million.
-The total was £18,736 million (`BAL1250`).
+- Property, plant and equipment (`BAL1110`) is by far the largest line.
+- Right of use assets (`BAL1115`) are the buildings and equipment the trust leases.
+- Intangible assets (`BAL1100`) are mostly software.
+- Receivables (`BAL1150`) are amounts due after more than a year.
 
-**Current liabilities.** Payables (`BAL1260`) were £16,653 million of the £20,701 million total (`BAL1320`). Trusts
-together owed £1,965 million more in the short term than they held.
+The total is `BAL1180`.
 
-**Non-current liabilities.** Nearly all of it is borrowings (`BAL1350`), £18,859 million, which includes leases and private
-finance schemes as well as loans.
+**Current assets.** These are cash, or are expected to turn into cash within a year:
 
-**Total assets employed.** `BAL1400` is everything above added together, liabilities being negative. It was £48,545 million.
+- Cash and cash equivalents (`BAL1240`) is the largest line.
+- Receivables (`BAL1200`) are amounts owed to the trust by NHS bodies and others.
+- Inventories (`BAL1190`) are drugs and other stock, and are small beside the other two.
 
-**Financed by.** The bottom block explains who funded that amount. Public dividend capital (`BAL1410`) was £64,375 million and
-the revaluation reserve (`BAL1420`) £10,658 million. The income and expenditure reserve (`BAL1460`) was **minus** £26,853
-million: over the years, more has been charged to it than credited. The block totals £48,545 million (`BAL1500`).
+The total is `BAL1250`.
 
-**Agreement.** `BAL1400` equals `BAL1500`: what the trust employs is always equal to how it is financed.
+**Current liabilities.** These fall due within a year and are stored as negatives:
 
-**Current and non-current.** Receivables, payables, borrowings and provisions each appear twice, once as current and once as
-non-current, under different codes. Total borrowings are `BAL1270` plus `BAL1350`.
+- Trade and other payables (`BAL1260`) make up most of the total.
+- Borrowings (`BAL1270`) are the part of loans, leases and private finance due within the year.
+- Other liabilities (`BAL1300`) are mainly income received before the work was done.
+- Provisions (`BAL1290`) are estimates of likely costs, such as legal claims.
+
+The total is `BAL1320`. In 2025/26 current liabilities were higher than current assets, so trusts together owed more in the short term than they held.
+
+**Non-current liabilities.** Nearly all of this block is borrowings (`BAL1350`), which includes leases and private finance schemes as well as loans. The total is `BAL1390`. Receivables, payables, borrowings and provisions each appear twice in the statement, once as current and once as non-current, so total borrowings are `BAL1270` plus `BAL1350`.
+
+**Total assets employed.** This line (`BAL1400`) is all the assets less all the liabilities.
+
+**Taxpayers' equity.** This block shows how that amount was financed:
+
+- Public dividend capital (`BAL1410`) is the government's investment, and the largest item.
+- The revaluation reserve (`BAL1420`) holds increases in the value of buildings that have not been realised.
+- The income and expenditure reserve (`BAL1460`) is the total of past surpluses and deficits. Across all trusts it was negative in 2025/26, so trusts have charged more to it over the years than they have added.
+
+Total equity (`BAL1500`) always equals total assets employed (`BAL1400`).
 
 **Account codes:** [TAC03 SoFP in the account codes list](../account_codes.md#tac03-sofp-statement-of-financial-position)
 
@@ -157,29 +179,30 @@ One ledger, 30 accounts.
 
 ## What the TAC04 SOCIE figures show
 
-*The figures are 2025/26 totals for all trusts in this project, in £ million and rounded.*
+*Comparisons use the 2025/26 totals for all trusts in this project.*
 
-**The layout.** The rows are the reasons equity changed and the columns are the reserves. The first column, `A04CY01`, is the total of the eight
-reserves to its right. The hatched cells are combinations that cannot happen. New public dividend capital, for example, can
-only go in the Public Dividend Capital column.
+The statement runs from equity at the start of the year to equity at the end. The rows are the reasons it changed. The columns are the reserves, with the total in the first column (`A04CY01`).
 
-**Opening line.** `SCE0010` is equity at 1 April 2025, £46,304 million in total.
+**Opening equity.** Taxpayers' equity at 1 April (`SCE0010`) is last year's closing balance.
 
-**What changed it in 2025/26.** The main movements in the total column were:
+**The result for the year.** The surplus/(deficit) for the year (`SCE0050`) is the same figure as `SCI0240` on the income statement. It goes to the income and expenditure reserve.
 
-- the deficit for the year (`SCE0050`), minus £3,174 million. This is the same figure as `SCI0240` on the income statement
-- impairments (`SCE0090`), minus £1,358 million
-- revaluations of property (`SCE0100`), plus £1,034 million
-- new public dividend capital from the government (`SCE0200`), plus £5,810 million
+**Changes in asset values.** These follow the other comprehensive income block of the income statement:
 
-**Closing line.** `SCE0270` is equity at 31 March 2026, £48,545 million, the same as `BAL1500` on the balance sheet. So equity
-rose even though trusts made a deficit, because the government put in new capital.
+- Net impairments (`SCE0090`) reduce the revaluation reserve.
+- Revaluations of property, plant and equipment (`SCE0100`) increase it.
+- Revaluations of right of use assets (`SCE0112`) do the same for leased assets.
 
-**Lines marked `NIL`.** These move money from one reserve to another, so the total should be zero. Public dividend capital
-written off is one of them: it leaves one reserve and is charged to another.
+**Government capital.** This is money moving between the trust and the Department of Health and Social Care:
 
-**The same amount appears more than once.** The £5,810 million of new capital is in `A04CY01` **and** in `A04CY04`.
-Adding up every row for `SCE0200` gives twice the real figure. The total movement is in `A04CY01` only.
+- Public dividend capital received (`SCE0200`) is new investment by the government.
+- Public dividend capital repaid (`SCE0210`) is money returned.
+
+**Transfers between reserves.** Lines marked `NIL` on the form move money from one reserve to another, so their total is zero. One example is moving a revaluation gain to the income and expenditure reserve when the asset is sold (`SCE0120`).
+
+**Closing equity.** Taxpayers' equity at 31 March (`SCE0270`) agrees with `BAL1500` on the balance sheet. In 2025/26 equity rose even though trusts made a deficit, because the government put in more new capital than the losses took out.
+
+**Reading the columns.** Each amount appears twice, once in its own reserve and once in the total column. Use `A04CY01` only, or every movement is counted twice. The hatched cells on the form are combinations that cannot happen.
 
 **Account codes:** [TAC04 SOCIE in the account codes list](../account_codes.md#tac04-socie-statement-of-changes-in-equity)
 
@@ -213,28 +236,36 @@ One ledger, 64 accounts.
 
 ## What the TAC05 SoCF figures show
 
-*The figures are 2025/26 totals for all trusts in this project, in £ million and rounded.*
+*Comparisons use the 2025/26 totals for all trusts in this project.*
 
-**Operating activities.** The form starts from the operating deficit, minus £1,305 million in 2025/26 (`SCF0100`), and turns it
-into cash. Depreciation and amortisation (`SCF0105`, £4,667 million) and impairments (`SCF0110`, £2,685 million) are added back,
-because they are costs that use no cash. The lines from `SCF0135` to `SCF0165` are working capital: receivables, stock and
-payables. The result was £5,357 million of cash **generated** (`SCF0180`), despite the deficit.
+The statement explains the change in cash in three blocks: **operating**, **investing** and **financing** activities. Money in is positive and money out is negative.
 
-**Investing activities.** Buying property and equipment (`SCF0210`) used £7,322 million, and the block as a whole used £7,008
-million (`SCF0240`).
+**Operating activities.** This block starts from the operating surplus/(deficit) (`SCF0100`) and turns it into cash:
 
-**Financing activities.** The government provided £5,810 million of public dividend capital (`SCF0245`). Going the other way
-were lease and private finance repayments (`SCF0280` and `SCF0285`), interest, and the dividend paid back to the government
-(`SCF0305`, £1,103 million). The block brought in £2,096 million (`SCF0315`).
+- Depreciation and amortisation (`SCF0105`) and impairments (`SCF0110`) are added back, because they are costs that use no cash.
+- Income from capital donations (`SCF0120`) is taken out, because it belongs with investing.
+- The movements in receivables (`SCF0135`), inventories (`SCF0150`), payables (`SCF0155`) and provisions (`SCF0165`) are working capital. A rise in receivables is negative, because the cash has not arrived yet.
 
-**The bottom block.** Cash rose by £446 million (`SCF0320`), from £9,541 million at the start of the year (`SCF0325`) to £9,987
-million at the end (`SCF0355`).
+The total is net cash from operations (`SCF0180`). In 2025/26 it was positive even though trusts made an operating deficit, because so much of their cost was non-cash.
 
-**The overall picture.** Cash from operations did not cover the building and equipment programme. New
-government capital filled the gap.
+**Investing activities.** This block is mainly the capital programme:
 
-**The signs.** Money in is positive and money out is negative. For working capital, a rise in receivables is negative because
-the cash has not arrived yet, which is why the form writes it as (Increase)/decrease.
+- Purchase of property, plant and equipment (`SCF0210`) is by far the largest line.
+- Purchase of intangible assets (`SCF0200`) is mostly software.
+- Interest received (`SCF0185`) and sale proceeds (`SCF0215`) bring some cash back.
+
+The total is `SCF0240`.
+
+**Financing activities.** This block shows how the gap was funded:
+
+- Public dividend capital received (`SCF0245`) is new money from the government, and the largest line.
+- Lease repayments (`SCF0280`) and private finance repayments (`SCF0285`) reduce those debts.
+- Interest on leases (`SCF0295`) and private finance (`SCF0300`) is shown separately from the repayments.
+- The PDC dividend (`SCF0305`) goes back to the government.
+
+The total is `SCF0315`. In 2025/26 cash from operations did not cover the capital programme, and new government capital filled the gap.
+
+**Change in cash.** The three totals give the increase/(decrease) in cash (`SCF0320`). Added to opening cash (`SCF0325`), it gives closing cash (`SCF0355`).
 
 **Account codes:** [TAC05 SoCF in the account codes list](../account_codes.md#tac05-socf-statement-of-cash-flows)
 

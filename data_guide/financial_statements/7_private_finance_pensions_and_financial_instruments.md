@@ -9,7 +9,7 @@ Four specialist books: hospitals paid for through private finance, local pension
 3. [Defined benefit pension schemes (TAC26 Pension)](#defined-benefit-pension-schemes-tac26-pension)
 4. [Financial instruments (TAC27 Fin Inst)](#financial-instruments-tac27-fin-inst)
 
-Each book is explained in the same order: what it is, what it contains and its account codes.
+Each book is explained in the same order: what it is, what it contains, what the figures show and its account codes.
 
 ---
 
@@ -29,6 +29,29 @@ Four ledgers, 27 accounts.
 | [Ledger 2: Total future payments committed in respect of PFI, LIFT or other service concession arrangements (includes but may not be limited to total future unitary payments)](#ledger-2-total-future-payments-committed-in-respect-of-pfi-lift-or-other-service-concession-arrangements-includes-but-may-not-be-limited-to-total-future-unitary-payments) | Everything the trust has committed to pay, including services as well as debt. | 4 | `PFI` |
 | [Ledger 4: Number of on-SoFP PFI and LIFT schemes and other service concession schemes](#ledger-4-number-of-on-sofp-pfi-and-lift-schemes-and-other-service-concession-schemes) | How many schemes the trust has. | 1 | `CAP` |
 | [Ledger 5: Analysis of amounts payable to service concession operator](#ledger-5-analysis-of-amounts-payable-to-service-concession-operator) | Splits the annual charge into interest, repayment of debt, services and maintenance. | 13 | `CAP`, `PFI` |
+
+## What the TAC24 On-SoFP PFI figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The book looks at the same schemes in three ways: the **debt** still owed, **everything** the trust has committed to pay, and what was **paid this year**.
+
+**The debt.** Ledger 1 starts with the total payments left on the debt (`PFI0010`), takes off future interest (`PFI0050`) and gives the amount owed today (`PFI0060`). That is the private finance debt in [TAC21](6_what_the_trust_owes.md#borrowings-tac21-borrowings). Each figure is split by when it falls due. In 2025/26 most of the debt was due after more than five years.
+
+**All future payments.** Ledger 2 (`PFI0100`) adds the cost of services such as maintenance to the debt payments. It was about three times the debt in 2025/26. It is a commitment, not a liability on the balance sheet.
+
+**Paid this year.** Ledger 5 splits the yearly charge, called the unitary payment (`CAP2660`):
+
+- The service element (`CAP2590`) is the largest part, and is a running cost.
+- The interest charge (`CAP2610`) is a finance cost.
+- Repayment of the debt (`CAP2600`) reduces what is owed. It is not a cost.
+- Capital lifecycle maintenance (`CAP2620`) pays for replacing parts of the building.
+
+This shows why the whole payment never appears on one line of the income statement.
+
+**Number of schemes.** Ledger 4 is a count (`CAP2530`), not an amount.
+
+**The columns.** The total (`A24CY01`) is split into PFI (`A24CY02`), LIFT (`A24CY03`) and other schemes (`A24CY04`). Nearly all of it is PFI.
 
 ## TAC24 On-SoFP PFI account codes
 
@@ -156,6 +179,18 @@ Two ledgers, 6 accounts.
 | [Ledger 1: Off-SoFP PFI and LIFT commitments](#ledger-1-off-sofp-pfi-and-lift-commitments) | What the trust is committed to pay in future periods, and the amount charged to running costs this year. | 5 | `PFI` |
 | [Ledger 2: Number of off-SoFP PFI and LIFT schemes arrangements](#ledger-2-number-of-off-sofp-pfi-and-lift-schemes-arrangements) | How many schemes the trust has. | 1 | `PFI` |
 
+## What the TAC25 Off-SoFP PFI figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The book shows commitments for schemes that are not on the balance sheet. Only one trust used it in 2025/26.
+
+**Future commitments.** Payments are split by when they fall due: within one year (`PFI1000`), in one to five years (`PFI1010`) and later (`PFI1020`). The total is `PFI1030`. None of it is recorded as debt.
+
+**Charged this year.** `PFI1040` is the amount included in running costs. It is `EXP0375` in [TAC08](3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp).
+
+**Number of schemes.** Ledger 2 is a count (`PFI1050`), not an amount.
+
 ## TAC25 Off-SoFP PFI account codes
 
 ### Ledger 1: Off-SoFP PFI and LIFT commitments
@@ -217,6 +252,33 @@ Three ledgers, 42 accounts.
 | [Ledger 1: Changes in the benefit obligation and fair value of plan assets during the year for the amounts recognised on the SoFP](#ledger-1-changes-in-the-benefit-obligation-and-fair-value-of-plan-assets-during-the-year-for-the-amounts-recognised-on-the-sofp) | Follows the pension obligation and the scheme's assets from opening to closing balance, ending with the surplus or deficit. | 32 | `PEN` |
 | [Ledger 2: Reconciliation of the present value of the defined benefit obligation and the present value of the plan assets to the assets and liabilities recognised on the SoFP](#ledger-2-reconciliation-of-the-present-value-of-the-defined-benefit-obligation-and-the-present-value-of-the-plan-assets-to-the-assets-and-liabilities-recognised-on-the-sofp) | Shows how the obligation and the assets net down to the amount on the balance sheet. | 5 | `PEN` |
 | [Ledger 3: Amounts recognised in the SoCI](#ledger-3-amounts-recognised-in-the-soci) | The pension cost charged for the year. | 5 | `PEN` |
+
+## What the TAC26 Pension figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The book compares what the scheme **owes** its members with the **assets** it holds. Only 12 trusts used it in 2025/26.
+
+**The obligation.** The first half of ledger 1 follows what is owed to members. It is stored as a negative:
+
+- Current service cost (`PEN0060`) is the pension earned by staff this year.
+- Interest cost (`PEN0070`) is the debt growing as payment gets closer.
+- Actuarial gains/(losses) (`PEN0090`) come from changes in assumptions, such as life expectancy.
+- Benefits paid (`PEN0100`) reduce what is owed.
+
+The closing balance is `PEN0150`.
+
+**The assets.** The second half follows the scheme's investments:
+
+- Interest income (`PEN0210`) and the return on assets (`PEN0220`) add to them.
+- Employer (`PEN0250`) and member contributions (`PEN0260`) are paid in.
+- Benefits paid (`PEN0270`) are taken out.
+
+The closing balance is `PEN0310`.
+
+**Surplus or deficit.** Assets less the obligation give the plan surplus/(deficit) (`PEN0320`). Ledger 2 carries it to the balance sheet (`PEN0370`). In 2025/26 these schemes had a small surplus in total.
+
+**Charge for the year.** Ledger 3 gives the amount in the income statement (`PEN0420`), made up of the service cost (`PEN0380`) and net interest (`PEN0390`). Actuarial changes are not included, because they go straight to reserves.
 
 ## TAC26 Pension account codes
 
@@ -313,6 +375,28 @@ Four ledgers, 36 accounts.
 | [Ledger 3: Carrying value and fair value of financial liabilities](#ledger-3-carrying-value-and-fair-value-of-financial-liabilities) | Loans, leases, private finance and payables, with a column for each measurement method. | 10 | `FI` |
 | [Ledger 5: Maturity of financial liabilities](#ledger-5-maturity-of-financial-liabilities) | Amounts due within one year, in one to five years, and later. | 4 | `FI` |
 | [Ledger 6: Fair value of financial assets and liabilities](#ledger-6-fair-value-of-financial-assets-and-liabilities) | Compares the value in the accounts with the estimated market value. | 16 | `FI` |
+
+## What the TAC27 Fin Inst figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The book sorts balances that already appear elsewhere. It answers three questions: **how** they are measured, **when** the debts fall due and whether **market value** differs from book value.
+
+**Financial assets.** Ledger 1 lists cash (`FI0050`), receivables from Department of Health and Social Care bodies (`FI0020`) and from others (`FI0030`), and investments (`FI0040`). The total is `FI0060`. Receivables here are lower than on the balance sheet, because prepayments and tax are not financial assets.
+
+**Financial liabilities.** Ledger 3 lists what is owed:
+
+- Private finance schemes (`FI0100`) are the largest.
+- Payables to bodies outside the Department of Health and Social Care group (`FI0120`) are second.
+- Leases (`FI0090`) are third.
+
+The total is `FI0150`.
+
+**How they are measured.** The columns show the method. Nearly everything is at amortised cost (`A27CY01A` for assets and `A27CY01F` for liabilities). Fair value is used mostly for charity investments.
+
+**When debts fall due.** Ledger 5 splits the payments into one year or less (`FI0160`), one to five years (`FI0170`) and more than five years (`FI0190`). The total (`FI0200`) is higher than `FI0150`, because it includes interest still to be paid.
+
+**Fair value.** Ledger 6 sets book value (`A27CY14`) beside fair value (`A27CY15`). In 2025/26 the two were almost the same.
 
 ## TAC27 Fin Inst account codes
 

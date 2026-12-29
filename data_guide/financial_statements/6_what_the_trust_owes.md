@@ -8,7 +8,7 @@ The three books behind the liability side of the balance sheet: creditors, debt,
 2. [Borrowings (TAC21 Borrowings)](#borrowings-tac21-borrowings)
 3. [Provisions and contingent liabilities (TAC22 Provisions)](#provisions-and-contingent-liabilities-tac22-provisions)
 
-Each book is explained in the same order: what it is, what it contains and its account codes.
+Each book is explained in the same order: what it is, what it contains, what the figures show and its account codes.
 
 ---
 
@@ -29,6 +29,31 @@ Five ledgers, 71 accounts.
 | [Ledger 4: Other liabilities](#ledger-4-other-liabilities) | Mostly deferred income: money received before the trust has done the work. | 20 | `PAY` |
 | [Ledger 5: Reconciliation of movements in insurance contract liabilities / assets](#ledger-5-reconciliation-of-movements-in-insurance-contract-liabilities--assets) | Follows the liability on contracts treated as insurance under IFRS 17, from opening to closing balance. | 16 | `PAY` |
 | [Ledger 7: Other financial liabilities](#ledger-7-other-financial-liabilities) | Derivatives and other unusual financial debts. | 6 | `PAY` |
+
+## What the TAC20 Payables figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The main ledger lists what the trust owes, split between amounts due **within a year** and **later**. The other ledgers cover deferred income and a few rare items.
+
+**Current payables.** These are due within a year:
+
+- Accruals (`PAY0030`) are costs incurred but not yet invoiced, and the largest line.
+- Trade payables (`PAY0010`) are supplier invoices waiting to be paid.
+- Capital payables (`PAY0020`) are unpaid bills for buildings and equipment.
+- Social security (`PAY0050`), pension contributions (`PAY0085`) and other taxes (`PAY0070`) are mostly payroll deductions to be handed over.
+
+The total is `PAY0120`, which is `BAL1260` on the balance sheet, where it is negative.
+
+**Non-current payables.** The same list repeats for amounts due after a year. Few trusts have any, and the total is `PAY0200`.
+
+**Owed to the NHS.** Two lines repeat the part owed to NHS and Department of Health and Social Care bodies: current (`PAY0210`) and non-current (`PAY0220`). In 2025/26 it was about a tenth of current payables. Do not add them to the total.
+
+**Early retirements.** Ledger 2 shows the cost of buying out early retirements (`PAY0230`), which is already inside other payables, and the number of cases (`PAY0240`).
+
+**Other liabilities.** Ledger 4 is mostly deferred income (`PAY0340`): money received before the trust has done the work. It becomes income later. The total is `PAY0425`.
+
+**Insurance contracts and other financial liabilities.** Ledger 5 follows insurance contract liabilities under IFRS 17, and no trust had any in 2025/26. Ledger 7 covers derivatives and similar debts, which are very rare.
 
 ## TAC20 Payables account codes
 
@@ -197,6 +222,33 @@ Four ledgers, 61 accounts.
 | [Ledger 4: Movements in the carrying value of lease liabilities](#ledger-4-movements-in-the-carrying-value-of-lease-liabilities) | How the lease debt changed, through new leases, interest and payments. | 19 | `BOR` |
 | [Ledger 6: Reconciliation of liabilities arising from financing activities](#ledger-6-reconciliation-of-liabilities-arising-from-financing-activities) | The same kind of movement for loans, leases and private finance together, separating cash payments from changes that involve no cash. | 16 | `BOR` |
 
+## What the TAC21 Borrowings figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The first ledger gives the balance owed, split between amounts due **within a year** and **later**. The other ledgers show when lease payments fall due and how the debt moved.
+
+**What is owed.** Each kind of debt has a current and a non-current code:
+
+- Private finance schemes (`SFP0580` and `SFP0650`) are the largest debt, although fewer than half of trusts have one.
+- Lease liabilities (`SFP0590` and `SFP0660`) are second, and every trust has some.
+- Capital loans from the Department of Health and Social Care (`SFP0600` and `SFP0670`) are third.
+- Other loans (`SFP0630` and `SFP0700`) are small.
+
+The totals are `SFP0640` for current and `SFP0710` for non-current. They are `BAL1270` and `BAL1350` on the balance sheet, where they are negative.
+
+**When lease payments fall due.** Ledger 2 lists the payments due within one year (`BOR0302`), in one to five years (`BOR0303`) and later (`BOR0304`). Taking off future interest (`BOR0305`) gives the lease debt today (`BOR0310`).
+
+**How lease debt moved.** Ledger 4 runs from the opening balance (`BOR0440A`) to the closing balance (`BOR0580`):
+
+- New leases (`BOR0510A`) and remeasurements (`BOR0515A`) increase the debt.
+- Interest (`BOR0530`) is added, then paid (`BOR0480`).
+- Repayments of principal (`BOR0470`) reduce the debt.
+
+In 2025/26 repayments were higher than new leases and remeasurements together, so lease debt fell.
+
+**How all debt moved.** Ledger 6 does the same for loans, leases and private finance together, with one column for each. It separates cash payments from changes that involve no cash, such as the remeasurement of private finance debt when prices rise (`BOR0517`). That line pushed the debt up in 2025/26, although repayments took it down by more.
+
 ## TAC21 Borrowings account codes
 
 ### Ledger 1: Borrowings
@@ -354,6 +406,35 @@ Four ledgers, 38 accounts.
 | [Ledger 2: Movements in provisions for liabilities and charges](#ledger-2-movements-in-provisions-for-liabilities-and-charges) | New provisions, amounts paid and amounts no longer needed, with one column for each type. | 18 | `SCI`, `PRO` |
 | [Ledger 6: Clinical negligence liabilities](#ledger-6-clinical-negligence-liabilities) | One figure, held by NHS Resolution for the trust. | 1 | `PRO` |
 | [Ledger 7: Contingent (liabilities) / assets](#ledger-7-contingent-liabilities--assets) | Contingent items: costs or gains that depend on something uncertain. | 8 | `PRO` |
+
+## What the TAC22 Provisions figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The first two ledgers cover provisions, which **are** in the accounts. The last two cover claims that are **not**: clinical negligence held by NHS Resolution, and contingent items.
+
+**Provisions by type.** Ledger 1 lists the closing balances:
+
+- Other (`PRO0070`) is the largest, and collects everything with no line of its own.
+- Injury benefits (`PRO0015`) and early departure costs (`PRO0010`) are pension payments to former staff, spread over many years.
+- The clinicians' pension reimbursement (`PRO0016`) is a pension tax scheme for 2019/20. NHS England funds it, so there is a matching receivable in [TAC18](5_what_the_trust_owns.md#receivables-tac18-receivables).
+- Legal claims (`PRO0020`) and redundancy (`PRO0060`) are mostly due within a year.
+
+The total (`PRO0080`) has one column for current (`A22CY10`) and one for non-current (`A22CY11`).
+
+**How provisions moved.** Ledger 2 runs from the opening balance (`SCI1350`) to the closing balance (`SCI1420`):
+
+- Arising during the year (`SCI1380`) is new provisions.
+- Utilised (`SCI1390A` and `SCI1390B`) is what was settled.
+- Reversed unused (`SCI1400`) is estimates that turned out to be too high. It reduces cost.
+
+In 2025/26 trusts reversed more than they paid out, and the total fell.
+
+**When payment is expected.** Three lines repeat the closing balance by date: within one year (`PRO0130`), in one to five years (`PRO0140`) and later (`PRO0150`).
+
+**Clinical negligence.** One figure (`PRO0160`) shows the claims NHS Resolution expects to pay for the trust. It was many times larger than all the trusts' own provisions in 2025/26, and it is not in their balance sheets.
+
+**Contingent items.** Ledger 7 lists costs that are only possible, such as legal claims (`PRO0170`). They are disclosed, not charged. The net total is `PRO0230`, and possible gains are `PRO0240`.
 
 ## TAC22 Provisions account codes
 

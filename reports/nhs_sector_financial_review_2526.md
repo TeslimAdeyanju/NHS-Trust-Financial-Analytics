@@ -73,8 +73,8 @@ By region, the North West is under the most strain: 20 of its 30 trusts were in 
 
 ## 5. Limits of this review
 
-- **Five providers are missing from the 2025/26 data** because their accounts had not been adopted: Birmingham Women's and Children's, Croydon Health Services, Humber Teaching, Northern Care Alliance and University Hospitals Birmingham.
+- **Five providers are missing from the 2025/26 data** because their audits were not finished: Birmingham Women's and Children's, Croydon Health Services, Humber Teaching, Northern Care Alliance and University Hospitals Birmingham.
 - The figures show where pressure sits, not why.
-- The bridge from the operating result to NHS England's official measure is not complete. See the [reconciliation workpaper](nhs_financial_reconciliation.md).
+- The operating result used here is not NHS England's official measure. The [reconciliation workpaper](nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts) links the two and agrees with the official balance to within £22 million in every year.
 
-**Sources:** [NHS England TAC publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/), [consolidated provider accounts 2024/25](https://www.england.nhs.uk/long-read/consolidated-nhs-provider-accounts-2024-25/) and [2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026). Every project figure comes from the queries in [`sql/analysis/`](../sql/analysis/) or the `nhs_gold` views.
+**Sources:** [NHS England TAC publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/), [consolidated provider accounts 2024/25](https://www.england.nhs.uk/long-read/consolidated-nhs-provider-accounts-2024-25/) and [2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026) ([project copy](../docs/source_reports/README.md)). Every project figure comes from the queries in [`sql/analysis/`](../sql/analysis/) or the `nhs_gold` views.

@@ -33,6 +33,9 @@ books of account. Section 5 is the chart of accounts, which links each code to t
 **Other pages in this guide:** [Account codes](account_codes.md), every code on one page, and the
 [NHS reporting calendar](nhs_reporting_calendar.md), for background.
 
+**The official accounts:** the [consolidated NHS provider accounts 2025/26](../docs/source_reports/README.md) are
+NHS England's published totals built from these files, with a list showing where each book appears in the report.
+
 **The rest of the project:** [Project documentation](../project_documentation.md) explains how the data is loaded, checked and
 analysed. The ratios calculated from the accounts are in the analysis folder, on the
 [Key ratios](../analysis/key_ratios.md) and [KPI definitions](../analysis/kpi_definitions.md) pages.
@@ -214,7 +217,7 @@ The first four books are the main financial statements. All the others are the n
 those statements. If the balance sheet says borrowings are £50 million, the borrowings book shows what is owed to whom.
 
 Each page below opens with a table of contents and covers every book in the same order: what it is, what it contains, the
-form and what the figures show. Books whose form has not been added yet list their account codes instead.
+form and what the figures show. Books whose form has not been added yet list their account codes instead of the form.
 
 `TAC` is short for Trust Accounts Consolidation, the number is the form number, and the rest is an abbreviated title.
 The numbers have gaps where forms have been withdrawn.

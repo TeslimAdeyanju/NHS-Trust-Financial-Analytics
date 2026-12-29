@@ -138,7 +138,8 @@ these files directly; Power BI Desktop must be reopened to see the changes.
   WorkSheetName as books of account, TableID as ledgers and SubCode as account lines, worded as in NHS England's
   2025/26 illustrative workbook. The codes themselves are on eight pages in `data_guide/financial_statements/`, one
   for each heading in its section 4 (every book in the same order: what it is, what it contains, the form, what the
-  figures show; books with no form image yet list their codes instead; each page's Contents lists the book titles
+  figures show, block by block: a bold heading for each block of the form, its lines as bullets with their codes, then a
+  short conclusion, with no £ amounts; books with no form image yet list their codes instead of the form; each page's Contents lists the book titles
   only, and ratios belong in `analysis/`, not here), and `data_guide/account_codes.md` lists every code on one page.
 - `nhs_reporting_calendar.md`: a generic NHS monthly and quarterly reporting calendar. **Background only.** This
   pipeline is annual and actuals-only, and the scripts it names (`load_workforce.py`, `load_eric.py`) do not exist.
