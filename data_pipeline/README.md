@@ -80,6 +80,6 @@ The commands, in order, are in the
 ## 5. Where to See the Results
 
 - [The Financial Statements](../financial_insights/README.md#the-financial-statements): the four main statements, with the SQL beside each result.
-- [Notes to the Accounts](../financial_insights/README.md#notes-to-the-accounts): the detail behind income, costs and staff.
+- [Notes to the Accounts](../financial_insights/README.md#notes-to-the-accounts): the detail behind income, costs, staff, finance costs and impairments.
 - [Financial Performance](../financial_insights/README.md#financial-performance): financial pressure, cost drivers, peers and trends.
 - [Data Guide](../data_guide/README.md): what the codes and figures mean.

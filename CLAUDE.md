@@ -61,7 +61,7 @@ data/raw/*.xlsx  →  data_pipeline/python/ingestion/load_tac_data.py       → 
                  →  data_pipeline/python/transformation/validate_tac_data.py    →  data/processed/validation_report.csv
                  →  data_pipeline/python/reporting/export_for_powerbi.py        →  data/processed/powerbi_export/*.csv
                  →  data_pipeline/sql/financial_statements/0[1-4]_*.sql (via notebooks in financial_insights/)  →  the four main financial statements
-                 →  data_pipeline/sql/notes_to_the_accounts/0[1-3]_*.sql (via notebooks in financial_insights/)  →  the income, expenditure and staff notes
+                 →  data_pipeline/sql/notes_to_the_accounts/0[1-5]_*.sql (via notebooks in financial_insights/)  →  the income, expenditure, staff, finance and impairment notes
                  →  data_pipeline/sql/financial_performance/0[1-5]_*.sql (via notebooks in financial_insights/)  →  financial performance results
 ```
 
@@ -118,8 +118,9 @@ copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone 
   `data_pipeline/sql/schema/create_statement_lines.sql`. Always filter on `statement` and never sum `is_total = 1` rows with their
   lines. Relies on the covering index `idx_fct_statement`; without it a statement takes about 9 seconds, not 0.1.
   A new SubCode in TAC02 to TAC05 needs a row in that seed, or the "check the totals" query stops agreeing
-- `v_notes_to_the_accounts` — the same long format for the income, expenditure and staff notes (TAC06 to TAC09), with its layout in
-  `nhs_silver.dim_note_line` (`create_note_lines.sql`). Filter on `note`. Costs are positive here. The 'Staff' section of
+- `v_notes_to_the_accounts` — the same long format for the income, expenditure, staff, finance and impairment notes (TAC06 to TAC09, TAC11, TAC12), with its layout in
+  `nhs_silver.dim_note_line` (`create_note_lines.sql`). Filter on `note`. Costs are positive here, but a loss in 'Other Gains and Losses' is negative. Impairments read the net column
+  `A12CY01`; gross losses and reversals are `A12CY02` and `A12CY03`. The 'Staff' section of
   Operating Expenditure equals the pay bill `STA0366`; `v_expenditure_breakdown` defines pay more narrowly. Sickness
   days (`STA0530` to `STA0550`) are left out because some trusts return impossible figures
 - `v_kpis` — joins income/expenditure/workforce views and computes EBITDA margin, pay % of income, cost

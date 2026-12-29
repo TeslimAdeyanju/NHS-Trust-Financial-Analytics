@@ -1,0 +1,6 @@
+- **Impairments explain most of the reported deficit.** Trusts reported a £3.2bn deficit for 2025/26. Before impairments of £2.7bn it was £489m. *(Effect on the deficit)*
+- **69 trusts were in deficit only because of them.** 141 trusts reported a deficit for the year, but 73 did before impairments. *(Effect on the deficit)*
+- **The main cause is valuation, not damage.** Changes in market price made up 85% of the charge. The official accounts say these reflect market conditions and not a fall in what the buildings can do. *(Full note)*
+- **The charge is almost four times what it was in 2021/22.** New losses more than doubled, and fewer earlier losses were reversed: 17% of new losses in 2025/26, against 52% in 2021/22. *(Losses and reversals)*
+- **A further £1.4bn never reached the result.** It was set against earlier gains in the revaluation reserve, so the full fall in value was £4.0bn. *(Five year summary)*
+- **Large charges can hide a real shortfall.** University Hospital Southampton had the largest, £149.7m, but would still have reported a £47.6m deficit without it. Manchester, with the second largest, would have reported a surplus. *(Largest impairments)*

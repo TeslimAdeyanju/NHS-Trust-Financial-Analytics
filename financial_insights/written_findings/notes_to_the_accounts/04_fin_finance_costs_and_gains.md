@@ -1,0 +1,5 @@
+- **Financing adds £1.9bn to the deficit.** Trusts lost £1.3bn on operations in 2025/26 and £3.2bn after finance costs of £1.3bn and a £1.1bn dividend to the government. Interest earned gave back £0.5bn. *(From operating result to final result)*
+- **Private finance schemes are most of the cost.** They made up 84.5% of finance costs, £1.1bn, although only 91 of the 200 trusts have one. *(Private finance schemes)*
+- **Part of that charge used no cash.** £426m was debt increased by inflation, recorded now and paid over the rest of each contract. In 2023/24, the first year of the new rules, the same charge was £1.5bn, which is a main reason that year's deficit was the largest of the five. *(Five year summary)*
+- **The burden is uneven.** Ten trusts, all acute, carry almost half of the private finance charges. Barts Health paid or accrued £118m, which is 4.3% of its income. *(Largest private finance costs)*
+- **Interest income is falling with the cash.** It rose from £17m to £654m as interest rates went up, then fell to £511m. Average cash is a third lower than in 2021/22, so trusts have less to earn interest on. *(Five year summary, Interest earned on cash)*

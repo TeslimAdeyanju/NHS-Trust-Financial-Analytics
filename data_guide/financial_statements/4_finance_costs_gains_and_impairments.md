@@ -7,7 +7,9 @@ The two books that explain what happens between the operating result and the fin
 1. [Finance Income, Finance Costs, Other Gains and Losses (TAC11 Finance & Other)](#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other)
 2. [Impairments (TAC12 Impairment)](#impairments-tac12-impairment)
 
-Each book is explained in the same order: what it is, what it contains, what the figures show and its account codes.
+Each book is explained in the same order: what it is, what it contains, what the figures show and its account codes. The
+[Finance Costs and Gains](../../financial_insights/notes_to_the_accounts/04_fin_finance_costs_and_gains.ipynb) and
+[Impairments](../../financial_insights/notes_to_the_accounts/05_imp_impairments.ipynb) notebooks extract them with SQL.
 
 ---
 

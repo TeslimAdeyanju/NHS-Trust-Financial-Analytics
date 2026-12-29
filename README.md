@@ -30,13 +30,17 @@ All four main statements were rebuilt from the published account codes. Read tog
 
 ### What the Notes Explain
 
-The income statement gives running costs in a single line. The notes behind it show what trusts are paid for, what they spend and who they employ.
+The income statement gives running costs in a single line. The notes behind it show what trusts are paid for, what they spend, who they employ and why the final deficit is larger than the operating one.
 
 **[Operating Income](financial_insights/notes_to_the_accounts/01_op_inc_operating_income.ipynb): more of the money is decided locally.** Integrated care boards now pay 82.3% of patient care income, up from 74.2% a year earlier, as they took over buying specialised services from NHS England.
 
 **[Operating Expenditure](financial_insights/notes_to_the_accounts/02_op_exp_operating_expenditure.ipynb): staff cost almost two pounds in every three.** The pay bill was £95.2bn of £147.1bn. The cost of depreciation and impairments almost doubled in four years, to £7.4bn.
 
 **[Staff Costs and Numbers](financial_insights/notes_to_the_accounts/03_staff_costs_and_numbers.ipynb): the pay bill grew through cost per person, not headcount.** It rose by 32% in four years while staff numbers rose by 6%. Agency spending fell by two thirds from its peak, to £1.2bn.
+
+**[Finance Costs and Gains](financial_insights/notes_to_the_accounts/04_fin_finance_costs_and_gains.ipynb): private finance schemes make up 84% of finance costs.** They cost £1.1bn and fall on 91 of the 200 trusts. Of that, £426m was debt increased by inflation, which used no cash in the year.
+
+**[Impairments](financial_insights/notes_to_the_accounts/05_imp_impairments.ipynb): without them, about half as many trusts would be in deficit.** 141 trusts reported a deficit for the year and 73 did before impairments. Most of the £2.7bn came from revaluing buildings at market prices.
 
 ### Where the Pressure Sits
 
@@ -60,7 +64,7 @@ I tested the figures the way an auditor would expect:
 
 - **They agree to the official accounts.** Rebuilt on NHS England's own basis, the sector result is within £22 million of the published figure in every year. The number of trusts in deficit matches exactly in two years and is no more than two apart in the others.
 - **Every total re-adds.** Each total in the four main statements was recalculated from its lines, for every trust and every year, with no difference.
-- **The notes agree with the statements.** Income and expenditure in the notes match the income statement, and the staff note matches the expenditure note, for every trust and year.
+- **The notes agree with the statements.** Income, expenditure, finance costs and impairments in the notes match the main statements, and the staff note matches the expenditure note, for every trust and year.
 - **The statements agree with each other.** The only cash differences, in six cases, are bank overdrafts, which the balance sheet and the cash flow statement show differently by design.
 - **Every load is controlled.** The load stops if a trust cannot be matched or a figure is duplicated, and each amount can be traced to its source file.
 
