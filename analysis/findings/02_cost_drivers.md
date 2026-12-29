@@ -1,7 +1,7 @@
 - **Costs outgrew income in four of the five sectors.** Between 2021/22 and 2025/26 the gap was widest in acute (+3.3 points) and specialist trusts (+3.0). Only ambulance trusts kept cost growth just below income growth. *(Question 1)*
 - **Staff costs took most of the extra income.** Income rose by £30.2bn over four years, and staff costs alone rose by £22.9bn. Drugs (£2.3bn), impairments (£2.0bn), depreciation and amortisation (£1.6bn) and all other costs (£4.4bn) took the rest and more, turning a £1,690m surplus into a £1,308m deficit. *(Question 2)*
-- **Pay is 68% of the cost increase.** Impairments grew fastest (+283%), but they are non-cash. Depreciation rose 54%. *(Question 3)*
-- **Pay share is rising again.** The median trust's pay share of income rose in 2025/26 in every sector except specialist trusts. The median acute trust now spends 65.8% of income on pay, up from 62.8% in 2021/22. *(Question 4)*
+- **Pay is 69% of the cost increase.** Impairments grew fastest (+283%), but they are non-cash. Depreciation rose 54%. *(Question 3)*
+- **Pay share is rising again.** The median trust's pay share of income rose in 2025/26 in every sector except specialist trusts. The median acute trust now spends 65.9% of income on pay, up from 62.8% in 2021/22. *(Question 4)*
 - **Each member of staff costs about a quarter more than four years ago.** The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k. Growth was close to zero in 2023/24, then 7.5% and 6.2%. Part of the 2024/25 rise is a higher employer pension contribution paid centrally by NHS England, which is recorded as both income and cost. *(Question 5)*
 
 Totals cover the trusts in each year's file, and that set changes: see the like-for-like trend in notebook 04.

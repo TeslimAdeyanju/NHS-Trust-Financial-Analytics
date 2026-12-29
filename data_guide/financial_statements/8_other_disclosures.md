@@ -4,22 +4,10 @@ The two books that report commitments, related parties, financial duties and los
 
 ## Contents
 
-1. **[Commitments, related parties and breakeven duty (TAC28 Disclosures)](#commitments-related-parties-and-breakeven-duty-tac28-disclosures)**
-   - [What it is](#what-tac28-disclosures-is) | [What it contains](#what-tac28-disclosures-contains)
-   - [Account codes](#tac28-disclosures-account-codes)
-     - [Ledger 1: Contractual capital commitments](#ledger-1-contractual-capital-commitments)
-     - [Ledger 2: Leases: exposure to future cash outflows not included in lease liabilities](#ledger-2-leases-exposure-to-future-cash-outflows-not-included-in-lease-liabilities)
-     - [Ledger 3: Other financial commitments](#ledger-3-other-financial-commitments)
-     - [Ledger 4: Related party transactions](#ledger-4-related-party-transactions)
-     - [Ledger 5: Related party balances](#ledger-5-related-party-balances)
-     - [Ledger 7: Breakeven duty financial performance](#ledger-7-breakeven-duty-financial-performance)
-     - [Ledger 8: Breakeven duty rolling assessment](#ledger-8-breakeven-duty-rolling-assessment)
-     - [Ledger 9: Capital Resource Limit](#ledger-9-capital-resource-limit)
-2. **[Losses and special payments (TAC29 Losses+SP)](#losses-and-special-payments-tac29-lossessp)**
-   - [What it is](#what-tac29-lossessp-is) | [What it contains](#what-tac29-lossessp-contains)
-   - [Account codes](#tac29-lossessp-account-codes)
-     - [Ledger 1: Losses and special payments](#ledger-1-losses-and-special-payments)
-     - [Ledger 2: Gifts](#ledger-2-gifts)
+1. [Commitments, related parties and breakeven duty (TAC28 Disclosures)](#commitments-related-parties-and-breakeven-duty-tac28-disclosures)
+2. [Losses and special payments (TAC29 Losses+SP)](#losses-and-special-payments-tac29-lossessp)
+
+Each book is explained in the same order: what it is, what it contains and its account codes.
 
 ---
 

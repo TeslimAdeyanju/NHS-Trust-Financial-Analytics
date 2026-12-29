@@ -110,7 +110,7 @@ def add_trust_flags(df: pd.DataFrame) -> pd.DataFrame:
     amber = df["sector"].map(PAY_AMBER_THRESHOLD)
     df["pay_pressure_flag"] = (df["pay_pct_income"] > amber).astype(int)
 
-    # EBITDA RAG — consistent with kpi_definitions.md thresholds
+    # EBITDA RAG — consistent with analysis/kpi_definitions.md thresholds
     df["ebitda_rag"] = pd.cut(
         df["ebitda_margin_pct"],
         bins=[float("-inf"), 2, 5, float("inf")],

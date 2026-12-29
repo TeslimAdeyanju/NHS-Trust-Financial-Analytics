@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 640" width="1020" height="640" role="img" aria-labelledby="title desc"><title id="title">nhs_silver star schema</title><desc id="desc">fct_tac at the centre with enforced foreign keys to dim_trust, dim_financial_year and dim_worksheet. dim_subcode has a foreign key to dim_worksheet. fct_tac joins to dim_subcode on sub_code without a foreign key.</desc>
+<rect width="1020" height="640" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="20" y="36" font-size="22" fill="#14324c" text-anchor="start" font-weight="bold">The Silver star schema (nhs_silver)</text>
+<rect x="20" y="70" width="290" height="258" rx="8" fill="#ffffff" stroke="#b6ccd7" stroke-width="1.5"/>
+<path d="M20 104V78a8 8 0 0 1 8-8h274a8 8 0 0 1 8 8v26z" fill="#14324c"/>
+<text x="32" y="93" font-size="16" fill="#ffffff" text-anchor="start" font-weight="bold">dim_trust</text>
+<text x="32" y="121" font-size="11" fill="#187769" text-anchor="start" font-weight="bold">PK</text>
+<text x="58" y="121" font-size="13" fill="#14324c" text-anchor="start" font-weight="bold">org_code</text>
+<text x="298" y="121" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(5)</text>
+<rect x="21" y="128" width="288" height="24" fill="#f1f6f8"/>
+<text x="58" y="145" font-size="13" fill="#14324c" text-anchor="start">organisation_name</text>
+<text x="298" y="145" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(300)</text>
+<text x="58" y="169" font-size="13" fill="#14324c" text-anchor="start">trust_type</text>
+<text x="298" y="169" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(20)</text>
+<rect x="21" y="176" width="288" height="24" fill="#f1f6f8"/>
+<text x="58" y="193" font-size="13" fill="#14324c" text-anchor="start">sector</text>
+<text x="298" y="193" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(50)</text>
+<text x="58" y="217" font-size="13" fill="#14324c" text-anchor="start">region</text>
+<text x="298" y="217" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(100)</text>
+<rect x="21" y="224" width="288" height="24" fill="#f1f6f8"/>
+<text x="58" y="241" font-size="13" fill="#14324c" text-anchor="start">is_foundation</text>
+<text x="298" y="241" font-size="11" fill="#354b5c" text-anchor="end">TINYINT(1)</text>
+<text x="58" y="265" font-size="13" fill="#14324c" text-anchor="start">first_year_seen</text>
+<text x="298" y="265" font-size="11" fill="#354b5c" text-anchor="end">CHAR(7)</text>
+<rect x="21" y="272" width="288" height="24" fill="#f1f6f8"/>
+<text x="58" y="289" font-size="13" fill="#14324c" text-anchor="start">last_year_seen</text>
+<text x="298" y="289" font-size="11" fill="#354b5c" text-anchor="end">CHAR(7)</text>
+<text x="58" y="313" font-size="13" fill="#14324c" text-anchor="start">updated_ts</text>
+<text x="298" y="313" font-size="11" fill="#354b5c" text-anchor="end">TIMESTAMP</text>
+<rect x="20" y="420" width="290" height="162" rx="8" fill="#ffffff" stroke="#b6ccd7" stroke-width="1.5"/>
+<path d="M20 454V428a8 8 0 0 1 8-8h274a8 8 0 0 1 8 8v26z" fill="#14324c"/>
+<text x="32" y="443" font-size="16" fill="#ffffff" text-anchor="start" font-weight="bold">dim_financial_year</text>
+<text x="32" y="471" font-size="11" fill="#187769" text-anchor="start" font-weight="bold">PK</text>
+<text x="58" y="471" font-size="13" fill="#14324c" text-anchor="start" font-weight="bold">financial_year</text>
+<text x="298" y="471" font-size="11" fill="#354b5c" text-anchor="end">CHAR(7)</text>
+<rect x="21" y="478" width="288" height="24" fill="#f1f6f8"/>
+<text x="58" y="495" font-size="13" fill="#14324c" text-anchor="start">start_date</text>
+<text x="298" y="495" font-size="11" fill="#354b5c" text-anchor="end">DATE</text>
+<text x="58" y="519" font-size="13" fill="#14324c" text-anchor="start">end_date</text>
+<text x="298" y="519" font-size="11" fill="#354b5c" text-anchor="end">DATE</text>
+<rect x="21" y="526" width="288" height="24" fill="#f1f6f8"/>
+<text x="58" y="543" font-size="13" fill="#14324c" text-anchor="start">year_label_short</text>
+<text x="298" y="543" font-size="11" fill="#354b5c" text-anchor="end">CHAR(5)</text>
+<text x="58" y="567" font-size="13" fill="#14324c" text-anchor="start">is_complete</text>
+<text x="298" y="567" font-size="11" fill="#354b5c" text-anchor="end">TINYINT(1)</text>
+<rect x="365" y="150" width="290" height="330" rx="8" fill="#ffffff" stroke="#b6ccd7" stroke-width="1.5"/>
+<path d="M365 184V158a8 8 0 0 1 8-8h274a8 8 0 0 1 8 8v26z" fill="#187769"/>
+<text x="377" y="173" font-size="16" fill="#ffffff" text-anchor="start" font-weight="bold">fct_tac</text>
+<text x="377" y="201" font-size="11" fill="#187769" text-anchor="start" font-weight="bold">PK</text>
+<text x="403" y="201" font-size="13" fill="#14324c" text-anchor="start" font-weight="bold">tac_id</text>
+<text x="643" y="201" font-size="11" fill="#354b5c" text-anchor="end">BIGINT</text>
+<rect x="366" y="208" width="288" height="24" fill="#f1f6f8"/>
+<text x="377" y="225" font-size="11" fill="#187769" text-anchor="start" font-weight="bold">FK</text>
+<text x="403" y="225" font-size="13" fill="#14324c" text-anchor="start" font-weight="bold">org_code</text>
+<text x="643" y="225" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(5)</text>
+<text x="377" y="249" font-size="11" fill="#187769" text-anchor="start" font-weight="bold">FK</text>
+<text x="403" y="249" font-size="13" fill="#14324c" text-anchor="start" font-weight="bold">financial_year</text>
+<text x="643" y="249" font-size="11" fill="#354b5c" text-anchor="end">CHAR(7)</text>
+<rect x="366" y="256" width="288" height="24" fill="#f1f6f8"/>
+<text x="377" y="273" font-size="11" fill="#187769" text-anchor="start" font-weight="bold">FK</text>
+<text x="403" y="273" font-size="13" fill="#14324c" text-anchor="start" font-weight="bold">worksheet_name</text>
+<text x="643" y="273" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(50)</text>
+<text x="403" y="297" font-size="13" fill="#14324c" text-anchor="start">table_id</text>
+<text x="643" y="297" font-size="11" fill="#354b5c" text-anchor="end">SMALLINT</text>
+<rect x="366" y="304" width="288" height="24" fill="#f1f6f8"/>
+<text x="403" y="321" font-size="13" fill="#14324c" text-anchor="start">main_code</text>
+<text x="643" y="321" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(20)</text>
+<text x="403" y="345" font-size="13" fill="#14324c" text-anchor="start">sub_code</text>
+<text x="643" y="345" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(20)</text>
+<rect x="366" y="352" width="288" height="24" fill="#f1f6f8"/>
+<text x="403" y="369" font-size="13" fill="#14324c" text-anchor="start">total_000s</text>
+<text x="643" y="369" font-size="11" fill="#354b5c" text-anchor="end">DECIMAL(18,5)</text>
+<text x="403" y="393" font-size="13" fill="#14324c" text-anchor="start">trust_type</text>
+<text x="643" y="393" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(20)</text>
+<rect x="366" y="400" width="288" height="24" fill="#f1f6f8"/>
+<text x="403" y="417" font-size="13" fill="#14324c" text-anchor="start">source_file</text>
+<text x="643" y="417" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(200)</text>
+<text x="403" y="441" font-size="13" fill="#14324c" text-anchor="start">source_sha256</text>
+<text x="643" y="441" font-size="11" fill="#354b5c" text-anchor="end">CHAR(64)</text>
+<rect x="366" y="448" width="288" height="24" fill="#f1f6f8"/>
+<text x="403" y="465" font-size="13" fill="#14324c" text-anchor="start">load_ts</text>
+<text x="643" y="465" font-size="11" fill="#354b5c" text-anchor="end">TIMESTAMP</text>
+<rect x="710" y="70" width="290" height="210" rx="8" fill="#ffffff" stroke="#b6ccd7" stroke-width="1.5"/>
+<path d="M710 104V78a8 8 0 0 1 8-8h274a8 8 0 0 1 8 8v26z" fill="#14324c"/>
+<text x="722" y="93" font-size="16" fill="#ffffff" text-anchor="start" font-weight="bold">dim_subcode</text>
+<text x="722" y="121" font-size="11" fill="#187769" text-anchor="start" font-weight="bold">PK</text>
+<text x="748" y="121" font-size="13" fill="#14324c" text-anchor="start" font-weight="bold">sub_code</text>
+<text x="988" y="121" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(20)</text>
+<rect x="711" y="128" width="288" height="24" fill="#f1f6f8"/>
+<text x="722" y="145" font-size="11" fill="#187769" text-anchor="start" font-weight="bold">FK</text>
+<text x="748" y="145" font-size="13" fill="#14324c" text-anchor="start" font-weight="bold">worksheet_name</text>
+<text x="988" y="145" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(50)</text>
+<text x="748" y="169" font-size="13" fill="#14324c" text-anchor="start">description</text>
+<text x="988" y="169" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(300)</text>
+<rect x="711" y="176" width="288" height="24" fill="#f1f6f8"/>
+<text x="748" y="193" font-size="13" fill="#14324c" text-anchor="start">expected_sign</text>
+<text x="988" y="193" font-size="11" fill="#354b5c" text-anchor="end">CHAR(3)</text>
+<text x="748" y="217" font-size="13" fill="#14324c" text-anchor="start">unit</text>
+<text x="988" y="217" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(10)</text>
+<rect x="711" y="224" width="288" height="24" fill="#f1f6f8"/>
+<text x="748" y="241" font-size="13" fill="#14324c" text-anchor="start">is_subtotal</text>
+<text x="988" y="241" font-size="11" fill="#354b5c" text-anchor="end">TINYINT(1)</text>
+<text x="748" y="265" font-size="13" fill="#14324c" text-anchor="start">analytics_category</text>
+<text x="988" y="265" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(30)</text>
+<rect x="710" y="420" width="290" height="138" rx="8" fill="#ffffff" stroke="#b6ccd7" stroke-width="1.5"/>
+<path d="M710 454V428a8 8 0 0 1 8-8h274a8 8 0 0 1 8 8v26z" fill="#14324c"/>
+<text x="722" y="443" font-size="16" fill="#ffffff" text-anchor="start" font-weight="bold">dim_worksheet</text>
+<text x="722" y="471" font-size="11" fill="#187769" text-anchor="start" font-weight="bold">PK</text>
+<text x="748" y="471" font-size="13" fill="#14324c" text-anchor="start" font-weight="bold">worksheet_name</text>
+<text x="988" y="471" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(50)</text>
+<rect x="711" y="478" width="288" height="24" fill="#f1f6f8"/>
+<text x="748" y="495" font-size="13" fill="#14324c" text-anchor="start">schedule_title</text>
+<text x="988" y="495" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(200)</text>
+<text x="748" y="519" font-size="13" fill="#14324c" text-anchor="start">category</text>
+<text x="988" y="519" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(50)</text>
+<rect x="711" y="526" width="288" height="24" fill="#f1f6f8"/>
+<text x="748" y="543" font-size="13" fill="#14324c" text-anchor="start">sub_code_prefix</text>
+<text x="988" y="543" font-size="11" fill="#354b5c" text-anchor="end">VARCHAR(10)</text>
+<path d="M365 220H338V116H310" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="365" cy="220" r="4" fill="#187769"/>
+<path d="M365 244H350V466H310" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="365" cy="244" r="4" fill="#187769"/>
+<path d="M655 268H668V466H710" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="655" cy="268" r="4" fill="#187769"/>
+<path d="M655 340H682V116H710" fill="none" stroke="#187769" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="655" cy="340" r="4" fill="#187769"/>
+<path d="M710 140H696V474H710" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="710" cy="140" r="4" fill="#187769"/>
+<path d="M20 605H60" fill="none" stroke="#187769" stroke-width="2"/>
+<text x="70" y="610" font-size="13" fill="#354b5c" text-anchor="start">Foreign key enforced by MySQL</text>
+<path d="M320 605H360" fill="none" stroke="#187769" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="370" y="610" font-size="13" fill="#354b5c" text-anchor="start">Joined in queries, no foreign key</text>
+<text x="1000" y="610" font-size="13" fill="#354b5c" text-anchor="end">PK: primary key.  FK: foreign key.  The dot marks the many side.</text>
+</g></svg>

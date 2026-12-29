@@ -1,6 +1,6 @@
 # DAX Measures — NHS Finance Analytics Dashboard
 
-All 76 measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
+All measures live in a dedicated **`_Measures`** table (Enter Data → blank table → name `_Measures`) —
 never inside a fact table. Follow the naming conventions in `power_bi/CLAUDE.md`: Title Case, `%` suffix
 for percentages, `(£m)` suffix for millions, `(£000s)` suffix where values remain in thousands.
 
@@ -8,9 +8,9 @@ Table names below use the `fact_`/`dim_` prefixes Power BI's model view assigns 
 `data/processed/powerbi_export/` is imported as its own table — see `power_bi/setup_guide.md` for the full
 import and relationship steps.
 
-This file is the human-readable reference. The exact, machine-exported definition of every measure —
-including format strings and lineage tags — lives at
-[`power_bi/dax/_Measures.tmdl`](dax/_Measures.tmdl); if the two ever disagree, the `.tmdl` file is correct.
+This file is the readable list. The definitions the report loads, with their format strings, are in
+[`_Measures.tmdl`](nhs_financial_analytics.SemanticModel/definition/tables/_Measures.tmdl) in the semantic model
+folder. If the two disagree, the `.tmdl` file is correct.
 
 ---
 

@@ -37,7 +37,7 @@ pre-pivoted income-statement table. Getting a trust's income/expenditure require
 = total equity) — this is exactly what the SQL views do. `promote_to_fact()` in `load_tac_data.py` loads
 **every** worksheet indiscriminately (no worksheet filter), so all 30 TAC worksheets present in the source
 files — not just the handful with a dedicated view — already flow into `fct_tac` (`dim_worksheet` seeds 28). See `data_guide/account_codes.md` for the
-SubCode reference and `project_documentation.md`, stage ④, for the full star-schema diagram.
+SubCode reference and `docs/stages/04_data_modelling_and_analytics/README.md`, section 4.6, for the star-schema diagram.
 
 **Pipeline flow** (each stage reads what the last stage wrote — run them in order):
 
@@ -105,10 +105,13 @@ copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone 
   `export_for_powerbi.py` queries for its core exports — the CSV export reads the individual views
   (including `v_profit_and_loss`/`v_balance_sheet`) separately instead
 
-**SubCode labels**: `dim_subcode` carries ~1,000 rows covering every SubCode in all 28 real TAC worksheets
-(not just the ones with a dedicated view) — generated from NHS England's illustrative TAC workbook by
-`python/ingestion/build_subcode_reference.py`. Re-run that script if NHS England revises the illustrative
-file in a future year; it writes to `data/processed/` for review before hand-merging into the schema.
+**SubCode labels**: `dim_subcode` must hold a row for every SubCode in `fct_tac`, because an unlabelled code
+silently drops out of every inner join (the note lines then stop adding up to their totals). The main schema script seeds
+about 1,000; `sql/schema/add_subcode_labels.sql` adds the rest, including codes withdrawn since 2021/22, from NHS England's
+illustrative forms. The schema script `SOURCE`s it, and it can be run alone on a loaded warehouse. When NHS England adds codes
+in a new year, add them there. `validate_tac_data.py` fails if a code has no label or if the TAC06, TAC07 or TAC08 lines do
+not add up to the reported total. `is_subtotal = 1` marks totals **and** memorandum lines; never sum those.
+TAC06 lists patient income twice, by nature (`INC0…`) and by source (`INC1100`–`INC1200`): sum one list only.
 
 ### Power BI report (PBIP)
 
@@ -122,8 +125,7 @@ these files directly; Power BI Desktop must be reopened to see the changes.
   git-ignored and no script fills it: `export_for_powerbi.py` writes `data/processed/powerbi_export/` with
   different names (`kpis.csv`, not `fact_kpis.csv`), so after a re-export you must copy and rename the files by hand.
 - **Measures live in more than one place.** `SemanticModel/definition/tables/_Measures.tmdl` is the one the
-  report actually loads, and it is ahead of `power_bi/dax/_Measures.tmdl` (an older Desktop export that
-  `dax_measures.md` may still call authoritative). When you add or change a measure, edit
+  report actually loads, and it is ahead of `power_bi/dax/_Measures.tmdl` (an older Desktop export). When you add or change a measure, edit
   the SemanticModel copy and keep `power_bi/dax_measures.md` (the prose catalogue) in step.
 - Visuals reference measures and columns by name, so renaming a measure or column means updating every
   `visual.json` that uses it (grep the `.Report` folder).
@@ -136,12 +138,13 @@ these files directly; Power BI Desktop must be reopened to see the changes.
   WorkSheetName as books of account, TableID as ledgers and SubCode as account lines, worded as in NHS England's
   2025/26 illustrative workbook. The codes themselves are on eight pages in `data_guide/financial_statements/`, one
   for each heading in its section 4 (every book in the same order: what it is, what it contains, the form, what the
-  figures show, key ratios with their SQL; books with no form image yet list their codes instead; keep each page's
-  Contents in step with its headings), and `data_guide/account_codes.md` lists every code on one page. Some codes listed there have no label in `dim_subcode` yet.
-- `kpi_definitions.md`: the four KPIs implemented in `v_kpis` (EBITDA margin, pay % of income, cost per WTE, net
-  surplus margin). Change it whenever the view changes; if they disagree, trust the view.
+  figures show; books with no form image yet list their codes instead; each page's Contents lists the book titles
+  only, and ratios belong in `analysis/`, not here), and `data_guide/account_codes.md` lists every code on one page.
 - `nhs_reporting_calendar.md`: a generic NHS monthly and quarterly reporting calendar. **Background only.** This
   pipeline is annual and actuals-only, and the scripts it names (`load_workforce.py`, `load_eric.py`) do not exist.
+
+Ratios live in `analysis/`: `key_ratios.md` (ratios by statement, each with its SQL) and `kpi_definitions.md` (the four
+KPIs implemented in `v_kpis`; change it whenever the view changes, and if they disagree, trust the view).
 
 Points that are easy to get wrong:
 
@@ -173,6 +176,9 @@ mysql --commands -u root -p < sql/schema/deploy_gold_views.sql
 
 # 2. Ingest all 10 TAC files found in data/raw/ (~15-20 min)
 python python/ingestion/load_tac_data.py
+
+# Add the remaining account labels to a warehouse that is already loaded (drops nothing, safe to rerun)
+mysql -u root -p < sql/schema/add_subcode_labels.sql
 
 # Existing warehouse built before 2024/25 was added: run this once instead of the DROP/CREATE script,
 # then redeploy the Gold views. It drops nothing.

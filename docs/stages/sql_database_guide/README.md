@@ -30,6 +30,7 @@ papers into those drawers. How Python connects and what it writes is covered in
 | File | What it is | How it's used |
 |------|------------|---------------|
 | [`sql/schema/create_tables_mysql.sql`](../../../sql/schema/create_tables_mysql.sql) | The full schema: databases, every table, the seeded reference rows | Run once to build everything |
+| [`sql/schema/add_subcode_labels.sql`](../../../sql/schema/add_subcode_labels.sql) | Labels every account code the schema script does not | Called near the end of the schema script, or run alone on a loaded warehouse |
 | [`sql/schema/deploy_gold_views.sql`](../../../sql/schema/deploy_gold_views.sql) | Runs the nine view files in the right order | Called at the end of the schema script, or run alone to rebuild the views |
 | [`sql/views/v_*.sql`](../../../sql/views/) | One file per Gold view: the canonical definitions | Run by `deploy_gold_views.sql` |
 | [`sql/views/v_validation_checks.sql`](../../../sql/views/v_validation_checks.sql) | Ad-hoc data checks, despite its `v_` name. It creates no view | Run by hand after a load |
@@ -174,7 +175,7 @@ so the join is fast.
 
 Two details apply to every Bronze table:
 
-- **`financial_year` and `trust_type` are on every row.** Together they identify which of the six
+- **`financial_year` and `trust_type` are on every row.** Together they identify which of the ten
   workbooks a row came from, so a reload can delete and replace exactly one file's rows.
 - **`organisation_name(100)` in an index** means "index the first 100 characters". MySQL limits the size of
   an index entry, and 100 characters is enough to tell trust names apart.
@@ -190,8 +191,8 @@ The script switches to Silver with `USE nhs_silver;` and runs these steps in ord
 | 1 | `DROP TABLE IF EXISTS fct_tac; DROP TABLE IF EXISTS dim_subcode;` | Nothing. It clears the two tables that hold foreign keys first, because MySQL won't drop a table another table still points to | — |
 | 2 | `CREATE TABLE dim_trust` | One row per trust (ODS code). **Created empty** | Python: `populate_dim_trust()` |
 | 3 | `CREATE TABLE dim_financial_year` + `INSERT` | The seven years 2019/20 to 2025/26, with their 1 April and 31 March dates. A newer year must be added here before its facts can load | SQL only |
-| 4 | `CREATE TABLE dim_worksheet` + `INSERT` | The 28 TAC schedules (`TAC02 SoCI` ... `TAC29 Losses+SP`), each with a title and category such as `BALANCE_SHEET` | SQL, plus Python adds any schedule that's missing |
-| 5 | `CREATE TABLE dim_subcode` + `INSERT` | About 1,000 SubCode labels. 59 are hand-written with an `analytics_category` (`PAY`, `NON_PAY` ...). The rest were generated from NHS England's illustrative workbook by `build_subcode_reference.py` | SQL only |
+| 4 | `CREATE TABLE dim_worksheet` + `INSERT` | The 28 TAC schedules (`TAC02 SoCI` ... `TAC29 Losses+SP`), each with a title and category such as `BALANCE_SHEET` | SQL. Four more come from `add_subcode_labels.sql`, and Python adds any schedule that's missing |
+| 5 | `CREATE TABLE dim_subcode` + `INSERT` | About 1,000 SubCode labels. 59 are hand-written with an `analytics_category` (`PAY`, `NON_PAY` ...). The rest were generated from NHS England's illustrative workbook by `build_subcode_reference.py`. `add_subcode_labels.sql` then labels every remaining code | SQL only |
 | 6 | `CREATE TABLE fct_tac` | The fact table, **created empty**, with a unique key and three foreign keys | Python: `promote_to_fact()` |
 
 **The order is forced by the foreign keys.** A foreign key is a rule that a value must already exist in

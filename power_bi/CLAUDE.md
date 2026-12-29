@@ -32,7 +32,7 @@
 | `fact_sector_benchmarks` | `sector_benchmarks.csv` | One row per financial year per sector per trust type |
 | `_Measures` | — (blank calculated table) | Holds every DAX measure; no data columns |
 
-Full column lists for each are in `project_documentation.md`, stage ⑤.
+Full column lists for each are in `docs/stages/05_data_preparation_for_reporting/README.md`, section 5.5.1.
 
 ### Relationships
 
@@ -126,12 +126,15 @@ RETURN
 
 | Page | Purpose |
 |------|---------|
-| Executive Summary | KPI cards, sector breakdown, deficit/surplus donut, 3-year trend lines |
-| Income & Expenditure | Waterfall bridge, trust-level matrix, scatter plots |
-| Expenditure Detail | Pay vs non-pay breakdown, drugs costs, clinical negligence trend |
-| Benchmarking | EBITDA distribution, top/bottom performers, peer comparison table |
-| Workforce | WTE trends, cost per WTE, staff cost as % of income |
-| Statutory Financial Statements | Full statutory financial statements |
+| Executive Summary | KPI cards, income by year and sector, deficit/surplus donut, the four slicers |
+| Income & Expenditure | Net surplus waterfall by year, trust-level matrix, EBITDA margin by sector, income by trust |
+| Statutory Financial Statements | Surplus, equity, current ratio and gearing; SoCI by year; balance sheet by sector |
+| Expenditure Detail | Pay, non-pay and depreciation by year; pay % of income by sector and trust; drugs by sector |
+| Benchmarking | EBITDA margin and pay share by sector; trust tables; result before and after impairments |
+| Workforce | Staff cost and trend, pay % of income, WTE by sector |
+
+Two open items, explained in `docs/stages/06_data_visualisation_and_insights/README.md`, section 6.4.1: the slicers are
+on the Executive Summary only, and the sector benchmark measures return the same value for every trust.
 
 ## Visual Standards
 

@@ -14,7 +14,7 @@ The sector has stabilised but has not returned to balance. Trusts reported a com
 
 1. **The underlying position is improving.** Before impairments, which are non-cash, 42 of 200 trusts were in deficit, down from 72 of 206 in 2023/24.
 2. **Acute trusts have not recovered.** They lost £1,271m between them and 63.5% were in deficit, while ambulance, community and specialist trusts were in surplus as groups.
-3. **Pay remains the main cost driver.** It accounts for 68% of the cost increase since 2021/22.
+3. **Pay remains the main cost driver.** It accounts for 69% of the cost increase since 2021/22.
 
 ---
 
@@ -53,7 +53,7 @@ Income rose £30.2bn between 2021/22 and 2025/26. Costs rose by more:
 
 - The trusts employed **1.43 million whole-time equivalent staff** in 2025/26, at a pay bill of £95.2bn.
 - The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k over four years. Part of the 2024/25 increase is a higher employer pension contribution paid centrally by NHS England, which appears as both income and cost.
-- The median acute trust now spends 65.8% of income on pay, up from 62.8%.
+- The median acute trust now spends 65.9% of income on pay, up from 62.8%.
 
 ---
 

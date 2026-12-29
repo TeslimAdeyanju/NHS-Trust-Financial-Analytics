@@ -69,9 +69,10 @@ something to clean in place.
 
 | File | What to Read |
 |------|-------------|
-| [data_guide/README.md](../../../data_guide/README.md) | The source files and what each financial statement contains |
-| [project_documentation.md](../../../project_documentation.md), stage ① | The narrative version of this stage, plus the business case for the whole project |
-| [project_documentation.md](../../../project_documentation.md), Sections 1–3 | NHS background, the financial crisis in numbers, project objectives |
+| [Data Guide](../../../data_guide/README.md) | The source files and what each book of account contains |
+| [Project documentation, section 1.1](../../../project_documentation.md#11-research-question-and-executive-summary) | Why I undertook the project and the question it answers |
+| [Project documentation, section 1.2](../../../project_documentation.md#12-nhs-financial-reporting-and-sustainability) | How NHS trusts are funded, what TAC is and how the financial measures differ |
+| [Project documentation, section 2.2](../../../project_documentation.md#22-data-sourcing-stage-1) | The purpose and output of this stage |
 
 ---
 

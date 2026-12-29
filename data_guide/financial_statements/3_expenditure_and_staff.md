@@ -4,10 +4,10 @@ The two books behind the operating expenses line on the income statement: what t
 
 ## Contents
 
-1. **[Operating expenditure (TAC08 Op Exp)](#operating-expenditure-tac08-op-exp)**
-   - [What it is](#what-tac08-op-exp-is) | [What it contains](#what-tac08-op-exp-contains) | [The form](#the-tac08-op-exp-form) | [What the figures show](#what-the-tac08-op-exp-figures-show) | [Key ratios](#tac08-op-exp-key-ratios) | [Account codes](../account_codes.md#tac08-op-exp-operating-expenditure)
-2. **[Staff costs and numbers (TAC09 Staff)](#staff-costs-and-numbers-tac09-staff)**
-   - [What it is](#what-tac09-staff-is) | [What it contains](#what-tac09-staff-contains) | [The form](#the-tac09-staff-form) | [What the figures show](#what-the-tac09-staff-figures-show) | [Key ratios](#tac09-staff-key-ratios) | [Account codes](../account_codes.md#tac09-staff-staff-costs-and-numbers)
+1. [Operating expenditure (TAC08 Op Exp)](#operating-expenditure-tac08-op-exp)
+2. [Staff costs and numbers (TAC09 Staff)](#staff-costs-and-numbers-tac09-staff)
+
+Each book is explained in the same order: what it is, what it contains, the NHS England form and what the figures show.
 
 ---
 
@@ -77,51 +77,6 @@ it again.
 
 **Ledger 3: the auditor's liability.** The limits add up to £194 million across 138 trusts (`OPX0140`). This is a cap on a possible
 claim. It is not a cost and is not part of operating expenditure.
-
-## TAC08 Op Exp key ratios
-
-| Ratio | Formula | All trusts | Middle trust |
-|---|---|:---:|:---:|
-| **Pay as a share of income** | (`EXP0130` + `EXP0140` + `EXP0300` + `EXP0320` + `EXP0350`) ÷ income | 65.3% | 67.7% |
-| **Drugs share of cost** | `EXP0170` ÷ `EXP0390` | 7.9% | 6.0% |
-| **Clinical negligence share of cost** | `EXP0290A` ÷ `EXP0390` | 1.9% | 1.9% |
-| **Non-cash share of cost** | (`EXP0240` + `EXP0250` + `EXP0260`) ÷ `EXP0390` | 5.0% | 4.6% |
-
-- **Pay as a share of income:** How much of each £100 earned goes on staff. Mental health, community and ambulance trusts run higher, so compare within a sector.
-- **Drugs share of cost:** High in specialist and acute trusts, low in mental health, community and ambulance trusts.
-- **Clinical negligence share of cost:** The weight of the insurance premium. The highest, 11%, is a specialist hospital for women.
-- **Non-cash share of cost:** How much of the reported cost used no cash this year. A jump usually means a large impairment.
-
-The results are for 2025/26. "All trusts" adds every trust together and then divides. "Middle trust" is the median. Income is `SCI0100A` + `SCI0110A` from [TAC02](1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci). Pay as a share of income is already calculated in `v_kpis`.
-
-**SQL.** One row for each trust and year:
-
-```sql
-WITH amounts AS (
-    -- turn the code rows into one column per amount, in £000s
-    SELECT
-        org_code,
-        financial_year,
-        SUM(CASE WHEN sub_code IN ('SCI0100A', 'SCI0110A') THEN total_000s END) AS income,
-        SUM(CASE WHEN sub_code = 'EXP0390' THEN total_000s END) AS operating_costs,
-        SUM(CASE WHEN sub_code IN ('EXP0130', 'EXP0140', 'EXP0300', 'EXP0320', 'EXP0350') THEN total_000s END) AS pay,
-        SUM(CASE WHEN sub_code = 'EXP0170' THEN total_000s END) AS drugs,
-        SUM(CASE WHEN sub_code = 'EXP0290A' THEN total_000s END) AS clinical_negligence,
-        SUM(CASE WHEN sub_code IN ('EXP0240', 'EXP0250', 'EXP0260') THEN total_000s END) AS non_cash_charges
-    FROM nhs_silver.fct_tac
-    WHERE main_code IN ('A02CY01', 'A08CY01')
-    GROUP BY org_code, financial_year
-)
-SELECT
-    org_code,
-    financial_year,
-    ROUND(100 * pay / NULLIF(income, 0), 1) AS pay_pct_income,
-    ROUND(100 * drugs / NULLIF(operating_costs, 0), 1) AS drugs_pct_cost,
-    ROUND(100 * clinical_negligence / NULLIF(operating_costs, 0), 1) AS negligence_pct_cost,
-    ROUND(100 * non_cash_charges / NULLIF(operating_costs, 0), 1) AS non_cash_pct_cost
-FROM amounts
-ORDER BY financial_year, org_code;
-```
 
 **Account codes:** [TAC08 Op Exp in the account codes list](../account_codes.md#tac08-op-exp-operating-expenditure)
 
@@ -206,51 +161,6 @@ ledger up across trusts.** Only 136 of the 200 filled it in, and a few entered f
 **Ledgers 7 and 9: leaving payments.** Trusts agreed 9,417 exit packages costing £218 million (`STA0630`). Compulsory redundancies
 were 1,805 of these and cost £83 million, about £45,700 each. The other 7,612 cost £136 million, about £17,800 each. Ledger 9
 explains that second group: mutually agreed resignations (`STA0730`) were the largest part, at £83 million.
-
-## TAC09 Staff key ratios
-
-| Ratio | Formula | All trusts | Middle trust |
-|---|---|:---:|:---:|
-| **Pay bill per whole-time equivalent** | `STA0366` ÷ `STA0490` | £66,600 | £65,300 |
-| **Agency share of staff cost** | `STA0310` ÷ `STA0330` | 1.2% | 1.1% |
-| **Agency and external bank share** | (`STA0300` + `STA0310`) ÷ `STA0330` | 3.0% | 1.6% |
-| **Administration and estates share of staff** | `STA0390` ÷ `STA0490` | 21.1% | 22.3% |
-
-- **Pay bill per whole-time equivalent:** The yearly cost of one full-time member of staff, including pension and social security. Use the middle trust, because trusts that merged during the year distort the total.
-- **Agency share of staff cost:** How far the trust relies on outside agencies, usually the most expensive way to cover a shift.
-- **Agency and external bank share:** All bought-in temporary cover. Many trusts run their own bank and record it in salaries, so this is a minimum.
-- **Administration and estates share of staff:** How much of the workforce is in support roles instead of direct care.
-
-The results are for 2025/26. "All trusts" adds every trust together and then divides. "Middle trust" is the median. `v_kpis` has a similar measure, `cost_per_wte_000s`, that divides `EXP0130` by `STA0490`. It leaves out research, education and redundancy pay, so it is slightly lower.
-
-**SQL.** One row for each trust and year:
-
-```sql
-WITH amounts AS (
-    -- turn the code rows into one column per amount, in £000s
-    SELECT
-        org_code,
-        financial_year,
-        SUM(CASE WHEN sub_code = 'STA0366' THEN total_000s END) AS pay_bill,
-        SUM(CASE WHEN sub_code = 'STA0330' THEN total_000s END) AS gross_staff_cost,
-        SUM(CASE WHEN sub_code = 'STA0310' THEN total_000s END) AS agency,
-        SUM(CASE WHEN sub_code = 'STA0300' THEN total_000s END) AS external_bank,
-        SUM(CASE WHEN sub_code = 'STA0490' THEN total_000s END) AS total_wte,
-        SUM(CASE WHEN sub_code = 'STA0390' THEN total_000s END) AS admin_wte
-    FROM nhs_silver.fct_tac
-    WHERE main_code = 'A09CY01'
-    GROUP BY org_code, financial_year
-)
-SELECT
-    org_code,
-    financial_year,
-    ROUND(1000 * pay_bill / NULLIF(total_wte, 0), 0) AS pay_bill_per_wte,
-    ROUND(100 * agency / NULLIF(gross_staff_cost, 0), 1) AS agency_pct,
-    ROUND(100 * (agency + external_bank) / NULLIF(gross_staff_cost, 0), 1) AS temporary_pct,
-    ROUND(100 * admin_wte / NULLIF(total_wte, 0), 1) AS admin_wte_pct
-FROM amounts
-ORDER BY financial_year, org_code;
-```
 
 **Account codes:** [TAC09 Staff in the account codes list](../account_codes.md#tac09-staff-staff-costs-and-numbers)
 

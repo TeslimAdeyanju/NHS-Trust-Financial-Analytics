@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" width="1020" height="560" role="img" aria-labelledby="title desc"><title id="title">Power BI model</title><desc id="desc">Ten fact tables each relate to dim_trust and dim_financial_year. fact_sector_benchmarks relates to dim_financial_year only. _Measures has no relationships.</desc>
+<rect width="1020" height="560" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="20" y="36" font-size="22" fill="#14324c" text-anchor="start" font-weight="bold">The Power BI model</text>
+<rect x="20" y="70" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="150.0" y="93" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_ie_summary</text>
+<text x="150.0" y="112" font-size="12" fill="#354b5c" text-anchor="middle">one row per trust per year</text>
+<path d="M280 88H308" fill="none" stroke="#14324c" stroke-width="2"/>
+<circle cx="280" cy="88" r="4" fill="#14324c"/>
+<path d="M280 108H332" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="280" cy="108" r="4" fill="#187769"/>
+<rect x="20" y="146" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="150.0" y="169" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_expenditure_breakdown</text>
+<text x="150.0" y="188" font-size="12" fill="#354b5c" text-anchor="middle">one row per trust per year</text>
+<path d="M280 164H308" fill="none" stroke="#14324c" stroke-width="2"/>
+<circle cx="280" cy="164" r="4" fill="#14324c"/>
+<path d="M280 184H332" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="280" cy="184" r="4" fill="#187769"/>
+<rect x="20" y="222" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="150.0" y="245" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_workforce</text>
+<text x="150.0" y="264" font-size="12" fill="#354b5c" text-anchor="middle">one row per trust per year</text>
+<path d="M280 240H308" fill="none" stroke="#14324c" stroke-width="2"/>
+<circle cx="280" cy="240" r="4" fill="#14324c"/>
+<path d="M280 260H332" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="280" cy="260" r="4" fill="#187769"/>
+<rect x="20" y="298" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="150.0" y="321" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_kpis</text>
+<text x="150.0" y="340" font-size="12" fill="#354b5c" text-anchor="middle">one row per trust per year</text>
+<path d="M280 316H308" fill="none" stroke="#14324c" stroke-width="2"/>
+<circle cx="280" cy="316" r="4" fill="#14324c"/>
+<path d="M280 336H332" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="280" cy="336" r="4" fill="#187769"/>
+<rect x="20" y="374" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="150.0" y="397" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_income_detail</text>
+<text x="150.0" y="416" font-size="12" fill="#354b5c" text-anchor="middle">one row per income line</text>
+<path d="M280 392H308" fill="none" stroke="#14324c" stroke-width="2"/>
+<circle cx="280" cy="392" r="4" fill="#14324c"/>
+<path d="M280 412H332" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="280" cy="412" r="4" fill="#187769"/>
+<path d="M308 88V392M308 173H400" fill="none" stroke="#14324c" stroke-width="2"/>
+<path d="M332 108V412M332 325H400" fill="none" stroke="#187769" stroke-width="2"/>
+<rect x="740" y="70" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="870.0" y="93" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_expenditure_detail</text>
+<text x="870.0" y="112" font-size="12" fill="#354b5c" text-anchor="middle">one row per expenditure line</text>
+<path d="M740 88H712" fill="none" stroke="#14324c" stroke-width="2"/>
+<circle cx="740" cy="88" r="4" fill="#14324c"/>
+<path d="M740 108H688" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="740" cy="108" r="4" fill="#187769"/>
+<rect x="740" y="146" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="870.0" y="169" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_profit_and_loss</text>
+<text x="870.0" y="188" font-size="12" fill="#354b5c" text-anchor="middle">one row per trust per year</text>
+<path d="M740 164H712" fill="none" stroke="#14324c" stroke-width="2"/>
+<circle cx="740" cy="164" r="4" fill="#14324c"/>
+<path d="M740 184H688" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="740" cy="184" r="4" fill="#187769"/>
+<rect x="740" y="222" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="870.0" y="245" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_balance_sheet</text>
+<text x="870.0" y="264" font-size="12" fill="#354b5c" text-anchor="middle">one row per trust per year</text>
+<path d="M740 240H712" fill="none" stroke="#14324c" stroke-width="2"/>
+<circle cx="740" cy="240" r="4" fill="#14324c"/>
+<path d="M740 260H688" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="740" cy="260" r="4" fill="#187769"/>
+<rect x="740" y="298" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="870.0" y="321" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_cash_flow</text>
+<text x="870.0" y="340" font-size="12" fill="#354b5c" text-anchor="middle">one row per trust per year</text>
+<path d="M740 316H712" fill="none" stroke="#14324c" stroke-width="2"/>
+<circle cx="740" cy="316" r="4" fill="#14324c"/>
+<path d="M740 336H688" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="740" cy="336" r="4" fill="#187769"/>
+<rect x="740" y="374" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="870.0" y="397" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_statement_reconciliation</text>
+<text x="870.0" y="416" font-size="12" fill="#354b5c" text-anchor="middle">one row per trust per year</text>
+<path d="M740 392H712" fill="none" stroke="#14324c" stroke-width="2"/>
+<circle cx="740" cy="392" r="4" fill="#14324c"/>
+<path d="M740 412H688" fill="none" stroke="#187769" stroke-width="2"/>
+<circle cx="740" cy="412" r="4" fill="#187769"/>
+<path d="M712 88V392M712 173H620" fill="none" stroke="#14324c" stroke-width="2"/>
+<path d="M688 108V412M688 325H620" fill="none" stroke="#187769" stroke-width="2"/>
+<rect x="400" y="146" width="220" height="54" rx="8" fill="#14324c" stroke="#14324c" stroke-width="1.5"/>
+<text x="510.0" y="169" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">dim_trust</text>
+<text x="510.0" y="188" font-size="12" fill="#ffffff" text-anchor="middle">joined on org_code</text>
+<rect x="400" y="298" width="220" height="54" rx="8" fill="#187769"/>
+<text x="510" y="321" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">dim_financial_year</text>
+<text x="510" y="340" font-size="12" fill="#ffffff" text-anchor="middle">joined on financial_year</text>
+<path d="M510 352V466" fill="none" stroke="#187769" stroke-width="2"/>
+<rect x="380" y="466" width="260" height="54" rx="8" fill="#f1f6f8" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="510.0" y="489" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">fact_sector_benchmarks</text>
+<text x="510.0" y="508" font-size="12" fill="#354b5c" text-anchor="middle">one row per sector, trust type and year</text>
+<circle cx="510" cy="466" r="4" fill="#187769"/>
+<rect x="740" y="466" width="260" height="54" rx="8" fill="#ffffff" stroke="#b6ccd7" stroke-width="1.5"/>
+<text x="870.0" y="489" font-size="15" fill="#14324c" text-anchor="middle" font-weight="bold">_Measures</text>
+<text x="870.0" y="508" font-size="12" fill="#354b5c" text-anchor="middle">DAX measures only, no relationships</text>
+<circle cx="24" cy="500" r="4" fill="#354b5c"/>
+<text x="38" y="505" font-size="13" fill="#354b5c" text-anchor="start">The dot marks the many side.</text>
+<text x="38" y="525" font-size="13" fill="#354b5c" text-anchor="start">Filters run one way, from dimension to fact.</text>
+</g></svg>

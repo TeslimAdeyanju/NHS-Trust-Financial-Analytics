@@ -1659,6 +1659,9 @@ JOIN nhs_silver.dim_trust t ON f.org_code = t.org_code
 WHERE f.worksheet_name = 'TAC03 SoFP'
 GROUP BY t.org_code, t.organisation_name, t.sector, t.region, t.trust_type, f.financial_year;
 
+-- Label every remaining account code in the published TAC files, so no line drops out of a join.
+SOURCE sql/schema/add_subcode_labels.sql;
+
 -- Reapply the standalone canonical view definitions, including cash flow and reconciliation.
 -- MySQL 9+ disables client commands in batch mode unless --commands is supplied:
 --   mysql --commands -u root -p < sql/schema/create_tables_mysql.sql

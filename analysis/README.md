@@ -13,6 +13,14 @@ its result. Python does no analysis: it only connects to MySQL and runs the SQL.
 | How have finances moved, nationally, by sector and by region? | [04_sector_trends.sql](../sql/analysis/04_sector_trends.sql) | [04 Sector trends](notebooks/04_sector_trends.ipynb) |
 | Which kinds of trust do better, and which stand out from peers? | [05_benchmarking.sql](../sql/analysis/05_benchmarking.sql) | [05 Benchmarking](notebooks/05_benchmarking.ipynb) |
 
+## Ratios
+
+- [Key ratios](key_ratios.md): ratios from each financial statement, such as the current ratio, days of cash held and
+  agency share of staff cost, with the SQL that calculates them.
+- [KPI definitions](kpi_definitions.md): the four KPIs the project reports, their formulas and red, amber and green bands.
+
+The accounts behind them are explained in the [Data Guide](../data_guide/README.md).
+
 ## Key findings
 
 From the 2021/22 to 2025/26 TAC returns. Each notebook ends with its full findings, kept in
@@ -27,7 +35,7 @@ not NHS England's before-impairments-and-transfers balance, so the counts differ
 
 **[02 Cost drivers](notebooks/02_cost_drivers.ipynb)**
 
-- Income rose £30.2bn over four years and staff costs rose £22.9bn, 68% of the total cost increase. The bridge
+- Income rose £30.2bn over four years and staff costs rose £22.9bn, 69% of the total cost increase. The bridge
   from a £1,690m surplus to a £1,308m deficit reconciles exactly.
 - The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k.
 

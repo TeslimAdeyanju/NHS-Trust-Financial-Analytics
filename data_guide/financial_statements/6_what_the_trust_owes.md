@@ -4,28 +4,11 @@ The three books behind the liability side of the balance sheet: creditors, debt,
 
 ## Contents
 
-1. **[Payables and other liabilities (TAC20 Payables)](#payables-and-other-liabilities-tac20-payables)**
-   - [What it is](#what-tac20-payables-is) | [What it contains](#what-tac20-payables-contains)
-   - [Account codes](#tac20-payables-account-codes)
-     - [Ledger 1: Trade and other payables](#ledger-1-trade-and-other-payables)
-     - [Ledger 2: Early retirements in other payables above](#ledger-2-early-retirements-in-other-payables-above)
-     - [Ledger 4: Other liabilities](#ledger-4-other-liabilities)
-     - [Ledger 5: Reconciliation of movements in insurance contract liabilities / assets](#ledger-5-reconciliation-of-movements-in-insurance-contract-liabilities--assets)
-     - [Ledger 7: Other financial liabilities](#ledger-7-other-financial-liabilities)
-2. **[Borrowings (TAC21 Borrowings)](#borrowings-tac21-borrowings)**
-   - [What it is](#what-tac21-borrowings-is) | [What it contains](#what-tac21-borrowings-contains)
-   - [Account codes](#tac21-borrowings-account-codes)
-     - [Ledger 1: Borrowings](#ledger-1-borrowings)
-     - [Ledger 2: Lease liabilities - maturity analysis](#ledger-2-lease-liabilities---maturity-analysis)
-     - [Ledger 4: Movements in the carrying value of lease liabilities](#ledger-4-movements-in-the-carrying-value-of-lease-liabilities)
-     - [Ledger 6: Reconciliation of liabilities arising from financing activities](#ledger-6-reconciliation-of-liabilities-arising-from-financing-activities)
-3. **[Provisions and contingent liabilities (TAC22 Provisions)](#provisions-and-contingent-liabilities-tac22-provisions)**
-   - [What it is](#what-tac22-provisions-is) | [What it contains](#what-tac22-provisions-contains)
-   - [Account codes](#tac22-provisions-account-codes)
-     - [Ledger 1: Provisions for liabilities and charges](#ledger-1-provisions-for-liabilities-and-charges)
-     - [Ledger 2: Movements in provisions for liabilities and charges](#ledger-2-movements-in-provisions-for-liabilities-and-charges)
-     - [Ledger 6: Clinical negligence liabilities](#ledger-6-clinical-negligence-liabilities)
-     - [Ledger 7: Contingent (liabilities) / assets](#ledger-7-contingent-liabilities--assets)
+1. [Payables and other liabilities (TAC20 Payables)](#payables-and-other-liabilities-tac20-payables)
+2. [Borrowings (TAC21 Borrowings)](#borrowings-tac21-borrowings)
+3. [Provisions and contingent liabilities (TAC22 Provisions)](#provisions-and-contingent-liabilities-tac22-provisions)
+
+Each book is explained in the same order: what it is, what it contains and its account codes.
 
 ---
 

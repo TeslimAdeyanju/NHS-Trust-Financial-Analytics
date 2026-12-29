@@ -4,18 +4,10 @@ The two books that explain what happens between the operating result and the fin
 
 ## Contents
 
-1. **[Finance income, finance costs, other gains and losses (TAC11 Finance & other)](#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other)**
-   - [What it is](#what-tac11-finance--other-is) | [What it contains](#what-tac11-finance--other-contains)
-   - [Account codes](#tac11-finance--other-account-codes)
-     - [Ledger 1: Finance revenue](#ledger-1-finance-revenue)
-     - [Ledger 2: Finance expenditure](#ledger-2-finance-expenditure)
-     - [Ledger 3: The late payment of commercial debts (interest) Act 1998](#ledger-3-the-late-payment-of-commercial-debts-interest-act-1998)
-     - [Ledger 4: Other gains and (losses)](#ledger-4-other-gains-and-losses)
-     - [Ledger 5: Discontinued operations](#ledger-5-discontinued-operations)
-2. **[Impairments (TAC12 Impairment)](#impairments-tac12-impairment)**
-   - [What it is](#what-tac12-impairment-is) | [What it contains](#what-tac12-impairment-contains)
-   - [Account codes](#tac12-impairment-account-codes)
-     - [Ledger 1: Impairments of assets](#ledger-1-impairments-of-assets)
+1. [Finance income, finance costs, other gains and losses (TAC11 Finance & other)](#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other)
+2. [Impairments (TAC12 Impairment)](#impairments-tac12-impairment)
+
+Each book is explained in the same order: what it is, what it contains and its account codes.
 
 ---
 

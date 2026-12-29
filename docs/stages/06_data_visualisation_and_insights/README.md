@@ -6,24 +6,29 @@ markmap:
 
 # Stage 6: Data Visualisation & Insights
 
-**Implementation:** Power BI semantic model, DAX and proposed report pages (publication pending).
+**Implementation:** Power BI semantic model, DAX measures and a six-page report (not yet published).
 
-> Imports the thirteen CSVs from [stage ⑤](../05_data_preparation_for_reporting/README.md) (or connects directly to
-> [stage ④](../04_data_modelling_and_analytics/README.md) via DirectQuery), builds the model relationships and DAX
-> measures below, and is specified to render five report pages. This is the only stage a non-technical end
-> user — a finance director, a board — actually interacts with; there is no code to run here, only a model
-> to build inside Power BI Desktop, which is why this stage's "code" lives in `.md`/`.tmdl` files rather
-> than a script. No `.pbix` is checked in and the report is not yet published, so the pages below are a
-> specification, not screenshots of a finished report.
+> The report is saved in this repository as a Power BI Project: the model, the measures and every page are text
+> files, so each change can be reviewed like code. It reads the thirteen CSVs from
+> [stage ⑤](../05_data_preparation_for_reporting/README.md). This is the stage a finance director or board would
+> use. The report is not yet published, so this page describes what is built and what is still to do.
 
 ---
 
-## 6.1 Import and Rename
+## 6.1 The Project and Its Data
 
-Each CSV is imported via **Get Data → Text/CSV** and renamed on import to the `fact_`/`dim_` prefix
-convention Power BI's own model view then displays:
+To see the report, open
+[`nhs_financial_analytics.pbip`](../../../power_bi/nhs_financial_analytics.pbip) in Power BI Desktop. It has two parts:
 
-| CSV | Imported as |
+- **`nhs_financial_analytics.SemanticModel/`**: the tables, relationships and measures.
+- **`nhs_financial_analytics.Report/`**: the pages and visuals.
+
+**Refreshing the data takes one manual step.** The model reads `power_bi/data/`, but the export script writes to
+`data/processed/powerbi_export/`. After each export, copy the thirteen files across and rename the fact files as
+shown below, then refresh in Power BI Desktop. The model stores the full path of each file, so on another
+computer the paths must be changed first, in **Transform data → Data source settings**.
+
+| Exported file | Table and file name in the model |
 |-----|---------------|
 | `dim_trust.csv` | `dim_trust` |
 | `dim_financial_year.csv` | `dim_financial_year` |
@@ -39,48 +44,49 @@ convention Power BI's own model view then displays:
 | `statement_reconciliation.csv` | `fact_statement_reconciliation` |
 | `sector_benchmarks.csv` | `fact_sector_benchmarks` |
 
-Plus one table that isn't a CSV at all: **`_Measures`**, created via *Enter Data → blank table*, holding
-none of the data — only DAX measures, so they have a home not tied to any one fact table.
+One more table, **`_Measures`**, holds no data. It exists only to keep the DAX measures in one place, not
+attached to any one fact table.
 
-`fact_profit_and_loss`, `fact_balance_sheet` and `fact_cash_flow` expose the three principal statements.
-`fact_statement_reconciliation` supplies statement-coverage flags and diagnostic residuals. No published
-report page consumes these newer tables yet; until that work is completed they are available for ad-hoc
-visuals, reconciliation review and drillthrough. `cash_cross_statement_residual_000s` already adds bank
-overdrafts back (the balance sheet shows cash gross, the cash-flow statement net);
-`cash_overdrafts_000s` shows that adjustment for any trust-year with an overdraft.
+`fact_income_detail`, `fact_cash_flow` and `fact_statement_reconciliation` are in the model, but no measure or page
+uses them yet. They are there for an income breakdown, a cash flow page and for checking the statements. In
+`fact_statement_reconciliation`, `cash_cross_statement_residual_000s` already adds bank overdrafts back, because the
+balance sheet shows cash gross and the cash flow statement shows it net. `cash_overdrafts_000s` shows that
+adjustment.
 
 ---
 
 ## 6.2 Model Relationships
 
-Every fact table joins to the two dimensions on `org_code` and/or `financial_year`, single-direction,
-many-to-one — with one deliberate exception:
+Ten of the eleven fact tables join to both dimensions: to `dim_trust` on `org_code` and to
+`dim_financial_year` on `financial_year`. Every relationship is many-to-one, and filters run one way, from the
+dimension to the fact table. Choosing a trust or a year therefore filters all ten at once.
 
-```text
-fact_ie_summary[org_code / financial_year]              → dim_trust / dim_financial_year
-fact_expenditure_breakdown[org_code / financial_year]    → dim_trust / dim_financial_year
-fact_workforce[org_code / financial_year]                → dim_trust / dim_financial_year
-fact_kpis[org_code / financial_year]                     → dim_trust / dim_financial_year
-fact_income_detail[org_code / financial_year]            → dim_trust / dim_financial_year
-fact_expenditure_detail[org_code / financial_year]       → dim_trust / dim_financial_year
-fact_profit_and_loss[org_code / financial_year]          → dim_trust / dim_financial_year
-fact_balance_sheet[org_code / financial_year]            → dim_trust / dim_financial_year
-fact_cash_flow[org_code / financial_year]                 → dim_trust / dim_financial_year
-fact_statement_reconciliation[org_code / financial_year] → dim_trust / dim_financial_year
-fact_sector_benchmarks[financial_year]                   → dim_financial_year   (no dim_trust — see below)
-```
+![The Power BI model. Ten fact tables each relate to dim_trust on org_code and dim_financial_year on financial_year. fact_sector_benchmarks relates to dim_financial_year only. _Measures has no relationships.](../../images/powerbi_star_schema.svg)
 
-`fact_sector_benchmarks` has no relationship to `dim_trust`: it was built pre-aggregated by
-`(sector, trust_type)` in [stage ⑤](../05_data_preparation_for_reporting/README.md)'s SQL, so it has no `org_code` column to join
-on — `sector` and `trust_type` stay unmodelled attributes on the table itself. The resulting eleven-fact star
-diagram, re-exported from Power BI's own model view, is in `project_documentation.md`, stage ⑤.
+`fact_sector_benchmarks` is the exception. It is already added up by sector and trust type in
+[stage ⑤](../05_data_preparation_for_reporting/README.md#54-one-file-that-breaks-the-000s-convention-on-purpose),
+so it has no `org_code` to join on. A sector chosen from `dim_trust` does not filter it, so a measure that compares
+a trust with its sector has to pass the sector across itself.
 
 ---
 
-## 6.3 DAX Measures — 53 in One Table
+## 6.3 DAX Measures
 
-Every measure — all 53 — lives in `_Measures`, never inside a fact table, and never as an implicit
-measure dragged straight off a column. Three real patterns cover almost all of them:
+Every measure is in `_Measures`. None is inside a fact table, and no visual adds up a column by itself. They fall
+into eight families:
+
+| Family | What it covers |
+|--------|----------------|
+| Core I&E | Income, expenditure, pay, drugs, surplus, and the result before impairments, in £m |
+| KPI | EBITDA margin, pay as a share of income, net surplus margin, number of trusts in deficit |
+| Workforce | Staff cost and whole-time equivalents |
+| Year-on-year | The prior year, and the change from it |
+| RAG status | Red, amber or green against a threshold, with the background and text colours |
+| Sector benchmark | A trust compared with its sector |
+| Titles and labels | Text that changes with the slicers |
+| Statutory statements | Balance sheet totals, finance costs, current ratio and gearing |
+
+Three patterns cover most of them:
 
 ```dax
 -- £000s → £m conversion (every base financial measure)
@@ -127,32 +133,40 @@ EBITDA RAG Colour =
 SWITCH([EBITDA RAG], "Green", "#009639", "Amber", "#FFB81C", "Red", "#DA291C", "#E8EDEE")
 ```
 
-The 53 measures split into seven families: Core I&E, KPIs, Workforce, Year-on-Year, RAG Status, Sector
-Benchmark, and Dynamic Titles/Labels (slicer-aware page titles like `Page Title - I&E`, built with
-`SELECTEDVALUE(..., "All Years")` so a page title updates live as filters change).
-
-Two versions of every measure exist, and only one is authoritative if they ever disagree:
-
-- **`power_bi/dax_measures.md`** — human-readable, grouped by family, meant to be read
-- **`power_bi/dax/_Measures.tmdl`** — the exact `createOrReplace` export from Power BI Desktop's TMDL
-  view, including format strings and lineage tags — **this file wins** on any disagreement
+**Where to read them.** The report loads
+[`_Measures.tmdl`](../../../power_bi/nhs_financial_analytics.SemanticModel/definition/tables/_Measures.tmdl) in the
+semantic model folder, so that file is the correct version if any two disagree.
+[`dax_measures.md`](../../../power_bi/dax_measures.md) lists the same measures by family in a readable layout.
+`power_bi/dax/_Measures.tmdl` is an older export and is not kept up to date.
 
 ---
 
-## 6.4 Report Pages (specified, publication pending)
+## 6.4 Report Pages
 
-Full visual-by-visual specifications are in [power_bi/setup_guide.md](../../../power_bi/setup_guide.md).
-
-| Page | Purpose |
+| Page | What it shows |
 |------|---------|
-| Executive Summary | KPI cards, sector breakdown, deficit/surplus donut, 3-year trend lines |
-| Income & Expenditure | Waterfall bridge, trust-level matrix, scatter plots |
-| Expenditure Detail | Pay vs non-pay breakdown, drugs costs, clinical negligence trend |
-| Benchmarking | EBITDA distribution, top/bottom performers, peer comparison table |
-| Workforce | WTE trends, cost per WTE (unreliable, see 6.6), staff cost as % of income |
+| Executive Summary | Cards for total income, operating result, EBITDA margin and trusts in deficit; income by year and by sector; the split between surplus and deficit |
+| Income & Expenditure | Income, expenditure and net surplus for each trust by year; net surplus by year as a waterfall; EBITDA margin by sector; income by trust |
+| Statutory Financial Statements | Surplus for the year, total equity, current ratio and gearing; the income statement by year; the balance sheet by sector; results by trust |
+| Expenditure Detail | Pay, non-pay and depreciation by year; pay as a share of income by sector, and by trust against its sector; drugs cost by sector |
+| Benchmarking | EBITDA margin and pay share by sector; trusts by EBITDA margin and by net surplus margin; the operating result before and after impairments |
+| Workforce | Total staff cost and its trend; pay as a share of income; whole-time equivalents by sector |
 
-`dim_trust[sector]`, `dim_trust[trust_type]`, `dim_trust[region]`, and `dim_financial_year[financial_year]` are placed as slicers
-on every page, filtering all of that page's visuals simultaneously.
+The specification for each visual, and the figures each page should reproduce, are in the
+[setup guide](../../../power_bi/setup_guide.md#4-report-pages).
+
+### 6.4.1 To fix before publishing
+
+**Five pages have no year filter.** The slicers for year, sector, trust type and region are on the Executive
+Summary only, and they are not synced to the other pages. Without a year selected, a visual with no year on its
+axis combines all five years. A ratio becomes a five-year average. A balance, such as total equity or whole-time
+equivalents, is added up across the five years, which has no meaning. Each page needs the slicers, with one year
+selected.
+
+**The sector benchmark is the same for every trust.** `Sector Benchmark Pay %` and `Sector Benchmark EBITDA %`
+read `fact_sector_benchmarks`, which `dim_trust` does not filter (section 6.2). The Expenditure Detail table
+therefore compares each trust with the average of all sectors, not with its own. The measures need to pass the
+trust's sector across, for example with `TREATAS`.
 
 ## 6.5 The RAG Palette
 
@@ -168,10 +182,11 @@ Red (unsustainable):  #DA291C     Grey (no data):  #E8EDEE
 
 ## 6.6 Key Findings
 
-The dashboard isn't published yet, so the insights so far come from the SQL analysis layer
+These findings come from the SQL analysis
 ([stage ④, section 4.8](../04_data_modelling_and_analytics/README.md#48-analysis-layer--board-questions-in-sql)),
-which runs against the same Gold views the CSVs are exported from. The table lists the headline findings
-and the report page specified to show each one, so the finished report can be checked against them.
+which reads the same Gold views the CSVs are exported from. The table gives the page each finding belongs to, so
+the report can be checked against it. Some do not have their own visual yet: the cost bridge from surplus to
+deficit, results by region and by trust type, and the median cost per whole-time equivalent.
 
 Deficits here are the TAC operating result (`SCI0140A`), not NHS England's before-impairments-and-transfers
 balance, so the counts differ from the official ones until the
@@ -183,17 +198,18 @@ balance, so the counts differ from the official ones until the
 | The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and has recovered to 4.15% | Executive Summary | [04](../../../analysis/notebooks/04_sector_trends.ipynb) |
 | Acute trusts account for 88% of the money lost by trusts in deficit | Executive Summary | [04](../../../analysis/notebooks/04_sector_trends.ipynb) |
 | Income rose £30.2bn over four years and staff costs £22.9bn; the bridge from a £1,690m surplus to a £1,308m deficit reconciles exactly | Income & Expenditure (waterfall) | [02](../../../analysis/notebooks/02_cost_drivers.ipynb) |
-| Pay is 68% of the cost increase; drugs add £2.3bn and impairments £2.0bn | Expenditure Detail | [02](../../../analysis/notebooks/02_cost_drivers.ipynb) |
+| Pay is 69% of the cost increase; drugs add £2.3bn and impairments £2.0bn | Expenditure Detail | [02](../../../analysis/notebooks/02_cost_drivers.ipynb) |
 | Before non-cash impairments, trusts in deficit fell from 72 to 42 in two years | Benchmarking | [01](../../../analysis/notebooks/01_financial_pressure.ipynb) |
 | NHS trusts out-performed foundation trusts every year; the North West had the highest share in deficit (66.7%) | Benchmarking | [05](../../../analysis/notebooks/05_benchmarking.ipynb) |
 | The median acute trust's cost per whole-time equivalent rose from £52.6k to £65.5k | Workforce | [02](../../../analysis/notebooks/02_cost_drivers.ipynb) |
 
 Two findings affect the report design itself:
 
-- **Show the result before impairments next to the reported result.** Without it, the Benchmarking page
-  would rank trusts like University Hospital Southampton among the worst performers on a mostly non-cash charge.
+- **Show the result before impairments next to the reported result.** The Benchmarking page does this. Without
+  it, the page would rank trusts like University Hospital Southampton among the worst performers on a mostly non-cash charge.
 - **Caveat cost per WTE for merged trusts.** Trusts that merged part-way through a year report a part-year pay
-  bill against average staff numbers, so show the sector median rather than a trust ranking.
+  bill against average staff numbers. The report shows pay as a share of income instead, and any future cost per
+  WTE visual should use the sector median.
 
 The full findings for each question are at the end of each [notebook](../../../analysis/notebooks/), and
 summarised in the [analysis README](../../../analysis/README.md#key-findings).
@@ -207,7 +223,8 @@ summarised in the [analysis README](../../../analysis/README.md#key-findings).
 | `_Measures` as a blank table | Not a data table — holds only measures | Measures don't belong to one fact table any more than a KPI does |
 | `fact_`/`dim_` rename on import | Matches SQL and DAX naming | One convention across the whole stack, not just inside MySQL |
 | `fact_sector_benchmarks` has no `dim_trust` relationship | It's pre-aggregated by sector in SQL | There's no `org_code` column left to join on |
-| `.tmdl` wins over `.md` on disagreement | `.tmdl` is a machine export, `.md` is hand-maintained | The hand-maintained copy is the one that can drift |
+| Saved as a Power BI Project | Model, measures and pages are text files in the repository | Changes can be reviewed and compared, which a `.pbix` file does not allow |
+| The semantic model copy of a measure is the correct one | `dax_measures.md` is a readable list kept in step with it | It is the file the report loads |
 | RAG colours read from DAX, not approximated | Four fixed hex values | Consistency across every visual using RAG status |
 
 ---
@@ -217,12 +234,13 @@ summarised in the [analysis README](../../../analysis/README.md#key-findings).
 | File | What to Read |
 |------|-------------|
 | [power_bi/setup_guide.md](../../../power_bi/setup_guide.md) | Full import steps, relationship list, page-by-page visual specs |
-| [power_bi/dax_measures.md](../../../power_bi/dax_measures.md) | All 53 measures, grouped by family, human-readable |
-| [power_bi/dax/_Measures.tmdl](../../../power_bi/dax/_Measures.tmdl) | The authoritative, machine-exported measure definitions |
+| [power_bi/dax_measures.md](../../../power_bi/dax_measures.md) | Every measure, grouped by family |
+| [_Measures.tmdl](../../../power_bi/nhs_financial_analytics.SemanticModel/definition/tables/_Measures.tmdl) | The measures the report loads |
+| [relationships.tmdl](../../../power_bi/nhs_financial_analytics.SemanticModel/definition/relationships.tmdl) | The model relationships |
 | [power_bi/CLAUDE.md](../../../power_bi/CLAUDE.md) | Naming conventions, standard measure patterns, visual standards |
-| [data_guide/kpi_definitions.md](../../../data_guide/kpi_definitions.md) | What each KPI on the report means |
+| [analysis/kpi_definitions.md](../../../analysis/kpi_definitions.md) | What each KPI on the report means |
 | [analysis/notebooks/](../../../analysis/notebooks/) | The SQL analysis behind the key findings, with each query's result |
-| [project_documentation.md](../../../project_documentation.md), stage ⑥ | The narrative version |
+| [Project documentation, section 2.7](../../../project_documentation.md#27-data-visualisation--insights-stage-6) | The purpose of this stage |
 
 ---
 
