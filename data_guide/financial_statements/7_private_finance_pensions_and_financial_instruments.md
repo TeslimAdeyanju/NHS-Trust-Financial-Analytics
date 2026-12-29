@@ -4,25 +4,25 @@ Four specialist books: hospitals paid for through private finance, local pension
 
 ## Contents
 
-1. [TAC24 On-SoFP PFI](#tac24-on-sofp-pfi): **Private finance schemes on the balance sheet**
+1. **[Private finance schemes on the balance sheet (TAC24 On-SoFP PFI)](#private-finance-schemes-on-the-balance-sheet-tac24-on-sofp-pfi)**
    - [What it is](#what-tac24-on-sofp-pfi-is) | [What it contains](#what-tac24-on-sofp-pfi-contains)
    - [Account codes](#tac24-on-sofp-pfi-account-codes)
      - [Ledger 1: On-SoFP PFI, LIFT or other service concession arrangement obligations](#ledger-1-on-sofp-pfi-lift-or-other-service-concession-arrangement-obligations)
      - [Ledger 2: Total future payments committed in respect of PFI, LIFT or other service concession arrangements (includes but may not be limited to total future unitary payments)](#ledger-2-total-future-payments-committed-in-respect-of-pfi-lift-or-other-service-concession-arrangements-includes-but-may-not-be-limited-to-total-future-unitary-payments)
      - [Ledger 4: Number of on-SoFP PFI and LIFT schemes and other service concession schemes](#ledger-4-number-of-on-sofp-pfi-and-lift-schemes-and-other-service-concession-schemes)
      - [Ledger 5: Analysis of amounts payable to service concession operator](#ledger-5-analysis-of-amounts-payable-to-service-concession-operator)
-2. [TAC25 Off-SoFP PFI](#tac25-off-sofp-pfi): **Private finance schemes off the balance sheet**
+2. **[Private finance schemes off the balance sheet (TAC25 Off-SoFP PFI)](#private-finance-schemes-off-the-balance-sheet-tac25-off-sofp-pfi)**
    - [What it is](#what-tac25-off-sofp-pfi-is) | [What it contains](#what-tac25-off-sofp-pfi-contains)
    - [Account codes](#tac25-off-sofp-pfi-account-codes)
      - [Ledger 1: Off-SoFP PFI and LIFT commitments](#ledger-1-off-sofp-pfi-and-lift-commitments)
      - [Ledger 2: Number of off-SoFP PFI and LIFT schemes arrangements](#ledger-2-number-of-off-sofp-pfi-and-lift-schemes-arrangements)
-3. [TAC26 Pension](#tac26-pension): **Defined benefit pension schemes**
+3. **[Defined benefit pension schemes (TAC26 Pension)](#defined-benefit-pension-schemes-tac26-pension)**
    - [What it is](#what-tac26-pension-is) | [What it contains](#what-tac26-pension-contains)
    - [Account codes](#tac26-pension-account-codes)
      - [Ledger 1: Changes in the benefit obligation and fair value of plan assets during the year for the amounts recognised on the SoFP](#ledger-1-changes-in-the-benefit-obligation-and-fair-value-of-plan-assets-during-the-year-for-the-amounts-recognised-on-the-sofp)
      - [Ledger 2: Reconciliation of the present value of the defined benefit obligation and the present value of the plan assets to the assets and liabilities recognised on the SoFP](#ledger-2-reconciliation-of-the-present-value-of-the-defined-benefit-obligation-and-the-present-value-of-the-plan-assets-to-the-assets-and-liabilities-recognised-on-the-sofp)
      - [Ledger 3: Amounts recognised in the SoCI](#ledger-3-amounts-recognised-in-the-soci)
-4. [TAC27 Fin Inst](#tac27-fin-inst): **Financial instruments**
+4. **[Financial instruments (TAC27 Fin Inst)](#financial-instruments-tac27-fin-inst)**
    - [What it is](#what-tac27-fin-inst-is) | [What it contains](#what-tac27-fin-inst-contains)
    - [Account codes](#tac27-fin-inst-account-codes)
      - [Ledger 1: Carrying value and fair value of financial assets](#ledger-1-carrying-value-and-fair-value-of-financial-assets)
@@ -32,15 +32,13 @@ Four specialist books: hospitals paid for through private finance, local pension
 
 ---
 
-## TAC24 On-SoFP PFI
+# Private finance schemes on the balance sheet (TAC24 On-SoFP PFI)
 
-**Private finance schemes on the balance sheet**
-
-### What TAC24 On-SoFP PFI is
+## What TAC24 On-SoFP PFI is
 
 Under the **Private Finance Initiative** (PFI), a private company builds and maintains a hospital and the trust pays for it over about 25 to 35 years. **LIFT** is a similar scheme for smaller community buildings. The annual charge is called the **unitary payment**, and it covers interest, repayment of the debt and services such as maintenance. This book covers schemes that count as the trust's own asset and debt. SoFP is the Statement of Financial Position, so "on-SoFP" means on the balance sheet.
 
-### What TAC24 On-SoFP PFI contains
+## What TAC24 On-SoFP PFI contains
 
 Four ledgers, 27 accounts.
 
@@ -51,9 +49,9 @@ Four ledgers, 27 accounts.
 | [Ledger 4: Number of on-SoFP PFI and LIFT schemes and other service concession schemes](#ledger-4-number-of-on-sofp-pfi-and-lift-schemes-and-other-service-concession-schemes) | How many schemes the trust has. | 1 | `CAP` |
 | [Ledger 5: Analysis of amounts payable to service concession operator](#ledger-5-analysis-of-amounts-payable-to-service-concession-operator) | Splits the annual charge into interest, repayment of debt, services and maintenance. | 13 | `CAP`, `PFI` |
 
-### TAC24 On-SoFP PFI account codes
+## TAC24 On-SoFP PFI account codes
 
-#### Ledger 1: On-SoFP PFI, LIFT or other service concession arrangement obligations
+### Ledger 1: On-SoFP PFI, LIFT or other service concession arrangement obligations
 
 What is still owed for the schemes, when it falls due and how much of it is future interest.
 
@@ -82,7 +80,7 @@ What is still owed for the schemes, when it falls due and how much of it is futu
 | `PFI0080` | Later than one year and not later than five years | + |
 | `PFI0090` | Later than five years. | + |
 
-#### Ledger 2: Total future payments committed in respect of PFI, LIFT or other service concession arrangements (includes but may not be limited to total future unitary payments)
+### Ledger 2: Total future payments committed in respect of PFI, LIFT or other service concession arrangements (includes but may not be limited to total future unitary payments)
 
 Everything the trust has committed to pay, including services as well as debt. This is much larger than ledger 1.
 
@@ -105,7 +103,7 @@ Everything the trust has committed to pay, including services as well as debt. T
 | `PFI0120` | Later than one year and not later than five years | + |
 | `PFI0130` | Later than five years. | + |
 
-#### Ledger 4: Number of on-SoFP PFI and LIFT schemes and other service concession schemes
+### Ledger 4: Number of on-SoFP PFI and LIFT schemes and other service concession schemes
 
 How many schemes the trust has. This is a count, not an amount.
 
@@ -124,7 +122,7 @@ How many schemes the trust has. This is a count, not an amount.
 |---|---|:---:|
 | `CAP2530` | Number of schemes that the trust has (accounted for on-SoFP) as at 31 March 2026 | + |
 
-#### Ledger 5: Analysis of amounts payable to service concession operator
+### Ledger 5: Analysis of amounts payable to service concession operator
 
 Splits the annual charge into interest, repayment of debt, services and maintenance.
 
@@ -162,15 +160,13 @@ Splits the annual charge into interest, repayment of debt, services and maintena
 
 ---
 
-## TAC25 Off-SoFP PFI
+# Private finance schemes off the balance sheet (TAC25 Off-SoFP PFI)
 
-**Private finance schemes off the balance sheet**
-
-### What TAC25 Off-SoFP PFI is
+## What TAC25 Off-SoFP PFI is
 
 This covers private finance schemes the trust does not control for accounting purposes. The payments are commitments, but no asset or debt is recorded.
 
-### What TAC25 Off-SoFP PFI contains
+## What TAC25 Off-SoFP PFI contains
 
 Two ledgers, 6 accounts.
 
@@ -179,9 +175,9 @@ Two ledgers, 6 accounts.
 | [Ledger 1: Off-SoFP PFI and LIFT commitments](#ledger-1-off-sofp-pfi-and-lift-commitments) | What the trust is committed to pay in future periods, and the amount charged to running costs this year. | 5 | `PFI` |
 | [Ledger 2: Number of off-SoFP PFI and LIFT schemes arrangements](#ledger-2-number-of-off-sofp-pfi-and-lift-schemes-arrangements) | How many schemes the trust has. | 1 | `PFI` |
 
-### TAC25 Off-SoFP PFI account codes
+## TAC25 Off-SoFP PFI account codes
 
-#### Ledger 1: Off-SoFP PFI and LIFT commitments
+### Ledger 1: Off-SoFP PFI and LIFT commitments
 
 What the trust is committed to pay in future periods, and the amount charged to running costs this year.
 
@@ -203,7 +199,7 @@ What the trust is committed to pay in future periods, and the amount charged to 
 | `PFI1030` | Total | + |
 | `PFI1040` | Total charge to operating expenditure for off-SoFP schemes | + |
 
-#### Ledger 2: Number of off-SoFP PFI and LIFT schemes arrangements
+### Ledger 2: Number of off-SoFP PFI and LIFT schemes arrangements
 
 How many schemes the trust has. This is a count, not an amount.
 
@@ -225,15 +221,13 @@ How many schemes the trust has. This is a count, not an amount.
 
 ---
 
-## TAC26 Pension
+# Defined benefit pension schemes (TAC26 Pension)
 
-**Defined benefit pension schemes**
-
-### What TAC26 Pension is
+## What TAC26 Pension is
 
 Most NHS staff belong to the national NHS Pension Scheme, which individual trusts account for as if it were a defined contribution scheme, so it does **not** appear here. This book is only for trusts with staff in other schemes, typically local government pensions. Many trusts have nothing in it.
 
-### What TAC26 Pension contains
+## What TAC26 Pension contains
 
 Three ledgers, 42 accounts.
 
@@ -243,9 +237,9 @@ Three ledgers, 42 accounts.
 | [Ledger 2: Reconciliation of the present value of the defined benefit obligation and the present value of the plan assets to the assets and liabilities recognised on the SoFP](#ledger-2-reconciliation-of-the-present-value-of-the-defined-benefit-obligation-and-the-present-value-of-the-plan-assets-to-the-assets-and-liabilities-recognised-on-the-sofp) | Shows how the obligation and the assets net down to the amount on the balance sheet. | 5 | `PEN` |
 | [Ledger 3: Amounts recognised in the SoCI](#ledger-3-amounts-recognised-in-the-soci) | The pension cost charged for the year. | 5 | `PEN` |
 
-### TAC26 Pension account codes
+## TAC26 Pension account codes
 
-#### Ledger 1: Changes in the benefit obligation and fair value of plan assets during the year for the amounts recognised on the SoFP
+### Ledger 1: Changes in the benefit obligation and fair value of plan assets during the year for the amounts recognised on the SoFP
 
 Follows the pension obligation and the scheme's assets from opening to closing balance, ending with the surplus or deficit.
 
@@ -290,7 +284,7 @@ Follows the pension obligation and the scheme's assets from opening to closing b
 | `PEN0310` | Plan assets at fair value at 31 March | + |
 | `PEN0320` | Plan surplus/(deficit) at 31 March | +/- |
 
-#### Ledger 2: Reconciliation of the present value of the defined benefit obligation and the present value of the plan assets to the assets and liabilities recognised on the SoFP
+### Ledger 2: Reconciliation of the present value of the defined benefit obligation and the present value of the plan assets to the assets and liabilities recognised on the SoFP
 
 Shows how the obligation and the assets net down to the amount on the balance sheet.
 
@@ -304,7 +298,7 @@ Shows how the obligation and the assets net down to the amount on the balance sh
 | `PEN0372` | Fair value of any reimbursement right recognised as a separate asset on the SoFP | + |
 | `PEN0375` | Total net (liability)/asset after the impact of reimbursement rights as at 31 March |  |
 
-#### Ledger 3: Amounts recognised in the SoCI
+### Ledger 3: Amounts recognised in the SoCI
 
 The pension cost charged for the year.
 
@@ -322,15 +316,13 @@ The pension cost charged for the year.
 
 ---
 
-## TAC27 Fin Inst
+# Financial instruments (TAC27 Fin Inst)
 
-**Financial instruments**
-
-### What TAC27 Fin Inst is
+## What TAC27 Fin Inst is
 
 This takes receivables, cash, payables and borrowings that already appear in other books and sorts them by how they are measured: at amortised cost or at fair value. It is a disclosure required by accounting standards and adds no new income or cost.
 
-### What TAC27 Fin Inst contains
+## What TAC27 Fin Inst contains
 
 Four ledgers, 36 accounts.
 
@@ -341,9 +333,9 @@ Four ledgers, 36 accounts.
 | [Ledger 5: Maturity of financial liabilities](#ledger-5-maturity-of-financial-liabilities) | Amounts due within one year, in one to five years, and later. | 4 | `FI` |
 | [Ledger 6: Fair value of financial assets and liabilities](#ledger-6-fair-value-of-financial-assets-and-liabilities) | Compares the value in the accounts with the estimated market value. | 16 | `FI` |
 
-### TAC27 Fin Inst account codes
+## TAC27 Fin Inst account codes
 
-#### Ledger 1: Carrying value and fair value of financial assets
+### Ledger 1: Carrying value and fair value of financial assets
 
 Receivables, cash and investments, with a column for each measurement method.
 
@@ -370,7 +362,7 @@ Receivables, cash and investments, with a column for each measurement method.
 
 The prior year figures are in ledger 2, with the same lines.
 
-#### Ledger 3: Carrying value and fair value of financial liabilities
+### Ledger 3: Carrying value and fair value of financial liabilities
 
 Loans, leases, private finance and payables, with a column for each measurement method.
 
@@ -400,7 +392,7 @@ Loans, leases, private finance and payables, with a column for each measurement 
 
 The prior year figures are in ledger 4, with the same lines.
 
-#### Ledger 5: Maturity of financial liabilities
+### Ledger 5: Maturity of financial liabilities
 
 Amounts due within one year, in one to five years, and later. It is a view of liquidity risk.
 
@@ -414,7 +406,7 @@ Amounts due within one year, in one to five years, and later. It is a view of li
 | `FI0190` | In more than five years | + |
 | `FI0200` | Total financial liabilities | + |
 
-#### Ledger 6: Fair value of financial assets and liabilities
+### Ledger 6: Fair value of financial assets and liabilities
 
 Compares the value in the accounts with the estimated market value.
 
@@ -452,4 +444,4 @@ Compares the value in the accounts with the estimated market value.
 
 ---
 
-Previous: [Notes on what the trust owes](6_what_the_trust_owes.md) | [Main data dictionary](../data_dictionary.md) | [All codes](../all_codes.md) | Next: [Other disclosures](8_other_disclosures.md)
+Previous: [Notes on what the trust owes](6_what_the_trust_owes.md) | [Data guide](../README.md) | [Account codes](../account_codes.md) | Next: [Other disclosures](8_other_disclosures.md)

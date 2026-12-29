@@ -4,40 +4,40 @@ The nine books behind the asset side of the balance sheet, from software and bui
 
 ## Contents
 
-1. [TAC13 Intangibles](#tac13-intangibles): **Intangible assets**
+1. **[Intangible assets (TAC13 Intangibles)](#intangible-assets-tac13-intangibles)**
    - [What it is](#what-tac13-intangibles-is) | [What it contains](#what-tac13-intangibles-contains)
    - [Account codes](#tac13-intangibles-account-codes)
      - [Ledger 1: Intangible assets](#ledger-1-intangible-assets)
      - [Ledger 6: Range of lives of intangible assets](#ledger-6-range-of-lives-of-intangible-assets)
-2. [TAC14 PPE](#tac14-ppe): **Property, plant and equipment**
+2. **[Property, plant and equipment (TAC14 PPE)](#property-plant-and-equipment-tac14-ppe)**
    - [What it is](#what-tac14-ppe-is) | [What it contains](#what-tac14-ppe-contains)
    - [Account codes](#tac14-ppe-account-codes)
      - [Ledger 1: Property, plant and equipment](#ledger-1-property-plant-and-equipment)
      - [Ledger 4: Property, plant and equipment financing](#ledger-4-property-plant-and-equipment-financing)
      - [Ledger 10: Range of lives of property, plant and equipment](#ledger-10-range-of-lives-of-property-plant-and-equipment)
-3. [TAC14A RoU Assets](#tac14a-rou-assets): **Right of use assets**
+3. **[Right of use assets (TAC14A RoU Assets)](#right-of-use-assets-tac14a-rou-assets)**
    - [What it is](#what-tac14a-rou-assets-is) | [What it contains](#what-tac14a-rou-assets-contains)
    - [Account codes](#tac14a-rou-assets-account-codes)
      - [Ledger 1: Right of use assets](#ledger-1-right-of-use-assets)
-4. [TAC14X RoU Assets PY](#tac14x-rou-assets-py): **Right of use assets, prior year**
+4. **[Right of use assets, prior year (TAC14X RoU Assets PY)](#right-of-use-assets-prior-year-tac14x-rou-assets-py)**
    - [What it is](#what-tac14x-rou-assets-py-is) | [What it contains](#what-tac14x-rou-assets-py-contains)
-5. [TAC15 Investments & groups](#tac15-investments--groups): **Investments**
+5. **[Investments (TAC15 Investments & groups)](#investments-tac15-investments--groups)**
    - [What it is](#what-tac15-investments--groups-is) | [What it contains](#what-tac15-investments--groups-contains)
    - [Account codes](#tac15-investments--groups-account-codes)
      - [Ledger 1: Investment property](#ledger-1-investment-property)
      - [Ledger 2: Investments in joint ventures and associates (equity accounting)](#ledger-2-investments-in-joint-ventures-and-associates-equity-accounting)
      - [Ledger 3: Other investments / financial assets (non-current)](#ledger-3-other-investments--financial-assets-non-current)
      - [Ledger 4: Other investments / financial assets (current)](#ledger-4-other-investments--financial-assets-current)
-6. [TAC16 AHFS](#tac16-ahfs): **Assets held for sale**
+6. **[Assets held for sale (TAC16 AHFS)](#assets-held-for-sale-tac16-ahfs)**
    - [What it is](#what-tac16-ahfs-is) | [What it contains](#what-tac16-ahfs-contains)
    - [Account codes](#tac16-ahfs-account-codes)
      - [Ledger 1: Non-current assets for sale and assets in disposal groups](#ledger-1-non-current-assets-for-sale-and-assets-in-disposal-groups)
      - [Ledger 4: Liabilities in disposal groups](#ledger-4-liabilities-in-disposal-groups)
-7. [TAC17 Inventories](#tac17-inventories): **Inventories**
+7. **[Inventories (TAC17 Inventories)](#inventories-tac17-inventories)**
    - [What it is](#what-tac17-inventories-is) | [What it contains](#what-tac17-inventories-contains)
    - [Account codes](#tac17-inventories-account-codes)
      - [Ledger 1: Inventory movements](#ledger-1-inventory-movements)
-8. [TAC18 Receivables](#tac18-receivables): **Receivables**
+8. **[Receivables (TAC18 Receivables)](#receivables-tac18-receivables)**
    - [What it is](#what-tac18-receivables-is) | [What it contains](#what-tac18-receivables-contains)
    - [Account codes](#tac18-receivables-account-codes)
      - [Ledger 1: Receivables](#ledger-1-receivables)
@@ -45,7 +45,7 @@ The nine books behind the asset side of the balance sheet, from software and bui
      - [Ledger 3: Other assets](#ledger-3-other-assets)
      - [Ledger 4: Finance lease receivables - maturity analysis](#ledger-4-finance-lease-receivables---maturity-analysis)
      - [Ledger 6: Movements in the carrying value of finance lease receivables (net investment in the lease)](#ledger-6-movements-in-the-carrying-value-of-finance-lease-receivables-net-investment-in-the-lease)
-9. [TAC19 CCE](#tac19-cce): **Cash and cash equivalents**
+9. **[Cash and cash equivalents (TAC19 CCE)](#cash-and-cash-equivalents-tac19-cce)**
    - [What it is](#what-tac19-cce-is) | [What it contains](#what-tac19-cce-contains)
    - [Account codes](#tac19-cce-account-codes)
      - [Ledger 1: Cash and cash equivalents movements](#ledger-1-cash-and-cash-equivalents-movements)
@@ -54,15 +54,13 @@ The nine books behind the asset side of the balance sheet, from software and bui
 
 ---
 
-## TAC13 Intangibles
+# Intangible assets (TAC13 Intangibles)
 
-**Intangible assets**
-
-### What TAC13 Intangibles is
+## What TAC13 Intangibles is
 
 This is the fixed asset note for assets with no physical form, mostly software. It follows the usual pattern: opening cost, additions, disposals and closing cost, then the same for amortisation, then net book value.
 
-### What TAC13 Intangibles contains
+## What TAC13 Intangibles contains
 
 Two ledgers, 34 accounts.
 
@@ -71,9 +69,9 @@ Two ledgers, 34 accounts.
 | [Ledger 1: Intangible assets](#ledger-1-intangible-assets) | Follows software, licences and similar assets from opening cost to closing book value, one column for each type. | 27 | `INT` |
 | [Ledger 6: Range of lives of intangible assets](#ledger-6-range-of-lives-of-intangible-assets) | The shortest and longest number of years over which each type of asset is written off. | 7 | `INT` |
 
-### TAC13 Intangibles account codes
+## TAC13 Intangibles account codes
 
-#### Ledger 1: Intangible assets
+### Ledger 1: Intangible assets
 
 Follows software, licences and similar assets from opening cost to closing book value, one column for each type.
 
@@ -142,7 +140,7 @@ The prior year figures are in ledger 3, which uses the same lines and adds these
 | `INT0290` | Reversal of impairments credited to the revaluation reserve | - |
 | `INT0300` | Revaluations | +/- |
 
-#### Ledger 6: Range of lives of intangible assets
+### Ledger 6: Range of lives of intangible assets
 
 The shortest and longest number of years over which each type of asset is written off.
 
@@ -171,17 +169,15 @@ The shortest and longest number of years over which each type of asset is writte
 
 ---
 
-## TAC14 PPE
+# Property, plant and equipment (TAC14 PPE)
 
-**Property, plant and equipment**
-
-### What TAC14 PPE is
+## What TAC14 PPE is
 
 This is the main fixed asset note. The rows show the movements in the year and the columns show the type of asset, so the MainCode tells you whether a figure is for land, buildings or equipment. The first block is cost or valuation, the second is accumulated depreciation, and the net book value agrees to the balance sheet.
 
 Additions are split by how they were paid for (purchased, donated, or funded by grant), which matters because donated assets do not use the trust's own capital allowance.
 
-### What TAC14 PPE contains
+## What TAC14 PPE contains
 
 Three ledgers, 53 accounts.
 
@@ -191,9 +187,9 @@ Three ledgers, 53 accounts.
 | [Ledger 4: Property, plant and equipment financing](#ledger-4-property-plant-and-equipment-financing) | Splits the closing book value between assets the trust bought, assets under private finance schemes and assets it was given. | 5 | `PPE` |
 | [Ledger 10: Range of lives of property, plant and equipment](#ledger-10-range-of-lives-of-property-plant-and-equipment) | The shortest and longest number of years over which each type of asset is depreciated. | 7 | `PPE` |
 
-### TAC14 PPE account codes
+## TAC14 PPE account codes
 
-#### Ledger 1: Property, plant and equipment
+### Ledger 1: Property, plant and equipment
 
 Follows land, buildings and equipment from opening cost, through additions, revaluations and disposals, to closing cost and depreciation.
 
@@ -268,7 +264,7 @@ The prior year figures are in ledger 3, which uses the same lines and adds these
 | `PPE0210` | Prior period adjustment | +/- |
 | `PPE0220` | Accumulated depreciation at 1 April 2024 - restated | + |
 
-#### Ledger 4: Property, plant and equipment financing
+### Ledger 4: Property, plant and equipment financing
 
 Splits the closing book value between assets the trust bought, assets under private finance schemes and assets it was given.
 
@@ -299,7 +295,7 @@ Splits the closing book value between assets the trust bought, assets under priv
 
 The prior year figures are in ledger 5, with the same lines.
 
-#### Ledger 10: Range of lives of property, plant and equipment
+### Ledger 10: Range of lives of property, plant and equipment
 
 The shortest and longest number of years over which each type of asset is depreciated.
 
@@ -326,15 +322,13 @@ The shortest and longest number of years over which each type of asset is deprec
 
 ---
 
-## TAC14A RoU Assets
+# Right of use assets (TAC14A RoU Assets)
 
-**Right of use assets**
-
-### What TAC14A RoU Assets is
+## What TAC14A RoU Assets is
 
 Under IFRS 16 a leased asset goes on the balance sheet as a **right of use asset**. This has applied to the NHS since 1 April 2022, so there is nothing here for 2021/22. A **peppercorn lease** is one with little or no rent, which is common between public bodies.
 
-### What TAC14A RoU Assets contains
+## What TAC14A RoU Assets contains
 
 One ledger, 54 accounts.
 
@@ -342,9 +336,9 @@ One ledger, 54 accounts.
 |---|---|:---:|---|
 | [Ledger 1: Right of use assets](#ledger-1-right-of-use-assets) | The same kind of note as property, plant and equipment, but for assets the trust leases. | 54 | `ROU` |
 
-### TAC14A RoU Assets account codes
+## TAC14A RoU Assets account codes
 
-#### Ledger 1: Right of use assets
+### Ledger 1: Right of use assets
 
 The same kind of note as property, plant and equipment, but for assets the trust leases. New leases appear as additions.
 
@@ -435,31 +429,27 @@ The prior year figures are in `TAC14X RoU Assets PY`, which uses the same lines 
 
 ---
 
-## TAC14X RoU Assets PY
+# Right of use assets, prior year (TAC14X RoU Assets PY)
 
-**Right of use assets, prior year**
-
-### What TAC14X RoU Assets PY is
+## What TAC14X RoU Assets PY is
 
 This holds the prior year figures for `TAC14A RoU Assets` and uses the same codes. All its rows are `PY`, so none of them reach the project's reporting tables.
 
-### What TAC14X RoU Assets PY contains
+## What TAC14X RoU Assets PY contains
 
-The same ledger and account codes as [TAC14A RoU Assets](#tac14a-rou-assets), filled in for the prior year.
+The same ledger and account codes as [TAC14A RoU Assets](#right-of-use-assets-tac14a-rou-assets), filled in for the prior year.
 
 [Back to contents](#contents)
 
 ---
 
-## TAC15 Investments & groups
+# Investments (TAC15 Investments & groups)
 
-**Investments**
-
-### What TAC15 Investments & groups is
+## What TAC15 Investments & groups is
 
 This covers property held for rent or growth instead of patient care, stakes in joint ventures and associates, and other financial investments, including those held by NHS charities. For most trusts the amounts are small.
 
-### What TAC15 Investments & groups contains
+## What TAC15 Investments & groups contains
 
 Four ledgers, 54 accounts.
 
@@ -470,9 +460,9 @@ Four ledgers, 54 accounts.
 | [Ledger 3: Other investments / financial assets (non-current)](#ledger-3-other-investments--financial-assets-non-current) | Other financial investments expected to be held for more than a year. | 18 | `IGR` |
 | [Ledger 4: Other investments / financial assets (current)](#ledger-4-other-investments--financial-assets-current) | Loans, deposits and other investments due within a year. | 4 | `IGR` |
 
-### TAC15 Investments & groups account codes
+## TAC15 Investments & groups account codes
 
-#### Ledger 1: Investment property
+### Ledger 1: Investment property
 
 Property held for rent or growth instead of patient care, from opening to closing value.
 
@@ -505,7 +495,7 @@ Property held for rent or growth instead of patient care, from opening to closin
 | `IGR0130` | Transfer to FT upon authorisation | - |
 | `IGR0140` | Carrying value at 31 March | + |
 
-#### Ledger 2: Investments in joint ventures and associates (equity accounting)
+### Ledger 2: Investments in joint ventures and associates (equity accounting)
 
 The trust's share in organisations it partly owns, including its share of their profit or loss.
 
@@ -537,7 +527,7 @@ The trust's share in organisations it partly owns, including its share of their 
 | `IGR0330` | Transfer to FT upon authorisation | - |
 | `IGR0340` | Carrying value at 31 March | + |
 
-#### Ledger 3: Other investments / financial assets (non-current)
+### Ledger 3: Other investments / financial assets (non-current)
 
 Other financial investments expected to be held for more than a year.
 
@@ -571,7 +561,7 @@ Other financial investments expected to be held for more than a year.
 | `IGR0490` | Transfer to FT upon authorisation | - |
 | `IGR0500` | Carrying value at 31 March | + |
 
-#### Ledger 4: Other investments / financial assets (current)
+### Ledger 4: Other investments / financial assets (current)
 
 Loans, deposits and other investments due within a year.
 
@@ -595,15 +585,13 @@ Loans, deposits and other investments due within a year.
 
 ---
 
-## TAC16 AHFS
+# Assets held for sale (TAC16 AHFS)
 
-**Assets held for sale**
-
-### What TAC16 AHFS is
+## What TAC16 AHFS is
 
 AHFS stands for assets held for sale. When a trust decides to sell a building or piece of land, it moves from the fixed asset books to this one.
 
-### What TAC16 AHFS contains
+## What TAC16 AHFS contains
 
 Two ledgers, 15 accounts.
 
@@ -612,9 +600,9 @@ Two ledgers, 15 accounts.
 | [Ledger 1: Non-current assets for sale and assets in disposal groups](#ledger-1-non-current-assets-for-sale-and-assets-in-disposal-groups) | Follows assets held for sale from the start to the end of the year: assets added to the list, assets sold and assets taken off it. | 11 | `AHS` |
 | [Ledger 4: Liabilities in disposal groups](#ledger-4-liabilities-in-disposal-groups) | Any debts that will pass to the buyer along with a group of assets. | 4 | `AHS` |
 
-### TAC16 AHFS account codes
+## TAC16 AHFS account codes
 
-#### Ledger 1: Non-current assets for sale and assets in disposal groups
+### Ledger 1: Non-current assets for sale and assets in disposal groups
 
 Follows assets held for sale from the start to the end of the year: assets added to the list, assets sold and assets taken off it.
 
@@ -660,7 +648,7 @@ The prior year figures are in ledger 3, which uses the same lines and adds these
 | `AHS0020` | Prior period adjustment | +/- |
 | `AHS0030` | NBV of non-current assets for sale and assets in disposal groups at 1 April 2024 - restated | + |
 
-#### Ledger 4: Liabilities in disposal groups
+### Ledger 4: Liabilities in disposal groups
 
 Any debts that will pass to the buyer along with a group of assets.
 
@@ -678,15 +666,13 @@ Any debts that will pass to the buyer along with a group of assets.
 
 ---
 
-## TAC17 Inventories
+# Inventories (TAC17 Inventories)
 
-**Inventories**
-
-### What TAC17 Inventories is
+## What TAC17 Inventories is
 
 This is the stock note: opening stock, purchases, amounts used and closing stock. The columns separate drugs from other consumables.
 
-### What TAC17 Inventories contains
+## What TAC17 Inventories contains
 
 One ledger, 14 accounts.
 
@@ -694,9 +680,9 @@ One ledger, 14 accounts.
 |---|---|:---:|---|
 | [Ledger 1: Inventory movements](#ledger-1-inventory-movements) | Opening stock, purchases, amounts used, write-downs and closing stock, with columns for drugs, consumables, energy and others. | 14 | `INV` |
 
-### TAC17 Inventories account codes
+## TAC17 Inventories account codes
 
-#### Ledger 1: Inventory movements
+### Ledger 1: Inventory movements
 
 Opening stock, purchases, amounts used, write-downs and closing stock, with columns for drugs, consumables, energy and others.
 
@@ -744,15 +730,13 @@ The prior year figures are in ledger 2, which uses the same lines and adds these
 
 ---
 
-## TAC18 Receivables
+# Receivables (TAC18 Receivables)
 
-**Receivables**
-
-### What TAC18 Receivables is
+## What TAC18 Receivables is
 
 This is the debtors note. **Contract receivables** are amounts earned from customers, mainly other NHS bodies. The **allowance for credit losses** is the bad debt provision. The later ledgers deal with property the trust leases out to others.
 
-### What TAC18 Receivables contains
+## What TAC18 Receivables contains
 
 Five ledgers, 98 accounts.
 
@@ -764,9 +748,9 @@ Five ledgers, 98 accounts.
 | [Ledger 4: Finance lease receivables - maturity analysis](#ledger-4-finance-lease-receivables---maturity-analysis) | For property and equipment the trust leases out on a long-term basis, the receipts expected in each future period. | 13 | `REC` |
 | [Ledger 6: Movements in the carrying value of finance lease receivables (net investment in the lease)](#ledger-6-movements-in-the-carrying-value-of-finance-lease-receivables-net-investment-in-the-lease) | How the amount owed under those leases changed, through new leases, interest and receipts. | 14 | `REC` |
 
-### TAC18 Receivables account codes
+## TAC18 Receivables account codes
 
-#### Ledger 1: Receivables
+### Ledger 1: Receivables
 
 Lists debtors and prepayments, split between those due within a year and later. It also shows how much is owed by other NHS bodies.
 
@@ -826,7 +810,7 @@ Lists debtors and prepayments, split between those due within a year and later. 
 | `REC0340` | Current | + |
 | `REC0350` | Non-current | + |
 
-#### Ledger 2: Allowances for credit losses (doubtful debts)
+### Ledger 2: Allowances for credit losses (doubtful debts)
 
 How the allowance changed: new amounts, debts written off and allowances no longer needed.
 
@@ -859,7 +843,7 @@ How the allowance changed: new amounts, debts written off and allowances no long
 | `REC1220` | Total allowance for credit losses at 31 March | + |
 | `REC1230` | Loss / (gain) recognised in expenditure | + |
 
-#### Ledger 3: Other assets
+### Ledger 3: Other assets
 
 A few items that fit nowhere else, such as a pension scheme in surplus.
 
@@ -880,7 +864,7 @@ A few items that fit nowhere else, such as a pension scheme in surplus.
 | `REC0630` | Other assets | + |
 | `REC0640` | Total other non-current assets | + |
 
-#### Ledger 4: Finance lease receivables - maturity analysis
+### Ledger 4: Finance lease receivables - maturity analysis
 
 For property and equipment the trust leases out on a long-term basis, the receipts expected in each future period.
 
@@ -907,7 +891,7 @@ For property and equipment the trust leases out on a long-term basis, the receip
 
 The prior year figures are in ledger 5, with the same lines.
 
-#### Ledger 6: Movements in the carrying value of finance lease receivables (net investment in the lease)
+### Ledger 6: Movements in the carrying value of finance lease receivables (net investment in the lease)
 
 How the amount owed under those leases changed, through new leases, interest and receipts.
 
@@ -941,11 +925,9 @@ The prior year figures are in ledger 7, which uses the same lines and adds these
 
 ---
 
-## TAC19 CCE
+# Cash and cash equivalents (TAC19 CCE)
 
-**Cash and cash equivalents**
-
-### What TAC19 CCE is
+## What TAC19 CCE is
 
 This shows where the cash is held. Most of it sits with the **Government Banking Service** rather than a commercial bank. Ledger 2 also explains the difference between cash on the balance sheet and cash on the cash flow statement, which is any bank overdraft. **Third party assets** in ledger 3 are money held for others, such as patients, and do not belong to the trust.
 
@@ -953,7 +935,7 @@ The second column holds charitable fund cash. Add both columns together when agr
 
 **In this project:** used in `v_statement_reconciliation` to reconcile cash.
 
-### What TAC19 CCE contains
+## What TAC19 CCE contains
 
 Three ledgers, 19 accounts.
 
@@ -963,9 +945,9 @@ Three ledgers, 19 accounts.
 | [Ledger 2: Breakdown of cash and cash equivalents](#ledger-2-breakdown-of-cash-and-cash-equivalents) | Splits cash between the Government Banking Service, commercial banks and deposits, then takes off overdrafts to reach the cash flow statement figure. | 8 | `CCE` |
 | [Ledger 3: Third party assets held](#ledger-3-third-party-assets-held) | Cash that belongs to someone else, so it is not in the trust's own balance. | 3 | `CCE` |
 
-### TAC19 CCE account codes
+## TAC19 CCE account codes
 
-#### Ledger 1: Cash and cash equivalents movements
+### Ledger 1: Cash and cash equivalents movements
 
 Opening cash, the change in the year and closing cash.
 
@@ -989,7 +971,7 @@ Opening cash, the change in the year and closing cash.
 | `CCE0070` | Transfers to FT upon authorisation | +/- |
 | `CCE0080` | At 31 March | + |
 
-#### Ledger 2: Breakdown of cash and cash equivalents
+### Ledger 2: Breakdown of cash and cash equivalents
 
 Splits cash between the Government Banking Service, commercial banks and deposits, then takes off overdrafts to reach the cash flow statement figure.
 
@@ -1015,7 +997,7 @@ Splits cash between the Government Banking Service, commercial banks and deposit
 | `CCE0150` | Drawdown in committed facility (non-DHSC) | - |
 | `CCE0160` | Total cash and cash equivalents as in SoCF | +/- |
 
-#### Ledger 3: Third party assets held
+### Ledger 3: Third party assets held
 
 Cash that belongs to someone else, so it is not in the trust's own balance.
 
@@ -1031,4 +1013,4 @@ Cash that belongs to someone else, so it is not in the trust's own balance.
 
 ---
 
-Previous: [Notes on finance costs, gains and impairments](4_finance_costs_gains_and_impairments.md) | [Main data dictionary](../data_dictionary.md) | [All codes](../all_codes.md) | Next: [Notes on what the trust owes](6_what_the_trust_owes.md)
+Previous: [Notes on finance costs, gains and impairments](4_finance_costs_gains_and_impairments.md) | [Data guide](../README.md) | [Account codes](../account_codes.md) | Next: [Notes on what the trust owes](6_what_the_trust_owes.md)

@@ -39,6 +39,8 @@ This document explains the business question, NHS accounting context, implemente
 - [3.5 Project Deliverables and Next Steps](#35-project-deliverables-and-next-steps)
 - [3.6 Glossary and Reference Material](#36-glossary-and-reference-material)
 
+**New to NHS accounts data?** Start with the [Data Guide](data_guide/README.md). It explains the source files, each financial statement and every account code used in this project.
+
 Detailed implementations remain in the stage-specific technical notes linked from each section; the SQL analysis is in [`analysis/`](analysis/README.md).
 
 ---
@@ -91,11 +93,14 @@ Accordingly, **financial comparisons must consider the provider's service catego
 
 The **Trust Accounts Consolidation (TAC)** data published by NHS England provides financial information for NHS Trusts and NHS Foundation Trusts. Relevant financial statements and supporting schedules include:
 
-- **Statement of Comprehensive Income (SoCI):** Income, expenditure and the financial result for the reporting period.
-- **Statement of Financial Position (Balance Sheet):** Assets, liabilities and taxpayers' equity at the reporting date.
-- **Patient Care Income:** Income associated with healthcare services and related funding arrangements.
-- **Operating Expenditure:** Staffing costs, supplies, services and other operating expenses.
-- **Workforce Information:** Staff costs and whole-time equivalent (WTE) workforce measures.
+- **[Statement of Comprehensive Income (SoCI)](data_guide/financial_statements/1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci):** Income, expenditure and the financial result for the reporting period.
+- **[Statement of Financial Position (Balance Sheet)](data_guide/financial_statements/1_main_financial_statements.md#statement-of-financial-position-tac03-sofp):** Assets, liabilities and taxpayers' equity at the reporting date.
+- **[Statement of Cash Flows (SoCF)](data_guide/financial_statements/1_main_financial_statements.md#statement-of-cash-flows-tac05-socf):** Cash from operations, investment and financing.
+- **[Patient Care Income](data_guide/financial_statements/2_income.md#operating-income-from-patient-care-tac06-op-inc-1):** Income associated with healthcare services and related funding arrangements.
+- **[Operating Expenditure](data_guide/financial_statements/3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp):** Staffing costs, supplies, services and other operating expenses.
+- **[Workforce Information](data_guide/financial_statements/3_expenditure_and_staff.md#staff-costs-and-numbers-tac09-staff):** Staff costs and whole-time equivalent (WTE) workforce measures.
+
+Each link opens the page of the [Data Guide](data_guide/README.md) that shows the NHS England form, explains what the figures mean and gives the key ratios with their SQL.
 
 **These financial records are the primary data inputs for this project**, enabling analysis of provider financial performance across **2021/22 to 2025/26**.
 
@@ -107,7 +112,7 @@ However, **financial accounts alone cannot establish the overall quality or effe
 
 For this project, financial sustainability means the capacity to meet obligations, manage resources and maintain safe healthcare delivery over time. **Covering annual costs is important but not sufficient**: liquidity, financial plans, cost pressures, productivity, capital commitments and continuity of patient services also matter.
 
-**Financial statement modelling and analysis:** I developed a financial statement modelling framework using NHS England's Trust Accounts Consolidation (TAC) data, covering the **Statement of Comprehensive Income (TAC02 SoCI)**, **Statement of Financial Position (TAC03 SoFP)** and **Statement of Cash Flows (TAC05 SoCF)**.    
+**Financial statement modelling and analysis:** I developed a financial statement modelling framework using NHS England's Trust Accounts Consolidation (TAC) data, covering the **[Statement of Comprehensive Income (TAC02 SoCI)](data_guide/financial_statements/1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci)**, **[Statement of Financial Position (TAC03 SoFP)](data_guide/financial_statements/1_main_financial_statements.md#statement-of-financial-position-tac03-sofp)** and **[Statement of Cash Flows (TAC05 SoCF)](data_guide/financial_statements/1_main_financial_statements.md#statement-of-cash-flows-tac05-socf)**.    
 
 Using Python and SQL, I structured source records within MySQL Bronze, Silver and Gold layers, retaining accounting codes, signed values and reporting periods for traceability. I created statement-specific Gold SQL views to support analysis of operating results, financial position and cash flows, alongside reconciliation diagnostics for income and expenditure, balance sheet balances, cash movements and agreement of cash balances between statements.   
 
@@ -120,9 +125,11 @@ The project evaluates complementary measures:
 | Operating surplus/(deficit) | Operating income less operating expenses | TAC `SCI0140A` in the current SQL; not the published adjusted balance |
 | Before-impairments-and-transfers financial balance | NHS England's published provider financial comparison basis | Requires accounting reconciliation and consolidation adjustments |
 | Net surplus/(deficit) | Bottom-line accounting result | Not necessarily the same as NHS England's published performance measure |
-| EBITDA margin | Project-calculated operating result plus depreciation/amortisation, relative to income | Supplementary ratio; not cash flow or a regulatory pass/fail test |
+| EBITDA margin | Project-calculated operating result plus depreciation, amortisation and impairments, relative to income | Supplementary ratio; not cash flow or a regulatory pass/fail test |
 | Pay as a percentage of income | Share of operating income used on workforce costs | Depends on consistent classification of staff and agency costs |
 | Cost per WTE | Staff costs divided by average whole-time equivalent employees | Highly sensitive to workforce composition and cost definition |
+
+For the ratios the project reports as KPIs, the formulas, account codes and RAG bands are in the [KPI definitions](data_guide/kpi_definitions.md).
 
 **Regulatory distinction:** There is no substantiated NHS-wide rule in this repository that an EBITDA margin of 2% establishes financial sustainability or that a negative EBITDA margin automatically triggers regulatory intervention. NHS England uses a wider [oversight framework](https://www.england.nhs.uk/nhs-oversight-framework/) covering financial performance and other domains. Any RAG thresholds in this project are **illustrative, project-defined analytical bands** unless a separately cited official rule applies.
 
@@ -203,7 +210,9 @@ I selected NHS England's annual Trust Accounts Consolidation (TAC) releases to i
 
 The main decisions at this stage are which reporting years to examine, which accounting schedules to use, and how to record the official publication, version, provider population and monetary units. Documenting these choices allows a later reviewer to distinguish genuine financial changes from differences in source coverage or reporting definitions.
 
-**Output:** Six identified source workbooks and a documented source/accounting scope.
+**Output:** Ten identified source workbooks and a documented source/accounting scope.
+
+**Understanding the data:** [Data Guide, section 1](data_guide/README.md#1-the-source-files) describes the ten files and [section 4](data_guide/README.md#4-worksheetname-the-books-of-account) introduces each accounting schedule.
 
 **Technical notes:** [Stage 1 — Data Sourcing](docs/stages/01_data_sourcing/README.md), including source detail, publication conventions and file provenance.
 
@@ -218,6 +227,8 @@ I designed the ingestion process to retain the original Excel files as the fixed
 The process also captures the financial year, trust type, source filename and SHA-256. This is essential because the project combines several annual releases that do not have identical column naming or organisational coverage.
 
 
+**Understanding the data:** each workbook has two sheets that matter. The Data Guide explains [the list of providers](data_guide/README.md#2-the-list-of-providers-sheet-who-the-trusts-are) and [the figures](data_guide/README.md#3-the-all-data-sheet-the-figures), column by column.
+
 **Technical notes:** [Stage 2 — Data Ingestion](docs/stages/02_data_ingestion/README.md), including workbook structure, raw tables and Python loading procedure.
 
 ---
@@ -231,6 +242,8 @@ I standardise reporting fields, normalise organisation identifiers and distingui
 Validated information is organised in the Silver layer, where providers and accounting transactions can be analysed across years. Outstanding issues must remain visible in validation results rather than be silently corrected.
 
 
+**Understanding the data:** the Data Guide explains [how the MainCode separates current-year from prior-year amounts](data_guide/README.md#maincode-explained), the [units and signs](data_guide/README.md#units-and-signs) and the [points to watch](data_guide/README.md#6-points-to-watch).
+
 **Technical notes:** [Stage 3 — Data Cleaning & Transformation](docs/stages/03_data_cleaning_and_transformation/README.md), including cleaning routines, Silver promotion and validation checks.
 
 ---
@@ -239,7 +252,7 @@ Validated information is organised in the Silver layer, where providers and acco
 
 **Purpose.** Transform accounting records into meaningful financial indicators and comparisons.
 
-The model separates provider information from detailed TAC financial records. Nine Gold views organise the long-form accounting lines into income, expenditure, workforce, profit-and-loss, balance-sheet, cash-flow, KPI, scorecard and reconciliation outputs. This supports year-on-year comparisons, provider benchmarking and analysis of financial pressure without losing the link to the original accounting SubCodes.
+The model separates provider information from detailed TAC financial records. Nine Gold views organise the long-form accounting lines into income, expenditure, workforce, profit-and-loss, balance-sheet, cash-flow, KPI, scorecard and reconciliation outputs. This supports year-on-year comparisons, provider benchmarking and analysis of financial pressure without losing the link to the original accounting SubCodes, which are all listed in the [account codes](data_guide/account_codes.md).
 
 I treat **operating surplus**, **net surplus** and NHS England's published **surplus/deficit before impairments and transfers** as distinct measures. That distinction became especially important when the initial portfolio figures did not align with the official published financial balances. EBITDA and other RAG labels are analytical aids, not automatic NHS regulatory ratings.
 
@@ -248,6 +261,8 @@ The SoFP-to-SoCF closing-cash exceptions above £1k are explained by bank overdr
 On top of the Gold views, I built a SQL analysis layer that answers the questions a trust board or finance director would ask of the accounts. Five query files in [`sql/analysis/`](sql/analysis/) each take one question: where the financial pressure sits, which cost lines drive the deficits, how one trust compares with its peers, how finances have moved nationally and by region, and which kinds of trust do better. The queries read `v_kpis` and, where a view does not carry a line (impairments, private patient income, research and education income), pivot it directly from the Silver fact table. They rely on window functions (`LAG`, `RANK`, `NTILE`, `PERCENT_RANK`, running totals), `WITH ROLLUP` subtotals and medians built from `ROW_NUMBER()`. No query names a year or a trust: the latest year comes from the data and the trust is a session parameter, so the analysis keeps working when a new year is loaded.
 
 Each file is published as a notebook in [`analysis/notebooks/`](analysis/notebooks/), generated from the `.sql` file so that the SQL remains the single source. Each query appears with its objective, technique, solution and result, followed by key findings. This makes the analysis readable on GitHub without a database.
+
+**Understanding the data:** the [KPI definitions](data_guide/kpi_definitions.md) give the formula for each measure in `v_kpis`. The Data Guide pages add further ratios with ready-to-run SQL, for the [main statements](data_guide/financial_statements/1_main_financial_statements.md), [income](data_guide/financial_statements/2_income.md), and [expenditure and staff](data_guide/financial_statements/3_expenditure_and_staff.md).
 
 **Technical notes:** [Stage 4 — Data Modelling & Analytics](docs/stages/04_data_modelling_and_analytics/README.md), including the star schema, SQL view definitions, KPI logic and diagnostic queries; [SQL Guide, section 7.0](docs/stages/sql_database_guide/README.md#70-analysis-querying-gold) for how the analysis queries are organised and run; and the [analysis README](analysis/README.md) for the board questions and techniques.
 
@@ -312,7 +327,7 @@ Load counts, audit results and validation outcomes are recorded by each run in `
 
 The SoFP and SoCF closing-cash figures differ by design wherever a trust has a bank overdraft: the SoFP shows
 cash gross with overdrafts in borrowings, while the SoCF shows cash net of overdrafts. `v_statement_reconciliation`
-adds the `TAC19 CCE` overdraft lines back before comparing, so these are not reported as exceptions. The
+adds the [`TAC19 CCE`](data_guide/financial_statements/5_what_the_trust_owns.md#cash-and-cash-equivalents-tac19-cce) overdraft lines back before comparing, so these are not reported as exceptions. The
 trust-level analysis is in the
 [reconciliation workpaper, section 4.1](reports/nhs_financial_reconciliation.md#41-closing-cash-exceptions-explained-by-bank-overdrafts).
 The broader accounting bridge to NHS England's published before-impairments-and-transfers balance remains open
@@ -355,7 +370,7 @@ No number should be changed solely to match an external benchmark. Unresolved di
 
 #### 3.2.4 Findings from the SQL analysis
 
-The SQL analysis layer measures each trust's **operating result** (`SCI0140A`) from the TAC returns. That is not NHS England's before-impairments-and-transfers balance in section 3.2.1, so its deficit counts are not comparable with the official ones until the bridge in section 3.2.3 is complete. Within that limitation, the queries show:
+The SQL analysis layer measures each trust's **operating result** ([`SCI0140A`](data_guide/financial_statements/1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci)) from the TAC returns. That is not NHS England's before-impairments-and-transfers balance in section 3.2.1, so its deficit counts are not comparable with the official ones until the bridge in section 3.2.3 is complete. Within that limitation, the queries show:
 
 | Area | Finding | Notebook |
 | --- | --- | --- |
@@ -479,6 +494,8 @@ Even in its current state, the repository demonstrates a coherent approach to ha
 
 ### 3.6 Glossary and Reference Material
 
+The Data Guide has a [longer list of abbreviations](data_guide/README.md#7-abbreviations).
+
 | Term | Meaning |
 | --- | --- |
 | NHS Trust / Foundation Trust | NHS provider organisations, with different legal/accountability arrangements |
@@ -508,8 +525,9 @@ Even in its current state, the repository demonstrates a coherent approach to ha
 
 - [Financial reconciliation and accounting bridge](reports/nhs_financial_reconciliation.md)
 - [2025/26 financial review](reports/nhs_sector_financial_review_2526.md) (the [2023/24 review](reports/nhs_sector_financial_review_2324.md) is superseded)
-- [TAC SubCode data dictionary](reference/data_dictionary.md)
-- [KPI definitions and project thresholds](reference/kpi_definitions.md)
+- [Data Guide](data_guide/README.md): the source files, the financial statements and the ratios
+- [Account codes](data_guide/account_codes.md): every SubCode, with its description, ledger and sign
+- [KPI definitions and project thresholds](data_guide/kpi_definitions.md)
 - [SQL views](sql/views/) and [analysis SQL](sql/analysis/)
 - [SQL analysis README](analysis/README.md) and [notebooks](analysis/notebooks/)
 - [Python ingestion, transformation and export](python/)

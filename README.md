@@ -10,7 +10,7 @@ This project was motivated by a need to understand the growing financial pressur
 
 **How I investigated it:** I used NHS England's published Trust Accounts Consolidation data for five financial years, 2021/22 to 2025/26, processed and standardised the source records with Python, and developed MySQL analytical views and financial measures for cross-year and trust-level comparison. The project also includes a Power BI reporting model; the dashboard itself is pending publication.
 
-[Explore the full project methodology and documentation](project_documentation.md).
+[Explore the full project methodology and documentation](project_documentation.md) | [Understand the data: the Data Guide](data_guide/README.md)
 
 ## Key findings
 
@@ -114,12 +114,13 @@ The implementation uses MySQL Bronze, Silver and Gold layers. Detailed schemas, 
 | Resource                                                               | Contents                                                                    |
 | ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [Project Documentation](project_documentation.md)                       | Business case, source data, methodology, architecture and implementation    |
+| [Data Guide](data_guide/README.md) | The source files, each financial statement explained, key ratios with SQL, and every account code |
 | [2025/26 Financial Review](reports/nhs_sector_financial_review_2526.md) | Detailed findings and financial interpretation                              |
 | [SQL Guide](docs/stages/sql_database_guide/README.md)                      | How the MySQL schema builds Bronze, Silver and Gold, the views, and the analysis queries |
 | [SQL Analysis](analysis/README.md)                                      | Board questions answered in SQL, with notebooks showing each query's result |
 | [Power BI Setup Guide](power_bi/setup_guide.md)                         | Relationships and proposed report pages                                     |
 | [DAX Measures](power_bi/dax_measures.md)                                | Financial reporting calculations                                            |
-| [KPI Definitions](sql/views/v_kpis.sql)                                 | The four implemented KPIs, their formulas and RAG bands (header comment)    |
+| [KPI Definitions](data_guide/kpi_definitions.md) | The four implemented KPIs, their formulas and RAG bands |
 | [Development Notes](docs/stages/)                                          | Stage-by-stage implementation history                                       |
 
 **Source:** [NHS England Trust Accounts Consolidation publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/).

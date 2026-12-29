@@ -1,13 +1,14 @@
-# All codes
+# Account codes
 
 Every SubCode in the NHS accounts data, grouped by book. The descriptions come from NHS England's 2025/26 guide,
 with the heading added where a line is unclear without it. Each book title links to its full explanation.
+Where a form has several columns, such as land, buildings and equipment, the column codes follow the account codes.
 
-[Back to the main data dictionary](data_dictionary.md)
+[Back to the data guide](README.md)
 
 ## The main financial statements
 
-### [TAC02 SoCI](books/1_main_financial_statements.md#tac02-soci): Statement of Comprehensive Income
+### [TAC02 SoCI](financial_statements/1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci): Statement of Comprehensive Income
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -44,7 +45,7 @@ with the heading added where a line is unclear without it. Each book title links
 | `SOC0240` | (b) total comprehensive income/ (expense) for the period attributable to: (ii) owners of the parent | 2 | +/- |
 | `SOC0250` | (b) total comprehensive income/ (expense) for the period attributable to: TOTAL | 2 | +/- |
 
-### [TAC03 SoFP](books/1_main_financial_statements.md#tac03-sofp): Statement of Financial Position
+### [TAC03 SoFP](financial_statements/1_main_financial_statements.md#statement-of-financial-position-tac03-sofp): Statement of Financial Position
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -89,7 +90,7 @@ with the heading added where a line is unclear without it. Each book title links
 | `BAL1490` | Charitable fund reserves | 1 | + |
 | `BAL1500` | Total taxpayers' and others' equity | 1 | +/- |
 
-### [TAC04 SOCIE](books/1_main_financial_statements.md#tac04-socie): Statement of Changes in Equity
+### [TAC04 SOCIE](financial_statements/1_main_financial_statements.md#statement-of-changes-in-equity-tac04-socie): Statement of Changes in Equity
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -128,7 +129,21 @@ with the heading added where a line is unclear without it. Each book title links
 | `SCE0030` | Taxpayers' and others' equity at 1 April 2024 - restated | 2 (prior year) | +/- |
 | `SCE0110` | Revaluations - intangible assets | 2 (prior year) | + |
 
-### [TAC05 SoCF](books/1_main_financial_statements.md#tac05-socf): Statement of Cash Flows
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A04CY01` | Total | 1 |
+| `A04CY02` | Charitable fund reserves | 1 |
+| `A04CY03` | Non-controlling interest | 1 |
+| `A04CY04` | Public Dividend Capital | 1 |
+| `A04CY05` | Revaluation reserve | 1 |
+| `A04CY06` | Financial assets at FV through OCI reserve | 1 |
+| `A04CY07` | Other reserves | 1 |
+| `A04CY08` | Merger reserve | 1 |
+| `A04CY09` | Income and expenditure reserve | 1 |
+
+### [TAC05 SoCF](financial_statements/1_main_financial_statements.md#statement-of-cash-flows-tac05-socf): Statement of Cash Flows
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -199,7 +214,7 @@ with the heading added where a line is unclear without it. Each book title links
 
 ## Notes on income
 
-### [TAC06 Op Inc 1](books/2_income.md#tac06-op-inc-1): Operating income from patient care
+### [TAC06 Op Inc 1](financial_statements/2_income.md#operating-income-from-patient-care-tac06-op-inc-1): Operating income from patient care
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -242,7 +257,7 @@ with the heading added where a line is unclear without it. Each book title links
 | `OPP0030` | Amounts added to allowance for impairment of receivables (relating to invoices raised in current and prior years) | 3 | + |
 | `OPP0040` | Amounts written off in-year (relating to invoices raised in current and previous years) | 3 | + |
 
-### [TAC07 Op Inc 2](books/2_income.md#tac07-op-inc-2): Other operating income
+### [TAC07 Op Inc 2](financial_statements/2_income.md#other-operating-income-tac07-op-inc-2): Other operating income
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -293,7 +308,7 @@ with the heading added where a line is unclear without it. Each book title links
 
 ## Notes on expenditure and staff
 
-### [TAC08 Op Exp](books/3_expenditure_and_staff.md#tac08-op-exp): Operating expenditure
+### [TAC08 Op Exp](financial_statements/3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp): Operating expenditure
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -372,7 +387,7 @@ with the heading added where a line is unclear without it. Each book title links
 | `OPX0130` | Other auditor remuneration paid to the external auditor is analysed as follows: TOTAL | 2 | + |
 | `OPX0140` | Limitation on auditor's liability | 3 | + |
 
-### [TAC09 Staff](books/3_expenditure_and_staff.md#tac09-staff): Staff costs and numbers
+### [TAC09 Staff](financial_statements/3_expenditure_and_staff.md#staff-costs-and-numbers-tac09-staff): Staff costs and numbers
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -428,9 +443,32 @@ with the heading added where a line is unclear without it. Each book title links
 | `STA0780` | Total | 9 | + |
 | `STA0790` | Non-contractual payments requiring HMT / DHSC approval made to individuals where the payment value was more than 12 months’ of their annual salary | 9 | + |
 
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A09CY01` | Total | 2 |
+| `A09CY01P` | Permanent | 2 |
+| `A09CY01O` | Other | 2 |
+| `A09CY01` | Total (number) | 3 |
+| `A09CY01P` | Permanent (number) | 3 |
+| `A09CY01O` | Other (number) | 3 |
+| `A09CY14` | amount | 5 |
+| `A09CY15` | amount (number) | 5 |
+| `A09CY17` | Number of compulsory redundancies (number) | 7 |
+| `A09CY18` | Cost of compulsory redundancies | 7 |
+| `A09CY19` | Number of other departures agreed (number) | 7 |
+| `A09CY20` | Cost of other departures agreed | 7 |
+| `A09CY21` | Total number of exit packages (number) | 7 |
+| `A09CY22` | Total cost of exit packages | 7 |
+| `A09CY23` | Number of departures where special payments have been made (number) | 7 |
+| `A09CY24` | Cost of special payment element included in exit packages | 7 |
+| `A09CY25` | Payments agreed (number) | 9 |
+| `A09CY26` | Total value of agreements | 9 |
+
 ## Notes on finance costs, gains and impairments
 
-### [TAC11 Finance & other](books/4_finance_costs_gains_and_impairments.md#tac11-finance--other): Finance income, finance costs, other gains and losses
+### [TAC11 Finance & other](financial_statements/4_finance_costs_gains_and_impairments.md#finance-income-finance-costs-other-gains-and-losses-tac11-finance--other): Finance income, finance costs, other gains and losses
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -500,7 +538,7 @@ with the heading added where a line is unclear without it. Each book title links
 | `FIN0180` | Corporation tax expense attributable to discontinued operations | 5 | +/- |
 | `FIN0190` | Total | 5 | +/- |
 
-### [TAC12 Impairment](books/4_finance_costs_gains_and_impairments.md#tac12-impairment): Impairments
+### [TAC12 Impairment](financial_statements/4_finance_costs_gains_and_impairments.md#impairments-tac12-impairment): Impairments
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -516,9 +554,17 @@ with the heading added where a line is unclear without it. Each book title links
 | `IMP0050` | Total net impairments charged to revaluation reserve | 1 |  |
 | `IMP0055` | Total impairments and (reversals) | 1 |  |
 
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A12CY01` | Net impairments | 1 |
+| `A12CY02` | Impairments | 1 |
+| `A12CY03` | Reversals | 1 |
+
 ## Notes on what the trust owns
 
-### [TAC13 Intangibles](books/5_what_the_trust_owns.md#tac13-intangibles): Intangible assets
+### [TAC13 Intangibles](financial_statements/5_what_the_trust_owns.md#intangible-assets-tac13-intangibles): Intangible assets
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -569,7 +615,25 @@ with the heading added where a line is unclear without it. Each book title links
 | `INT0450` | Patents | 6 | + |
 | `INT0460` | Other (purchased) | 6 | + |
 
-### [TAC14 PPE](books/5_what_the_trust_owns.md#tac14-ppe): Property, plant and equipment
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A13CY01` | Total | 1 |
+| `A13CY02` | Software licences | 1 |
+| `A13CY03` | Licences & trademarks | 1 |
+| `A13CY04` | Patents | 1 |
+| `A13CY05` | IT (internally generated and 3rd party) | 1 |
+| `A13CY06` | Development expenditure | 1 |
+| `A13CY07` | Goodwill | 1 |
+| `A13CY08` | Websites | 1 |
+| `A13CY09` | Intangible assets under construction | 1 |
+| `A13CY10` | Other (purchased) | 1 |
+| `A13CY11` | Charitable fund intangible assets | 1 |
+| `A13CY15` | Min life (years) | 6 |
+| `A13CY16` | Max life (years) | 6 |
+
+### [TAC14 PPE](financial_statements/5_what_the_trust_owns.md#property-plant-and-equipment-tac14-ppe): Property, plant and equipment
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -632,7 +696,34 @@ with the heading added where a line is unclear without it. Each book title links
 | `PPE0540` | Information technology | 10 | + |
 | `PPE0550` | Furniture & fittings | 10 | + |
 
-### [TAC14A RoU Assets](books/5_what_the_trust_owns.md#tac14a-rou-assets): Right of use assets
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A14CY01` | Total | 1 |
+| `A14CY02` | Land | 1 |
+| `A14CY03` | Buildings excluding dwellings | 1 |
+| `A14CY04` | Dwellings | 1 |
+| `A14CY05` | Assets under construction and payments on account | 1 |
+| `A14CY06` | Plant & machinery | 1 |
+| `A14CY07` | Transport equipment | 1 |
+| `A14CY08` | Information technology | 1 |
+| `A14CY09` | Furniture & fittings | 1 |
+| `A14CY10` | Charitable fund PPE assets | 1 |
+| `A14CY01` | Total | 4 |
+| `A14CY02` | Land | 4 |
+| `A14CY03` | Buildings excluding dwellings | 4 |
+| `A14CY04` | Dwellings | 4 |
+| `A14CY05` | Assets under construction and payments on account | 4 |
+| `A14CY06` | Plant & machinery | 4 |
+| `A14CY07` | Transport equipment | 4 |
+| `A14CY08` | Information technology | 4 |
+| `A14CY09` | Furniture & fittings | 4 |
+| `A14CY10` | Charitable fund PPE assets | 4 |
+| `A14CY15` | Min life (years) | 10 |
+| `A14CY16` | Max life (years) | 10 |
+
+### [TAC14A RoU Assets](financial_statements/5_what_the_trust_owns.md#right-of-use-assets-tac14a-rou-assets): Right of use assets
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -695,11 +786,25 @@ with the heading added where a line is unclear without it. Each book title links
 | `ROU0210` | Prior period adjustment | TAC14X (prior year) | +/- |
 | `ROU0220` | Accumulated depreciation at 1 April 2024 - restated | TAC14X (prior year) | + |
 
-### [TAC14X RoU Assets PY](books/5_what_the_trust_owns.md#tac14x-rou-assets-py): Right of use assets, prior year
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A14ACY01` | Total | 1 |
+| `A14ACY02` | Property (land and buildings) | 1 |
+| `A14ACY03` | Plant & machinery | 1 |
+| `A14ACY04` | Transport equipment | 1 |
+| `A14ACY05` | Information technology | 1 |
+| `A14ACY06` | Furniture & fittings | 1 |
+| `A14ACY07` | Intangible assets | 1 |
+| `A14ACY08` | Charitable fund RoU assets | 1 |
+| `A14ACY13` | Of which: leased from DHSC group bodies | 1 |
+
+### [TAC14X RoU Assets PY](financial_statements/5_what_the_trust_owns.md#right-of-use-assets-prior-year-tac14x-rou-assets-py): Right of use assets, prior year
 
 The same codes as `TAC14A RoU Assets`, for the prior year.
 
-### [TAC15 Investments & groups](books/5_what_the_trust_owns.md#tac15-investments--groups): Investments
+### [TAC15 Investments & groups](financial_statements/5_what_the_trust_owns.md#investments-tac15-investments--groups): Investments
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -758,7 +863,21 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `IGR0515` | Other current financial assets | 4 | + |
 | `IGR0520` | Total current investments / financial assets at 31 March | 4 | + |
 
-### [TAC16 AHFS](books/5_what_the_trust_owns.md#tac16-ahfs): Assets held for sale
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A15CY01` | Investment property | 1 |
+| `A15CY01A` | RoU assets classified as investment property | 1 |
+| `A15CY02` | Charitable fund investment property | 1 |
+| `A15CY03` | Investments in JVs and associates outside of the WGA boundary | 2 |
+| `A15CY04` | Investments in JVs and associates designated as DHSC group bodies | 2 |
+| `A15CY01` | Other investment / financial assets | 3 |
+| `A15CY02` | Charitable fund investments | 3 |
+| `A15CY01` | Other investment / financial assets | 4 |
+| `A15CY02` | Charitable fund investments | 4 |
+
+### [TAC16 AHFS](financial_statements/5_what_the_trust_owns.md#assets-held-for-sale-tac16-ahfs): Assets held for sale
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -780,7 +899,26 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `AHS0150` | Other | 4 | + |
 | `AHS0160` | Categorised as: Total | 4 | + |
 
-### [TAC17 Inventories](books/5_what_the_trust_owns.md#tac17-inventories): Inventories
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A16CY01` | Total | 1 |
+| `A16CY02` | Intangible assets | 1 |
+| `A16CY03` | PPE: Land | 1 |
+| `A16CY04` | PPE: Buildings excl. dwellings | 1 |
+| `A16CY05` | PPE: Dwellings | 1 |
+| `A16CY06` | PPE: Assets under construction | 1 |
+| `A16CY07` | PPE: Plant & machinery | 1 |
+| `A16CY08` | PPE: Transport equipment | 1 |
+| `A16CY09` | PPE: Information technology | 1 |
+| `A16CY10` | PPE: Furniture & fittings | 1 |
+| `A16CY11` | Investment properties | 1 |
+| `A16CY12` | Interests in JVs and associates | 1 |
+| `A16CY13` | Other investments / financial assets | 1 |
+| `A16CY14` | Charitable fund assets held for sale | 1 |
+
+### [TAC17 Inventories](financial_statements/5_what_the_trust_owns.md#inventories-tac17-inventories): Inventories
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -801,7 +939,20 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `INV0020` | Prior period adjustment | 2 (prior year) | +/- |
 | `INV0030` | Carrying value at 1 April 2024 - restated | 2 (prior year) | + |
 
-### [TAC18 Receivables](books/5_what_the_trust_owns.md#tac18-receivables): Receivables
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A17CY01` | Total | 1 |
+| `A17CY02` | Drugs | 1 |
+| `A17CY03` | Consumables | 1 |
+| `A17CY03A` | Consumables donated from DHSC group bodies | 1 |
+| `A17CY04` | Work in progress | 1 |
+| `A17CY05` | Energy | 1 |
+| `A17CY06` | Other | 1 |
+| `A17CY07` | Charitable fund inventory | 1 |
+
+### [TAC18 Receivables](financial_statements/5_what_the_trust_owns.md#receivables-tac18-receivables): Receivables
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -906,7 +1057,17 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `REC1260` | Prior period adjustment | 7 (prior year) | +/- |
 | `REC1270` | Finance lease receivables at 1 April 2024 - restated | 7 (prior year) | + |
 
-### [TAC19 CCE](books/5_what_the_trust_owns.md#tac19-cce): Cash and cash equivalents
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A18CY01` | Total | 2 |
+| `A18CY14A` | Contract receivables and contract assets due from DHSC group bodies | 2 |
+| `A18CY14B` | Contract receivables and contract assets due from other bodies | 2 |
+| `A18CY15A` | All other receivables due from DHSC group bodies | 2 |
+| `A18CY15B` | All other receivables due from other bodies | 2 |
+
+### [TAC19 CCE](financial_statements/5_what_the_trust_owns.md#cash-and-cash-equivalents-tac19-cce): Cash and cash equivalents
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -930,9 +1091,18 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `CCE0180` | Monies on deposit | 3 | + |
 | `CCE0190` | Total third party assets | 3 | + |
 
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A19CY01` | Cash and cash equivalents | 1 |
+| `A19CY02` | Charitable funds: cash and cash equivalents | 1 |
+| `A19CY01` | Cash and cash equivalents | 2 |
+| `A19CY02` | Charitable funds: cash and cash equivalents | 2 |
+
 ## Notes on what the trust owes
 
-### [TAC20 Payables](books/6_what_the_trust_owes.md#tac20-payables): Payables and other liabilities
+### [TAC20 Payables](financial_statements/6_what_the_trust_owes.md#payables-and-other-liabilities-tac20-payables): Payables and other liabilities
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1008,7 +1178,18 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `PAY0470` | Non-current: Other financial liabilities | 7 | + |
 | `PAY0480` | Non-current: Total | 7 | + |
 
-### [TAC21 Borrowings](books/6_what_the_trust_owes.md#tac21-borrowings): Borrowings
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A20CY14` | amount | 2 |
+| `A20CY15` | amount (number) | 2 |
+| `A20CY01` | Total net insurance contract liabilities | 5 |
+| `A20CY20` | Liability for remaining coverage (excl loss component) | 5 |
+| `A20CY21` | Loss component | 5 |
+| `A20CY22` | Liability for incurred claims | 5 |
+
+### [TAC21 Borrowings](financial_statements/6_what_the_trust_owes.md#borrowings-tac21-borrowings): Borrowings
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1078,7 +1259,17 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `BOR0450` | Prior period adjustment | 7 (prior year) | +/- |
 | `BOR0460` | Carrying value at 1 April 2024 - restated | 7 (prior year) | + |
 
-### [TAC22 Provisions](books/6_what_the_trust_owes.md#tac22-provisions): Provisions and contingent liabilities
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A21CY01` | Total liabilities from financing activities | 6 |
+| `A21CY14` | DHSC loans | 6 |
+| `A21CY15` | Other loans | 6 |
+| `A21CY19A` | Lease liabilities | 6 |
+| `A21CY20` | PFI, LIFT and other service concession obligations | 6 |
+
+### [TAC22 Provisions](financial_statements/6_what_the_trust_owes.md#provisions-and-contingent-liabilities-tac22-provisions): Provisions and contingent liabilities
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1121,9 +1312,27 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `PRO0230` | Net value of contingent liabilities | 7 | - |
 | `PRO0240` | Net value of contingent assets | 7 | + |
 
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A22CY10` | Current | 1 |
+| `A22CY11` | Non-current | 1 |
+| `A22CY01` | Total | 2 |
+| `A22CY02` | Pensions Early departure costs | 2 |
+| `A22CY02A` | Pensions Injury benefits | 2 |
+| `A22CY03` | Legal claims | 2 |
+| `A22CY04` | Restructuring | 2 |
+| `A22CY06` | Pay-related claims (including agenda for change) | 2 |
+| `A22CY07` | Redundancy | 2 |
+| `A22CY10B` | Capitalised lease dilapidations Cost capitalised under IFRS 16 | 2 |
+| `A22CY08A` | 2019/20 clinicians' pension reimbursement | 2 |
+| `A22CY08` | Other (Includes lease dilapidations previously charged to revenue) | 2 |
+| `A22CY09` | Charitable fund provisions | 2 |
+
 ## Notes on private finance, pensions and financial instruments
 
-### [TAC24 On-SoFP PFI](books/7_private_finance_pensions_and_financial_instruments.md#tac24-on-sofp-pfi): Private finance schemes on the balance sheet
+### [TAC24 On-SoFP PFI](financial_statements/7_private_finance_pensions_and_financial_instruments.md#private-finance-schemes-on-the-balance-sheet-tac24-on-sofp-pfi): Private finance schemes on the balance sheet
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1155,7 +1364,28 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `CAP2700` | Total amount paid to service concession operator | 5 | + |
 | `PFI0190` | PFI support income recognised in other operating income | 5 | + |
 
-### [TAC25 Off-SoFP PFI](books/7_private_finance_pensions_and_financial_instruments.md#tac25-off-sofp-pfi): Private finance schemes off the balance sheet
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A24CY01` | Total | 1 |
+| `A24CY02` | PFI schemes | 1 |
+| `A24CY03` | LIFT schemes | 1 |
+| `A24CY04` | Other service concessions | 1 |
+| `A24CY01` | Total | 2 |
+| `A24CY02` | PFI schemes | 2 |
+| `A24CY03` | LIFT schemes | 2 |
+| `A24CY04` | Other service concessions | 2 |
+| `A24CY01` | Total (number) | 4 |
+| `A24CY02` | PFI schemes (number) | 4 |
+| `A24CY03` | LIFT schemes (number) | 4 |
+| `A24CY04` | Other service concessions (number) | 4 |
+| `A24CY01` | Total | 5 |
+| `A24CY02` | PFI schemes | 5 |
+| `A24CY03` | LIFT schemes | 5 |
+| `A24CY04` | Other service concessions | 5 |
+
+### [TAC25 Off-SoFP PFI](financial_statements/7_private_finance_pensions_and_financial_instruments.md#private-finance-schemes-off-the-balance-sheet-tac25-off-sofp-pfi): Private finance schemes off the balance sheet
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1166,7 +1396,18 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `PFI1040` | Total charge to operating expenditure for off-SoFP schemes | 1 | + |
 | `PFI1050` | Number of schemes that the trust has (accounted for off-SoFP) as at 31 March 2026 | 2 | + |
 
-### [TAC26 Pension](books/7_private_finance_pensions_and_financial_instruments.md#tac26-pension): Defined benefit pension schemes
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A25CY01` | Total | 1 |
+| `A25CY02` | PFI schemes | 1 |
+| `A25CY03` | LIFT schemes | 1 |
+| `A25CY01` | Total (number) | 2 |
+| `A25CY02` | PFI schemes (number) | 2 |
+| `A25CY03` | LIFT schemes (number) | 2 |
+
+### [TAC26 Pension](financial_statements/7_private_finance_pensions_and_financial_instruments.md#defined-benefit-pension-schemes-tac26-pension): Defined benefit pension schemes
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1213,7 +1454,7 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `PEN0410` | Gains / (losses) on curtailment and settlement | 3 | +/- |
 | `PEN0420` | Total net (charge)/gain recognised in SoCI | 3 |  |
 
-### [TAC27 Fin Inst](books/7_private_finance_pensions_and_financial_instruments.md#tac27-fin-inst): Financial instruments
+### [TAC27 Fin Inst](financial_statements/7_private_finance_pensions_and_financial_instruments.md#financial-instruments-tac27-fin-inst): Financial instruments
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1254,9 +1495,23 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `FI0345` | Consolidated NHS charitable fund financial liabilities | 6 | + |
 | `FI0350` | Total liabilities | 6 | + |
 
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A27CY01` | Total carrying value | 1 |
+| `A27CY01A` | Financial assets at amortised cost | 1 |
+| `A27CY01B` | Financial assets at fair value through I&E | 1 |
+| `A27CY01D` | Financial assets at fair value through OCI | 1 |
+| `A27CY01` | Total | 3 |
+| `A27CY01F` | Financial liabilities at amortised cost | 3 |
+| `A27CY01G` | Financial liabilities at fair value through I&E | 3 |
+| `A27CY14` | Book value | 6 |
+| `A27CY15` | Fair value | 6 |
+
 ## Other disclosures
 
-### [TAC28 Disclosures](books/8_other_disclosures.md#tac28-disclosures): Commitments, related parties and breakeven duty
+### [TAC28 Disclosures](financial_statements/8_other_disclosures.md#commitments-related-parties-and-breakeven-duty-tac28-disclosures): Commitments, related parties and breakeven duty
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1314,7 +1569,16 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `OTD0460` | Capital Resource Limit | 9 | + |
 | `OTD0470` | Under / (over) spend against CRL | 9 | +/- |
 
-### [TAC29 Losses+SP](books/8_other_disclosures.md#tac29-lossessp): Losses and special payments
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A28CY02` | Revenue | 4 |
+| `A28CY03` | Expenditure | 4 |
+| `A28CY02` | Receivables | 5 |
+| `A28CY03` | Payables | 5 |
+
+### [TAC29 Losses+SP](financial_statements/8_other_disclosures.md#losses-and-special-payments-tac29-lossessp): Losses and special payments
 
 | Code | Description | Ledger | Sign |
 |---|---|:---:|:---:|
@@ -1358,3 +1622,12 @@ The same codes as `TAC14A RoU Assets`, for the prior year.
 | `LSP0390` | Gift 3 | 2 | + |
 | `LSP0400` | Gift 4 | 2 | + |
 | `LSP0410` | Gift 5 | 2 | + |
+
+**Columns.** The MainCode shows which column of the form a figure sits in.
+
+| MainCode | What the column holds | Ledger |
+|---|---|:---:|
+| `A29CY01` | Total No. of cases (number) | 1 |
+| `A29CY02` | Total value of cases | 1 |
+| `A29CY01` | Total No. of cases (number) | 2 |
+| `A29CY02` | Total value of cases | 2 |
