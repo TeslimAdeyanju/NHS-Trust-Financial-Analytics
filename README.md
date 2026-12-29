@@ -2,7 +2,9 @@
 
 **I rebuilt the financial statements of England's NHS trusts from published data, covering five years and at least 200 trusts a year, and reconciled the result to NHS England's official accounts.**
 
-The question behind the project is simple: **how healthy are the finances of NHS trusts, and where is the pressure greatest?** The sector moved from a £562 million surplus in 2021/22 to a £2.3 billion deficit in 2023/24. By 2025/26 the deficit was down to £501 million, but about one provider in three still spent more than it earned.
+The question behind the project is simple: **how healthy are the finances of NHS trusts, and where is the pressure greatest?**    
+
+The sector moved from a £562 million surplus in 2021/22 to a £2.3 billion deficit in 2023/24. By 2025/26 the deficit was down to £501 million, but about one provider in three still spent more than it earned.
 
 [See the Findings](financial_insights/README.md) | [Understand the Data](data_guide/README.md) | [See How It Was Built](data_pipeline/README.md) | [Read the Full Documentation](project_guide/project_documentation.md)
 
