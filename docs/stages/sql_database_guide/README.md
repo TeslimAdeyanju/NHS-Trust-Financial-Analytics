@@ -31,9 +31,11 @@ papers into those drawers. How Python connects and what it writes is covered in
 |------|------------|---------------|
 | [`sql/schema/create_tables_mysql.sql`](../../../sql/schema/create_tables_mysql.sql) | The full schema: databases, every table, the seeded reference rows | Run once to build everything |
 | [`sql/schema/add_subcode_labels.sql`](../../../sql/schema/add_subcode_labels.sql) | Labels every account code the schema script does not | Called near the end of the schema script, or run alone on a loaded warehouse |
-| [`sql/schema/deploy_gold_views.sql`](../../../sql/schema/deploy_gold_views.sql) | Runs the nine view files in the right order | Called at the end of the schema script, or run alone to rebuild the views |
+| [`sql/schema/deploy_gold_views.sql`](../../../sql/schema/deploy_gold_views.sql) | Runs the ten view files in the right order | Called at the end of the schema script, or run alone to rebuild the views |
+| [`sql/schema/create_statement_lines.sql`](../../../sql/schema/create_statement_lines.sql) | The layout of the four main statements: print order, headings and totals | Run by `deploy_gold_views.sql` |
 | [`sql/views/v_*.sql`](../../../sql/views/) | One file per Gold view: the canonical definitions | Run by `deploy_gold_views.sql` |
 | [`sql/views/v_validation_checks.sql`](../../../sql/views/v_validation_checks.sql) | Ad-hoc data checks, despite its `v_` name. It creates no view | Run by hand after a load |
+| [`sql/statements/0[1-4]_*.sql`](../../../sql/statements/) | One file per financial statement, split into named queries | Run in any MySQL client, or through the [statement notebooks](../../../analysis/README.md#the-financial-statements) |
 | [`sql/analysis/0[1-5]_*.sql`](../../../sql/analysis/) | Five analysis files, one board question each, split into named queries | Run in any MySQL client, or through the notebooks ([section 7.0](#70-analysis-querying-gold)) |
 
 ## 3.0 Building the Schema
@@ -57,7 +59,7 @@ The script runs in this order:
 | 2 | `USE nhs_bronze;` then `CREATE TABLE` ×3 | `import_batch`, `stg_tac_raw`, `stg_provider_list`, all empty | [Bronze](#40-bronze-the-landing-tables) |
 | 3 | `USE nhs_silver;` then the four dimension tables | `dim_trust` (empty) and `dim_financial_year`, `dim_worksheet`, `dim_subcode` (seeded by `INSERT`) | [Silver](#50-silver-the-star-schema) |
 | 4 | `CREATE TABLE fct_tac` | The fact table, empty, with its foreign keys to the dimensions | [Silver](#50-silver-the-star-schema) |
-| 5 | `USE nhs_gold;` then `CREATE VIEW ...`, ending with `SOURCE sql/schema/deploy_gold_views.sql;` | The nine analytical views | [Gold](#60-gold-the-views) |
+| 5 | `USE nhs_gold;` then `CREATE VIEW ...`, ending with `SOURCE sql/schema/deploy_gold_views.sql;` | `dim_statement_line` and the ten analytical views | [Gold](#60-gold-the-views) |
 
 `DROP TABLE IF EXISTS` before each `CREATE TABLE` makes the script safe to re-run on a database that
 already has the tables, at the cost of the data in them.
@@ -249,7 +251,7 @@ After Silver, the script runs `USE nhs_gold;` and creates the views. Its last li
 SOURCE sql/schema/deploy_gold_views.sql;
 ```
 
-`SOURCE` tells the `mysql` client to run another file. `deploy_gold_views.sql` runs the nine standalone
+`SOURCE` tells the `mysql` client to run another file. `deploy_gold_views.sql` runs the ten standalone
 files in [`sql/views/`](../../../sql/views/), which are the canonical definitions, so they replace the older
 copies embedded earlier in the schema file. Each view file follows the same pattern:
 
@@ -300,11 +302,12 @@ can read it:
 | 7 | `v_kpis` | Views 1, 5 and 6 |
 | 8 | `v_trust_annual_scorecard` | `v_kpis` + views 1, 5 and 6 + `fct_tac` |
 | 9 | `v_statement_reconciliation` | Views 2, 3 and 4 + `fct_tac` (`TAC19 CCE`) |
+| 10 | `v_financial_statements` | `fct_tac`, `dim_trust` and `dim_statement_line` (not in the picture below) |
 
 ![nhs_silver tables to nhs_gold views: fct_tac and dim_trust feed six views that read Silver directly (v_income_expenditure and v_profit_and_loss from TAC02 SoCI, v_balance_sheet from TAC03 SoFP, v_cash_flow from TAC05 SoCF, v_expenditure_breakdown from TAC08 Op Exp, v_workforce from TAC09 Staff); dim_subcode also feeds v_expenditure_breakdown. v_kpis reads v_income_expenditure, v_expenditure_breakdown and v_workforce. v_trust_annual_scorecard reads v_kpis and those three views. v_statement_reconciliation reads v_profit_and_loss, v_balance_sheet, v_cash_flow and fct_tac (TAC19 CCE). Views store no data; each is calculated from Silver when it is queried.](../../images/gold_view_lineage.png)
 
 What each view calculates, and the accounting behind it, is covered in
-[stage ④, Analytics Layer](../04_data_modelling_and_analytics/README.md#47-analytics-layer--the-nine-sql-views).
+[stage ④, Analytics Layer](../04_data_modelling_and_analytics/README.md#47-analytics-layer--the-ten-sql-views).
 
 ### 6.1 What happens when a view is read
 
@@ -415,7 +418,7 @@ From the repository root, after the warehouse is loaded:
 ```bash
 export DB_PASSWORD='...'
 python analysis/build_notebooks.py                                              # rebuild from the .sql files
-jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb   # run every query, save results
+jupyter nbconvert --to notebook --execute --inplace analysis/statements/*.ipynb analysis/notebooks/*.ipynb   # run every query, save results
 ```
 
 The notebooks are committed with their results, so the SQL and its output can be read on GitHub without a
@@ -434,9 +437,10 @@ database. Each ends with **Key findings**, written by hand from the results in
 | `nhs_silver` | `dim_financial_year` | Schema script (seeded) | — | Foreign key on `fct_tac` |
 | `nhs_silver` | `dim_worksheet` | Schema script (seeded) | `promote_to_fact()` adds missing schedules | Foreign keys on `fct_tac` and `dim_subcode` |
 | `nhs_silver` | `dim_subcode` | Schema script (seeded) | — | `v_expenditure_breakdown`, `export_for_powerbi.py` |
+| `nhs_silver` | `dim_statement_line` | `create_statement_lines.sql` (seeded) | — | `v_financial_statements` |
 | `nhs_silver` | `dim_trust` | Schema script (empty) | `populate_dim_trust()` | The Gold views, `export_for_powerbi.py` |
 | `nhs_silver` | `fct_tac` | Schema script (empty) | `promote_to_fact()` | The Gold views, `export_for_powerbi.py`, `validate_tac_data.py` |
-| `nhs_gold` | `v_*` (nine views) | `deploy_gold_views.sql` | — (views hold no data) | `transform_tac_data.py`, `validate_tac_data.py`, `export_for_powerbi.py`, `sql/analysis/` (`v_kpis`) |
+| `nhs_gold` | `v_*` (ten views) | `deploy_gold_views.sql` | — (views hold no data) | `transform_tac_data.py`, `validate_tac_data.py`, `export_for_powerbi.py`, `sql/analysis/` (`v_kpis`) |
 
 ---
 

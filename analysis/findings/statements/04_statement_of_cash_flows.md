@@ -1,0 +1,5 @@
+- **Trusts generated cash from running services despite the deficit.** An operating deficit of £1.3bn became £5.4bn of cash coming in, mainly because depreciation (£4.7bn) and impairments (£2.7bn) are costs that use no cash. *(Full statement)*
+- **That cash did not cover spending on assets.** Trusts spent £7.3bn on property, plant and equipment and £0.8bn on intangible assets. *(Full statement)*
+- **Government capital filled the gap.** Trusts received £5.8bn of public dividend capital, and paid £1.1bn back as PDC dividend. *(Full statement)*
+- **Cash rose for the first time since 2021/22.** It increased by £0.4bn to £10.0bn, after falling in each of the three years before. *(Five year summary)*
+- **Cash from operations is still below 2021/22.** It was £5.4bn, against £7.6bn four years earlier and a low of £3.3bn in 2023/24. *(Five year summary)*

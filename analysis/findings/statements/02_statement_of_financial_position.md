@@ -1,0 +1,5 @@
+- **Trusts employed £48.5bn of net assets at 31 March 2026.** Property, plant and equipment is the largest item at £60.7bn. *(Full statement)*
+- **Short-term debts are larger than short-term assets.** Current liabilities were £20.7bn against current assets of £18.7bn. In 2021/22 current assets were the larger of the two. *(Five year summary)*
+- **Cash fell by more than a third, then steadied.** It went from £15.6bn in 2021/22 to £9.6bn in 2024/25, and was £10.0bn in 2025/26. *(Five year summary)*
+- **Losses have built up in the reserves.** The income and expenditure reserve moved from a £11.5bn deficit to a £26.9bn deficit over four years. Part of this is a change in the accounting rules for private finance schemes in 2023/24. *(Five year summary)*
+- **Government capital holds the balance sheet up.** Public dividend capital of £64.4bn is larger than total equity, because the accumulated deficits reduce it. *(Full statement)*

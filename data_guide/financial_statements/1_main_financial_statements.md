@@ -9,6 +9,8 @@ The four statements at the front of every set of accounts: the income statement,
 3. [Statement of Changes in Equity (TAC04 SOCIE)](#statement-of-changes-in-equity-tac04-socie)
 4. [Statement of Cash Flows (TAC05 SoCF)](#statement-of-cash-flows-tac05-socf)
 
+**See the figures:** the [statement notebooks](../../analysis/README.md#the-financial-statements) extract each statement from the data with SQL.
+
 Each statement is explained in the same order: what it is, what it contains, the NHS England form and what the figures show.
 
 ---

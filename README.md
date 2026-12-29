@@ -52,6 +52,19 @@ The report design covers an executive summary, income and expenditure, cost pres
 
 [Power BI setup guide](power_bi/setup_guide.md) | [DAX measures](power_bi/dax_measures.md)
 
+## The financial statements in SQL
+
+Each of the four main statements is extracted from the TAC data with SQL and shown in a notebook, with the query
+and its result side by side:
+
+- [Statement of Comprehensive Income](analysis/statements/01_statement_of_comprehensive_income.ipynb): income, costs and the surplus or deficit
+- [Statement of Financial Position](analysis/statements/02_statement_of_financial_position.ipynb): assets, liabilities and reserves
+- [Statement of Changes in Equity](analysis/statements/03_statement_of_changes_in_equity.ipynb): why the reserves moved
+- [Statement of Cash Flows](analysis/statements/04_statement_of_cash_flows.ipynb): where cash came from and where it went
+
+Every notebook gives the full statement, five years of its main totals and the statement for one trust. It ends by
+re-adding every total and checking that the statements agree with each other.
+
 ## SQL analysis: board questions
 
 The [analysis layer](analysis/README.md) answers the questions a trust board or finance director asks of

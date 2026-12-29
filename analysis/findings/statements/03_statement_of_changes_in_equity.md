@@ -1,0 +1,5 @@
+- **Equity rose by £2.2bn in 2025/26 even though trusts made a deficit.** It opened at £46.3bn and closed at £48.5bn. *(Full statement)*
+- **New government capital made the difference.** Trusts received £5.8bn of public dividend capital, against a £3.2bn deficit for the year. *(Full statement)*
+- **Falls in asset values were larger than rises.** Impairments of £1.4bn charged to reserves were more than the £1.0bn of property revaluations. *(Full statement)*
+- **The two main reserves are moving apart.** Public dividend capital rose by £5.7bn while the income and expenditure reserve fell by £3.0bn. *(Movements by reserve)*
+- **The government has added more capital each year except one.** It rose from £3.1bn in 2021/22 to £5.8bn in 2025/26, with a small fall in 2024/25. *(Five year summary)*

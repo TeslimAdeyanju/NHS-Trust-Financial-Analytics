@@ -20,7 +20,7 @@ findings and [project_documentation.md](project_documentation.md) for the full d
   Reloaded per file with scoped DELETE+INSERT.
 - `nhs_silver` — conformed: dims `dim_trust`, `dim_financial_year`, `dim_worksheet`, `dim_subcode`; one
   fact table `fct_tac`.
-- `nhs_gold` — curated: nine `v_*` analytical views (see below), each referencing `nhs_silver.*` tables
+- `nhs_gold` — curated: ten `v_*` analytical views (see below), each referencing `nhs_silver.*` tables
   via fully-qualified cross-database names (MySQL views can query another database on the same server
   without qualification tricks — `FROM nhs_silver.fct_tac`, etc.).
 
@@ -47,6 +47,7 @@ data/raw/*.xlsx  →  python/ingestion/load_tac_data.py       →  nhs_bronze.* 
                  →  python/transformation/transform_tac_data.py   →  data/processed/transformed/*.csv
                  →  python/transformation/validate_tac_data.py    →  data/processed/validation_report.csv
                  →  python/reporting/export_for_powerbi.py        →  data/processed/powerbi_export/*.csv
+                 →  sql/statements/0[1-4]_*.sql (via analysis/statements)  →  the four main financial statements
                  →  sql/analysis/0[1-5]_*.sql (via analysis/notebooks)  →  board-question results
 ```
 
@@ -79,7 +80,7 @@ Things that span several files and are easy to break:
 
 **View layer** (`nhs_gold.v_*`). The standalone files under `sql/views/` are canonical.
 `create_tables_mysql.sql` still embeds older copies of seven of them, but its last line `SOURCE`s
-`sql/schema/deploy_gold_views.sql`, which recreates all nine in dependency order and overwrites those
+`sql/schema/deploy_gold_views.sql`, which recreates all ten in dependency order and overwrites those
 copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone files:
 
 - `v_income_expenditure` — pivots the 5 core TAC02 SoCI SubCodes into I&E summary per trust/year; feeds
@@ -98,6 +99,11 @@ copies. `v_cash_flow` and `v_statement_reconciliation` exist only as standalone 
   adds bank overdrafts back (`TAC19 CCE` `CCE0140`/`CCE0150`, exposed as `cash_overdrafts_000s`) because the
   SoFP reports cash gross and the SoCF net. `TAC19 CCE` has two value columns (`A19CY01`/`A19CY02`) that
   must always be summed
+- `v_financial_statements` — long format: one row per trust, year and printed line for all four main statements (one
+  row per reserve too for Changes in Equity). Reads its layout from `nhs_silver.dim_statement_line`, seeded by
+  `sql/schema/create_statement_lines.sql`. Always filter on `statement` and never sum `is_total = 1` rows with their
+  lines. Relies on the covering index `idx_fct_statement`; without it a statement takes about 9 seconds, not 0.1.
+  A new SubCode in TAC02 to TAC05 needs a row in that seed, or the "check the totals" query stops agreeing
 - `v_kpis` — joins income/expenditure/workforce views and computes EBITDA margin, pay % of income, cost
   per WTE, net surplus margin, plus RAG flags
 - `v_trust_annual_scorecard` — wide view combining everything, built for DirectQuery and ad-hoc SQL; used
@@ -172,7 +178,7 @@ python -m unittest discover -s tests -v
 # 1. Build schema (databases, tables, seed dimensions, views). DROPs and recreates every table.
 #    --commands is required on MySQL 9+, otherwise the trailing SOURCE of the Gold views is skipped.
 mysql --commands -u root -p < sql/schema/create_tables_mysql.sql
-# Redeploy only the nine Gold views (safe; touches no data):
+# Redeploy only the ten Gold views (safe; touches no data):
 mysql --commands -u root -p < sql/schema/deploy_gold_views.sql
 
 # 2. Ingest all 10 TAC files found in data/raw/ (~15-20 min)
@@ -198,8 +204,8 @@ python python/reporting/export_for_powerbi.py
 
 # 6. SQL analysis (optional) — see analysis/README.md
 pip install -r requirements-analysis.txt
-python analysis/build_notebooks.py                                              # notebooks from sql/analysis/0[1-5]_*.sql
-jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb   # run them, saving outputs
+python analysis/build_notebooks.py                                              # notebooks from sql/statements and sql/analysis
+jupyter nbconvert --to notebook --execute --inplace analysis/statements/*.ipynb analysis/notebooks/*.ipynb   # run them, saving outputs
 ```
 
 All database scripts read `DB_PASSWORD` from the environment (no default — they raise `RuntimeError` if
