@@ -10,7 +10,7 @@ This project was motivated by a need to understand the growing financial pressur
 
 **How I investigated it:** I used NHS England's published Trust Accounts Consolidation data for five financial years, 2021/22 to 2025/26, processed and standardised the source records with Python, and developed MySQL analytical views and financial measures for cross-year and trust-level comparison. The project also includes a Power BI reporting model; the dashboard itself is pending publication.
 
-[Explore the full project methodology and documentation](project_documentation.md) | [Understand the data: the Data Guide](data_guide/README.md)
+[Explore the full project methodology and documentation](project_documentation.md) | [Understand the data: the Data Guide](data_guide/README.md) | [Read the official 2025/26 accounts (PDF)](docs/source_reports/consolidated_nhs_provider_accounts_2025_26.pdf)
 
 ## Key findings
 
@@ -32,17 +32,17 @@ This project was motivated by a need to understand the growing financial pressur
 
 **Why it matters:** The headline deficit is now less than a quarter of its 2023/24 level, but the sector still spends more than it earns and a third of providers remain in deficit. That makes it important to investigate which providers and spending categories face the greatest pressure. The figures do not, by themselves, establish a single cause.
 
-**Basis and limitations:** The figures above come from NHS England's official consolidated provider accounts, not the project's SQL measure. The pipeline checks its source, grain and provider mapping on every load (the quality gate in `load_tac_data.py`), and `validate_tac_data.py` re-checks grain, coverage and the three-statement reconciliation after each load. However, the TAC-derived operating measure (`SCI0140A`) is different from the official before-impairments-and-transfers balance and still requires a like-for-like accounting bridge. Six SoFP-to-SoCF closing-cash differences above £1k have been traced to bank overdrafts, which the balance sheet and cash-flow statement treat differently by design; with overdrafts added back, all three statements agree for every trust-year.
+**Basis and limitations:** The figures above come from NHS England's official consolidated provider accounts, not the project's SQL measure. The pipeline checks its source, grain and provider mapping on every load (the quality gate in `load_tac_data.py`), and `validate_tac_data.py` re-checks grain, coverage and the three-statement reconciliation after each load. Rebuilt from the TAC data on the same basis, the official balance agrees to within £22 million in every year, and the 2025/26 deficit count is 71 of the 200 trusts in the data against 72 of 205 ([reconciliation](reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts)). The operating result (`SCI0140A`) used in the SQL analysis is a different measure: it is after impairments and before finance costs. Six SoFP-to-SoCF closing-cash differences above £1k have been traced to bank overdrafts, which the balance sheet and cash-flow statement treat differently by design; with overdrafts added back, all three statements agree for every trust-year.
 
 The 2023/24 deficit includes a £1.094 billion impact from changes in the accounting treatment of PFI liabilities under IFRS 16, affecting comparability.
 
-**Official accounts:** [2021/22](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2021-to-2022) | [2022/23](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2022-to-2023) | [2023/24](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2023-to-2024) | [2024/25](https://www.england.nhs.uk/long-read/consolidated-nhs-provider-accounts-2024-25/) | [2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026).
+**Official accounts:** [2021/22](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2021-to-2022) | [2022/23](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2022-to-2023) | [2023/24](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2023-to-2024) | [2024/25](https://www.england.nhs.uk/long-read/consolidated-nhs-provider-accounts-2024-25/) | [2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026). The 2025/26 report is the project's reference copy: [report and page finder](docs/source_reports/README.md).
 
-**Coverage:** The project's own figures come from the TAC files, which leave out any trust whose accounts were not adopted when the data was published. The 2025/26 files hold 200 of the 205 providers; the five missing are Birmingham Women's and Children's, Croydon Health Services, Humber Teaching, Northern Care Alliance and University Hospitals Birmingham. Totals for different years therefore cover slightly different trusts.
+**Coverage:** The project's own figures come from the TAC files, which leave out any trust whose accounts were not final when the data was published. The 2025/26 files hold 200 of the 205 providers; the five missing are Birmingham Women's and Children's, Croydon Health Services, Humber Teaching, Northern Care Alliance and University Hospitals Birmingham, whose audits were not finished. Totals for different years therefore cover slightly different trusts.
 
 See [Project Documentation](project_documentation.md) and the [2025/26 Financial Review](reports/nhs_sector_financial_review_2526.md) for the project's own calculations.
 
-[Financial reconciliation workpaper](reports/nhs_financial_reconciliation.md) documents the official accounting bridge, differences in existing SQL metrics and outstanding validation steps.
+[Financial reconciliation workpaper](reports/nhs_financial_reconciliation.md) compares the project's figures with the official accounts, line by line and year by year.
 
 ## Power BI dashboard
 

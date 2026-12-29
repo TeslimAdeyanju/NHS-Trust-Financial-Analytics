@@ -10,7 +10,7 @@ markmap:
 
 This document explains the business question, NHS accounting context, implemented data architecture, six-stage processing lifecycle, analytical measures, published-account reconciliation and outstanding validation work. It is written for readers who want to understand **what the project does, why each design choice matters, how to reproduce it and which conclusions remain provisional**.
 
-**Project status:** The source-to-report pipeline is implemented across all ten TAC workbooks. The final interactive Power BI dashboard has **not been published**, and the project's measures have **not yet been bridged fully** to NHS England's consolidated before-impairments-and-transfers balances.
+**Project status:** The source-to-report pipeline is implemented across all ten TAC workbooks. The final interactive Power BI dashboard has **not been published**, while the project's figures **agree with NHS England's published balance** to within £22 million in every year once put on the same basis ([workpaper](reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts)).
 
 ## Contents
 
@@ -65,9 +65,9 @@ This question has two parts: the national movement in financial performance, and
 
 NHS England's published consolidated provider accounts report a deficit of **£501 million** for 2025/26, the latest year, with **72 of 205** providers in deficit. The series runs from a surplus of **£562 million** in 2021/22 to a deficit of **£457 million** in 2022/23 and a deficit of **£2.312 billion** in 2023/24, using the **surplus/(deficit) before impairments and transfers** measure. The deficit narrowed to **£553 million** in 2024/25 before reaching the 2025/26 figure. The number of providers reporting a deficit rose from **74 of 215** to **105 of 212** and **136 of 211**, then fell to **112 of 210** and the current **72 of 205**.
 
-These are **official published benchmarks, not independently reproduced outputs from the project's SQL pipeline**. The project also calculates an **operating** surplus/(deficit), which is a different measure; the earlier figures in project narratives must not be substituted for the official series or used to claim reconciliation. See [Financial reconciliation workpaper](reports/nhs_financial_reconciliation.md).
+These are the **official published figures**. Rebuilt from the project's TAC data on the same basis, they agree to within £22 million in every year. The project also calculates an **operating** surplus/(deficit), which is a different measure and must not be compared directly with the official series. See the [financial reconciliation workpaper](reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts).
 
-**Primary source:** [NHS England — NHS providers TAC data publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/).
+**Primary sources:** [NHS England, NHS providers TAC data publications](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/) and the [consolidated NHS provider accounts 2025/26](docs/source_reports/README.md).
 
 ---
 
@@ -290,7 +290,7 @@ Thirteen canonical files are written to `data/processed/powerbi_export/`. Nine e
 
 The Power BI report is designed to explain changes in provider financial position, income and expenditure, cost pressures, workforce costs and differences across trusts. A useful executive view should show clearly defined financial measures, reporting years and populations, with enough detail for a reader to investigate an unusual figure.
 
-The dashboard is **not yet published**. Its final results should be produced only after resolving the financial reconciliation and validating the reporting data. The reporting design should distinguish official NHS England balances from the project's supplementary operating measures and avoid unsupported conclusions about the causes of financial pressure.
+The dashboard is **not yet published**. The reporting design should distinguish official NHS England balances from the project's supplementary operating measures and avoid unsupported conclusions about the causes of financial pressure.
 
 **Output:** a Power BI Project with the data model, the DAX measures and six report pages; publication remains pending.
 
@@ -332,8 +332,7 @@ cash gross with overdrafts in borrowings, while the SoCF shows cash net of overd
 adds the [`TAC19 CCE`](data_guide/financial_statements/5_what_the_trust_owns.md#cash-and-cash-equivalents-tac19-cce) overdraft lines back before comparing, so these are not reported as exceptions. The
 trust-level analysis is in the
 [reconciliation workpaper, section 4.1](reports/nhs_financial_reconciliation.md#41-closing-cash-exceptions-explained-by-bank-overdrafts).
-The broader accounting bridge to NHS England's published before-impairments-and-transfers balance remains open
-and must not be described as reconciled.
+The bridge to NHS England's published before-impairments-and-transfers balance is in [section 5 of the workpaper](reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts).
 
 ### 3.2 Financial Findings and Reconciliation
 
@@ -349,30 +348,25 @@ The authoritative external benchmarks for this period, based on the NHS England 
 | 2024/25 | −£553m | 112 of 210 | 53.3% |
 | 2025/26 | −£501m | 72 of 205 | 35.1% |
 
-*These are official NHS England observations, not independently reproduced project results.* The trend shows a deterioration to 2023/24 and a partial recovery since, but the accounting-policy changes and below-operating items require care in attributing its causes.
+These are NHS England's published figures. The project reproduces the balance to within £22 million every year, and the deficit counts to within two trusts ([workpaper, section 5](reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts)). The trend shows a deterioration to 2023/24 and a partial recovery since, but the accounting-policy changes and below-operating items require care in attributing its causes.
 
 #### 3.2.2 Why the old project headline does not reconcile
 
-Previous versions of the project reported operating results of approximately **+£1.6bn**, **+£148m** and **−£1.6bn** over the same period and counted 37, 85 and 124 trusts in operating deficit. Those figures were not independently reproduced during this documentation review. They reflect a **different measure and potentially a different population** from the published series. A subtraction of one from the other is a diagnostic gap, not an explained accounting reconciliation.
+Previous versions of the project reported operating results of approximately **+£1.6bn**, **+£148m** and **−£1.6bn** over the same period and counted 37, 85 and 124 trusts in operating deficit. Those figures were not independently reproduced during this documentation review. They reflect a **different measure and potentially a different population** from the published series. Section 5 of the workpaper puts the two on the same basis.
 
-The [financial reconciliation workpaper](reports/nhs_financial_reconciliation.md) records the preliminary comparison, a verified published 2022/23 accounting bridge, relevant code issues, diagnostic SQL, and tasks required to complete the work.
+The [financial reconciliation workpaper](reports/nhs_financial_reconciliation.md) records the published accounting bridges, the official measure rebuilt from TAC data, a line by line comparison for 2025/26 and the SQL behind it.
 
-#### 3.2.3 Requirements for completing the reconciliation
+#### 3.2.3 What remains on the reconciliation
 
-- Re-obtain the exact ten official workbooks and validate their contents and provider rosters.
-- Generate per-trust/year output for `SCI0140A`, `SCI0240` and relevant below-operating items.
-- Trace the official before-impairments-and-transfers measure through published accounts and reporting definitions.
-- Reconstruct appropriate inter-provider and charity-related consolidation adjustments from the official accounts where necessary.
-- Align the definition and population used for counting trusts in deficit.
-- Explain the 2023/24 IFRS 16/PFI comparability effect.
-- Produce a signed-off variance bridge by financial year with material differences explained.
-- Regenerate reporting exports and Power BI results from validated rather than merely plausible totals.
+- Add the official-basis result and deficit flag to the Gold views, beside the operating measure.
+- Obtain the published consolidation adjustments for 2021/22 and 2023/24.
+- Refresh the Power BI data so that the report can show both measures.
 
 No number should be changed solely to match an external benchmark. Unresolved differences should remain visible until their accounting or data cause is known.
 
 #### 3.2.4 Findings from the SQL analysis
 
-The SQL analysis layer measures each trust's **operating result** ([`SCI0140A`](data_guide/financial_statements/1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci)) from the TAC returns. That is not NHS England's before-impairments-and-transfers balance in section 3.2.1, so its deficit counts are not comparable with the official ones until the bridge in section 3.2.3 is complete. Within that limitation, the queries show:
+The SQL analysis layer measures each trust's **operating result** ([`SCI0140A`](data_guide/financial_statements/1_main_financial_statements.md#statement-of-comprehensive-income-tac02-soci)) from the TAC returns. That is not NHS England's before-impairments-and-transfers balance in section 3.2.1, so its deficit counts are not comparable with the official ones. On this operating measure, the queries show:
 
 | Area | Finding | Notebook |
 | --- | --- | --- |
@@ -383,7 +377,7 @@ The SQL analysis layer measures each trust's **operating result** ([`SCI0140A`](
 | National trend | The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and recovered to 4.15%. For the 197 trusts present in all five years, income and costs both grew 5.5% in 2025/26. | [04](analysis/notebooks/04_sector_trends.ipynb) |
 | Comparisons | NHS trusts achieved higher EBITDA margins than foundation trusts in every year. The North West had the highest share of trusts in deficit (66.7%); London was the only region in surplus. | [05](analysis/notebooks/05_benchmarking.ipynb) |
 
-The 2023/24 counts from this layer (124 trusts in deficit) match the earlier project figure in section 3.2.2, and the 2021/22 and 2022/23 counts (38 and 87) are within two of it, which suggests the earlier headline used the same operating measure. The findings are descriptive: they show where pressure sits, not why, and the impairment and IFRS 16 effects in section 3.2.3 still apply. The full findings for each question are at the end of each notebook, written from the results in [`analysis/findings/`](analysis/findings/).
+The 2023/24 counts from this layer (124 trusts in deficit) match the earlier project figure in section 3.2.2, and the 2021/22 and 2022/23 counts (38 and 87) are within two of it, which suggests the earlier headline used the same operating measure. The findings are descriptive: they show where pressure sits, not why, and the impairment and IFRS 16 effects still apply. The full findings for each question are at the end of each notebook, written from the results in [`analysis/findings/`](analysis/findings/).
 
 ---
 
@@ -405,9 +399,9 @@ The 2023/24 counts from this layer (124 trusts in deficit) match the earlier pro
 
 | Observation | Impact | Status |
 | --- | --- | --- |
-| The official-balance measure is not yet reconciled to project-generated outputs | Published and model-derived figures must not be combined as if equivalent | Open |
-| Operating-based `is_deficit` differs from official before-impairments-and-transfers classification | Incorrect comparison of deficit counts | Open |
-| Provider population may be filtered by positive income or altered by source coverage | Year-on-year denominators may not match NHS England | Open |
+| The official-balance measure had not been reconciled to project-generated outputs | Published and model-derived figures could not be compared | Resolved: rebuilt from TAC data to within £22 million in every year |
+| Operating-based `is_deficit` differs from official before-impairments-and-transfers classification | Incorrect comparison of deficit counts | Rebuilt on the official basis in the workpaper; not yet a field in the Gold views |
+| Provider population may be filtered by positive income or altered by source coverage | Year-on-year denominators may not match NHS England | Resolved: project trusts plus the named missing trusts equal the official number in every year |
 | Source duplicates and provider mappings require verification on every load | May mask source duplication or exclude providers | Automated pre-write gate in place; check the audit record on every load |
 | Database credentials must not be embedded in scripts | Security exposure | Environment-based configuration implemented; rotate any previously exposed password |
 | Fresh populated-database run | Required for reproducibility | Re-run after each change and check `nhs_bronze.import_batch` and the validation report |
@@ -418,7 +412,7 @@ The 2023/24 counts from this layer (124 trusts in deficit) match the earlier pro
 
 #### 3.3.3 Meaning of validation in this project
 
-A *passed automated check* means its specified rule passed during that run. It does **not** independently establish that every accounting field is correct or that published NHS balances have been reproduced. Final sign-off requires row-level/source-level evidence and a transparent reconciliation bridge.
+A *passed automated check* means its specified rule passed during that run. It does **not** independently establish that every accounting field is correct. Agreement with the published accounts is tested separately, in the [reconciliation workpaper](reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts).
 
 ---
 
@@ -475,15 +469,15 @@ A reproducible run should archive checksums of ten TAC inputs, schema/script rev
 | Bronze/Silver/Gold MySQL architecture | `sql/schema/`, `sql/views/` | End-to-end database validation completed; all 23 checks pass |
 | Financial analytical SQL and KPIs | `sql/analysis/`, `v_kpis.sql` | Five board-question files run against the loaded warehouse; accounting sign-off pending |
 | SQL analysis notebooks | [`analysis/notebooks/`](analysis/notebooks/), [`analysis/build_notebooks.py`](analysis/build_notebooks.py) | Generated from the SQL and committed with results and key findings |
-| Financial reconciliation workpaper | [Reconciliation report](reports/nhs_financial_reconciliation.md) | Preliminary; final numerical bridge pending |
+| Financial reconciliation workpaper | [Reconciliation report](reports/nhs_financial_reconciliation.md) | Official measure rebuilt for all five years; residual of £9 million to £22 million a year |
 | Curated export process | [Power BI export script](python/reporting/export_for_powerbi.py) | Thirteen canonical exports, including cash flow and statement reconciliation |
 | Power BI modelling and DAX design | `power_bi/` | Design assets provided; published dashboard pending |
-| Full reproducible validated case study | Source-to-report run, reconciled results, verified dashboard | Technical source-to-report run complete; accounting bridge and published dashboard outstanding |
+| Full reproducible validated case study | Source-to-report run, reconciled results, verified dashboard | Technical source-to-report run complete; published dashboard outstanding |
 
 #### 3.5.1 Recommended order of completion
 
 1. ~~Investigate and explain the six SoFP-to-SoCF closing-cash exceptions.~~ Explained as bank overdrafts; `v_statement_reconciliation` now applies the overdraft bridge.
-2. Complete the bridge from TAC measures to NHS England's official before-impairments-and-transfers balances.
+2. ~~Complete the bridge from TAC measures to NHS England's official before-impairments-and-transfers balances.~~ Completed in the [workpaper](reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts). Next, add the official-basis result to the Gold views.
 3. ~~Recalculate financial analysis and replace the detailed 2023/24 review.~~ Replaced by the [2025/26 review](reports/nhs_sector_financial_review_2526.md), built from validated figures.
 4. Produce and test a genuine Power BI report with reconciled values, then add screenshots and publication details.
 5. Update the concise [README](README.md) with the final independently validated findings.
@@ -520,7 +514,7 @@ The Data Guide has a [longer list of abbreviations](data_guide/README.md#7-abbre
 - [NHS provider consolidated accounts 2022/23](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2022-to-2023)
 - [NHS provider consolidated accounts 2023/24](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2023-to-2024)
 - [NHS provider consolidated accounts 2024/25](https://www.england.nhs.uk/long-read/consolidated-nhs-provider-accounts-2024-25/)
-- [NHS provider consolidated accounts 2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026)
+- [NHS provider consolidated accounts 2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026) ([project copy and page finder](docs/source_reports/README.md))
 - [NHS England Oversight Framework](https://www.england.nhs.uk/nhs-oversight-framework/)
 
 #### 3.6.2 Repository technical references
@@ -539,4 +533,4 @@ The Data Guide has a [longer list of abbreviations](data_guide/README.md#7-abbre
 
 ---
 
-*This document is a transparent technical and financial research record. The published-account comparison and individual provider findings should be described as fully validated only after completing the pending source-data reconciliation and reproducibility checks.*
+*This document is a transparent technical and financial research record. The sector totals have been compared with the published accounts. Findings about individual trusts have not been checked against each trust's own annual report.*
