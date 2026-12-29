@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+<title id="t">The NHS provider deficit peaked in 2023/24 and has since fallen by more than three quarters</title>
+<desc id="d">Official surplus or deficit before impairments and transfers: 2021/22 surplus £562 million, 74 of 215 providers in deficit (34.4%); 2022/23 deficit £457 million, 105 of 212 providers in deficit (49.5%); 2023/24 deficit £2,312 million, 136 of 211 providers in deficit (64.5%); 2024/25 deficit £553 million, 112 of 210 providers in deficit (53.3%); 2025/26 deficit £501 million, 72 of 205 providers in deficit (35.1%).</desc>
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="30" y="42" font-size="25" font-weight="700" fill="#191919">The deficit peaked in 2023/24, then fell by more than three quarters</text>
+<text x="30" y="72" font-size="17" fill="#595959">Official NHS provider surplus or deficit, before impairments and transfers, £ million</text>
+<text x="30" y="173" font-size="17" fill="#595959">Surplus</text><text x="30" y="211" font-size="17" fill="#595959">Deficit</text>
+<path d="M205 185V132.8Q205 128.8 209 128.8H285Q289 128.8 289 132.8V185Z" fill="#257de0"/>
+<text x="247.0" y="119" font-size="20" font-weight="700" text-anchor="middle" fill="#191919">+562</text>
+<text x="247.0" y="478" font-size="19" font-weight="700" text-anchor="middle" fill="#191919">2021/22</text><text x="247.0" y="508" font-size="17" text-anchor="middle" fill="#191919">74 of 215</text><text x="247.0" y="533" font-size="17" text-anchor="middle" fill="#595959">34.4%</text>
+<path d="M370 185V226.7Q370 230.7 374 230.7H450Q454 230.7 454 226.7V185Z" fill="#ec4647"/>
+<text x="412.0" y="254" font-size="20" font-weight="700" text-anchor="middle" fill="#191919">−457</text>
+<text x="412.0" y="478" font-size="19" font-weight="700" text-anchor="middle" fill="#191919">2022/23</text><text x="412.0" y="508" font-size="17" text-anchor="middle" fill="#191919">105 of 212</text><text x="412.0" y="533" font-size="17" text-anchor="middle" fill="#595959">49.5%</text>
+<path d="M535 185V412.20000000000005Q535 416.20000000000005 539 416.20000000000005H615Q619 416.20000000000005 619 412.20000000000005V185Z" fill="#ec4647"/>
+<text x="577.0" y="439" font-size="20" font-weight="700" text-anchor="middle" fill="#191919">−2,312</text>
+<text x="577.0" y="478" font-size="19" font-weight="700" text-anchor="middle" fill="#191919">2023/24</text><text x="577.0" y="508" font-size="17" text-anchor="middle" fill="#191919">136 of 211</text><text x="577.0" y="533" font-size="17" text-anchor="middle" fill="#595959">64.5%</text>
+<path d="M700 185V236.3Q700 240.3 704 240.3H780Q784 240.3 784 236.3V185Z" fill="#ec4647"/>
+<text x="742.0" y="263" font-size="20" font-weight="700" text-anchor="middle" fill="#191919">−553</text>
+<text x="742.0" y="478" font-size="19" font-weight="700" text-anchor="middle" fill="#191919">2024/25</text><text x="742.0" y="508" font-size="17" text-anchor="middle" fill="#191919">112 of 210</text><text x="742.0" y="533" font-size="17" text-anchor="middle" fill="#595959">53.3%</text>
+<path d="M865 185V231.1Q865 235.1 869 235.1H945Q949 235.1 949 231.1V185Z" fill="#ec4647"/>
+<text x="907.0" y="258" font-size="20" font-weight="700" text-anchor="middle" fill="#191919">−501</text>
+<text x="907.0" y="478" font-size="19" font-weight="700" text-anchor="middle" fill="#191919">2025/26</text><text x="907.0" y="508" font-size="17" text-anchor="middle" fill="#191919">72 of 205</text><text x="907.0" y="533" font-size="17" text-anchor="middle" fill="#595959">35.1%</text>
+<path d="M30 185H970" stroke="#8c8c8c" stroke-width="1.5"/><path d="M30 450H970" stroke="#dcdcdc"/>
+<text x="30" y="508" font-size="17" fill="#191919">Providers in deficit</text></svg>
