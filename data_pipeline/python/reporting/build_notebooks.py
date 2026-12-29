@@ -4,7 +4,7 @@ build_notebooks.py
 Build the notebooks from the .sql files:
 
     data_pipeline/sql/financial_statements/0[1-4]_*.sql  ->  financial_insights/financial_statements/*.ipynb   one financial statement each
-    data_pipeline/sql/notes_to_the_accounts/0[1-3]_*.sql ->  financial_insights/notes_to_the_accounts/*.ipynb  the notes behind the income statement
+    data_pipeline/sql/notes_to_the_accounts/0[1-5]_*.sql ->  financial_insights/notes_to_the_accounts/*.ipynb  the notes behind the income statement
     data_pipeline/sql/financial_performance/0[1-5]_*.sql    ->  financial_insights/financial_performance/*.ipynb    one question each
 
 The .sql files are the single source: every "-- name:" block becomes one question in its
@@ -262,7 +262,8 @@ NOTE_KIND = {
               "trust and year.",
     "reading": "columns ending `_m` are £ million, `_pct` are percentages and `_wte` are whole-time equivalent "
                "staff. Costs are positive, as they are in the notes, and brackets show a negative.",
-    "guide": {"01": "2_income.md", "02": "3_expenditure_and_staff.md", "03": "3_expenditure_and_staff.md"},
+    "guide": {"01": "2_income.md", "02": "3_expenditure_and_staff.md", "03": "3_expenditure_and_staff.md",
+              "04": "4_finance_costs_gains_and_impairments.md", "05": "4_finance_costs_gains_and_impairments.md"},
     "findings_title": "What the Note Shows",
     "parameter_note": STATEMENT_PARAMETER_NOTE.replace("the largest income", "the largest total in the note"),
 }
@@ -312,7 +313,7 @@ def build_statement(sql_file: Path, kind: dict = STATEMENT_KIND) -> None:
 if __name__ == "__main__":
     for path in sorted(STATEMENT_SQL_DIR.glob("0[1-4]_*.sql")):
         build_statement(path)
-    for path in sorted(NOTE_SQL_DIR.glob("0[1-3]_*.sql")):
+    for path in sorted(NOTE_SQL_DIR.glob("0[1-5]_*.sql")):
         build_statement(path, NOTE_KIND)
     for path in sorted(SQL_DIR.glob("0[1-5]_*.sql")):
         build(path)

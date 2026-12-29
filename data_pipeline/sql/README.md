@@ -28,7 +28,7 @@ The data passes through three layers, each cleaner than the one before:
 **[add_subcode_labels.sql](schema/add_subcode_labels.sql)** completes the names in the chart of accounts, and
 **[create_statement_lines.sql](schema/create_statement_lines.sql)** holds the layout of the four main statements: the order of
 the lines, their headings and the total each one adds into. **[create_note_lines.sql](schema/create_note_lines.sql)** does the same for the
-income, expenditure and staff notes.
+income, expenditure, staff, finance and impairment notes.
 
 ---
 
@@ -39,7 +39,7 @@ A view is a saved query that works like a standing report.
 **The financial statements**
 
 - [v_financial_statements](views/v_financial_statements.sql): every line of all four main statements, in printed order.
-- [v_notes_to_the_accounts](views/v_notes_to_the_accounts.sql): every line of the income, expenditure and staff notes.
+- [v_notes_to_the_accounts](views/v_notes_to_the_accounts.sql): every line of the income, expenditure, staff, finance and impairment notes.
 - [v_profit_and_loss](views/v_profit_and_loss.sql): the full Statement of Comprehensive Income, one row for each trust and year.
 - [v_balance_sheet](views/v_balance_sheet.sql): the full Statement of Financial Position.
 - [v_cash_flow](views/v_cash_flow.sql): operating, investing and financing cash flows.
@@ -78,6 +78,8 @@ statement.
 - **Operating Income:** [SQL](notes_to_the_accounts/01_op_inc_operating_income.sql) | [Notebook with results](../../financial_insights/notes_to_the_accounts/01_op_inc_operating_income.ipynb)
 - **Operating Expenditure:** [SQL](notes_to_the_accounts/02_op_exp_operating_expenditure.sql) | [Notebook with results](../../financial_insights/notes_to_the_accounts/02_op_exp_operating_expenditure.ipynb)
 - **Staff Costs and Numbers:** [SQL](notes_to_the_accounts/03_staff_costs_and_numbers.sql) | [Notebook with results](../../financial_insights/notes_to_the_accounts/03_staff_costs_and_numbers.ipynb)
+- **Finance Costs and Gains:** [SQL](notes_to_the_accounts/04_fin_finance_costs_and_gains.sql) | [Notebook with results](../../financial_insights/notes_to_the_accounts/04_fin_finance_costs_and_gains.ipynb)
+- **Impairments:** [SQL](notes_to_the_accounts/05_imp_impairments.sql) | [Notebook with results](../../financial_insights/notes_to_the_accounts/05_imp_impairments.ipynb)
 
 ---
 

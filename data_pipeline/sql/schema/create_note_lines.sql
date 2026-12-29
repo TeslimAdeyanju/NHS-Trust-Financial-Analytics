@@ -1,6 +1,6 @@
 -- =============================================================================
 -- create_note_lines.sql
--- The layout of the notes that explain income, operating expenditure and staff.
+-- The layout of the notes that explain income, costs, staff, finance costs and impairments.
 --
 -- It does for the notes what create_statement_lines.sql does for the four main
 -- statements: the TAC files hold a code and an amount, and this table adds the
@@ -8,7 +8,8 @@
 --
 --   note         the note the line belongs to. Always filter on one note.
 --   main_code    the column of the form to read. Staff lines repeat the same people
---                under permanent and other, so only the total column is used.
+--                under permanent and other, and impairments repeat as gross and
+--                reversed, so only the total or net column is used.
 --   section      a heading chosen to make the note readable. The NHS England form
 --                prints operating expenditure as one long list with no headings.
 --   is_total     1 when the line is a total. Never add a total to its lines.
@@ -228,3 +229,104 @@ VALUES
 ('STA0390', 'Staff Numbers', 'TAC09 Staff', 'A09CY01', 90, 'Support staff', 'Administration and estates', 0, 'STA0490', 1, 'WTE'),
 ('STA0480', 'Staff Numbers', 'TAC09 Staff', 'A09CY01', 100, 'Support staff', 'Other staff', 0, 'STA0490', 1, 'WTE'),
 ('STA0490', 'Staff Numbers', 'TAC09 Staff', 'A09CY01', 110, 'Total', 'Total whole-time equivalent staff', 1, NULL, 1, 'WTE');
+
+-- Finance Income
+INSERT INTO nhs_silver.dim_note_line
+    (sub_code, note, worksheet_name, main_code, line_no, section, line_name, is_total, rolls_up_to, sign, unit)
+VALUES
+('FIN0010', 'Finance Income', 'TAC11 Finance & other', 'A11CY01', 10, 'Finance income', 'Interest on bank accounts', 0, 'FIN0070', 1, '£000'),
+('FIN0030', 'Finance Income', 'TAC11 Finance & other', 'A11CY01', 20, 'Finance income', 'Interest on finance leases', 0, 'FIN0070', 1, '£000'),
+('FIN0040', 'Finance Income', 'TAC11 Finance & other', 'A11CY01', 30, 'Finance income', 'Interest on other investments', 0, 'FIN0070', 1, '£000'),
+('FIN0050', 'Finance Income', 'TAC11 Finance & other', 'A11CY01', 40, 'Finance income', 'Charitable funds investment income', 0, 'FIN0070', 1, '£000'),
+('FIN0060', 'Finance Income', 'TAC11 Finance & other', 'A11CY01', 50, 'Finance income', 'Other finance income', 0, 'FIN0070', 1, '£000'),
+('FIN0070', 'Finance Income', 'TAC11 Finance & other', 'A11CY01', 60, 'Total', 'Total finance income', 1, NULL, 1, '£000');
+
+-- Finance Costs
+INSERT INTO nhs_silver.dim_note_line
+    (sub_code, note, worksheet_name, main_code, line_no, section, line_name, is_total, rolls_up_to, sign, unit)
+VALUES
+('SCI1280', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 10, 'Private finance schemes', 'Interest on private finance schemes', 0, 'SCI1340', 1, '£000'),
+('SCI1300', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 20, 'Private finance schemes', 'Interest: separate line up to 2022/23', 0, 'SCI1340', 1, '£000'),
+('SCI1290', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 30, 'Private finance schemes', 'Contingent rent', 0, 'SCI1340', 1, '£000'),
+('SCI1310', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 40, 'Private finance schemes', 'Contingent rent: separate line up to 2022/23', 0, 'SCI1340', 1, '£000'),
+('SCI1295', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 50, 'Private finance schemes', 'Debt increased by inflation', 0, 'SCI1340', 1, '£000'),
+('SCI1260', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 60, 'Loans and leases', 'Interest on leases', 0, 'SCI1340', 1, '£000'),
+('SCI1210', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 70, 'Loans and leases', 'Interest on government capital loans', 0, 'SCI1340', 1, '£000'),
+('SCI1220', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 80, 'Loans and leases', 'Interest on government revenue loans', 0, 'SCI1340', 1, '£000'),
+('SCI1240', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 90, 'Loans and leases', 'Interest on other loans', 0, 'SCI1340', 1, '£000'),
+('SCI1250', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 100, 'Loans and leases', 'Interest on bank overdrafts', 0, 'SCI1340', 1, '£000'),
+('SCI1270', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 110, 'Other finance costs', 'Interest on late payment of suppliers', 0, 'SCI1340', 1, '£000'),
+('SCI1320', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 120, 'Other finance costs', 'Provisions: unwinding of discount', 0, 'SCI1340', 1, '£000'),
+('SCI1325', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 130, 'Other finance costs', 'Insurance contracts', 0, 'SCI1340', 1, '£000'),
+('SCI1326', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 140, 'Other finance costs', 'Reinsurance contracts', 0, 'SCI1340', 1, '£000'),
+('SCI1330', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 150, 'Other finance costs', 'Other finance costs', 0, 'SCI1340', 1, '£000'),
+('SCI1340', 'Finance Costs', 'TAC11 Finance & other', 'A11CY01', 160, 'Total', 'Total finance costs', 1, NULL, 1, '£000');
+
+-- Other Gains and Losses
+INSERT INTO nhs_silver.dim_note_line
+    (sub_code, note, worksheet_name, main_code, line_no, section, line_name, is_total, rolls_up_to, sign, unit)
+VALUES
+('SCI1100', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 10, 'Gains on disposal', 'Property and equipment (2021/22 only)', 0, 'SCI1200', 1, '£000'),
+('SCI1100A', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 20, 'Gains on disposal', 'Property and equipment: sale', 0, 'SCI1200', 1, '£000'),
+('SCI1100B', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 30, 'Gains on disposal', 'Property and equipment: leased out', 0, 'SCI1200', 1, '£000'),
+('SCI1110', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 40, 'Gains on disposal', 'Intangible assets', 0, 'SCI1200', 1, '£000'),
+('SCI1115A', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 50, 'Gains on disposal', 'Leased assets: sublet', 0, 'SCI1200', 1, '£000'),
+('SCI1115B', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 60, 'Gains on disposal', 'Leased assets: lease ended', 0, 'SCI1200', 1, '£000'),
+('SCI1120', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 70, 'Gains on disposal', 'Investment property', 0, 'SCI1200', 1, '£000'),
+('SCI1130A', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 80, 'Gains on disposal', 'Financial assets at amortised cost', 0, 'SCI1200', 1, '£000'),
+('SCI1130B', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 90, 'Gains on disposal', 'Other investments', 0, 'SCI1200', 1, '£000'),
+('SCI1140', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 100, 'Gains on disposal', 'Assets held for sale', 0, 'SCI1200', 1, '£000'),
+('SCI1150', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 110, 'Losses on disposal', 'Property and equipment (2021/22 only)', 0, 'SCI1200', 1, '£000'),
+('SCI1150A', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 120, 'Losses on disposal', 'Donated COVID assets returned and grants in kind', 0, 'SCI1200', 1, '£000'),
+('SCI1150B', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 130, 'Losses on disposal', 'Property and equipment: sale or scrapping', 0, 'SCI1200', 1, '£000'),
+('SCI1150C', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 140, 'Losses on disposal', 'Property and equipment: leased out', 0, 'SCI1200', 1, '£000'),
+('SCI1160', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 150, 'Losses on disposal', 'Intangible assets', 0, 'SCI1200', 1, '£000'),
+('SCI1165A', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 160, 'Losses on disposal', 'Leased assets: sublet', 0, 'SCI1200', 1, '£000'),
+('SCI1165B', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 170, 'Losses on disposal', 'Leased assets: lease ended', 0, 'SCI1200', 1, '£000'),
+('SCI1170', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 180, 'Losses on disposal', 'Investment property', 0, 'SCI1200', 1, '£000'),
+('SCI1180A', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 190, 'Losses on disposal', 'Financial assets at amortised cost', 0, 'SCI1200', 1, '£000'),
+('SCI1180B', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 200, 'Losses on disposal', 'Other investments', 0, 'SCI1200', 1, '£000'),
+('SCI1190', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 210, 'Losses on disposal', 'Assets held for sale', 0, 'SCI1200', 1, '£000'),
+('SCI1191', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 220, 'Losses on disposal', 'Peppercorn leased assets', 0, 'SCI1200', 1, '£000'),
+('FIN0110', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 230, 'Losses on disposal', 'Charitable funds assets, net', 0, 'SCI1200', 1, '£000'),
+('SCI1200', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 240, 'Total', 'Net gain or loss on disposal', 1, 'SCI1205', 1, '£000'),
+('SCI0220A', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 250, 'Changes in value', 'Investment property', 0, 'SCI1205', 1, '£000'),
+('SCI0220B', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 260, 'Changes in value', 'Financial assets', 0, 'SCI1205', 1, '£000'),
+('SCI0220C', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 270, 'Changes in value', 'Financial liabilities', 0, 'SCI1205', 1, '£000'),
+('SCI0220D', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 280, 'Changes in value', 'Financial assets: recycled on disposal', 0, 'SCI1205', 1, '£000'),
+('FIN0120', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 290, 'Changes in value', 'Charitable funds investments', 0, 'SCI1205', 1, '£000'),
+('FIN0130', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 300, 'Changes in value', 'Charitable funds: recycled on disposal', 0, 'SCI1205', 1, '£000'),
+('FIN0133', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 310, 'Changes in value', 'Finance leases receivable: remeasured', 0, 'SCI1205', 1, '£000'),
+('FIN0134', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 320, 'Changes in value', 'Finance leases receivable: ended', 0, 'SCI1205', 1, '£000'),
+('FIN0135', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 330, 'Changes in value', 'Charitable fund no longer controlled', 0, 'SCI1205', 1, '£000'),
+('FIN0136', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 340, 'Changes in value', 'Lease liabilities remeasured', 0, 'SCI1205', 1, '£000'),
+('SCI1201', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 350, 'Changes in value', 'Foreign exchange', 0, 'SCI1205', 1, '£000'),
+('SCI1203', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 360, 'Changes in value', 'Other gains and losses', 0, 'SCI1205', 1, '£000'),
+('SCI1205', 'Other Gains and Losses', 'TAC11 Finance & other', 'A11CY01', 370, 'Total', 'Total other gains and losses', 1, NULL, 1, '£000');
+
+-- Discontinued Operations
+INSERT INTO nhs_silver.dim_note_line
+    (sub_code, note, worksheet_name, main_code, line_no, section, line_name, is_total, rolls_up_to, sign, unit)
+VALUES
+('FIN0140', 'Discontinued Operations', 'TAC11 Finance & other', 'A11CY01', 10, 'Discontinued operations', 'Income', 0, 'FIN0190', 1, '£000'),
+('FIN0150', 'Discontinued Operations', 'TAC11 Finance & other', 'A11CY01', 20, 'Discontinued operations', 'Operating expenses', 0, 'FIN0190', 1, '£000'),
+('FIN0160', 'Discontinued Operations', 'TAC11 Finance & other', 'A11CY01', 30, 'Discontinued operations', 'Gain on disposal', 0, 'FIN0190', 1, '£000'),
+('FIN0170', 'Discontinued Operations', 'TAC11 Finance & other', 'A11CY01', 40, 'Discontinued operations', 'Loss on disposal', 0, 'FIN0190', 1, '£000'),
+('FIN0180', 'Discontinued Operations', 'TAC11 Finance & other', 'A11CY01', 50, 'Discontinued operations', 'Corporation tax', 0, 'FIN0190', 1, '£000'),
+('FIN0190', 'Discontinued Operations', 'TAC11 Finance & other', 'A11CY01', 60, 'Total', 'Result of discontinued operations', 1, NULL, 1, '£000');
+
+-- Impairments
+INSERT INTO nhs_silver.dim_note_line
+    (sub_code, note, worksheet_name, main_code, line_no, section, line_name, is_total, rolls_up_to, sign, unit)
+VALUES
+('IMP0040', 'Impairments', 'TAC12 Impairment', 'A12CY01', 10, 'Charged to the operating result', 'Changes in market price', 0, 'IMP0045', 1, '£000'),
+('IMP0020', 'Impairments', 'TAC12 Impairment', 'A12CY01', 20, 'Charged to the operating result', 'Construction abandoned', 0, 'IMP0045', 1, '£000'),
+('IMP0025', 'Impairments', 'TAC12 Impairment', 'A12CY01', 30, 'Charged to the operating result', 'Unforeseen obsolescence', 0, 'IMP0045', 1, '£000'),
+('IMP0010', 'Impairments', 'TAC12 Impairment', 'A12CY01', 40, 'Charged to the operating result', 'Loss or damage', 0, 'IMP0045', 1, '£000'),
+('IMP0015', 'Impairments', 'TAC12 Impairment', 'A12CY01', 50, 'Charged to the operating result', 'Built to a higher standard than needed', 0, 'IMP0045', 1, '£000'),
+('IMP0030', 'Impairments', 'TAC12 Impairment', 'A12CY01', 60, 'Charged to the operating result', 'Catastrophe', 0, 'IMP0045', 1, '£000'),
+('IMP0044', 'Impairments', 'TAC12 Impairment', 'A12CY01', 70, 'Charged to the operating result', 'Charitable funds assets', 0, 'IMP0045', 1, '£000'),
+('IMP0035', 'Impairments', 'TAC12 Impairment', 'A12CY01', 80, 'Charged to the operating result', 'Other causes', 0, 'IMP0045', 1, '£000'),
+('IMP0045', 'Impairments', 'TAC12 Impairment', 'A12CY01', 90, 'Charged to the operating result', 'Impairments charged to the operating result', 1, 'IMP0055', 1, '£000'),
+('IMP0050', 'Impairments', 'TAC12 Impairment', 'A12CY01', 100, 'Charged to the revaluation reserve', 'Impairments set against earlier gains', 0, 'IMP0055', 1, '£000'),
+('IMP0055', 'Impairments', 'TAC12 Impairment', 'A12CY01', 110, 'Total', 'Total impairments, net of reversals', 1, NULL, 1, '£000');

@@ -3,7 +3,7 @@
 ## Purpose of This Page
 
 Everything the project found is in this folder. Start with the financial statements to see the accounts themselves, open the
-notes for the detail behind income, costs and staff, then move to financial performance to see what it all means. Each notebook shows the SQL and its result together, so nothing needs to
+notes for the detail behind income, costs, staff and impairments, then move to financial performance to see what it all means. Each notebook shows the SQL and its result together, so nothing needs to
 be installed to read it.
 
 ## Contents
@@ -41,14 +41,16 @@ above it.
 
 ## Notes to the Accounts
 
-The income statement shows income in two lines and running costs in one. Three notebooks open those lines up. Each gives the full note for
+The income statement shows income in two lines and running costs in one. Five notebooks open those lines up. Each gives the full note for
 all trusts, five years of its headings, the same note for one trust, and checks that it agrees with the income statement.
 
 - **[Operating Income](notes_to_the_accounts/01_op_inc_operating_income.ipynb):** what services trusts are paid for, who pays and what else they earn. [SQL](../data_pipeline/sql/notes_to_the_accounts/01_op_inc_operating_income.sql)
 - **[Operating Expenditure](notes_to_the_accounts/02_op_exp_operating_expenditure.ipynb):** where the money goes, what drove the increase and how one trust compares with its peers. [SQL](../data_pipeline/sql/notes_to_the_accounts/02_op_exp_operating_expenditure.sql)
 - **[Staff Costs and Numbers](notes_to_the_accounts/03_staff_costs_and_numbers.ipynb):** the pay bill, staff numbers, agency spending and exit packages. [SQL](../data_pipeline/sql/notes_to_the_accounts/03_staff_costs_and_numbers.sql)
+- **[Finance Costs and Gains](notes_to_the_accounts/04_fin_finance_costs_and_gains.ipynb):** interest earned, the cost of private finance schemes, loans and leases, and gains or losses on assets. [SQL](../data_pipeline/sql/notes_to_the_accounts/04_fin_finance_costs_and_gains.sql)
+- **[Impairments](notes_to_the_accounts/05_imp_impairments.ipynb):** why assets lost value and how much of the deficit it explains. [SQL](../data_pipeline/sql/notes_to_the_accounts/05_imp_impairments.sql)
 
-All three read `nhs_gold.v_notes_to_the_accounts`, which takes its headings, line names and print order from
+All five read `nhs_gold.v_notes_to_the_accounts`, which takes its headings, line names and print order from
 [`create_note_lines.sql`](../data_pipeline/sql/schema/create_note_lines.sql). When using the view elsewhere, filter on one
 `note`, and never add a line with `is_total = 1` to the lines above it. Costs are positive here, as they are in the notes, and
 negative in the financial statements.
