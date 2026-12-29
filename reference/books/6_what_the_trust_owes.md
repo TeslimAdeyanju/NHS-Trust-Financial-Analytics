@@ -1,57 +1,4 @@
-# Liabilities: what every SubCode means
-
-[Back to the main data dictionary](../data_dictionary.md)
-
-What trusts owe: payables, borrowings, provisions and private finance schemes.
-
-## The books on this page and their ledgers
-
-Each book holds one or more ledgers. The ledger number is the `TableID` in the Excel file. Click a ledger to see its codes.
-
-**[TAC20 Payables](#tac20-payables): Payables and other liabilities**
-
-- **[Ledger 1](#ledger-1-trade-and-other-payables), money owed to suppliers and others.** Lists trade creditors, accruals, tax and unpaid capital bills, split between those due within a year and later. It also shows how much is owed to other NHS bodies.
-- **[Ledger 2](#ledger-2-early-retirements-in-other-payables-above), early retirements included in payables.** The amount owed to buy out early retirement costs, and the number of cases.
-- **[Ledger 4](#ledger-4-other-liabilities), other liabilities.** Mostly deferred income: money received before the trust has done the work.
-- **[Ledger 5](#ledger-5-reconciliation-of-movements-in-insurance-contract-liabilities--assets), insurance contracts.** Follows the liability on contracts treated as insurance under IFRS 17, from opening to closing balance. No trust had figures in it in 2025/26.
-- **[Ledger 7](#ledger-7-other-financial-liabilities), other financial liabilities.** Derivatives and other unusual financial debts. Few trusts have any.
-
-**[TAC21 Borrowings](#tac21-borrowings): Borrowings**
-
-- **[Ledger 1](#ledger-1-borrowings), what the trust has borrowed.** Lists loans, leases and private finance debt, split between amounts due within a year and later.
-- **[Ledger 2](#ledger-2-lease-liabilities---maturity-analysis), leases: when the payments are due.** Future lease payments by period, less the interest within them. The prior year is in ledger 3.
-- **[Ledger 4](#ledger-4-movements-in-the-carrying-value-of-lease-liabilities), leases: movements in the year.** How the lease debt changed, through new leases, interest and payments. The prior year is in ledger 5.
-- **[Ledger 6](#ledger-6-reconciliation-of-liabilities-arising-from-financing-activities), all borrowing: movements in the year.** The same kind of movement for loans, leases and private finance together, separating cash payments from changes that involve no cash. The prior year is in ledger 7.
-
-**[TAC22 Provisions](#tac22-provisions): Provisions and contingent liabilities**
-
-- **[Ledger 1](#ledger-1-provisions-for-liabilities-and-charges), what the provisions are for.** Closing balances by type, such as legal claims, pensions and redundancy, split between current and non-current.
-- **[Ledger 2](#ledger-2-movements-in-provisions-for-liabilities-and-charges), movements in the year.** New provisions, amounts paid and amounts no longer needed, with one column for each type. It also shows when payment is expected.
-- **[Ledger 6](#ledger-6-clinical-negligence-liabilities), clinical negligence claims.** One figure, held by NHS Resolution for the trust. It is not in the trust's own balance sheet.
-- **[Ledger 7](#ledger-7-contingent-liabilities--assets), possible liabilities and assets.** Contingent items: costs or gains that depend on something uncertain. They are disclosed, not charged.
-
-**[TAC24 On-SoFP PFI](#tac24-on-sofp-pfi): Private finance schemes on the balance sheet**
-
-- **[Ledger 1](#ledger-1-on-sofp-pfi-lift-or-other-service-concession-arrangement-obligations), the debt on the balance sheet.** What is still owed for the schemes, when it falls due and how much of it is future interest.
-- **[Ledger 2](#ledger-2-total-future-payments-committed-in-respect-of-pfi-lift-or-other-service-concession-arrangements-includes-but-may-not-be-limited-to-total-future-unitary-payments), total future payments.** Everything the trust has committed to pay, including services as well as debt. This is much larger than ledger 1.
-- **[Ledger 4](#ledger-4-number-of-on-sofp-pfi-and-lift-schemes-and-other-service-concession-schemes), number of schemes.** A count, not an amount.
-- **[Ledger 5](#ledger-5-analysis-of-amounts-payable-to-service-concession-operator), what was paid this year.** Splits the annual charge into interest, repayment of debt, services and maintenance.
-
-**[TAC25 Off-SoFP PFI](#tac25-off-sofp-pfi): Private finance schemes off the balance sheet**
-
-- **[Ledger 1](#ledger-1-off-sofp-pfi-and-lift-commitments), future payments and this year's charge.** What the trust is committed to pay in future periods, and the amount charged to running costs this year.
-- **[Ledger 2](#ledger-2-number-of-off-sofp-pfi-and-lift-schemes-arrangements), number of schemes.** A count, not an amount.
-
-## How to read this page
-
-Each book opens with a short explanation, followed by its ledgers and the codes inside them. The wording after each code is
-NHS England's own, from the 2025/26 guide, so dates in it refer to that year. The sign in brackets is the one NHS England
-expects.
-
-Where a ledger has more than one column, the columns are listed first, because you need the MainCode as well as the SubCode.
-If these terms are new to you, read [the All data sheet](../data_dictionary.md#3-the-all-data-sheet-the-figures) first.
-
----
+# Notes on what the trust owes
 
 ## TAC20 Payables
 
@@ -60,6 +7,8 @@ If these terms are new to you, read [the All data sheet](../data_dictionary.md#3
 This is the creditors note. **Accruals** are costs incurred but not yet invoiced. **Capital payables** are unpaid bills for buildings and equipment. **Other liabilities** are mainly deferred income, which is money received before the work was done. The insurance ledger was added in 2025/26, when IFRS 17 came into effect in this data.
 
 ### Ledger 1: Trade and other payables
+
+Lists trade creditors, accruals, tax and unpaid capital bills, split between those due within a year and later. It also shows how much is owed to other NHS bodies.
 
 *Current*
 
@@ -102,12 +51,16 @@ This is the creditors note. **Accruals** are costs incurred but not yet invoiced
 
 ### Ledger 2: Early retirements in other payables above
 
+The amount owed to buy out early retirement costs, and the number of cases.
+
 Columns: `A20CY14` amount, `A20CY15` amount (number).
 
 - `PAY0230` To buy out the liability for early retirements over 5 years (+)
 - `PAY0240` Number of cases (+)
 
 ### Ledger 4: Other liabilities
+
+Mostly deferred income: money received before the trust has done the work.
 
 *Current*
 
@@ -140,6 +93,8 @@ Columns: `A20CY14` amount, `A20CY15` amount (number).
 
 ### Ledger 5: Reconciliation of movements in insurance contract liabilities / assets
 
+Follows the liability on contracts treated as insurance under IFRS 17, from opening to closing balance. No trust had figures in it in 2025/26.
+
 Columns: `A20CY01` Total net insurance contract liabilities, `A20CY20` Liability for remaining coverage (excl loss component), `A20CY21` Loss component, `A20CY22` Liability for incurred claims.
 
 - `PAY0500` Net balance on insurance contracts at 1 April - brought forward (+)
@@ -170,6 +125,8 @@ Columns: `A20CY01` Total net insurance contract liabilities, `A20CY20` Liability
 
 ### Ledger 7: Other financial liabilities
 
+Derivatives and other unusual financial debts. Few trusts have any.
+
 *Current*
 
 - `PAY0430` Derivatives and embedded derivatives held at 'fair value through income and expenditure' (+)
@@ -191,6 +148,8 @@ Columns: `A20CY01` Total net insurance contract liabilities, `A20CY20` Liability
 This shows the trust's debt: loans from the Department of Health and Social Care, lease liabilities and private finance schemes. Ledger 1 gives the balances. The others show when lease payments fall due and how the debt moved in the year.
 
 ### Ledger 1: Borrowings
+
+Lists loans, leases and private finance debt, split between amounts due within a year and later.
 
 *Current*
 
@@ -227,6 +186,8 @@ This shows the trust's debt: loans from the Department of Health and Social Care
 
 ### Ledger 2: Lease liabilities - maturity analysis
 
+Future lease payments by period, less the interest within them.
+
 *Undiscounted future lease payments payable in*
 
 - `BOR0302` Not later than one year (+)
@@ -247,6 +208,8 @@ This shows the trust's debt: loans from the Department of Health and Social Care
 The prior year figures are in ledger 3, with the same lines.
 
 ### Ledger 4: Movements in the carrying value of lease liabilities
+
+How the lease debt changed, through new leases, interest and payments.
 
 - `BOR0440A` Carrying value at 1 April 2025 - brought forward (+)
 
@@ -280,6 +243,8 @@ The prior year figures are in ledger 5, which uses the same lines and adds these
 - `BOR0460` Carrying value at 1 April 2024 - restated (+)
 
 ### Ledger 6: Reconciliation of liabilities arising from financing activities
+
+The same kind of movement for loans, leases and private finance together, separating cash payments from changes that involve no cash.
 
 Columns: `A21CY01` Total liabilities from financing activities, `A21CY14` DHSC loans, `A21CY15` Other loans, `A21CY19A` Lease liabilities, `A21CY20` PFI, LIFT and other service concession obligations.
 
@@ -321,6 +286,8 @@ A provision is an estimate for something the trust expects to pay, such as a leg
 
 ### Ledger 1: Provisions for liabilities and charges
 
+Closing balances by type, such as legal claims, pensions and redundancy, split between current and non-current.
+
 Columns: `A22CY10` Current, `A22CY11` Non-current.
 
 - `PRO0010` Pensions - Early departure costs (+)
@@ -336,6 +303,8 @@ Columns: `A22CY10` Current, `A22CY11` Non-current.
 - `PRO0080` Total (+)
 
 ### Ledger 2: Movements in provisions for liabilities and charges
+
+New provisions, amounts paid and amounts no longer needed, with one column for each type. It also shows when payment is expected.
 
 Columns: `A22CY01` Total, `A22CY02` Pensions Early departure costs, `A22CY02A` Pensions Injury benefits, `A22CY03` Legal claims, `A22CY04` Restructuring, `A22CY06` Pay-related claims (including agenda for change), `A22CY07` Redundancy, `A22CY10B` Capitalised lease dilapidations Cost capitalised under IFRS 16, `A22CY08A` 2019/20 clinicians' pension reimbursement, `A22CY08` Other (Includes lease dilapidations previously charged to revenue), `A22CY09` Charitable fund provisions.
 
@@ -363,9 +332,13 @@ Columns: `A22CY01` Total, `A22CY02` Pensions Early departure costs, `A22CY02A` P
 
 ### Ledger 6: Clinical negligence liabilities
 
+One figure, held by NHS Resolution for the trust. It is not in the trust's own balance sheet.
+
 - `PRO0160` Amount included in provisions of the NHS Resolution in respect of clinical negligence liabilities of the trust
 
 ### Ledger 7: Contingent (liabilities) / assets
+
+Contingent items: costs or gains that depend on something uncertain. They are disclosed, not charged.
 
 *Value of contingent liabilities*
 
@@ -383,101 +356,4 @@ Columns: `A22CY01` Total, `A22CY02` Pensions Early departure costs, `A22CY02A` P
 
 ---
 
-## TAC24 On-SoFP PFI
-
-**Private finance schemes on the balance sheet**
-
-Under the **Private Finance Initiative** (PFI), a private company builds and maintains a hospital and the trust pays for it over about 25 to 35 years. **LIFT** is a similar scheme for smaller community buildings. The annual charge is called the **unitary payment**, and it covers interest, repayment of the debt and services such as maintenance. This book covers schemes that count as the trust's own asset and debt. SoFP is the Statement of Financial Position, so "on-SoFP" means on the balance sheet.
-
-### Ledger 1: On-SoFP PFI, LIFT or other service concession arrangement obligations
-
-Columns: `A24CY01` Total, `A24CY02` PFI schemes, `A24CY03` LIFT schemes, `A24CY04` Other service concessions.
-
-- `PFI0010` Gross PFI, LIFT or other service concession SoFP obligation (+)
-
-*Of which liabilities are due*
-
-- `PFI0020` Not later than one year (+)
-- `PFI0030` Later than one year and not later than five years (+)
-- `PFI0040` Later than five years. (+)
-
-*Other lines*
-
-- `PFI0050` Finance charges allocated to future periods (-)
-- `PFI0060` Net PFI, LIFT or other service concession SoFP obligation (+)
-- `PFI0070` Not later than one year (+)
-- `PFI0080` Later than one year and not later than five years (+)
-- `PFI0090` Later than five years. (+)
-
-### Ledger 2: Total future payments committed in respect of PFI, LIFT or other service concession arrangements (includes but may not be limited to total future unitary payments)
-
-Columns: `A24CY01` Total, `A24CY02` PFI schemes, `A24CY03` LIFT schemes, `A24CY04` Other service concessions.
-
-- `PFI0100` Total future payments committed in respect of PFI, LIFT or other service concession arrangements (+)
-
-*Of which due*
-
-- `PFI0110` Not later than one year (+)
-- `PFI0120` Later than one year and not later than five years (+)
-- `PFI0130` Later than five years. (+)
-
-### Ledger 4: Number of on-SoFP PFI and LIFT schemes and other service concession schemes
-
-Columns: `A24CY01` Total (number), `A24CY02` PFI schemes (number), `A24CY03` LIFT schemes (number), `A24CY04` Other service concessions (number).
-
-- `CAP2530` Number of schemes that the trust has (accounted for on-SoFP) as at 31 March 2026 (+)
-
-### Ledger 5: Analysis of amounts payable to service concession operator
-
-Columns: `A24CY01` Total, `A24CY02` PFI schemes, `A24CY03` LIFT schemes, `A24CY04` Other service concessions.
-
-- `CAP2660` Unitary payment payable to service concession operator (total of all schemes) (+)
-
-*(This should be the amount payable to the operator - any PFI support income recognised should NOT be netted off): Consisting of*
-
-- `CAP2610` Interest charge (+)
-- `CAP2600` Repayment of balance sheet obligation (+)
-- `CAP2590` Service element (and other charges to operating expenditure excluding revenue lifecycle) (+)
-- `CAP2620` Capital lifecycle maintenance (+)
-- `CAP2630` Revenue lifecycle maintenance (+)
-- `CAP2640` Contingent rent (should be nil on an IFRS 16 basis) (+)
-- `CAP2646` Addition to lifecycle prepayment - capital (+)
-- `CAP2647` Addition to lifecycle prepayment - revenue (+)
-
-*Other amounts paid to operator under the service concession contract but not part of the unitary payment*
-
-- `CAP2680` Amounts charged to revenue (+)
-- `CAP2690` Amounts capitalised (+)
-
-*Other lines*
-
-- `CAP2700` Total amount paid to service concession operator (+)
-- `PFI0190` PFI support income recognised in other operating income (+)
-
----
-
-## TAC25 Off-SoFP PFI
-
-**Private finance schemes off the balance sheet**
-
-This covers private finance schemes the trust does not control for accounting purposes. The payments are commitments, but no asset or debt is recorded.
-
-### Ledger 1: Off-SoFP PFI and LIFT commitments
-
-Columns: `A25CY01` Total, `A25CY02` PFI schemes, `A25CY03` LIFT schemes.
-
-- `PFI1000` Not later than one year (+)
-- `PFI1010` Later than one year and not later than five years (+)
-- `PFI1020` Later than five years. (+)
-- `PFI1030` Total (+)
-- `PFI1040` Total charge to operating expenditure for off-SoFP schemes (+)
-
-### Ledger 2: Number of off-SoFP PFI and LIFT schemes arrangements
-
-Columns: `A25CY01` Total (number), `A25CY02` PFI schemes (number), `A25CY03` LIFT schemes (number).
-
-- `PFI1050` Number of schemes that the trust has (accounted for off-SoFP) as at 31 March 2026 (+)
-
----
-
-Previous: [Assets](3_assets.md) | [Main data dictionary](../data_dictionary.md) | Next: [Other disclosures](5_other_disclosures.md)
+Previous: [Notes on what the trust owns](5_what_the_trust_owns.md) | [Main data dictionary](../data_dictionary.md) | [All codes](../all_codes.md) | Next: [Notes on private finance, pensions and financial instruments](7_private_finance_pensions_and_financial_instruments.md)

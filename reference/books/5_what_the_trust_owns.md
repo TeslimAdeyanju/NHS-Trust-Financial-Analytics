@@ -1,105 +1,4 @@
-# Assets: what every SubCode means
-
-[Back to the main data dictionary](../data_dictionary.md)
-
-What trusts own: buildings, equipment, leased assets, investments, stock, money owed to them and cash. Impairments, the falls in asset values, are here too.
-
-## The books on this page and their ledgers
-
-Each book holds one or more ledgers. The ledger number is the `TableID` in the Excel file. Click a ledger to see its codes.
-
-**[TAC12 Impairment](#tac12-impairment): Impairments**
-
-- **[Ledger 1](#ledger-1-impairments-of-assets), impairments by cause.** Shows why assets lost value, such as damage, obsolescence or a change in market price, and whether the loss went to the income statement or to the revaluation reserve.
-
-**[TAC13 Intangibles](#tac13-intangibles): Intangible assets**
-
-- **[Ledger 1](#ledger-1-intangible-assets), movements in the year.** Follows software, licences and similar assets from opening cost to closing book value, one column for each type. The prior year is in ledger 3.
-- **[Ledger 6](#ledger-6-range-of-lives-of-intangible-assets), useful lives.** The shortest and longest number of years over which each type of asset is written off.
-
-**[TAC14 PPE](#tac14-ppe): Property, plant and equipment**
-
-- **[Ledger 1](#ledger-1-property-plant-and-equipment), movements in the year.** Follows land, buildings and equipment from opening cost, through additions, revaluations and disposals, to closing cost and depreciation. The prior year is in ledger 3.
-- **[Ledger 4](#ledger-4-property-plant-and-equipment-financing), how the assets are financed.** Splits the closing book value between assets the trust bought, assets under private finance schemes and assets it was given. The prior year is in ledger 5.
-- **[Ledger 10](#ledger-10-range-of-lives-of-property-plant-and-equipment), useful lives.** The shortest and longest number of years over which each type of asset is depreciated.
-
-**[TAC14A RoU Assets](#tac14a-rou-assets): Right of use assets**
-
-- **[Ledger 1](#ledger-1-right-of-use-assets), movements in the year.** The same kind of note as property, plant and equipment, but for assets the trust leases. New leases appear as additions.
-
-**[TAC14X RoU Assets PY](#tac14x-rou-assets-py): Right of use assets, prior year**
-
-- **Ledger 1, prior year leased assets.** The comparative figures for the book above, kept on a separate form.
-
-**[TAC15 Investments & groups](#tac15-investments--groups): Investments**
-
-- **[Ledger 1](#ledger-1-investment-property), investment property.** Property held for rent or growth instead of patient care, from opening to closing value.
-- **[Ledger 2](#ledger-2-investments-in-joint-ventures-and-associates-equity-accounting), joint ventures and associates.** The trust's share in organisations it partly owns, including its share of their profit or loss.
-- **[Ledger 3](#ledger-3-other-investments--financial-assets-non-current), long-term investments.** Other financial investments expected to be held for more than a year.
-- **[Ledger 4](#ledger-4-other-investments--financial-assets-current), short-term investments.** Loans, deposits and other investments due within a year.
-
-**[TAC16 AHFS](#tac16-ahfs): Assets held for sale**
-
-- **[Ledger 1](#ledger-1-non-current-assets-for-sale-and-assets-in-disposal-groups), assets waiting to be sold.** Follows them from the start to the end of the year: assets added to the list, assets sold and assets taken off it. The prior year is in ledger 3.
-- **[Ledger 4](#ledger-4-liabilities-in-disposal-groups), liabilities to be sold with them.** Any debts that will pass to the buyer along with a group of assets.
-
-**[TAC17 Inventories](#tac17-inventories): Inventories**
-
-- **[Ledger 1](#ledger-1-inventory-movements), stock movements.** Opening stock, purchases, amounts used, write-downs and closing stock, with columns for drugs, consumables, energy and others. The prior year is in ledger 2.
-
-**[TAC18 Receivables](#tac18-receivables): Receivables**
-
-- **[Ledger 1](#ledger-1-receivables), money owed to the trust.** Lists debtors and prepayments, split between those due within a year and later. It also shows how much is owed by other NHS bodies.
-- **[Ledger 2](#ledger-2-allowances-for-credit-losses-doubtful-debts), allowance for bad debts.** How the allowance changed: new amounts, debts written off and allowances no longer needed.
-- **[Ledger 3](#ledger-3-other-assets), other assets.** A few items that fit nowhere else, such as a pension scheme in surplus.
-- **[Ledger 4](#ledger-4-finance-lease-receivables---maturity-analysis), finance leases: when the money is due.** For property and equipment the trust leases out on a long-term basis, the receipts expected in each future period. The prior year is in ledger 5.
-- **[Ledger 6](#ledger-6-movements-in-the-carrying-value-of-finance-lease-receivables-net-investment-in-the-lease), finance leases: movements in the year.** How the amount owed by those tenants changed, through new leases, interest and receipts. The prior year is in ledger 7.
-
-**[TAC19 CCE](#tac19-cce): Cash and cash equivalents**
-
-- **[Ledger 1](#ledger-1-cash-and-cash-equivalents-movements), movement in cash.** Opening cash, the change in the year and closing cash.
-- **[Ledger 2](#ledger-2-breakdown-of-cash-and-cash-equivalents), where the cash is held.** Splits it between the Government Banking Service, commercial banks and deposits, then takes off overdrafts to reach the cash flow statement figure.
-- **[Ledger 3](#ledger-3-third-party-assets-held), money held for others.** Cash that belongs to someone else, so it is not in the trust's own balance.
-
-## How to read this page
-
-Each book opens with a short explanation, followed by its ledgers and the codes inside them. The wording after each code is
-NHS England's own, from the 2025/26 guide, so dates in it refer to that year. The sign in brackets is the one NHS England
-expects.
-
-Where a ledger has more than one column, the columns are listed first, because you need the MainCode as well as the SubCode.
-If these terms are new to you, read [the All data sheet](../data_dictionary.md#3-the-all-data-sheet-the-figures) first.
-
----
-
-## TAC12 Impairment
-
-**Impairments**
-
-An impairment is recorded when an asset is worth less than its book value. For trusts this is often the result of revaluing buildings, not of physical damage: a new hospital wing may be valued at less than it cost to build. It is a non-cash charge, but it can turn a small operating surplus into a large reported deficit, so this project shows results before and after impairments.
-
-### Ledger 1: Impairments of assets
-
-Columns: `A12CY01` Net impairments, `A12CY02` Impairments, `A12CY03` Reversals.
-
-*Impairments and (reversals) charged to operating surplus / deficit*
-
-- `IMP0010` Loss or damage resulting from normal operations
-- `IMP0015` Over specification of assets
-- `IMP0020` Abandonment of assets in the course of construction
-- `IMP0025` Unforeseen obsolescence
-- `IMP0030` Loss as a result of a catastrophe
-- `IMP0035` Other
-- `IMP0040` Changes in market price
-- `IMP0044` Impairments of charitable fund assets
-- `IMP0045` Total impairments and (reversals) charged to operating surplus / deficit
-
-*Other lines*
-
-- `IMP0050` Total net impairments charged to revaluation reserve
-- `IMP0055` Total impairments and (reversals)
-
----
+# Notes on what the trust owns
 
 ## TAC13 Intangibles
 
@@ -108,6 +7,8 @@ Columns: `A12CY01` Net impairments, `A12CY02` Impairments, `A12CY03` Reversals.
 This is the fixed asset note for assets with no physical form, mostly software. It follows the usual pattern: opening cost, additions, disposals and closing cost, then the same for amortisation, then net book value.
 
 ### Ledger 1: Intangible assets
+
+Follows software, licences and similar assets from opening cost to closing book value, one column for each type.
 
 Columns: `A13CY01` Total, `A13CY02` Software licences, `A13CY03` Licences & trademarks, `A13CY04` Patents, `A13CY05` IT (internally generated and 3rd party), `A13CY06` Development expenditure, `A13CY07` Goodwill, `A13CY08` Websites, `A13CY09` Intangible assets under construction, `A13CY10` Other (purchased), `A13CY11` Charitable fund intangible assets.
 
@@ -156,6 +57,8 @@ The prior year figures are in ledger 3, which uses the same lines and adds these
 
 ### Ledger 6: Range of lives of intangible assets
 
+The shortest and longest number of years over which each type of asset is written off.
+
 Columns: `A13CY15` Min life (years), `A13CY16` Max life (years).
 
 *Intangible assets - internally generated*
@@ -182,6 +85,8 @@ This is the main fixed asset note. The rows show the movements in the year and t
 Additions are split by how they were paid for (purchased, donated, or funded by grant), which matters because donated assets do not use the trust's own capital allowance.
 
 ### Ledger 1: Property, plant and equipment
+
+Follows land, buildings and equipment from opening cost, through additions, revaluations and disposals, to closing cost and depreciation.
 
 Columns: `A14CY01` Total, `A14CY02` Land, `A14CY03` Buildings excluding dwellings, `A14CY04` Dwellings, `A14CY05` Assets under construction and payments on account, `A14CY06` Plant & machinery, `A14CY07` Transport equipment, `A14CY08` Information technology, `A14CY09` Furniture & fittings, `A14CY10` Charitable fund PPE assets.
 
@@ -237,6 +142,8 @@ The prior year figures are in ledger 3, which uses the same lines and adds these
 
 ### Ledger 4: Property, plant and equipment financing
 
+Splits the closing book value between assets the trust bought, assets under private finance schemes and assets it was given.
+
 Columns: `A14CY01` Total, `A14CY02` Land, `A14CY03` Buildings excluding dwellings, `A14CY04` Dwellings, `A14CY05` Assets under construction and payments on account, `A14CY06` Plant & machinery, `A14CY07` Transport equipment, `A14CY08` Information technology, `A14CY09` Furniture & fittings, `A14CY10` Charitable fund PPE assets.
 
 - `PPE0360` Owned - purchased (+)
@@ -248,6 +155,8 @@ Columns: `A14CY01` Total, `A14CY02` Land, `A14CY03` Buildings excluding dwelling
 The prior year figures are in ledger 5, with the same lines.
 
 ### Ledger 10: Range of lives of property, plant and equipment
+
+The shortest and longest number of years over which each type of asset is depreciated.
 
 Columns: `A14CY15` Min life (years), `A14CY16` Max life (years).
 
@@ -268,6 +177,8 @@ Columns: `A14CY15` Min life (years), `A14CY16` Max life (years).
 Under IFRS 16 a leased asset goes on the balance sheet as a **right of use asset**. This has applied to the NHS since 1 April 2022, so there is nothing here for 2021/22. A **peppercorn lease** is one with little or no rent, which is common between public bodies.
 
 ### Ledger 1: Right of use assets
+
+The same kind of note as property, plant and equipment, but for assets the trust leases. New leases appear as additions.
 
 Columns: `A14ACY01` Total, `A14ACY02` Property (land and buildings), `A14ACY03` Plant & machinery, `A14ACY04` Transport equipment, `A14ACY05` Information technology, `A14ACY06` Furniture & fittings, `A14ACY07` Intangible assets, `A14ACY08` Charitable fund RoU assets, `A14ACY13` Of which: leased from DHSC group bodies.
 
@@ -356,6 +267,8 @@ This covers property held for rent or growth instead of patient care, stakes in 
 
 ### Ledger 1: Investment property
 
+Property held for rent or growth instead of patient care, from opening to closing value.
+
 Columns: `A15CY01` Investment property, `A15CY01A` RoU assets classified as investment property, `A15CY02` Charitable fund investment property.
 
 - `IGR0010` Carrying value at 1 April (+)
@@ -377,6 +290,8 @@ Columns: `A15CY01` Investment property, `A15CY01A` RoU assets classified as inve
 
 ### Ledger 2: Investments in joint ventures and associates (equity accounting)
 
+The trust's share in organisations it partly owns, including its share of their profit or loss.
+
 Columns: `A15CY03` Investments in JVs and associates outside of the WGA boundary, `A15CY04` Investments in JVs and associates designated as DHSC group bodies.
 
 - `IGR0190` Carrying value at 1 April (+)
@@ -397,6 +312,8 @@ Columns: `A15CY03` Investments in JVs and associates outside of the WGA boundary
 - `IGR0340` Carrying value at 31 March (+)
 
 ### Ledger 3: Other investments / financial assets (non-current)
+
+Other financial investments expected to be held for more than a year.
 
 Columns: `A15CY01` Other investment / financial assets, `A15CY02` Charitable fund investments.
 
@@ -421,6 +338,8 @@ Columns: `A15CY01` Other investment / financial assets, `A15CY02` Charitable fun
 
 ### Ledger 4: Other investments / financial assets (current)
 
+Loans, deposits and other investments due within a year.
+
 Columns: `A15CY01` Other investment / financial assets, `A15CY02` Charitable fund investments.
 
 - `IGR0505` Loans receivable within 12 months transferred from non-current financial assets (+)
@@ -437,6 +356,8 @@ Columns: `A15CY01` Other investment / financial assets, `A15CY02` Charitable fun
 AHFS stands for assets held for sale. When a trust decides to sell a building or piece of land, it moves from the fixed asset books to this one.
 
 ### Ledger 1: Non-current assets for sale and assets in disposal groups
+
+Follows them from the start to the end of the year: assets added to the list, assets sold and assets taken off it.
 
 Columns: `A16CY01` Total, `A16CY02` Intangible assets, `A16CY03` PPE: Land, `A16CY04` PPE: Buildings excl. dwellings, `A16CY05` PPE: Dwellings, `A16CY06` PPE: Assets under construction, `A16CY07` PPE: Plant & machinery, `A16CY08` PPE: Transport equipment, `A16CY09` PPE: Information technology, `A16CY10` PPE: Furniture & fittings, `A16CY11` Investment properties, `A16CY12` Interests in JVs and associates, `A16CY13` Other investments / financial assets, `A16CY14` Charitable fund assets held for sale.
 
@@ -459,6 +380,8 @@ The prior year figures are in ledger 3, which uses the same lines and adds these
 
 ### Ledger 4: Liabilities in disposal groups
 
+Any debts that will pass to the buyer along with a group of assets.
+
 *Categorised as*
 
 - `AHS0130` Provisions (+)
@@ -475,6 +398,8 @@ The prior year figures are in ledger 3, which uses the same lines and adds these
 This is the stock note: opening stock, purchases, amounts used and closing stock. The columns separate drugs from other consumables.
 
 ### Ledger 1: Inventory movements
+
+Opening stock, purchases, amounts used, write-downs and closing stock, with columns for drugs, consumables, energy and others.
 
 Columns: `A17CY01` Total, `A17CY02` Drugs, `A17CY03` Consumables, `A17CY03A` Consumables donated from DHSC group bodies, `A17CY04` Work in progress, `A17CY05` Energy, `A17CY06` Other, `A17CY07` Charitable fund inventory.
 
@@ -510,6 +435,8 @@ The prior year figures are in ledger 2, which uses the same lines and adds these
 This is the debtors note. **Contract receivables** are amounts earned from customers, mainly other NHS bodies. The **allowance for credit losses** is the bad debt provision. The later ledgers deal with property the trust leases out to others.
 
 ### Ledger 1: Receivables
+
+Lists debtors and prepayments, split between those due within a year and later. It also shows how much is owed by other NHS bodies.
 
 *Current*
 
@@ -572,6 +499,8 @@ This is the debtors note. **Contract receivables** are amounts earned from custo
 
 ### Ledger 2: Allowances for credit losses (doubtful debts)
 
+How the allowance changed: new amounts, debts written off and allowances no longer needed.
+
 Columns: `A18CY01` Total, `A18CY14A` Contract receivables and contract assets due from DHSC group bodies, `A18CY14B` Contract receivables and contract assets due from other bodies, `A18CY15A` All other receivables due from DHSC group bodies, `A18CY15B` All other receivables due from other bodies.
 
 - `REC1100` Allowance for credit losses at 1 April - brought forward (+)
@@ -591,6 +520,8 @@ Columns: `A18CY01` Total, `A18CY14A` Contract receivables and contract assets du
 
 ### Ledger 3: Other assets
 
+A few items that fit nowhere else, such as a pension scheme in surplus.
+
 *Current*
 
 - `REC0590` Other assets (+)
@@ -608,6 +539,8 @@ Columns: `A18CY01` Total, `A18CY14A` Contract receivables and contract assets du
 - `REC0640` Total other non-current assets (+)
 
 ### Ledger 4: Finance lease receivables - maturity analysis
+
+For property and equipment the trust leases out on a long-term basis, the receipts expected in each future period.
 
 *Undiscounted future lease receipts receivable in*
 
@@ -634,6 +567,8 @@ Columns: `A18CY01` Total, `A18CY14A` Contract receivables and contract assets du
 The prior year figures are in ledger 5, with the same lines.
 
 ### Ledger 6: Movements in the carrying value of finance lease receivables (net investment in the lease)
+
+How the amount owed by those tenants changed, through new leases, interest and receipts.
 
 - `REC1250` Finance lease receivables at 1 April 2025 - brought forward (+)
 - `REC1290` At start of period for New FTs (+)
@@ -669,6 +604,8 @@ The second column holds charitable fund cash. Add both columns together when agr
 
 ### Ledger 1: Cash and cash equivalents movements
 
+Opening cash, the change in the year and closing cash.
+
 Columns: `A19CY01` Cash and cash equivalents, `A19CY02` Charitable funds: cash and cash equivalents.
 
 - `CCE0010` At 1 April (+)
@@ -681,6 +618,8 @@ Columns: `A19CY01` Cash and cash equivalents, `A19CY02` Charitable funds: cash a
 - `CCE0080` At 31 March (+)
 
 ### Ledger 2: Breakdown of cash and cash equivalents
+
+Splits it between the Government Banking Service, commercial banks and deposits, then takes off overdrafts to reach the cash flow statement figure.
 
 Columns: `A19CY01` Cash and cash equivalents, `A19CY02` Charitable funds: cash and cash equivalents.
 
@@ -700,10 +639,12 @@ Columns: `A19CY01` Cash and cash equivalents, `A19CY02` Charitable funds: cash a
 
 ### Ledger 3: Third party assets held
 
+Cash that belongs to someone else, so it is not in the trust's own balance.
+
 - `CCE0170` Bank balances (+)
 - `CCE0180` Monies on deposit (+)
 - `CCE0190` Total third party assets (+)
 
 ---
 
-Previous: [Income and costs](2_income_and_costs.md) | [Main data dictionary](../data_dictionary.md) | Next: [Liabilities](4_liabilities.md)
+Previous: [Notes on finance costs, gains and impairments](4_finance_costs_gains_and_impairments.md) | [Main data dictionary](../data_dictionary.md) | [All codes](../all_codes.md) | Next: [Notes on what the trust owes](6_what_the_trust_owes.md)

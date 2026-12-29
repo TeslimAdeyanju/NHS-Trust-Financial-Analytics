@@ -10,9 +10,7 @@ project back to a line in a trust's accounts.
 Read it in order the first time. Sections 1 to 3 explain the Excel files. Section 4 introduces the worksheets as
 books of account. Section 5 is the chart of accounts, which links each code to the page that explains it.
 
-**To look up a code quickly:** use its first letters to find its book in the
-[chart of accounts](#5-chart-of-accounts), follow the link, then press Ctrl+F (Command+F on a
-Mac) and type the code, for example `EXP0170`.
+**To look up a code:** open [All codes](all_codes.md) and search for it with Ctrl+F (Command+F on a Mac).
 
 ## Contents
 
@@ -24,12 +22,16 @@ Mac) and type the code, for example `EXP0170`.
    - [MainCode explained](#maincode-explained)
    - [Units and signs](#units-and-signs)
 4. [WorkSheetName: the books of account](#4-worksheetname-the-books-of-account)
+   - [The main financial statements](books/1_main_financial_statements.md)
+   - [Notes on income](books/2_income.md)
+   - [Notes on expenditure and staff](books/3_expenditure_and_staff.md)
+   - [Notes on finance costs, gains and impairments](books/4_finance_costs_gains_and_impairments.md)
+   - [Notes on what the trust owns](books/5_what_the_trust_owns.md)
+   - [Notes on what the trust owes](books/6_what_the_trust_owes.md)
+   - [Notes on private finance, pensions and financial instruments](books/7_private_finance_pensions_and_financial_instruments.md)
+   - [Other disclosures](books/8_other_disclosures.md)
 5. [Chart of accounts](#5-chart-of-accounts)
-   - [Main statements](books/1_main_statements.md)
-   - [Income and costs](books/2_income_and_costs.md)
-   - [Assets](books/3_assets.md)
-   - [Liabilities](books/4_liabilities.md)
-   - [Other disclosures](books/5_other_disclosures.md)
+   - [All codes on one page](all_codes.md)
 6. [Points to watch](#6-points-to-watch)
 7. [Abbreviations](#7-abbreviations)
 
@@ -212,57 +214,57 @@ those statements. If the balance sheet says borrowings are £50 million, the bor
 `TAC` is short for Trust Accounts Consolidation, the number is the form number, and the rest is an abbreviated title.
 The numbers have gaps where forms have been withdrawn.
 
-**The main financial statements**
+**[The main financial statements](books/1_main_financial_statements.md)**
 
-- [`TAC02 SoCI`](books/1_main_statements.md#tac02-soci) **Statement of Comprehensive Income:** the income statement, the NHS version of a profit and loss account.
-- [`TAC03 SoFP`](books/1_main_statements.md#tac03-sofp) **Statement of Financial Position:** the balance sheet at 31 March.
-- [`TAC04 SOCIE`](books/1_main_statements.md#tac04-socie) **Statement of Changes in Equity:** how each reserve moved between the start and the end of the year.
-- [`TAC05 SoCF`](books/1_main_statements.md#tac05-socf) **Statement of Cash Flows:** where cash came from and where it went.
+- [`TAC02 SoCI`](books/1_main_financial_statements.md#tac02-soci) **Statement of Comprehensive Income:** the income statement, the NHS version of a profit and loss account.
+- [`TAC03 SoFP`](books/1_main_financial_statements.md#tac03-sofp) **Statement of Financial Position:** the balance sheet at 31 March.
+- [`TAC04 SOCIE`](books/1_main_financial_statements.md#tac04-socie) **Statement of Changes in Equity:** how each reserve moved between the start and the end of the year.
+- [`TAC05 SoCF`](books/1_main_financial_statements.md#tac05-socf) **Statement of Cash Flows:** where cash came from and where it went.
 
-**Notes on income**
+**[Notes on income](books/2_income.md)**
 
-- [`TAC06 Op Inc 1`](books/2_income_and_costs.md#tac06-op-inc-1) **Operating income from patient care:** what the trust earned from treating patients.
-- [`TAC07 Op Inc 2`](books/2_income_and_costs.md#tac07-op-inc-2) **Other operating income:** income from everything other than patient care.
+- [`TAC06 Op Inc 1`](books/2_income.md#tac06-op-inc-1) **Operating income from patient care:** what the trust earned from treating patients.
+- [`TAC07 Op Inc 2`](books/2_income.md#tac07-op-inc-2) **Other operating income:** income from everything other than patient care.
 
-**Notes on expenditure and staff**
+**[Notes on expenditure and staff](books/3_expenditure_and_staff.md)**
 
-- [`TAC08 Op Exp`](books/2_income_and_costs.md#tac08-op-exp) **Operating expenditure:** what the trust spent, line by line.
-- [`TAC09 Staff`](books/2_income_and_costs.md#tac09-staff) **Staff costs and numbers:** the pay bill, staff numbers, sickness and exit packages.
+- [`TAC08 Op Exp`](books/3_expenditure_and_staff.md#tac08-op-exp) **Operating expenditure:** what the trust spent, line by line.
+- [`TAC09 Staff`](books/3_expenditure_and_staff.md#tac09-staff) **Staff costs and numbers:** the pay bill, staff numbers, sickness and exit packages.
 
-**Notes on finance costs, gains and impairments**
+**[Notes on finance costs, gains and impairments](books/4_finance_costs_gains_and_impairments.md)**
 
-- [`TAC11 Finance & other`](books/2_income_and_costs.md#tac11-finance--other) **Finance income, finance costs, other gains and losses:** interest, disposal gains and discontinued operations.
-- [`TAC12 Impairment`](books/3_assets.md#tac12-impairment) **Impairments:** reductions in the value of assets.
+- [`TAC11 Finance & other`](books/4_finance_costs_gains_and_impairments.md#tac11-finance--other) **Finance income, finance costs, other gains and losses:** interest, disposal gains and discontinued operations.
+- [`TAC12 Impairment`](books/4_finance_costs_gains_and_impairments.md#tac12-impairment) **Impairments:** reductions in the value of assets.
 
-**Notes on what the trust owns**
+**[Notes on what the trust owns](books/5_what_the_trust_owns.md)**
 
-- [`TAC13 Intangibles`](books/3_assets.md#tac13-intangibles) **Intangible assets:** software, licences and similar assets.
-- [`TAC14 PPE`](books/3_assets.md#tac14-ppe) **Property, plant and equipment:** hospitals, land, equipment and vehicles.
-- [`TAC14A RoU Assets`](books/3_assets.md#tac14a-rou-assets) **Right of use assets:** leased buildings and equipment, current year.
-- [`TAC14X RoU Assets PY`](books/3_assets.md#tac14x-rou-assets-py) **Right of use assets, prior year:** the prior year comparatives for the book above.
-- [`TAC15 Investments & groups`](books/3_assets.md#tac15-investments--groups) **Investments:** investment property, joint ventures and other investments.
-- [`TAC16 AHFS`](books/3_assets.md#tac16-ahfs) **Assets held for sale:** assets the trust has decided to sell.
-- [`TAC17 Inventories`](books/3_assets.md#tac17-inventories) **Inventories:** stocks of drugs, consumables and energy.
-- [`TAC18 Receivables`](books/3_assets.md#tac18-receivables) **Receivables:** money owed to the trust.
-- [`TAC19 CCE`](books/3_assets.md#tac19-cce) **Cash and cash equivalents:** bank balances and short-term deposits.
+- [`TAC13 Intangibles`](books/5_what_the_trust_owns.md#tac13-intangibles) **Intangible assets:** software, licences and similar assets.
+- [`TAC14 PPE`](books/5_what_the_trust_owns.md#tac14-ppe) **Property, plant and equipment:** hospitals, land, equipment and vehicles.
+- [`TAC14A RoU Assets`](books/5_what_the_trust_owns.md#tac14a-rou-assets) **Right of use assets:** leased buildings and equipment, current year.
+- [`TAC14X RoU Assets PY`](books/5_what_the_trust_owns.md#tac14x-rou-assets-py) **Right of use assets, prior year:** the prior year comparatives for the book above.
+- [`TAC15 Investments & groups`](books/5_what_the_trust_owns.md#tac15-investments--groups) **Investments:** investment property, joint ventures and other investments.
+- [`TAC16 AHFS`](books/5_what_the_trust_owns.md#tac16-ahfs) **Assets held for sale:** assets the trust has decided to sell.
+- [`TAC17 Inventories`](books/5_what_the_trust_owns.md#tac17-inventories) **Inventories:** stocks of drugs, consumables and energy.
+- [`TAC18 Receivables`](books/5_what_the_trust_owns.md#tac18-receivables) **Receivables:** money owed to the trust.
+- [`TAC19 CCE`](books/5_what_the_trust_owns.md#tac19-cce) **Cash and cash equivalents:** bank balances and short-term deposits.
 
-**Notes on what the trust owes**
+**[Notes on what the trust owes](books/6_what_the_trust_owes.md)**
 
-- [`TAC20 Payables`](books/4_liabilities.md#tac20-payables) **Payables and other liabilities:** money the trust owes to suppliers, staff and the taxman.
-- [`TAC21 Borrowings`](books/4_liabilities.md#tac21-borrowings) **Borrowings:** loans, leases and private finance debt.
-- [`TAC22 Provisions`](books/4_liabilities.md#tac22-provisions) **Provisions and contingent liabilities:** costs that are likely, but uncertain in amount or timing.
+- [`TAC20 Payables`](books/6_what_the_trust_owes.md#tac20-payables) **Payables and other liabilities:** money the trust owes to suppliers, staff and the taxman.
+- [`TAC21 Borrowings`](books/6_what_the_trust_owes.md#tac21-borrowings) **Borrowings:** loans, leases and private finance debt.
+- [`TAC22 Provisions`](books/6_what_the_trust_owes.md#tac22-provisions) **Provisions and contingent liabilities:** costs that are likely, but uncertain in amount or timing.
 
-**Notes on private finance, pensions and financial instruments**
+**[Notes on private finance, pensions and financial instruments](books/7_private_finance_pensions_and_financial_instruments.md)**
 
-- [`TAC24 On-SoFP PFI`](books/4_liabilities.md#tac24-on-sofp-pfi) **Private finance schemes on the balance sheet:** hospitals built and maintained by private companies.
-- [`TAC25 Off-SoFP PFI`](books/4_liabilities.md#tac25-off-sofp-pfi) **Private finance schemes off the balance sheet:** the few schemes not treated as the trust's asset.
-- [`TAC26 Pension`](books/5_other_disclosures.md#tac26-pension) **Defined benefit pension schemes:** local pension schemes on the trust's balance sheet.
-- [`TAC27 Fin Inst`](books/5_other_disclosures.md#tac27-fin-inst) **Financial instruments:** how financial assets and liabilities are measured.
+- [`TAC24 On-SoFP PFI`](books/7_private_finance_pensions_and_financial_instruments.md#tac24-on-sofp-pfi) **Private finance schemes on the balance sheet:** hospitals built and maintained by private companies.
+- [`TAC25 Off-SoFP PFI`](books/7_private_finance_pensions_and_financial_instruments.md#tac25-off-sofp-pfi) **Private finance schemes off the balance sheet:** the few schemes not treated as the trust's asset.
+- [`TAC26 Pension`](books/7_private_finance_pensions_and_financial_instruments.md#tac26-pension) **Defined benefit pension schemes:** local pension schemes on the trust's balance sheet.
+- [`TAC27 Fin Inst`](books/7_private_finance_pensions_and_financial_instruments.md#tac27-fin-inst) **Financial instruments:** how financial assets and liabilities are measured.
 
-**Other disclosures**
+**[Other disclosures](books/8_other_disclosures.md)**
 
-- [`TAC28 Disclosures`](books/5_other_disclosures.md#tac28-disclosures) **Commitments, related parties and breakeven duty:** future commitments and tests of financial duties.
-- [`TAC29 Losses+SP`](books/5_other_disclosures.md#tac29-lossessp) **Losses and special payments:** money lost, written off or paid out exceptionally.
+- [`TAC28 Disclosures`](books/8_other_disclosures.md#tac28-disclosures) **Commitments, related parties and breakeven duty:** future commitments and tests of financial duties.
+- [`TAC29 Losses+SP`](books/8_other_disclosures.md#tac29-lossessp) **Losses and special payments:** money lost, written off or paid out exceptionally.
 
 ---
 
@@ -273,38 +275,38 @@ account. The book column links to the page that explains every ledger and code.
 
 | Account type | Code&nbsp;starts&nbsp;with | Subject | Book |
 |---|---|---|---|
-| **Income** | `INC` | Income | [TAC06 Op Inc 1](books/2_income_and_costs.md#tac06-op-inc-1)<br>[TAC07 Op Inc 2](books/2_income_and_costs.md#tac07-op-inc-2) |
-| | `OPP` | Extra lines on patient income | [TAC06 Op Inc 1](books/2_income_and_costs.md#tac06-op-inc-1) |
-| | `OPO` | Extra lines on other income | [TAC07 Op Inc 2](books/2_income_and_costs.md#tac07-op-inc-2) |
-| | `FIN` | Finance income and other gains | [TAC11 Finance & other](books/2_income_and_costs.md#tac11-finance--other) |
-| **Expenditure** | `EXP` | Expenditure | [TAC08 Op Exp](books/2_income_and_costs.md#tac08-op-exp) |
-| | `OPX` | Extra lines on expenditure | [TAC08 Op Exp](books/2_income_and_costs.md#tac08-op-exp) |
-| | `STA` | Staff | [TAC09 Staff](books/2_income_and_costs.md#tac09-staff) |
-| | `IMP` | Impairments | [TAC12 Impairment](books/3_assets.md#tac12-impairment) |
-| **Assets** | `PPE` | Property, plant and equipment | [TAC14 PPE](books/3_assets.md#tac14-ppe) |
-| | `ROU` | Right of use (leased) assets | [TAC14 PPE](books/3_assets.md#tac14-ppe)<br>[TAC14A RoU Assets](books/3_assets.md#tac14a-rou-assets) |
-| | `INT` | Intangible assets | [TAC13 Intangibles](books/3_assets.md#tac13-intangibles) |
-| | `IGR` | Investments | [TAC15 Investments & groups](books/3_assets.md#tac15-investments--groups) |
-| | `AHS` | Assets held for sale | [TAC16 AHFS](books/3_assets.md#tac16-ahfs) |
-| | `INV` | Inventories | [TAC17 Inventories](books/3_assets.md#tac17-inventories) |
-| | `REC` | Receivables | [TAC18 Receivables](books/3_assets.md#tac18-receivables) |
-| | `CCE` | Cash | [TAC19 CCE](books/3_assets.md#tac19-cce) |
-| **Liabilities** | `PAY` | Payables, **not** staff pay | [TAC20 Payables](books/4_liabilities.md#tac20-payables) |
-| | `BOR` | Borrowing movements and lease payments | [TAC21 Borrowings](books/4_liabilities.md#tac21-borrowings) |
-| | `SFP` | Loan, lease and private finance balances | [TAC21 Borrowings](books/4_liabilities.md#tac21-borrowings) |
-| | `PRO` | Provisions | [TAC22 Provisions](books/4_liabilities.md#tac22-provisions) |
-| | `PFI` | Private finance schemes | [TAC24 On-SoFP PFI](books/4_liabilities.md#tac24-on-sofp-pfi)<br>[TAC25 Off-SoFP PFI](books/4_liabilities.md#tac25-off-sofp-pfi) |
-| | `CAP` | Private finance payments | [TAC24 On-SoFP PFI](books/4_liabilities.md#tac24-on-sofp-pfi) |
-| **Equity** | `SCE` | Changes in equity | [TAC04 SOCIE](books/1_main_statements.md#tac04-socie) |
-| **Main statements** | `SCI` | Income statement and finance lines | [TAC02 SoCI](books/1_main_statements.md#tac02-soci)<br>[TAC11 Finance & other](books/2_income_and_costs.md#tac11-finance--other)<br>[TAC22 Provisions](books/4_liabilities.md#tac22-provisions) |
-| | `SOC` | Other comprehensive income | [TAC02 SoCI](books/1_main_statements.md#tac02-soci) |
-| | `BAL` | Balance sheet | [TAC03 SoFP](books/1_main_statements.md#tac03-sofp) |
-| | `SCF` | Cash flow | [TAC05 SoCF](books/1_main_statements.md#tac05-socf) |
-| | `CFS` | Cash flow, loans and charitable funds | [TAC05 SoCF](books/1_main_statements.md#tac05-socf) |
-| **Disclosures** | `PEN` | Pensions | [TAC26 Pension](books/5_other_disclosures.md#tac26-pension) |
-| | `FI` | Financial instruments | [TAC27 Fin Inst](books/5_other_disclosures.md#tac27-fin-inst) |
-| | `OTD` | Other disclosures | [TAC28 Disclosures](books/5_other_disclosures.md#tac28-disclosures) |
-| | `LSP` | Losses and special payments | [TAC29 Losses+SP](books/5_other_disclosures.md#tac29-lossessp) |
+| **Income** | `INC` | Income from patient care and other activities | [TAC06 Op Inc 1](books/2_income.md#tac06-op-inc-1)<br>[TAC07 Op Inc 2](books/2_income.md#tac07-op-inc-2) |
+| | `OPP` | Extra detail on patient income, such as overseas visitors | [TAC06 Op Inc 1](books/2_income.md#tac06-op-inc-1) |
+| | `OPO` | Extra detail on other income, such as rent received | [TAC07 Op Inc 2](books/2_income.md#tac07-op-inc-2) |
+| | `FIN` | Interest received, and other gains and losses | [TAC11 Finance & other](books/4_finance_costs_gains_and_impairments.md#tac11-finance--other) |
+| **Expenditure** | `EXP` | Running costs, such as staff, drugs and premises | [TAC08 Op Exp](books/3_expenditure_and_staff.md#tac08-op-exp) |
+| | `OPX` | Extra detail on costs, such as other work by the auditor | [TAC08 Op Exp](books/3_expenditure_and_staff.md#tac08-op-exp) |
+| | `STA` | Pay bill, staff numbers, sickness and exit packages | [TAC09 Staff](books/3_expenditure_and_staff.md#tac09-staff) |
+| | `IMP` | Falls in the value of assets | [TAC12 Impairment](books/4_finance_costs_gains_and_impairments.md#tac12-impairment) |
+| **Assets** | `PPE` | Property, plant and equipment | [TAC14 PPE](books/5_what_the_trust_owns.md#tac14-ppe) |
+| | `ROU` | Right of use (leased) assets | [TAC14 PPE](books/5_what_the_trust_owns.md#tac14-ppe)<br>[TAC14A RoU Assets](books/5_what_the_trust_owns.md#tac14a-rou-assets) |
+| | `INT` | Intangible assets, such as software and licences | [TAC13 Intangibles](books/5_what_the_trust_owns.md#tac13-intangibles) |
+| | `IGR` | Investment property, joint ventures and other investments | [TAC15 Investments & groups](books/5_what_the_trust_owns.md#tac15-investments--groups) |
+| | `AHS` | Assets held for sale | [TAC16 AHFS](books/5_what_the_trust_owns.md#tac16-ahfs) |
+| | `INV` | Inventories, such as drugs, consumables and energy | [TAC17 Inventories](books/5_what_the_trust_owns.md#tac17-inventories) |
+| | `REC` | Receivables: money owed to the trust | [TAC18 Receivables](books/5_what_the_trust_owns.md#tac18-receivables) |
+| | `CCE` | Cash and bank balances | [TAC19 CCE](books/5_what_the_trust_owns.md#tac19-cce) |
+| **Liabilities** | `PAY` | Payables: money owed to suppliers and others, **not** staff pay | [TAC20 Payables](books/6_what_the_trust_owes.md#tac20-payables) |
+| | `BOR` | Movements in borrowings, and lease payments due | [TAC21 Borrowings](books/6_what_the_trust_owes.md#tac21-borrowings) |
+| | `SFP` | Loan, lease and private finance balances | [TAC21 Borrowings](books/6_what_the_trust_owes.md#tac21-borrowings) |
+| | `PRO` | Provisions, such as legal claims and redundancy | [TAC22 Provisions](books/6_what_the_trust_owes.md#tac22-provisions) |
+| | `PFI` | Private finance schemes: amounts owed and committed | [TAC24 On-SoFP PFI](books/7_private_finance_pensions_and_financial_instruments.md#tac24-on-sofp-pfi)<br>[TAC25 Off-SoFP PFI](books/7_private_finance_pensions_and_financial_instruments.md#tac25-off-sofp-pfi) |
+| | `CAP` | Private finance schemes: payments to the operator | [TAC24 On-SoFP PFI](books/7_private_finance_pensions_and_financial_instruments.md#tac24-on-sofp-pfi) |
+| **Equity** | `SCE` | Movements in each reserve | [TAC04 SOCIE](books/1_main_financial_statements.md#tac04-socie) |
+| **Main statements** | `SCI` | Income statement, finance costs and provision movements | [TAC02 SoCI](books/1_main_financial_statements.md#tac02-soci)<br>[TAC11 Finance & other](books/4_finance_costs_gains_and_impairments.md#tac11-finance--other)<br>[TAC22 Provisions](books/6_what_the_trust_owes.md#tac22-provisions) |
+| | `SOC` | Other comprehensive income, such as revaluations | [TAC02 SoCI](books/1_main_financial_statements.md#tac02-soci) |
+| | `BAL` | Balance sheet | [TAC03 SoFP](books/1_main_financial_statements.md#tac03-sofp) |
+| | `SCF` | Cash flow statement | [TAC05 SoCF](books/1_main_financial_statements.md#tac05-socf) |
+| | `CFS` | Cash flow lines for loans and charitable funds | [TAC05 SoCF](books/1_main_financial_statements.md#tac05-socf) |
+| **Disclosures** | `PEN` | Local defined benefit pension schemes | [TAC26 Pension](books/7_private_finance_pensions_and_financial_instruments.md#tac26-pension) |
+| | `FI` | Financial instruments | [TAC27 Fin Inst](books/7_private_finance_pensions_and_financial_instruments.md#tac27-fin-inst) |
+| | `OTD` | Commitments, related parties and breakeven duty | [TAC28 Disclosures](books/8_other_disclosures.md#tac28-disclosures) |
+| | `LSP` | Losses and special payments | [TAC29 Losses+SP](books/8_other_disclosures.md#tac29-lossessp) |
 
 Ledger totals feed the main statements. For example, the running costs in `TAC08 Op Exp` add up to total operating expenditure
 (`EXP0390`), which is reported as operating expenses (`SCI0125A`) on the income statement.

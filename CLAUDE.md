@@ -134,7 +134,8 @@ these files directly; Power BI Desktop must be reopened to see the changes.
 
 - `data_dictionary.md`: a descriptive guide for readers new to the NHS. It explains the two source sheets, then
   WorkSheetName as books of account, TableID as ledgers and SubCode as account lines, worded as in NHS England's
-  2025/26 illustrative workbook. The codes themselves are on five subject pages in `reference/books/`. Some codes listed there have no label in `dim_subcode` yet.
+  2025/26 illustrative workbook. The codes themselves are on eight pages in `reference/books/`, one
+  for each heading in its section 4, and `reference/all_codes.md` lists every code on one page. Some codes listed there have no label in `dim_subcode` yet.
 - `kpi_definitions.md`: the four KPIs implemented in `v_kpis` (EBITDA margin, pay % of income, cost per WTE, net
   surplus margin). Change it whenever the view changes; if they disagree, trust the view.
 - `report_calendar.md`: a generic NHS monthly and quarterly reporting calendar. **Background only.** This
