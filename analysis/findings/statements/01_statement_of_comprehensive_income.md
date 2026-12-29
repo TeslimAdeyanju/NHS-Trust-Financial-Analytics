@@ -1,0 +1,5 @@
+- **Trusts spent more than they earned in 2025/26.** Income of £145.8bn did not cover operating expenses of £147.1bn, leaving an operating deficit of £1.3bn. *(Full statement)*
+- **Finance costs made it larger.** Interest and the PDC dividend added £1.9bn, taking the deficit for the year to £3.2bn. *(Full statement)*
+- **Most of the deficit is a fall in asset values, not cash.** Before impairments of £2.7bn, the deficit was £489m. This is the basis NHS England uses, and its published figure for all 205 trusts is £501m. *(Official measure)*
+- **Acute trusts account for 92% of it.** They made a £2.9bn deficit for the year. Ambulance and specialist trusts made small surpluses. *(Statement by sector)*
+- **The low point was 2023/24.** The deficit for the year reached £4.3bn, then fell to £3.2bn in both later years. *(Five year summary)*

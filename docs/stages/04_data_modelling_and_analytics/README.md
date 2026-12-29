@@ -10,7 +10,7 @@ markmap:
 analysis queries that answer board questions from them.
 
 > `nhs_silver` — populated by the same script's `promote_to_fact()` and `populate_dim_trust()`. `nhs_gold`
-> — nine SQL views pivoted on top of it. This is where raw, EAV-shaped staging data becomes a conformed
+> — ten SQL views built on top of it. This is where raw, EAV-shaped staging data becomes a conformed
 > star schema, and where KPI-ready output actually gets computed. Silver and Gold are separate databases
 > (see [stage ③](../03_data_cleaning_and_transformation/README.md)), so every Gold view fully-qualifies its Silver source tables:
 > `FROM nhs_silver.fct_tac`, `JOIN nhs_silver.dim_trust`, etc. On top of Gold, five analysis files in
@@ -89,8 +89,7 @@ A zero residual supports internal agreement **only if all required inputs and re
 Run [`sql/schema/deploy_gold_views.sql`](../../../sql/schema/deploy_gold_views.sql) from the repository root
 with `mysql --commands -u root -p < sql/schema/deploy_gold_views.sql`. MySQL 9 disables client commands
 such as `SOURCE` in batch mode unless `--commands` is supplied. The script applies every canonical view
-in dependency order, ending with
-`v_statement_reconciliation`. Check trust/year uniqueness and statement coverage before analysing
+in dependency order, then builds the statement layout and `v_financial_statements`. Check trust/year uniqueness and statement coverage before analysing
 residuals. Cross-year comparisons and ratios require consistent denominators and confirmed sign
 conventions.
 
@@ -325,11 +324,12 @@ SubCode list — tag once in the dimension, every view benefits. `is_subtotal` f
 
 ---
 
-## 4.7 Analytics Layer — The Nine SQL Views
+## 4.7 Analytics Layer — The Ten SQL Views
 
 `fct_tac` is correct once loaded, but it still contains millions of individual SubCode rows — not something a
-dashboard can chart. Nine `nhs_gold` views pivot it into trust-level, year-level tables — each
-fully-qualifying its `nhs_silver` source tables, since Gold and Silver are separate databases.
+dashboard can chart. Nine `nhs_gold` views pivot it into trust-level, year-level tables. The tenth,
+`v_financial_statements`, keeps one row per printed line, in the order of the accounts, so a full statement can be laid out.
+Every view fully-qualifies its `nhs_silver` source tables, since Gold and Silver are separate databases.
 How the views are deployed, their order, and what MySQL does when one is read are covered in the
 [SQL Guide, Gold](../sql_database_guide/README.md#60-gold-the-views).
 

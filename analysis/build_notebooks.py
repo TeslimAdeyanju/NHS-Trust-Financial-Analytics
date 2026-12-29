@@ -1,7 +1,10 @@
 """
 build_notebooks.py
 ------------------
-Build the SQL analysis notebooks (analysis/notebooks/*.ipynb) from sql/analysis/0[1-5]_*.sql.
+Build the notebooks from the .sql files:
+
+    sql/statements/0[1-4]_*.sql  ->  analysis/statements/*.ipynb   one financial statement each
+    sql/analysis/0[1-5]_*.sql    ->  analysis/notebooks/*.ipynb    one board question each
 
 The .sql files are the single source: every "-- name:" block becomes one question in its
 notebook. The comment lines under the marker become the question's objective and technique,
@@ -9,7 +12,7 @@ and the SQL itself goes into a code cell. analysis/findings/<file>.md, written f
 becomes the notebook's "Key findings" section. Edit the .sql file, then rebuild and re-run:
 
     python analysis/build_notebooks.py
-    jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb
+    jupyter nbconvert --to notebook --execute --inplace analysis/statements/*.ipynb analysis/notebooks/*.ipynb
 """
 
 import re
@@ -21,6 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SQL_DIR = ROOT / "sql" / "analysis"
 OUT_DIR = ROOT / "analysis" / "notebooks"
 FINDINGS_DIR = ROOT / "analysis" / "findings"
+
+STATEMENT_SQL_DIR = ROOT / "sql" / "statements"
+STATEMENT_OUT_DIR = ROOT / "analysis" / "statements"
 
 TITLES = {
     "01_financial_pressure": "Financial pressure across NHS trusts",
@@ -77,12 +83,12 @@ PARAMETER_NOTE = """To benchmark a different trust, run `execute_query("SET @org
 this cell. Left unset, the query picks the trust with the lowest operating margin in the latest year."""
 
 
-def parse(sql_file: Path):
-    """Return (board question, [(name, objective, technique, [statements])])."""
+def parse(sql_file: Path, label: str = "Board question"):
+    """Return (board question or statement name, [(name, objective, technique, [statements])])."""
     text = sql_file.read_text(encoding="utf-8")
     header, *rest = re.split(r"^-- name:\s*(\w+)\s*$", text, flags=re.MULTILINE)
 
-    question = re.search(r"Board question:(.*?)(?:\n--\s*\n|\n-- =)", header, flags=re.DOTALL).group(1)
+    question = re.search(re.escape(label) + r":(.*?)(?:\n--\s*\n|\n-- =)", header, flags=re.DOTALL).group(1)
     question = " ".join(line.lstrip("- ").strip() for line in question.splitlines()).strip()
 
     queries = []
@@ -151,6 +157,79 @@ def build(sql_file: Path) -> None:
     print(f"wrote {stem}.ipynb ({len(queries)} questions)")
 
 
+# ── Statement notebooks ─────────────────────────────────────────────────────
+
+STATEMENT_CONNECT = SETUP.split("# Run one SQL statement")[0].strip()
+
+# The helper only changes how the table looks. The figures are the ones MySQL returned.
+STATEMENT_HELPER = '''# Show an amount as it appears in accounts: 1,234.5, or (1,234.5) for a negative
+def accounts_style(value):
+    return f"({abs(value):,.1f})" if round(value, 1) < 0 else f"{abs(value):,.1f}"
+
+
+# Run one SQL statement and show the result as a table
+def execute_query(query):
+    with connection.cursor() as cursor:
+        cursor.execute(query)
+        if cursor.description is None:  # e.g. SET: there is nothing to show
+            return None
+        columns = [col[0] for col in cursor.description]
+        table = pd.DataFrame(cursor.fetchall(), columns=columns)
+    amounts = [c for c in columns if c.endswith(("_m", "_000s"))]
+    words = [c for c in columns if c in ("section", "line_name", "total", "agreement", "organisation_name")]
+    return (
+        table.style.hide(axis="index")
+        .format(accounts_style, subset=amounts)
+        .set_properties(subset=words, **{"text-align": "left"})
+    )'''
+
+STATEMENT_PARAMETER_NOTE = """To see a different trust, run `execute_query("SET @org_code = 'XXX'")` with its ODS code before
+this cell. Left unset, the query picks the trust with the largest income."""
+
+
+def build_statement(sql_file: Path) -> None:
+    """One notebook per financial statement: each named query is a section with its output below."""
+    stem = sql_file.stem
+    statement, queries = parse(sql_file, "Statement")
+    # The paragraph under the "Statement:" line in the file header says what the statement is
+    header = sql_file.read_text(encoding="utf-8").split("-- Statement:")[1]
+    about = " ".join(line.lstrip("- ").strip() for line in header.split("\n--\n")[1].splitlines())
+    contents = "\n".join(f"{i}. {name.replace('_', ' ').capitalize()}" for i, (name, *_) in enumerate(queries, 1))
+
+    cells = [md(
+        f"# {statement}\n\n{about}\n\n"
+        f"The queries come from [`sql/statements/{stem}.sql`](../../sql/statements/{stem}.sql). They read "
+        "`nhs_gold.v_financial_statements`, which holds every line of the statement in print order for each "
+        "trust and year. Every table below is the result of the SQL above it.\n\n"
+        "**Reading the tables:** columns ending `_m` are £ million. Costs, liabilities and payments are negative "
+        "and shown in brackets. The totals add up the trusts in the data and still include trading between "
+        "trusts, so they are not NHS England's published sector totals.\n\n"
+        "The [Data Guide](../../data_guide/financial_statements/1_main_financial_statements.md) explains what "
+        f"each line means.\n\n## Contents\n\n{contents}"
+    )]
+    findings = FINDINGS_DIR / "statements" / f"{stem}.md"
+    if findings.exists():
+        cells.append(md("## What the statement shows\n\n" + findings.read_text(encoding="utf-8")))
+    cells += [md("## Connect to the database"), code(STATEMENT_CONNECT), code(STATEMENT_HELPER)]
+
+    for i, (name, objective, technique, statements) in enumerate(queries, 1):
+        text = (f"## {i}. {name.replace('_', ' ').capitalize()}\n\n{objective}\n\n"
+                f"**How the SQL works:** {technique[0].upper() + technique[1:]}")
+        if name == "choose_trust":
+            text += f"\n\n{STATEMENT_PARAMETER_NOTE}"
+        cells.append(md(text))
+        cells += [code(f'execute_query("""\n{sql}\n""")') for sql in statements]
+
+    nb = nbf.v4.new_notebook()
+    nb["cells"] = cells
+    nb["metadata"]["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
+    STATEMENT_OUT_DIR.mkdir(exist_ok=True)
+    nbf.write(nb, STATEMENT_OUT_DIR / f"{stem}.ipynb")
+    print(f"wrote statements/{stem}.ipynb ({len(queries)} sections)")
+
+
 if __name__ == "__main__":
+    for path in sorted(STATEMENT_SQL_DIR.glob("0[1-4]_*.sql")):
+        build_statement(path)
     for path in sorted(SQL_DIR.glob("0[1-5]_*.sql")):
         build(path)

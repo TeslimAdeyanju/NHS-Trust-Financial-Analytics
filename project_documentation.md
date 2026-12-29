@@ -252,11 +252,13 @@ Validated information is organised in the Silver layer, where providers and acco
 
 **Purpose.** Transform accounting records into meaningful financial indicators and comparisons.
 
-The model separates provider information from detailed TAC financial records. Nine Gold views organise the long-form accounting lines into income, expenditure, workforce, profit-and-loss, balance-sheet, cash-flow, KPI, scorecard and reconciliation outputs. This supports year-on-year comparisons, provider benchmarking and analysis of financial pressure without losing the link to the original accounting SubCodes, which are all listed in the [account codes](data_guide/account_codes.md).
+The model separates provider information from detailed TAC financial records. Ten Gold views organise the long-form accounting lines into income, expenditure, workforce, profit-and-loss, balance-sheet, cash-flow, KPI, scorecard and reconciliation outputs. This supports year-on-year comparisons, provider benchmarking and analysis of financial pressure without losing the link to the original accounting SubCodes, which are all listed in the [account codes](data_guide/account_codes.md).
 
 I treat **operating surplus**, **net surplus** and NHS England's published **surplus/deficit before impairments and transfers** as distinct measures. That distinction became especially important when the initial portfolio figures did not align with the official published financial balances. EBITDA and other RAG labels are analytical aids, not automatic NHS regulatory ratings.
 
 The SoFP-to-SoCF closing-cash exceptions above £1k are explained by bank overdrafts, which the SoFP excludes from cash and the SoCF nets off ([workpaper, section 4.1](reports/nhs_financial_reconciliation.md#41-closing-cash-exceptions-explained-by-bank-overdrafts)).
+
+The four main financial statements are extracted line by line in [`sql/statements/`](sql/statements/) and shown in the [statement notebooks](analysis/README.md#the-financial-statements).
 
 On top of the Gold views, I built a SQL analysis layer that answers the questions a trust board or finance director would ask of the accounts. Five query files in [`sql/analysis/`](sql/analysis/) each take one question: where the financial pressure sits, which cost lines drive the deficits, how one trust compares with its peers, how finances have moved nationally and by region, and which kinds of trust do better. The queries read `v_kpis` and, where a view does not carry a line (impairments, private patient income, research and education income), pivot it directly from the Silver fact table. They rely on window functions (`LAG`, `RANK`, `NTILE`, `PERCENT_RANK`, running totals), `WITH ROLLUP` subtotals and medians built from `ROW_NUMBER()`. No query names a year or a trust: the latest year comes from the data and the trust is a session parameter, so the analysis keeps working when a new year is loaded.
 
@@ -321,7 +323,7 @@ The SQL analysis runs after the load. The notebooks are rebuilt from the `.sql` 
 ```bash
 pip install -r requirements-analysis.txt
 python analysis/build_notebooks.py
-jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb
+jupyter nbconvert --to notebook --execute --inplace analysis/statements/*.ipynb analysis/notebooks/*.ipynb
 ```
 
 Load counts, audit results and validation outcomes are recorded by each run in `nhs_bronze.import_batch` and

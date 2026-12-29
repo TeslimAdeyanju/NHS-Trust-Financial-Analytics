@@ -1,4 +1,26 @@
-# Analysis: SQL answers to board questions
+# Analysis: the financial statements and the board questions in SQL
+
+There are two sets of notebooks. The first extracts the financial statements. The second uses the same data to
+answer board questions.
+
+## The financial statements
+
+| Statement | SQL file | Notebook |
+| --- | --- | --- |
+| Comprehensive Income | [01_statement_of_comprehensive_income.sql](../sql/statements/01_statement_of_comprehensive_income.sql) | [Open](statements/01_statement_of_comprehensive_income.ipynb) |
+| Financial Position | [02_statement_of_financial_position.sql](../sql/statements/02_statement_of_financial_position.sql) | [Open](statements/02_statement_of_financial_position.ipynb) |
+| Changes in Equity | [03_statement_of_changes_in_equity.sql](../sql/statements/03_statement_of_changes_in_equity.sql) | [Open](statements/03_statement_of_changes_in_equity.ipynb) |
+| Cash Flows | [04_statement_of_cash_flows.sql](../sql/statements/04_statement_of_cash_flows.sql) | [Open](statements/04_statement_of_cash_flows.ipynb) |
+
+All four read one view, `nhs_gold.v_financial_statements`. It joins the TAC data to a small table,
+`nhs_silver.dim_statement_line`, that holds the print order, the heading and the total each line feeds. The TAC
+files contain none of these. To change a line's name or position, edit
+[`create_statement_lines.sql`](../sql/schema/create_statement_lines.sql); the queries do not change.
+
+When using the view elsewhere, filter on one `statement`, and never add a line with `is_total = 1` to the lines
+above it.
+
+## The board questions
 
 This folder answers the questions a trust board or finance director asks of the accounts, and the
 answers are written in **SQL**. Each question has one query file in [`sql/analysis/`](../sql/analysis/)
@@ -98,7 +120,7 @@ mysql --commands -u root -p nhs_gold -e "SET @org_code = 'RGR'; SOURCE sql/analy
 The notebooks are generated from these files by [`build_notebooks.py`](build_notebooks.py): each named
 query becomes one question, with its comments as the objective and technique and its SQL in a code cell.
 The only Python is one setup cell that connects to MySQL and defines `execute_query()`, so the SQL is what
-you read. Never edit a notebook by hand; change the `.sql` file and rebuild.
+you read. Never edit a notebook by hand; change the `.sql` file and rebuild. The statement notebooks are built the same way.
 Each notebook ends with **Key findings**, written from the results in [`findings/`](findings/). The
 findings quote figures from the loaded years, so rewrite them after loading a new year.
 
@@ -114,7 +136,7 @@ From the repository root, after the pipeline has loaded the warehouse:
 pip install -r requirements.txt -r requirements-analysis.txt
 export DB_PASSWORD='...'
 python analysis/build_notebooks.py
-jupyter nbconvert --to notebook --execute --inplace analysis/notebooks/*.ipynb
+jupyter nbconvert --to notebook --execute --inplace analysis/statements/*.ipynb analysis/notebooks/*.ipynb
 ```
 
 Notebook 03 benchmarks the trust with the lowest operating margin in the latest year. To benchmark

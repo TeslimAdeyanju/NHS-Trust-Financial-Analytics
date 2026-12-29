@@ -11,3 +11,7 @@ SOURCE sql/views/v_workforce.sql;
 SOURCE sql/views/v_kpis.sql;
 SOURCE sql/views/v_trust_annual_scorecard.sql;
 SOURCE sql/views/v_statement_reconciliation.sql;
+
+-- The statement layout is a small reference table; rebuilding it touches no financial data.
+SOURCE sql/schema/create_statement_lines.sql;
+SOURCE sql/views/v_financial_statements.sql;

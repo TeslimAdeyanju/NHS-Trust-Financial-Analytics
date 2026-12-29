@@ -1308,6 +1308,8 @@ CREATE TABLE fct_tac (
     INDEX idx_fct_sub_code  (sub_code),
     INDEX idx_fct_worksheet (worksheet_name),
     INDEX idx_fct_year      (financial_year),
+    -- Covers v_financial_statements, so a statement is read from the index alone
+    INDEX idx_fct_statement (sub_code, financial_year, org_code, main_code, total_000s),
     FOREIGN KEY (org_code)       REFERENCES dim_trust(org_code),
     FOREIGN KEY (financial_year) REFERENCES dim_financial_year(financial_year),
     FOREIGN KEY (worksheet_name) REFERENCES dim_worksheet(worksheet_name)
