@@ -14,7 +14,7 @@ The nine books behind the asset side of the balance sheet, from software and bui
 8. [Receivables (TAC18 Receivables)](#receivables-tac18-receivables)
 9. [Cash and cash equivalents (TAC19 CCE)](#cash-and-cash-equivalents-tac19-cce)
 
-Each book is explained in the same order: what it is, what it contains and its account codes.
+Each book is explained in the same order: what it is, what it contains, what the figures show and its account codes.
 
 ---
 
@@ -32,6 +32,33 @@ Two ledgers, 34 accounts.
 |---|---|:---:|---|
 | [Ledger 1: Intangible assets](#ledger-1-intangible-assets) | Follows software, licences and similar assets from opening cost to closing book value, one column for each type. | 27 | `INT` |
 | [Ledger 6: Range of lives of intangible assets](#ledger-6-range-of-lives-of-intangible-assets) | The shortest and longest number of years over which each type of asset is written off. | 7 | `INT` |
+
+## What the TAC13 Intangibles figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The note has two halves, cost and amortisation, and ends with **net book value** (`INT0360`).
+
+**Cost.** This half follows what the trust paid for its intangible assets:
+
+- Opening cost (`INT0010`) is brought forward from last year.
+- Purchased and internally generated additions (`INT0060`) are the main increase.
+- Reclassifications (`INT0150`) move finished projects into the right group.
+- Disposals (`INT0170`) are assets no longer used, usually old software.
+
+The half ends with closing cost (`INT0190`).
+
+**Amortisation.** This half follows how much of that cost has been written off:
+
+- Opening amortisation (`INT0200`) is brought forward.
+- The charge for the year (`INT0250`) agrees with `EXP0250` in [TAC08](3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp).
+- Disposals (`INT0330`) remove the amortisation on assets no longer used. In 2025/26 they almost equalled the cost removed, so most of those assets were already fully written off.
+
+The half ends with closing amortisation (`INT0350`).
+
+**Net book value.** Cost less amortisation gives `INT0360`, the intangible assets line on the balance sheet (`BAL1100`). Software licences (`A13CY02`) were almost half of it in 2025/26, followed by assets under construction (`A13CY09`), which are systems not yet in use.
+
+**Useful lives.** Ledger 6 gives the shortest and longest number of years over which each type of asset is written off. It holds years, not pounds.
 
 ## TAC13 Intangibles account codes
 
@@ -150,6 +177,46 @@ Three ledgers, 53 accounts.
 | [Ledger 1: Property, plant and equipment](#ledger-1-property-plant-and-equipment) | Follows land, buildings and equipment from opening cost, through additions, revaluations and disposals, to closing cost and depreciation. | 41 | `PPE` |
 | [Ledger 4: Property, plant and equipment financing](#ledger-4-property-plant-and-equipment-financing) | Splits the closing book value between assets the trust bought, assets under private finance schemes and assets it was given. | 5 | `PPE` |
 | [Ledger 10: Range of lives of property, plant and equipment](#ledger-10-range-of-lives-of-property-plant-and-equipment) | The shortest and longest number of years over which each type of asset is depreciated. | 7 | `PPE` |
+
+## What the TAC14 PPE figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The note has two halves, cost and depreciation, for each type of asset. The difference is **net book value** (`PPE0420`).
+
+**Cost or valuation.** This half follows the value of land, buildings and equipment:
+
+- The opening value (`PPE0010`) is brought forward from last year.
+- Purchased additions (`PPE0060`) are the trust's capital spending, and the main increase.
+- Additions from cash donations and grants (`PPE0090`) are paid for by others.
+- Impairments (`PPE0100` and `PPE0110`) are falls in value. The first goes to the operating result and the second to the revaluation reserve.
+- Disposals (`PPE0170`) are assets sold or scrapped.
+
+The half ends with the closing value (`PPE0190`).
+
+**Depreciation.** This half follows how much has been charged so far:
+
+- The opening balance (`PPE0200`) is brought forward.
+- The charge for the year (`PPE0250`) is the largest part of depreciation in [TAC08](3_expenditure_and_staff.md#operating-expenditure-tac08-op-exp). The rest is on leased assets in TAC14A.
+- Revaluations (`PPE0300`) clear old depreciation when buildings are valued again.
+
+The half ends with closing depreciation (`PPE0350`).
+
+**Types of asset.** The columns separate land, buildings and equipment:
+
+- Buildings (`A14CY03`) were more than two thirds of net book value in 2025/26.
+- Assets under construction (`A14CY05`) were second. More than half of purchased additions went here first, then moved to another column once finished.
+- Plant and machinery (`A14CY06`) covers medical equipment.
+
+**How the assets were financed.** Ledger 4 splits the same net book value by who paid for it:
+
+- Owned and purchased (`PPE0360`) is the largest part.
+- On-balance-sheet private finance (`PPE0380`) covers hospitals built under PFI and LIFT.
+- Donated or granted (`PPE0410`) is the smallest of the three.
+
+The total (`PPE0420`) is the property, plant and equipment line on the balance sheet (`BAL1110`).
+
+**Useful lives.** Ledger 10 gives the shortest and longest number of years for each type of asset. It holds years, not pounds.
 
 ## TAC14 PPE account codes
 
@@ -300,6 +367,32 @@ One ledger, 54 accounts.
 |---|---|:---:|---|
 | [Ledger 1: Right of use assets](#ledger-1-right-of-use-assets) | The same kind of note as property, plant and equipment, but for assets the trust leases. | 54 | `ROU` |
 
+## What the TAC14A RoU Assets figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The note follows leased assets in the same two halves as property, plant and equipment, and ends with **net book value** (`ROU0360`).
+
+**Cost or valuation.** This half follows the value of the right to use leased assets:
+
+- The opening value (`ROU0010`) is brought forward from last year.
+- Lease additions (`ROU0070`) are new leases. The same amount is added to the lease debt in [TAC21](6_what_the_trust_owes.md#borrowings-tac21-borrowings).
+- Remeasurements (`ROU0096`) are changes to existing leases, such as a rent review or a longer term.
+- Lease terminations (`ROU0171`) remove leases that have ended.
+
+The half ends with the closing value (`ROU0190`).
+
+**Depreciation.** This half follows how much of that right has been used up:
+
+- The charge for the year (`ROU0250`) takes the place of most of what used to be rent.
+- Peppercorn leases have their own line (`ROU0251`).
+
+In 2025/26 the charge was higher than new leases and remeasurements together, so the value of leased assets fell. The half ends with closing depreciation (`ROU0350`).
+
+**Net book value.** `ROU0360` is the right of use assets line on the balance sheet (`BAL1115`). Property (`A14ACY02`) is most of it. Equipment (`A14ACY03`) and vehicles (`A14ACY04`) are much smaller.
+
+**Who the assets are leased from.** Two lines repeat part of the net book value: assets leased from other NHS providers (`ROU0361`) and from other Department of Health and Social Care bodies (`ROU0362`). Do not add them to the total.
+
 ## TAC14A RoU Assets account codes
 
 ### Ledger 1: Right of use assets
@@ -423,6 +516,27 @@ Four ledgers, 54 accounts.
 | [Ledger 2: Investments in joint ventures and associates (equity accounting)](#ledger-2-investments-in-joint-ventures-and-associates-equity-accounting) | The trust's share in organisations it partly owns, including its share of their profit or loss. | 16 | `IGR` |
 | [Ledger 3: Other investments / financial assets (non-current)](#ledger-3-other-investments--financial-assets-non-current) | Other financial investments expected to be held for more than a year. | 18 | `IGR` |
 | [Ledger 4: Other investments / financial assets (current)](#ledger-4-other-investments--financial-assets-current) | Loans, deposits and other investments due within a year. | 4 | `IGR` |
+
+## What the TAC15 Investments & groups figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+Each ledger follows one kind of investment from its value at 1 April to its value at 31 March. Most trusts have little or nothing here.
+
+**Investment property.** Ledger 1 covers property held for rent or growth. The main change is in market value: gains (`IGR0080`) and losses (`IGR0090`) go to the income statement. The closing value is `IGR0140`.
+
+**Joint ventures and associates.** Ledger 2 covers organisations the trust partly owns:
+
+- The share of profit/(loss) (`IGR0250`) raises or lowers the value of the stake.
+- Dividends received (`IGR0290`) reduce it, because the money has been paid out.
+
+The closing value is `IGR0340`.
+
+**Other non-current investments.** Ledger 3 covers financial investments held for more than a year, such as shares and long-term loans. Changes in value go to the income statement (`IGR0410` and `IGR0420`) or straight to reserves (`IGR0430` and `IGR0435`), depending on the type of investment. The closing value is `IGR0500`.
+
+**Current investments.** Ledger 4 is a list of balances, not a movement. It covers loans due within a year (`IGR0505`), National Loans Fund deposits (`IGR0510`) and other current investments (`IGR0515`). The total is `IGR0520`.
+
+**The charity columns.** NHS charities have their own columns. Add them to the trust's own figures to agree with the balance sheet.
 
 ## TAC15 Investments & groups account codes
 
@@ -564,6 +678,24 @@ Two ledgers, 15 accounts.
 | [Ledger 1: Non-current assets for sale and assets in disposal groups](#ledger-1-non-current-assets-for-sale-and-assets-in-disposal-groups) | Follows assets held for sale from the start to the end of the year: assets added to the list, assets sold and assets taken off it. | 11 | `AHS` |
 | [Ledger 4: Liabilities in disposal groups](#ledger-4-liabilities-in-disposal-groups) | Any debts that will pass to the buyer along with a group of assets. | 4 | `AHS` |
 
+## What the TAC16 AHFS figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The note follows assets waiting to be sold, from **opening** (`AHS0010`) to **closing** net book value (`AHS0120`).
+
+**Added in the year.** Assets classified as held for sale (`AHS0060`) are moved here from the fixed asset books once the trust decides to sell.
+
+**Taken off in the year.** Three things reduce the balance:
+
+- Assets sold (`AHS0070`) is the main one.
+- Impairments (`AHS0080`) are recorded when the expected sale price is below book value.
+- Assets no longer for sale (`AHS0100`) go back to the fixed asset books.
+
+**Closing balance.** `AHS0120` is assets held for sale on the balance sheet (`BAL1230`). In 2025/26 almost all of it was land (`A16CY03`) and buildings (`A16CY04`).
+
+**Liabilities in disposal groups.** Ledger 4 lists debts that would pass to the buyer with a group of assets. No trust had any in 2025/26.
+
 ## TAC16 AHFS account codes
 
 ### Ledger 1: Non-current assets for sale and assets in disposal groups
@@ -644,6 +776,28 @@ One ledger, 14 accounts.
 |---|---|:---:|---|
 | [Ledger 1: Inventory movements](#ledger-1-inventory-movements) | Opening stock, purchases, amounts used, write-downs and closing stock, with columns for drugs, consumables, energy and others. | 14 | `INV` |
 
+## What the TAC17 Inventories figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The note follows stock from **opening** (`INV0010`) to **closing** value (`INV0130`).
+
+**Movements in the year.** Three lines explain nearly all of the change:
+
+- Additions (`INV0060`) are what was bought.
+- Inventories consumed (`INV0070`) are what was used, and are charged to expenses.
+- Write-downs (`INV0080`) are stock that expired, was damaged or lost value.
+
+Purchases and use were almost equal in 2025/26, and both were about ten times the closing stock. Trusts hold only a few weeks of supplies.
+
+**Types of stock.** The columns separate what is held:
+
+- Drugs (`A17CY02`) are about two thirds of what is bought and used.
+- Consumables (`A17CY03`) are items such as gloves, dressings and implants. They are the largest part of the closing stock.
+- Energy (`A17CY05`) is mainly fuel kept on site.
+
+**How stock is valued.** Two lines below the total repeat it by method: the lower of cost and net realisable value (`INV0140`) and fair value less costs to sell (`INV0150`). Do not add them to the total. The closing balance is inventories on the balance sheet (`BAL1190`).
+
 ## TAC17 Inventories account codes
 
 ### Ledger 1: Inventory movements
@@ -711,6 +865,38 @@ Five ledgers, 98 accounts.
 | [Ledger 3: Other assets](#ledger-3-other-assets) | A few items that fit nowhere else, such as a pension scheme in surplus. | 10 | `REC` |
 | [Ledger 4: Finance lease receivables - maturity analysis](#ledger-4-finance-lease-receivables---maturity-analysis) | For property and equipment the trust leases out on a long-term basis, the receipts expected in each future period. | 13 | `REC` |
 | [Ledger 6: Movements in the carrying value of finance lease receivables (net investment in the lease)](#ledger-6-movements-in-the-carrying-value-of-finance-lease-receivables-net-investment-in-the-lease) | How the amount owed under those leases changed, through new leases, interest and receipts. | 14 | `REC` |
+
+## What the TAC18 Receivables figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The main ledger lists what is owed to the trust, split between amounts due **within a year** and **later**. The other ledgers cover bad debts, other assets and leases to others.
+
+**Current receivables.** These are due within a year:
+
+- Invoiced contract receivables (`REC0001`) are bills sent but not yet paid.
+- Contract receivables not yet invoiced (`REC0002`) are work done but not yet billed.
+- Prepayments (`REC0060`) are costs paid in advance.
+- VAT receivable (`REC0140`) is tax to be reclaimed.
+- The allowance for impaired contract receivables (`REC0039`) is negative. It is the part the trust does not expect to collect.
+
+The total is `REC0170`, which is `BAL1200` on the balance sheet.
+
+**Non-current receivables.** The same list repeats for amounts due after a year. It is much smaller, and the total is `REC0330` (`BAL1150` on the balance sheet). The two totals together are `REC0335`.
+
+**Owed by the NHS.** Two lines repeat the part owed by NHS and Department of Health and Social Care bodies: current (`REC0340`) and non-current (`REC0350`). Do not add them to the total.
+
+**Allowance for credit losses.** Ledger 2 explains how the bad debt provision changed:
+
+- New allowances (`REC1150`) are added.
+- Reversals (`REC1170`) are debts that were collected after all.
+- Utilisation (`REC1180`) is debts written off.
+
+The closing balance is `REC1220`. The cost for the year (`REC1230`) goes to operating expenses. In 2025/26 nearly all the allowance was for debts owed by bodies outside the Department of Health and Social Care group.
+
+**Other assets.** Ledger 3 holds items that fit nowhere else, such as a pension scheme in surplus (`REC0620`).
+
+**Leases to others.** Ledger 4 shows the finance lease payments the trust expects to receive, by year, and takes off future interest (`REC1480`) to reach the amount owed today (`REC1500`). Ledger 6 follows the same balance from opening (`REC1250`) to closing (`REC1380`).
 
 ## TAC18 Receivables account codes
 
@@ -908,6 +1094,28 @@ Three ledgers, 19 accounts.
 | [Ledger 1: Cash and cash equivalents movements](#ledger-1-cash-and-cash-equivalents-movements) | Opening cash, the change in the year and closing cash. | 8 | `CCE` |
 | [Ledger 2: Breakdown of cash and cash equivalents](#ledger-2-breakdown-of-cash-and-cash-equivalents) | Splits cash between the Government Banking Service, commercial banks and deposits, then takes off overdrafts to reach the cash flow statement figure. | 8 | `CCE` |
 | [Ledger 3: Third party assets held](#ledger-3-third-party-assets-held) | Cash that belongs to someone else, so it is not in the trust's own balance. | 3 | `CCE` |
+
+## What the TAC19 CCE figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The book shows how much cash the trust has, **where it is held** and what is held **for other people**.
+
+**Change in the year.** Ledger 1 starts with cash at 1 April (`CCE0010`), adds the net change in the year (`CCE0060`) and ends with cash at 31 March (`CCE0080`).
+
+**Where the cash is held.** Ledger 2 splits the closing balance:
+
+- The Government Banking Service (`CCE0100`) holds nearly all of it.
+- Commercial banks and cash in hand (`CCE0090`) hold a small part.
+- National Loans Fund deposits (`CCE0110`) were used by only four trusts in 2025/26.
+
+The total (`CCE0130`) is cash on the balance sheet (`BAL1240`).
+
+**From the balance sheet to the cash flow statement.** Bank overdrafts (`CCE0140`) and drawings on a committed facility (`CCE0150`) are taken off to give the cash flow figure (`CCE0160`). It agrees with closing cash in [TAC05](1_main_financial_statements.md#statement-of-cash-flows-tac05-socf) (`SCF0355`).
+
+**Money held for others.** Ledger 3 is cash that belongs to patients and others (`CCE0190`). It is not in the trust's own balance.
+
+**The two columns.** The trust's own cash is in `A19CY01` and charitable fund cash is in `A19CY02`. Add both to agree with the main statements.
 
 ## TAC19 CCE account codes
 

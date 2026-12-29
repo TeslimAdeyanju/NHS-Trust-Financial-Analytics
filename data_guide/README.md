@@ -214,7 +214,7 @@ The first four books are the main financial statements. All the others are the n
 those statements. If the balance sheet says borrowings are £50 million, the borrowings book shows what is owed to whom.
 
 Each page below opens with a table of contents and covers every book in the same order: what it is, what it contains, the
-form and what the figures show. Books whose form has not been added yet list their account codes instead.
+form and what the figures show. Books whose form has not been added yet list their account codes instead of the form.
 
 `TAC` is short for Trust Accounts Consolidation, the number is the form number, and the rest is an abbreviated title.
 The numbers have gaps where forms have been withdrawn.

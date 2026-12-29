@@ -7,7 +7,7 @@ The two books that report commitments, related parties, financial duties and los
 1. [Commitments, related parties and breakeven duty (TAC28 Disclosures)](#commitments-related-parties-and-breakeven-duty-tac28-disclosures)
 2. [Losses and special payments (TAC29 Losses+SP)](#losses-and-special-payments-tac29-lossessp)
 
-Each book is explained in the same order: what it is, what it contains and its account codes.
+Each book is explained in the same order: what it is, what it contains, what the figures show and its account codes.
 
 ---
 
@@ -31,6 +31,35 @@ Eight ledgers, 53 accounts.
 | [Ledger 7: Breakeven duty financial performance](#ledger-7-breakeven-duty-financial-performance) | Adjusts the year's result to the measure used for the breakeven test. | 6 | `OTD` |
 | [Ledger 8: Breakeven duty rolling assessment](#ledger-8-breakeven-duty-rolling-assessment) | The result for each year since 1997/98 and the running total. | 4 | `OTD` |
 | [Ledger 9: Capital Resource Limit](#ledger-9-capital-resource-limit) | Compares capital spending with the ceiling the trust was given. | 16 | `OTD` |
+
+## What the TAC28 Disclosures figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The book is a set of short notes. The first five ledgers are for every trust. The last three are for **NHS trusts only** and test their financial duties.
+
+**Commitments.** Three ledgers show spending the trust has agreed to but not yet recorded:
+
+- Capital commitments (`OTD0030`) are signed contracts for buildings (`OTD0010`) and intangible assets such as software (`OTD0020`).
+- Lease exposures (`OTD0039`) are possible payments left out of the lease debt.
+- Other financial commitments (`OTD0070`) are other contracts, split by when they fall due.
+
+**Related parties.** Two ledgers cover people and organisations closely connected to the trust. Ledger 4 is what was earned from and spent with them in the year (`OTD0130`). Ledger 5 is what was owed at the year end (`OTD0210`). The largest amounts are with the trust's own charities, joint ventures and associates.
+
+**Breakeven duty.** An NHS trust's income should cover its spending over a period of years:
+
+- Ledger 7 adjusts the result (`OTD0230`) to the measure used for the test (`OTD0270`).
+- Ledger 8 gives the result for each year (`OTD0280`), the running total (`OTD0290`) and that total as a share of income (`OTD0310`).
+
+Across these trusts, both the year and the running total were in deficit in 2025/26.
+
+**Capital Resource Limit.** This is the ceiling on capital spending:
+
+- Gross capital expenditure (`OTD0370`) is reduced by disposals (`OTD0420`) and donated assets (`OTD0430`).
+- The result is the charge against the limit (`OTD0450`).
+- It is compared with the limit itself (`OTD0460`).
+
+The difference is the under/(over) spend (`OTD0470`). In 2025/26 the trusts together stayed just within the limit.
 
 ## TAC28 Disclosures account codes
 
@@ -200,6 +229,35 @@ Two ledgers, 40 accounts.
 |---|---|:---:|---|
 | [Ledger 1: Losses and special payments](#ledger-1-losses-and-special-payments) | The number and value of cases of theft, bad debts, wasted spending and compensation, with large cases shown separately. | 34 | `LSP` |
 | [Ledger 2: Gifts](#ledger-2-gifts) | Gifts made by the trust, with the largest listed one by one. | 6 | `LSP` |
+
+## What the TAC29 Losses+SP figures show
+
+*Comparisons use the 2025/26 totals for all trusts in this project.*
+
+The book has two parts, **losses** and **special payments**, followed by a list of gifts. Every line has a number of cases (`A29CY01`) and a value (`A29CY02`), so never add the two columns together.
+
+**Losses.** These are public money lost:
+
+- Bad debts from overseas visitors (`LSP0060`) were the largest loss in 2025/26, almost half of the total.
+- Stores losses (`LSP0090`) are stock that expired, was damaged or went missing.
+- Other bad debts (`LSP0070`) and private patient debts (`LSP0050`) are bills given up on.
+- Overpaid salaries (`LSP0020`) are amounts that could not be recovered.
+- Theft and fraud (`LSP0010` and `LSP0080`) are small.
+
+The total is `LSP0110`.
+
+**Special payments.** These are payments outside normal business:
+
+- Payments to contractors beyond the contract (`LSP0130`) involved only four trusts.
+- Other employment payments (`LSP0180`) are made to staff for employment matters.
+- Personal injury payments (`LSP0160`) and court-ordered compensation (`LSP0120`) follow.
+- Loss of personal effects (`LSP0140`) has the most cases but a low value.
+
+The total is `LSP0240`. Losses and special payments together are `LSP0250`.
+
+**Large cases.** Lines `LSP0260` to `LSP0341` repeat losses of £300,000 or more and special payments of £95,000 or more. They are already in the totals.
+
+**Gifts.** Ledger 2 gives total gifts made by the trust (`LSP0360`) and lists the largest. No trust reported any in 2025/26.
 
 ## TAC29 Losses+SP account codes
 
