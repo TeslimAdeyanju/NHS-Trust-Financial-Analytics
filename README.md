@@ -18,23 +18,41 @@ The sector moved from a £562 million surplus in 2021/22 to a £2.3 billion defi
 
 **Overall conclusion:** the sector has stabilised but has not recovered. The deficit is well below its 2023/24 peak, yet trusts still spend more than they earn, and they depend on new government capital to pay for buildings and equipment.
 
-### The Research Question, Tested
+### Research Question and Results
 
-I broke the question into six hypotheses and [tested each one against five years of accounts](financial_insights/research_question/01_hypotheses_tested.ipynb).
+**Research question.** What is driving NHS trusts in England into deficit, and which trusts are most affected?
 
-**What is driving the deficits?**
+**Approach.** The question was divided into six hypotheses. The first four concern the cause of the deficits, and the last two concern where they fall. Each was tested against the published accounts of 200 to 215 trusts a year, 2021/22 to 2025/26.
 
-1. **Pay costs have grown faster than income: supported.** Across the 197 trusts present in all five years, pay rose by 39.9% and income by 33.9%.
-2. **The pay bill grew mainly because each member of staff costs more: supported.** Higher cost per person explains about two thirds of the growth.
-3. **Falls in asset values push many trusts into deficit: supported.** Every year, between 33 and 69 trusts were in deficit only because of them.
-4. **Trusts with private finance schemes have weaker results: not supported.** The gap was clear only in 2023/24, when the accounting rules changed.
+**Method.** Growth was measured on the 197 trusts present in all five years, so that a missing trust could not appear as a change. Groups of trusts were compared year by year with a significance test at the 5% level: if there were no real difference, a gap that large would appear about one time in twenty. The SQL, full results and test scores are in [Hypotheses Tested](financial_insights/research_question/01_hypotheses_tested.ipynb).
 
-**Which trusts are most affected?**
+#### What Is Driving the Deficits?
 
-5. **Acute hospitals are more likely to be in deficit: partly supported.** There was no gap in 2021/22, but by 2025/26 it was 63% against 35% for other trusts.
-6. **Smaller trusts perform worse than larger ones: partly supported.** This is true among acute hospitals in every year, but not across all trusts.
+**H1. Pay costs have grown faster than income.**<br />
+Pay is almost two thirds of operating costs, so even a small gap in growth weakens the result. Between 2021/22 and 2025/26 pay rose by 39.9% and income by 33.9%, and pay grew faster at 170 of the 197 trusts. *Supported.*
 
-The hypotheses were set after a first review of the data. The accounts show which costs moved the result, not why those costs rose.
+**H2. The pay bill has grown mainly because each member of staff costs more.**<br />
+A pay bill can rise through more staff or through a higher cost for each. Cost per person rose by 24.8% and staff numbers by 12.4%, so cost explains about two thirds of the growth. *Supported.*
+
+**H3. Falls in asset values push many trusts into deficit.**<br />
+An impairment reduces the reported result but uses no cash. In every year, between 33 and 69 trusts were in deficit for the year only because of impairments, which is 20% to 49% of all trusts in deficit. *Supported.*
+
+**H4. Trusts with private finance schemes have weaker results.**<br />
+These schemes made up 84% of finance costs in 2025/26, so they were expected to weigh on margins. Across all trusts the difference was significant only in 2023/24, when the accounting rules changed. Among acute trusts in 2025/26, those with a scheme had the stronger margins. *Not supported.*
+
+#### Which Trusts Are Most Affected?
+
+**H5. Acute hospitals are more likely to be in deficit than other trusts.**<br />
+In 2021/22 the shares making an operating loss were almost the same, at 17.9% and 17.4%. By 2025/26 they were 63.5% and 35.3%. The difference was significant in three of the five years. *Partly supported.*
+
+**H6. Smaller trusts perform worse than larger ones.**<br />
+Smaller trusts have less income over which to spread fixed costs. Across all trusts, size had no significant link with operating margin in any year. Among acute trusts the link was significant in all five years, though weak: in 2025/26, 79.3% of the smallest quarter made an operating loss, against 57.1% of the largest. *Partly supported.*
+
+#### Conclusion
+
+Pay is the main driver of the deficits, and falls in asset values add to it. The pressure has moved towards acute hospitals over the five years and is greatest among the smaller ones. Having a private finance scheme does not, by itself, separate weaker trusts from stronger ones.
+
+**Limitations.** The hypotheses were set after a first review of the data, so the tests check what it suggested and are not predictions made in advance. The accounts show which costs moved the result, but not why those costs rose. Part of the growth in pay is a higher employer pension contribution funded by NHS England, and mergers raise the income, pay and staff numbers of the trusts that took over others.
 
 ### What the Financial Statements Show
 
