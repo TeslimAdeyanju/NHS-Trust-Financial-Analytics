@@ -13,7 +13,7 @@ findings and [project_guide/project_documentation.md](project_guide/project_docu
 
 ## Where things live
 
-- `financial_insights/`: findings for the reader. Notebooks (`financial_statements/`, `financial_performance/`), `reports/`, `measures/`, and
+- `financial_insights/`: findings for the reader. Notebooks (`research_question/`, `financial_statements/`, `financial_performance/`), `reports/`, `measures/`, and
   `written_findings/`, the hand-written text that `build_notebooks.py` puts inside the notebooks.
 - `data_guide/`: what the source data means, plus the official accounts PDF in `official_accounts/`.
 - `data_pipeline/`: the tools. `sql/`, `python/` (with its `tests/`) and `power_bi/`.
@@ -60,6 +60,7 @@ data/raw/*.xlsx  →  data_pipeline/python/ingestion/load_tac_data.py       → 
                  →  data_pipeline/python/transformation/transform_tac_data.py   →  data/processed/transformed/*.csv
                  →  data_pipeline/python/transformation/validate_tac_data.py    →  data/processed/validation_report.csv
                  →  data_pipeline/python/reporting/export_for_powerbi.py        →  data/processed/powerbi_export/*.csv
+                 →  data_pipeline/sql/research_question/01_*.sql (via notebooks in financial_insights/)  →  the research question, tested as six hypotheses
                  →  data_pipeline/sql/financial_statements/0[1-4]_*.sql (via notebooks in financial_insights/)  →  the four main financial statements
                  →  data_pipeline/sql/notes_to_the_accounts/0[1-5]_*.sql (via notebooks in financial_insights/)  →  the income, expenditure, staff, finance and impairment notes
                  →  data_pipeline/sql/financial_performance/0[1-5]_*.sql (via notebooks in financial_insights/)  →  financial performance results
@@ -72,7 +73,9 @@ SQL goes into a code cell run by a one-cell `execute_query()` helper), so never 
 change the `.sql` file and rebuild. Each notebook's "Key findings" section comes from
 `financial_insights/written_findings/financial_performance/<file>.md`, hand-written from the results — rewrite it whenever the results change. Keep the logic in the `.sql` files, not in pandas. Queries read `v_kpis` once each (not `v_trust_annual_scorecard`, which is several
 times slower) and never hardcode a year or ODS code. The notebooks are committed **with outputs** so the
-queries and results show on GitHub — re-execute them after any data change. Quote cost per
+queries and results show on GitHub — re-execute them after any data change. The project's question (what is driving
+trusts into deficit, and which are most affected) and its answer appear in the README, `project_documentation.md` section 1.1.2 and
+`written_findings/research_question/`: keep the three in step. Quote cost per
 WTE as a median: trusts that merged mid-year report part-year pay against average staff numbers.
 
 Each Excel file drives one `financial_year` × `trust_type` (`NHS_TRUST` or `FOUNDATION_TRUST`) load. Each
@@ -231,7 +234,7 @@ python data_pipeline/python/reporting/export_for_powerbi.py
 
 # 6. SQL analysis (optional) — see financial_insights/README.md
 python data_pipeline/python/reporting/build_notebooks.py                                              # notebooks from the .sql files
-jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb   # run them, saving outputs
+jupyter nbconvert --to notebook --execute --inplace financial_insights/research_question/*.ipynb financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb   # run them, saving outputs
 ```
 
 All database scripts read `DB_PASSWORD` from the environment (no default — they raise `RuntimeError` if

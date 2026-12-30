@@ -3,6 +3,7 @@ build_notebooks.py
 ------------------
 Build the notebooks from the .sql files:
 
+    data_pipeline/sql/research_question/01_*.sql         ->  financial_insights/research_question/*.ipynb      the research question and its hypotheses
     data_pipeline/sql/financial_statements/0[1-4]_*.sql  ->  financial_insights/financial_statements/*.ipynb   one financial statement each
     data_pipeline/sql/notes_to_the_accounts/0[1-5]_*.sql ->  financial_insights/notes_to_the_accounts/*.ipynb  the notes behind the income statement
     data_pipeline/sql/financial_performance/0[1-5]_*.sql    ->  financial_insights/financial_performance/*.ipynb    one question each
@@ -13,7 +14,7 @@ and the SQL itself goes into a code cell. financial_insights/written_findings/, 
 becomes the notebook's "Key findings" section. Edit the .sql file, then rebuild and re-run:
 
     python data_pipeline/python/reporting/build_notebooks.py
-    jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb
+    jupyter nbconvert --to notebook --execute --inplace financial_insights/research_question/*.ipynb financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb
 """
 
 import re
@@ -27,10 +28,10 @@ OUT_DIR = ROOT / "financial_insights" / "financial_performance"
 FINDINGS_DIR = ROOT / "financial_insights" / "written_findings"
 
 STATEMENT_SQL_DIR = ROOT / "data_pipeline" / "sql" / "financial_statements"
-STATEMENT_OUT_DIR = ROOT / "financial_insights" / "financial_statements"
 
 NOTE_SQL_DIR = ROOT / "data_pipeline" / "sql" / "notes_to_the_accounts"
-NOTE_OUT_DIR = ROOT / "financial_insights" / "notes_to_the_accounts"
+
+RESEARCH_SQL_DIR = ROOT / "data_pipeline" / "sql" / "research_question"
 
 TITLES = {
     "01_financial_pressure": "Financial Pressure Across NHS Trusts",
@@ -267,18 +268,42 @@ NOTE_KIND = {
     "findings_title": "What the Note Shows",
     "parameter_note": STATEMENT_PARAMETER_NOTE.replace("the largest income", "the largest total in the note"),
 }
+# The hypothesis tables also hold medians and test scores, which need two decimal places
+RESEARCH_HELPER = NOTE_HELPER.replace(
+    '"organisation_name")]', '"trust_group", "size_group", "reading")]\n'
+    '    scores = [c for c in columns if c.startswith(("median_", "link_", "test_"))]'
+).replace(
+    "        .set_properties", "        .format(lambda value: accounts_style(value, 2), subset=scores)\n        .set_properties"
+)
+RESEARCH_KIND = {
+    "label": "Study",
+    "folder": "research_question",
+    "helper": RESEARCH_HELPER,
+    "source": "`nhs_silver.fct_tac`, the ledger that holds every amount for each trust and year.",
+    "reading": "columns ending `_m` are £ million, `_pct` are percentages and `_wte` are whole-time equivalent "
+               "staff. Brackets show a negative. A `test_score` of 1.96 or more, above or below zero, is marked "
+               "\"Clear\": a gap that large would appear by chance about one time in twenty.",
+    "guide": {},
+    "findings_title": "The Answer",
+    "parameter_note": "",
+}
+
+
+def section_title(name: str) -> str:
+    """Turn a query name into a headline, with a colon after a hypothesis number."""
+    return proper_case(re.sub(r"^(hypothesis \d) ", r"\1: ", name.replace("_", " ")))
 
 
 def build_statement(sql_file: Path, kind: dict = STATEMENT_KIND) -> None:
     """One notebook per statement or note: each named query is a section with its output below."""
     stem, folder = sql_file.stem, kind["folder"]
-    out_dir = NOTE_OUT_DIR if kind is NOTE_KIND else STATEMENT_OUT_DIR
+    out_dir = ROOT / "financial_insights" / folder
     guide = kind["guide"].get(stem[:2], "1_main_financial_statements.md")
     title, queries = parse(sql_file, kind["label"])
     # The paragraph under the "Statement:" or "Note:" line in the file header says what it is
     header = sql_file.read_text(encoding="utf-8").split(f"-- {kind['label']}:")[1]
     about = " ".join(line.lstrip("- ").strip() for line in header.split("\n--\n")[1].splitlines())
-    contents = "\n".join(f"{i}. {proper_case(name.replace('_', ' '))}" for i, (name, *_) in enumerate(queries, 1))
+    contents = "\n".join(f"{i}. {section_title(name)}" for i, (name, *_) in enumerate(queries, 1))
 
     cells = [md(
         f"# {title}\n\n{about}\n\n"
@@ -295,7 +320,7 @@ def build_statement(sql_file: Path, kind: dict = STATEMENT_KIND) -> None:
     cells += [md("## Connect to the Database"), code(STATEMENT_CONNECT), code(kind["helper"])]
 
     for i, (name, objective, technique, statements) in enumerate(queries, 1):
-        text = (f"## {i}. {proper_case(name.replace('_', ' '))}\n\n{objective}\n\n"
+        text = (f"## {i}. {section_title(name)}\n\n{objective}\n\n"
                 f"**How the SQL works:** {technique[0].upper() + technique[1:]}")
         if name == "choose_trust":
             text += f"\n\n{kind['parameter_note']}"
@@ -311,6 +336,8 @@ def build_statement(sql_file: Path, kind: dict = STATEMENT_KIND) -> None:
 
 
 if __name__ == "__main__":
+    for path in sorted(RESEARCH_SQL_DIR.glob("0[1-9]_*.sql")):
+        build_statement(path, RESEARCH_KIND)
     for path in sorted(STATEMENT_SQL_DIR.glob("0[1-4]_*.sql")):
         build_statement(path)
     for path in sorted(NOTE_SQL_DIR.glob("0[1-5]_*.sql")):

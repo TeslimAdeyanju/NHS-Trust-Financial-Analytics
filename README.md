@@ -4,7 +4,9 @@
 
 **I rebuilt the financial statements of England's NHS trusts from published data, covering five years and at least 200 trusts a year, and reconciled the result to NHS England's official accounts.**
 
-The question behind the project is simple: **how healthy are the finances of NHS trusts, and where is the pressure greatest?**    
+The project answers one question: **what is driving NHS trusts in England into deficit, and which trusts are most affected?**
+
+**The answer:** pay is the main driver, because it has grown faster than income. Falls in the value of buildings and equipment add to it. Acute hospitals are the most affected, especially the smaller ones.
 
 The sector moved from a £562 million surplus in 2021/22 to a £2.3 billion deficit in 2023/24. By 2025/26 the deficit was down to £501 million, but about one provider in three still spent more than it earned.
 
@@ -15,6 +17,24 @@ The sector moved from a £562 million surplus in 2021/22 to a £2.3 billion defi
 <img src="project_guide/images/nhs_provider_deficit_chart.svg" alt="Column chart of the official NHS provider result. 2021/22: surplus of £562 million, 74 of 215 providers in deficit. 2022/23: deficit of £457 million, 105 of 212. 2023/24: deficit of £2,312 million, 136 of 211. 2024/25: deficit of £553 million, 112 of 210. 2025/26: deficit of £501 million, 72 of 205." width="100%" />
 
 **Overall conclusion:** the sector has stabilised but has not recovered. The deficit is well below its 2023/24 peak, yet trusts still spend more than they earn, and they depend on new government capital to pay for buildings and equipment.
+
+### The Research Question, Tested
+
+I broke the question into six hypotheses and [tested each one against five years of accounts](financial_insights/research_question/01_hypotheses_tested.ipynb).
+
+**What is driving the deficits?**
+
+1. **Pay costs have grown faster than income: supported.** Across the 197 trusts present in all five years, pay rose by 39.9% and income by 33.9%.
+2. **The pay bill grew mainly because each member of staff costs more: supported.** Higher cost per person explains about two thirds of the growth.
+3. **Falls in asset values push many trusts into deficit: supported.** Every year, between 33 and 69 trusts were in deficit only because of them.
+4. **Trusts with private finance schemes have weaker results: not supported.** The gap was clear only in 2023/24, when the accounting rules changed.
+
+**Which trusts are most affected?**
+
+5. **Acute hospitals are more likely to be in deficit: partly supported.** There was no gap in 2021/22, but by 2025/26 it was 63% against 35% for other trusts.
+6. **Smaller trusts perform worse than larger ones: partly supported.** This is true among acute hospitals in every year, but not across all trusts.
+
+The hypotheses were set after a first review of the data. The accounts show which costs moved the result, not why those costs rose.
 
 ### What the Financial Statements Show
 
@@ -36,7 +56,7 @@ The income statement gives running costs in a single line. The notes behind it s
 
 **[Operating Expenditure](financial_insights/notes_to_the_accounts/02_op_exp_operating_expenditure.ipynb): staff cost almost two pounds in every three.** The pay bill was £95.2bn of £147.1bn. The cost of depreciation and impairments almost doubled in four years, to £7.4bn.
 
-**[Staff Costs and Numbers](financial_insights/notes_to_the_accounts/03_staff_costs_and_numbers.ipynb): the pay bill grew through cost per person, not headcount.** It rose by 32% in four years while staff numbers rose by 6%. Agency spending fell by two thirds from its peak, to £1.2bn.
+**[Staff Costs and Numbers](financial_insights/notes_to_the_accounts/03_staff_costs_and_numbers.ipynb): the pay bill grew mainly through cost per person.** It rose by 32% in four years while staff numbers rose by 6%. Agency spending fell by two thirds from its peak, to £1.2bn.
 
 **[Finance Costs and Gains](financial_insights/notes_to_the_accounts/04_fin_finance_costs_and_gains.ipynb): private finance schemes make up 84% of finance costs.** They cost £1.1bn and fall on 91 of the 200 trusts. Of that, £426m was debt increased by inflation, which used no cash in the year.
 
@@ -54,7 +74,7 @@ Five studies take the analysis below the national total, to sectors, regions and
 
 **[Sector Trends](financial_insights/financial_performance/04_sector_trends.ipynb): margins have recovered less than half of what they lost.** The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and is now 4.15%. For the 197 trusts present in all five years, income and costs both grew by 5.5% in the latest year.
 
-**[Benchmarking](financial_insights/financial_performance/05_benchmarking.ipynb): location matters more than size.** Two in three North West trusts made an operating loss, against fewer than one in four in London, the only region in surplus. The smallest and largest trusts had the same margin.
+**[Benchmarking](financial_insights/financial_performance/05_benchmarking.ipynb): location matters, and so does size among hospitals.** Two in three North West trusts made an operating loss, against fewer than one in four in London, the only region in surplus. Across all trusts the smallest and largest had the same margin, but among acute hospitals the smaller ones did worse.
 
 The [2025/26 Financial Review](financial_insights/reports/nhs_sector_financial_review_2526.md) brings these findings together in one report.
 
@@ -72,7 +92,7 @@ The working paper is the [Financial Reconciliation](financial_insights/reports/n
 
 ## Explore the Project
 
-- **[Financial Insights](financial_insights/README.md):** what I found. The four financial statements, the notes behind them, five performance studies, the ratios and the reports.
+- **[Financial Insights](financial_insights/README.md):** what I found. The research question and its answer, the four financial statements, the notes behind them, five performance studies, the ratios and the reports.
 - **[Data Guide](data_guide/README.md):** what the data means. It explains the NHS accounts in plain English, so any code can be followed to a line in a trust's accounts.
 - **[Data Pipeline](data_pipeline/README.md):** how I built it. The Python, SQL and Power BI, with a page for each.
 - **[Project Guide](project_guide/README.md):** how the project was run. The full documentation and the six stages.

@@ -2,24 +2,31 @@
 
 ## Purpose of This Page
 
-Everything the project found is in this folder. Start with the financial statements to see the accounts themselves, open the
+Everything the project found is in this folder. Start with the research question for the answer. Then open the financial statements to see the accounts themselves, open the
 notes for the detail behind income, costs, staff and impairments, then move to financial performance to see what it all means. Each notebook shows the SQL and its result together, so nothing needs to
 be installed to read it.
 
 ## Contents
 
-1. [The Financial Statements](#the-financial-statements)
-2. [Notes to the Accounts](#notes-to-the-accounts)
-3. [Financial Performance](#financial-performance)
-4. [Ratios](#ratios)
-5. [Reports](#reports)
-6. [Key Findings](#key-findings)
-7. [SQL Techniques Shown](#sql-techniques-shown)
-8. [How the Queries Are Organised](#how-the-queries-are-organised)
-9. [Run the Notebooks](#run-the-notebooks)
-10. [Reading the Results](#reading-the-results)
+1. [The Research Question](#the-research-question)
+2. [The Financial Statements](#the-financial-statements)
+3. [Notes to the Accounts](#notes-to-the-accounts)
+4. [Financial Performance](#financial-performance)
+5. [Ratios](#ratios)
+6. [Reports](#reports)
+7. [Key Findings](#key-findings)
+8. [SQL Techniques Shown](#sql-techniques-shown)
+9. [How the Queries Are Organised](#how-the-queries-are-organised)
+10. [Run the Notebooks](#run-the-notebooks)
+11. [Reading the Results](#reading-the-results)
 
 ---
+
+## The Research Question
+
+**What is driving NHS trusts in England into deficit, and which trusts are most affected?**
+
+- **[Hypotheses Tested](research_question/01_hypotheses_tested.ipynb):** the question broken into six hypotheses, each tested against five years of accounts and marked as supported, partly supported or not supported. [SQL](../data_pipeline/sql/research_question/01_hypotheses_tested.sql)
 
 ## The Financial Statements
 
@@ -135,6 +142,7 @@ not NHS England's before-impairments-and-transfers balance, so the counts differ
 | CTE self-join for nearest-neighbour peer groups | `nearest_peers` |
 | Session-variable parameters (`@org_code`) with a `COALESCE` default | `03_peer_benchmarking.sql` |
 | Constant cohort with `COUNT(*) OVER` | `like_for_like_trend` |
+| Significance tests written in SQL: Mann-Whitney, two shares and rank correlation | `01_hypotheses_tested.sql` |
 | `LAG()` over a median | `cost_per_wte_by_sector` |
 
 No query names a year or a trust. Years come from `MIN`/`MAX(financial_year)` in the data, and the trust is
@@ -156,7 +164,7 @@ mysql --commands -u root -p nhs_gold -e "SET @org_code = 'RGR'; SOURCE data_pipe
 The notebooks are generated from these files by [`build_notebooks.py`](../data_pipeline/python/reporting/build_notebooks.py): each named
 query becomes one question, with its comments as the objective and technique and its SQL in a code cell.
 The only Python is one setup cell that connects to MySQL and defines `execute_query()`, so the SQL is what
-you read. Never edit a notebook by hand; change the `.sql` file and rebuild. The statement and notes notebooks are built the same way.
+you read. Never edit a notebook by hand; change the `.sql` file and rebuild. The research question, statement and notes notebooks are built the same way.
 Each notebook ends with **Key findings**, written from the results in [`written_findings/`](written_findings/financial_performance/). The
 findings quote figures from the loaded years, so rewrite them after loading a new year.
 
@@ -172,7 +180,7 @@ From the repository root, after the pipeline has loaded the warehouse:
 pip install -r requirements.txt
 export DB_PASSWORD='...'
 python data_pipeline/python/reporting/build_notebooks.py
-jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb
+jupyter nbconvert --to notebook --execute --inplace financial_insights/research_question/*.ipynb financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb
 ```
 
 Notebook 03 benchmarks the trust with the lowest operating margin in the latest year. To benchmark

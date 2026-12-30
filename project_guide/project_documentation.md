@@ -57,9 +57,27 @@ I developed this project to connect **financial reporting knowledge, data engine
 
 #### 1.1.2 Research Question
 
-> **How is the financial health of NHS Trusts in England changing over time, and which parts of the health system are under the most pressure?**
+> **What is driving NHS trusts in England into deficit, and which trusts are most affected?**
 
-This question has two parts: the national movement in financial performance, and the distribution of that performance across trusts, provider types and regions. National totals cannot, by themselves, identify the pressures experienced by each organisation or establish the causes of differences.
+The question has two parts, and each is broken into hypotheses that the published accounts can test.
+
+**What is driving the deficits?**
+
+1. Pay costs have grown faster than income.
+2. The pay bill has grown mainly because each member of staff costs more.
+3. Falls in asset values push many trusts into deficit, even though no cash is lost.
+4. Trusts with private finance schemes have weaker results.
+
+**Which trusts are most affected?**
+
+5. Acute hospitals are more likely to be in deficit than other trusts.
+6. Smaller trusts perform worse than larger ones.
+
+**How they are tested.** Each hypothesis is checked against all five years. Growth is measured on the trusts present in every year. Where two groups are compared, a test score shows whether the gap is larger than chance would explain. Each result is reported as supported, partly supported or not supported.
+
+**The answer.** Pay is the main driver, and falls in asset values add to it. Acute hospitals are the most affected, especially the smaller ones. Hypotheses 1 to 3 are supported, 5 and 6 are partly supported, and 4 is not supported. The SQL, results and conclusions are in [Hypotheses Tested](../financial_insights/research_question/01_hypotheses_tested.ipynb).
+
+**What this does not show.** The hypotheses were set after a first review of the data. The accounts identify which income and costs moved the result, but not why those costs rose, such as a shortage of staff or a rise in patient demand.
 
 #### 1.1.3 What the External Evidence Currently Shows
 
@@ -78,6 +96,8 @@ These are the **official published figures**. Rebuilt from the project's TAC dat
 The **National Health Service (NHS) in England** delivers publicly funded healthcare through organisations responsible for commissioning, overseeing and providing services. **NHS Trusts and NHS Foundation Trusts** are provider organisations that deliver care to patients and communities. Their services, patient populations and operational responsibilities differ.
 
 For this project, the main healthcare service categories are:
+
+![The five NHS healthcare service categories used in this project: acute, specialist, mental health, community health and ambulance services, each with a short description.](images/nhs_healthcare_service_categories.png)
 
 - **Acute Services:** Hospital-based care, including emergency treatment, inpatient admissions, surgery and outpatient consultations.
 - **Specialist Services:** Highly specialised treatment for complex or less common conditions, including specialist cancer, cardiac and neurological services.
@@ -323,7 +343,7 @@ The SQL analysis runs after the load. The notebooks are rebuilt from the `.sql` 
 ```bash
 pip install -r requirements.txt
 python data_pipeline/python/reporting/build_notebooks.py
-jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb
+jupyter nbconvert --to notebook --execute --inplace financial_insights/research_question/*.ipynb financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb
 ```
 
 Load counts, audit results and validation outcomes are recorded by each run in `nhs_bronze.import_batch` and
