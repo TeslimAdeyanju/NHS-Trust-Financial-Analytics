@@ -263,6 +263,10 @@ of any query that joins to `dim_subcode`, like a ledger account missing from the
 casts the income and expenditure notes to check that the lines add up to the total each trust reported. The schedule is still enforced, because both
 `fct_tac` and `dim_subcode` have a foreign key to `dim_worksheet`.
 
+`main_code` is named in `dim_maincode`, which is not in the diagram. It joins on four columns: year, worksheet, ledger and code.
+The code alone is not enough, because NHS England reuses codes. `A09CY01` is staff cost in £000 in one ledger and staff numbers
+in the next. As with account codes, there is no foreign key, and `validate_tac_data.py` fails if a column has no name.
+
 ```sql
 CREATE TABLE fct_tac (
     tac_id          BIGINT        AUTO_INCREMENT PRIMARY KEY,

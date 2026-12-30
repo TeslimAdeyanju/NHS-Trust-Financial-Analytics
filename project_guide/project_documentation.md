@@ -468,7 +468,7 @@ A reproducible run should archive checksums of ten TAC inputs, schema/script rev
 | --- | --- | --- |
 | Source discovery and file conventions | Stage 1–2 notes, ingestion script | Documented; source snapshot not bundled |
 | Python data ingestion and transformation | `data_pipeline/python/ingestion/`, `data_pipeline/python/transformation/` | Ten files loaded (2021/22 to 2025/26) and nine enriched outputs generated |
-| Bronze/Silver/Gold MySQL architecture | `data_pipeline/sql/schema/`, `data_pipeline/sql/views/` | End-to-end database validation completed; all 23 checks pass |
+| Bronze/Silver/Gold MySQL architecture | `data_pipeline/sql/schema/`, `data_pipeline/sql/views/` | End-to-end database validation completed; all checks pass |
 | Financial analytical SQL and KPIs | `data_pipeline/sql/financial_performance/`, `v_kpis.sql` | Five financial performance files run against the loaded warehouse; accounting sign-off pending |
 | SQL analysis notebooks | [`financial_insights/financial_performance/`](../financial_insights/financial_performance/), [`data_pipeline/python/reporting/build_notebooks.py`](../data_pipeline/python/reporting/build_notebooks.py) | Generated from the SQL and committed with results and key findings |
 | Financial reconciliation workpaper | [Reconciliation report](../financial_insights/reports/nhs_financial_reconciliation.md) | Official measure rebuilt for all five years; residual of £9 million to £22 million a year |

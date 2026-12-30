@@ -30,6 +30,10 @@ The data passes through three layers, each cleaner than the one before:
 the lines, their headings and the total each one adds into. **[create_note_lines.sql](schema/create_note_lines.sql)** does the same for the
 income, expenditure, staff, finance and impairment notes.
 
+**[create_column_names.sql](schema/create_column_names.sql)** names every column of the NHS forms, such as permanent and other
+staff, or land and buildings. An account code gives the line of a form and the column code gives the column, so an amount needs
+both. The names are held for each year, because NHS England sometimes gives an old code a new meaning.
+
 ---
 
 ## 2. The Reporting Views

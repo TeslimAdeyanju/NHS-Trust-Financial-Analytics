@@ -21,7 +21,7 @@ finance-schema template.
 nhs_bronze.stg_tac_raw       # Raw "All data" sheet rows, ~1:1 with source files
 nhs_bronze.stg_provider_list # Raw "List of Providers" sheet rows (name → ODS code lookup)
 nhs_bronze.import_batch      # Source hash, row counts, integrity results and load status
-nhs_silver.dim_*             # dim_trust, dim_financial_year, dim_worksheet, dim_subcode
+nhs_silver.dim_*             # dim_trust, dim_financial_year, dim_worksheet, dim_subcode, dim_maincode
 nhs_silver.fct_tac           # Single EAV-style fact table — see project_guide/stages/04_…/README.md, section 4.6
 nhs_gold.v_*                 # Analytical views built on nhs_silver.fct_tac
 ```
@@ -90,6 +90,12 @@ every TAC06, TAC07 and TAC08 line that can be summed. A code missing from here d
 that file. **`TAC03 SoFP`'s `sub_code_prefix` is `'BAL'`**, not `'SFP'`
 — the real SubCodes for that schedule are `BAL1100`-`BAL1500`; this was a bug in the original seed data,
 now fixed.
+
+### `dim_maincode`
+
+The name and unit of every form column, keyed on (`financial_year`, `worksheet_name`, `table_id`, `main_code`), generated from
+the illustrative forms into `create_column_names.sql`. `name_source` says whether the heading was printed, absent or corrected.
+There is no foreign key from `fct_tac`; `validate_tac_data.py` fails if a column has no name.
 
 ### `fct_tac`
 

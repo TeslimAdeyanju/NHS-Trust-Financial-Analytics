@@ -1664,6 +1664,9 @@ GROUP BY t.org_code, t.organisation_name, t.sector, t.region, t.trust_type, f.fi
 -- Label every remaining account code in the published TAC files, so no line drops out of a join.
 SOURCE data_pipeline/sql/schema/add_subcode_labels.sql;
 
+-- Name every column code (MainCode), so each amount has both its line and its column in words.
+SOURCE data_pipeline/sql/schema/create_column_names.sql;
+
 -- Reapply the standalone canonical view definitions, including cash flow and reconciliation.
 -- MySQL 9+ disables client commands in batch mode unless --commands is supplied:
 --   mysql --commands -u root -p < data_pipeline/sql/schema/create_tables_mysql.sql

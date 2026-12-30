@@ -31,6 +31,7 @@ papers into those drawers. How Python connects and what it writes is covered in
 |------|------------|---------------|
 | [`data_pipeline/sql/schema/create_tables_mysql.sql`](../../../data_pipeline/sql/schema/create_tables_mysql.sql) | The full schema: databases, every table, the seeded reference rows | Run once to build everything |
 | [`data_pipeline/sql/schema/add_subcode_labels.sql`](../../../data_pipeline/sql/schema/add_subcode_labels.sql) | Labels every account code the schema script does not | Called near the end of the schema script, or run alone on a loaded warehouse |
+| [`data_pipeline/sql/schema/create_column_names.sql`](../../../data_pipeline/sql/schema/create_column_names.sql) | Builds `dim_maincode`, the name of every form column for each year | Called near the end of the schema script, or run alone on a loaded warehouse |
 | [`data_pipeline/sql/schema/deploy_gold_views.sql`](../../../data_pipeline/sql/schema/deploy_gold_views.sql) | Runs the ten view files in the right order | Called at the end of the schema script, or run alone to rebuild the views |
 | [`data_pipeline/sql/schema/create_statement_lines.sql`](../../../data_pipeline/sql/schema/create_statement_lines.sql) | The layout of the four main statements: print order, headings and totals | Run by `deploy_gold_views.sql` |
 | [`data_pipeline/sql/views/v_*.sql`](../../../data_pipeline/sql/views/) | One file per Gold view: the canonical definitions | Run by `deploy_gold_views.sql` |
@@ -196,6 +197,7 @@ The script switches to Silver with `USE nhs_silver;` and runs these steps in ord
 | 4 | `CREATE TABLE dim_worksheet` + `INSERT` | The 28 TAC schedules (`TAC02 SoCI` ... `TAC29 Losses+SP`), each with a title and category such as `BALANCE_SHEET` | SQL. Four more come from `add_subcode_labels.sql`, and Python adds any schedule that's missing |
 | 5 | `CREATE TABLE dim_subcode` + `INSERT` | About 1,000 SubCode labels. 59 are hand-written with an `analytics_category` (`PAY`, `NON_PAY` ...). The rest were generated from NHS England's illustrative workbook by `build_subcode_reference.py`. `add_subcode_labels.sql` then labels every remaining code | SQL only |
 | 6 | `CREATE TABLE fct_tac` | The fact table, **created empty**, with a unique key and three foreign keys | Python: `promote_to_fact()` |
+| 7 | `SOURCE ... create_column_names.sql` | `dim_maincode`: the name and unit of every form column, one row for each year, worksheet, ledger and code | SQL only. The file is written from NHS England's forms by `build_column_reference.py` |
 
 **The order is forced by the foreign keys.** A foreign key is a rule that a value must already exist in
 another table: `fct_tac.org_code` must be a row in `dim_trust`, `fct_tac.financial_year` a row in
