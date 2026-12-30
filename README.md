@@ -2,7 +2,7 @@
 
 ### Five Years of Trust Accounts, Rebuilt and Reconciled
 
-**I rebuilt the financial statements of England's NHS trusts from published data, covering five years and at least 200 trusts a year, and reconciled the result to NHS England's official accounts.**
+**I rebuilt the financial statements of England's NHS trusts from 3.66 million lines of published accounts data, covering five years and at least 200 trusts a year, and reconciled the result to NHS England's official accounts.**
 
 The project answers one question: **what is driving NHS trusts in England into deficit, and which trusts are most affected?**
 
