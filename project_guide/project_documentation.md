@@ -8,7 +8,9 @@ markmap:
 
 **Research-led financial analytics | NHS England provider accounts | 2021/22 to 2025/26**
 
-This document explains the business question, NHS accounting context, implemented data architecture, six-stage processing lifecycle, analytical measures, published-account reconciliation and outstanding validation work. It is written for readers who want to understand **what the project does, why each design choice matters, how to reproduce it and which conclusions remain provisional**.
+This document explains the business question, NHS accounting context, implemented data architecture, six-stage processing lifecycle, analytical measures, published-account reconciliation and outstanding validation work.   
+
+It is written for readers who want to understand **what the project does, why each design choice matters, how to reproduce it and which conclusions remain provisional**.
 
 **Project status:** The source-to-report pipeline is implemented across all ten TAC workbooks. The final interactive Power BI dashboard has **not been published**, while the project's figures **agree with NHS England's published balance** to within £22 million in every year once put on the same basis ([workpaper](../financial_insights/reports/nhs_financial_reconciliation.md#5-project-figures-against-the-official-accounts)).
 
