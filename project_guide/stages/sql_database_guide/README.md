@@ -421,7 +421,7 @@ From the repository root, after the warehouse is loaded:
 ```bash
 export DB_PASSWORD='...'
 python data_pipeline/python/reporting/build_notebooks.py                                              # rebuild from the .sql files
-jupyter nbconvert --to notebook --execute --inplace financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb   # run every query, save results
+jupyter nbconvert --to notebook --execute --inplace financial_insights/research_question/*.ipynb financial_insights/financial_statements/*.ipynb financial_insights/notes_to_the_accounts/*.ipynb financial_insights/financial_performance/*.ipynb   # run every query, save results
 ```
 
 The notebooks are committed with their results, so the SQL and its output can be read on GitHub without a

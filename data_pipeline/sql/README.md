@@ -13,6 +13,7 @@ arranged and which file produces each result. The full technical explanation is 
 3. [The Financial Statements](#3-the-financial-statements)
 4. [Notes to the Accounts](#4-notes-to-the-accounts)
 5. [Financial Performance](#5-financial-performance)
+6. [The Research Question](#6-the-research-question)
 
 ---
 
@@ -96,3 +97,12 @@ Each file takes one subject and answers it with several queries.
 - **Peer Benchmarking,** one trust against similar trusts: [SQL](financial_performance/03_peer_benchmarking.sql) | [Notebook with results](../../financial_insights/financial_performance/03_peer_benchmarking.ipynb)
 - **Sector Trends,** how finances moved over five years: [SQL](financial_performance/04_sector_trends.sql) | [Notebook with results](../../financial_insights/financial_performance/04_sector_trends.ipynb)
 - **Benchmarking,** which kinds of trust do better: [SQL](financial_performance/05_benchmarking.sql) | [Notebook with results](../../financial_insights/financial_performance/05_benchmarking.ipynb)
+
+---
+
+## 6. The Research Question
+
+One file tests the six hypotheses behind the project's question: what is driving NHS trusts into deficit, and which trusts are most
+affected? It also calculates the significance scores, so every figure in the notebook comes from SQL.
+
+- **Hypotheses Tested:** [SQL](research_question/01_hypotheses_tested.sql) | [Notebook with results](../../financial_insights/research_question/01_hypotheses_tested.ipynb)
